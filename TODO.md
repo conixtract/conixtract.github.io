@@ -6,7 +6,6 @@ checked off once they are merged to `main`. Newest finished items first.
 ## Open
 
 ### To decide or design together
-- [ ] Replace the tile patterns next to the levels (six sets suggested, waiting for a choice)
 - [ ] Rules for unlocking the next level (replaces the debug buttons on the home page)
 - [ ] Daily exercises: curriculum with grammar and vocabulary exercises, new words and repetition
 - [ ] Decide when a word counts as learned (for now: as soon as its level is unlocked)
@@ -15,6 +14,9 @@ checked off once they are merged to `main`. Newest finished items first.
 - [ ] Replace the placeholder vocabulary, sentences and grammar with the real curriculum
 
 ## Done
+
+### Language tool: level icons
+- [x] A Spanish word next to each level instead of the tile pattern, blanks while locked
 
 ### Language tool: calm colours
 - [x] New light and dark palette

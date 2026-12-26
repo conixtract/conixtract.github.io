@@ -1,7 +1,6 @@
 /* Overview of what one level contains. Also available for locked levels. */
 import { h, icon } from '../dom.js';
-import { es, langTag, backLink, example, plural } from '../components.js';
-import { levelTile } from '../tiles.js';
+import { es, langTag, backLink, levelWord, example, plural } from '../components.js';
 import { levels, contentOfLevel, withArticle } from '../content.js';
 import { currentLevel } from '../progress.js';
 
@@ -27,7 +26,7 @@ export function levelView(param) {
       h('div', null,
         backLink('#/', 'Home'),
         h('div', { class: 'level-head' },
-          levelTile(level.id, unlocked),
+          levelWord(level.word, unlocked),
           h('div', null,
             h('h1', null, `Level ${level.id}: ${level.title}`),
             h('p', null, level.summary),

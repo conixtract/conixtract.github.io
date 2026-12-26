@@ -8,6 +8,7 @@ const LEVEL_IDS = new Set(levels.map((l) => l.id));
 
 levels.forEach((l, i) => {
   if (l.id !== i + 1) errors.push(`levels: expected id ${i + 1}, found ${l.id}`);
+  if (!words.some((w) => w.level <= l.id && w.es === l.word)) errors.push(`level ${l.id}: word "${l.word}" is not known at this level`);
   if (!l.title || !l.summary) errors.push(`level ${l.id}: needs a title and a summary`);
 });
 

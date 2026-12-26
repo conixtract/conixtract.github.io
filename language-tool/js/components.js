@@ -1,5 +1,5 @@
 /* Pieces used by several views. */
-import { h, icon, choiceGroup } from './dom.js';
+import { h, svg, icon, choiceGroup } from './dom.js';
 import { speak } from './speech.js';
 
 /* Text in one of the languages, marked up so it is pronounced and hyphenated correctly. */
@@ -51,6 +51,23 @@ export const example = (sentence, lang = 'en') =>
     h('div', null,
       h('p', null, es(sentence.es)),
       h('p', { class: 'muted', lang }, langTag(lang), [sentence[lang]].flat()[0])));
+
+/* The word that stands for a level. A locked level only shows one blank per letter. */
+export function levelWord(word, unlocked) {
+  const draw = (...content) => svg('svg', { viewBox: '0 0 100 100', class: 'level-word', 'aria-hidden': 'true' }, content);
+  if (unlocked) {
+    const size = Math.min(40, 168 / word.length); // longer words are set smaller to fit
+    return draw(
+      svg('rect', { width: 100, height: 100, rx: 8, class: 'level-word-box' }),
+      svg('text', { x: 50, y: 50 + size * 0.24, 'text-anchor': 'middle', 'font-size': size }, word));
+  }
+  const gap = 5;
+  const blank = Math.min(15, (80 - gap * (word.length - 1)) / word.length);
+  const start = 50 - (word.length * (blank + gap) - gap) / 2;
+  return draw(
+    svg('rect', { x: 1, y: 1, width: 98, height: 98, rx: 8, class: 'level-word-frame' }),
+    [...word].map((_, i) => svg('path', { d: `M${start + i * (blank + gap)} 62h${blank}`, class: 'level-word-blank' })));
+}
 
 export const backLink = (href, label) => h('a', { class: 'back', href }, icon('back'), label);
 

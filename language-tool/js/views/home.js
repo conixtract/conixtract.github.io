@@ -1,6 +1,5 @@
 import { h, icon } from '../dom.js';
-import { plural } from '../components.js';
-import { levelTile } from '../tiles.js';
+import { levelWord, plural } from '../components.js';
 import { levels, contentOfLevel } from '../content.js';
 import {
   currentLevel, setLevel, LAST_LEVEL, knownWords, knownSentences, unlockedTopics,
@@ -28,12 +27,12 @@ function levelPanel(refresh) {
 
   return h('section', { class: 'levels', 'aria-labelledby': 'levels-title' },
     h('h2', { id: 'levels-title' }, `Level ${now}: ${levels[now - 1].title}`),
-    h('ol', { class: 'level-list' }, levels.map(({ id, title }) => {
+    h('ol', { class: 'level-list' }, levels.map(({ id, title, word }) => {
       const unlocked = id <= now;
       const { words, topics } = contentOfLevel(id);
       return h('li', null,
         h('a', { class: 'level', href: `#/level/${id}`, 'aria-current': id === now ? 'step' : null },
-          levelTile(id, unlocked),
+          levelWord(word, unlocked),
           h('span', { class: 'level-text' },
             h('span', { class: 'level-name' }, `${id}. ${title}`),
             h('span', { class: 'muted' }, `${plural(words.length, 'word')}, ${plural(topics.length, 'grammar topic')}`),
