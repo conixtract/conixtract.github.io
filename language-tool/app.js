@@ -56,7 +56,8 @@ function render() {
   section = name;
   view = VIEWS[name](id);
   main.replaceChildren(view.node);
-  document.body.classList.toggle('on-home', name === ''); // the settings icon is only shown there
+  // On the home page only: the settings icon, and on small screens the whole header.
+  document.documentElement.classList.toggle('on-home', name === '');
   for (const link of navLinks) {
     if (link.dataset.section === name) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');

@@ -38,7 +38,7 @@ export const grammar = [
     ],
   },
   {
-    id: 'letters', level: 1, words: ['hola', 'me-llamo', 'hasta-manana', 'gracias', 'vale'],
+    id: 'letters', level: 1, words: ['hola', 'me-llamo', 'hasta-manana', 'gracias', 'encantado', 'vale'],
     title: { en: 'Letters that surprise', de: 'Buchstaben, die überraschen' },
     summary: { en: 'h, ll, ñ, c, z, v, j, r', de: 'h, ll, ñ, c, z, v, j, r' },
     blocks: [
@@ -54,7 +54,7 @@ export const grammar = [
           ['ñ', { en: 'ny in "canyon"', de: 'gn in „Champagner“' }, 'mañana'],
           ['c + e, i', { en: 'th in "think" (Spain)', de: 'englisches th in „think“ (Spanien)' }, 'gracias'],
           ['z', { en: 'th in "think" (Spain)', de: 'englisches th in „think“ (Spanien)' }, 'vez'],
-          ['c + a, o, u', { en: 'k', de: 'k' }, 'claro'],
+          ['c + a, o, u', { en: 'k', de: 'k' }, 'encantado, cómo'],
           ['qu', { en: 'k, the u is silent', de: 'k, das u ist stumm' }, 'qué'],
           ['v', { en: 'same as b', de: 'wie b' }, 'vale'],
           ['j, g + e, i', { en: 'ch in Scottish "loch"', de: 'ch in „Bach“' }, 'genial'],

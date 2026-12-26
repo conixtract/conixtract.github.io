@@ -24,6 +24,10 @@ checked off once they are merged to `main`. Newest finished items first.
 
 ## Done
 
+### Language tool: small fixes
+- [x] On phones the top bar is only shown on the home page
+- [x] Grammar "Letters that surprise": the example for c + a, o, u now contains ca and co
+
 ### Language tool: session system and levels 1 to 3
 - [x] Daily exercises: reviews first, new items when few are due, no calendar
 - [x] Exercises: new, recall, listening, dictation, building sentences, fluency round
