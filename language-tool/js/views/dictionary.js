@@ -1,6 +1,6 @@
 import { h } from '../dom.js';
 import {
-  es, langTag, speakButton, switchableEntry, wordByWord, example, plural,
+  es, langTag, speakButton, switchableEntry, wordByWord, ipaFor, example, plural,
 } from '../components.js';
 import { getWord, withArticle, sentenceContains, grammar } from '../content.js';
 import { spokenOf, translationOf } from '../practice.js';
@@ -56,7 +56,7 @@ function wordDetail(id) {
       h('div', { class: 'pronunciation' },
         speakButton(spokenOf(word), { large: true }),
         word.syl && syllables(word),
-        word.ipa && h('span', { class: 'ipa' }, word.ipa)),
+        h('span', { class: 'ipa' }, ipaFor(word))),
       h('dl', { class: 'translations' },
         h('div', null, h('dt', null, langTag('en')), h('dd', { lang: 'en' }, translationOf(word).en)),
         h('div', null, h('dt', null, langTag('de')), h('dd', { lang: 'de' }, translationOf(word).de))),

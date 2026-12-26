@@ -25,6 +25,11 @@ checked off once they are merged to `main`. Newest finished items first.
 
 ## Done
 
+### Language tool: phonetic spelling
+- [x] Phonetic spelling in the dictionary for every entry, phrases included
+- [x] Shown when a new item is introduced
+- [x] Shown in practice: next to Spanish that is read, and in the feedback after an answer
+
 ### Language tool: Latin American Spanish
 - [x] Pronunciation, phonetic spelling and sound notes follow Latin America (c and z like s)
 - [x] The voice prefers a Latin American one

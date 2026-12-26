@@ -11,8 +11,8 @@
             ('expression' is a single word, 'phrase' has several)
    syl      syllables split by '-', the stressed one between '*', without ¿ ? ¡ !.
             Not for phrases.
-   ipa      Latin American pronunciation: c before e or i and z sound like s, ll like y.
-            Not for phrases.
+   ipa      optional. The phonetic spelling is worked out from the spelling by
+            js/phonetics.js. Give it here only for a word where that is wrong.
    en, de   translations; the first one is the main one, all are accepted as answers
    hint     optional { en, de }: tells apart items that share a translation
    forms    other forms of the word that may appear in sentences
@@ -29,7 +29,7 @@ export const renamedIds = {};
 export const words = [
   // ── Level 1: Hello ───────────────────────────────────────────────────────
   {
-    id: 'hola', level: 1, es: 'hola', pos: 'expression', syl: '*ho*-la', ipa: '/ˈola/',
+    id: 'hola', level: 1, es: 'hola', pos: 'expression', syl: '*ho*-la',
     en: ['hello', 'hi'], de: ['hallo'],
     note: {
       en: 'The standard greeting, fine at any time of day and with anyone. The h is silent.',
@@ -89,7 +89,7 @@ export const words = [
     },
   },
   {
-    id: 'bien', level: 1, es: 'bien', pos: 'adverb', syl: '*bien*', ipa: '/ˈbjen/',
+    id: 'bien', level: 1, es: 'bien', pos: 'adverb', syl: '*bien*',
     en: ['fine', 'well', 'good'], de: ['gut'],
     note: {
       en: 'The usual answer to ¿qué tal?. It describes how something is going or how it is done.',
@@ -97,7 +97,7 @@ export const words = [
     },
   },
   {
-    id: 'muy', level: 1, es: 'muy', pos: 'adverb', syl: '*muy*', ipa: '/ˈmui/',
+    id: 'muy', level: 1, es: 'muy', pos: 'adverb', syl: '*muy*',
     en: ['very'], de: ['sehr'],
     note: {
       en: 'Makes the next word stronger: muy bien, very well.',
@@ -105,7 +105,7 @@ export const words = [
     },
   },
   {
-    id: 'gracias', level: 1, es: 'gracias', pos: 'expression', syl: '*gra*-cias', ipa: '/ˈɡɾasjas/',
+    id: 'gracias', level: 1, es: 'gracias', pos: 'expression', syl: '*gra*-cias',
     en: ['thank you', 'thanks'], de: ['danke'],
     parts: [
       { es: 'gracias', en: 'thanks', de: 'Dank', form: { en: 'plural of la gracia, grace or favour', de: 'Mehrzahl von la gracia, Gnade oder Gunst' } },
@@ -129,7 +129,7 @@ export const words = [
     },
   },
   {
-    id: 'si', level: 1, es: 'sí', pos: 'adverb', syl: '*sí*', ipa: '/ˈsi/',
+    id: 'si', level: 1, es: 'sí', pos: 'adverb', syl: '*sí*',
     en: ['yes'], de: ['ja'],
     note: {
       en: 'The answer yes. The accent matters: si without it means "if".',
@@ -137,7 +137,7 @@ export const words = [
     },
   },
   {
-    id: 'no', level: 1, es: 'no', pos: 'adverb', syl: '*no*', ipa: '/ˈno/',
+    id: 'no', level: 1, es: 'no', pos: 'adverb', syl: '*no*',
     en: ['no', 'not'], de: ['nein', 'nicht'],
     note: {
       en: 'Means both "no" and "not". To negate a sentence, put it directly before the verb.',
@@ -185,7 +185,7 @@ export const words = [
     },
   },
   {
-    id: 'encantado', level: 1, es: 'encantado', pos: 'expression', syl: 'en-can-*ta*-do', ipa: '/enkanˈtado/',
+    id: 'encantado', level: 1, es: 'encantado', pos: 'expression', syl: 'en-can-*ta*-do',
     en: ['delighted to meet you', 'delighted', 'pleased to meet you'], de: ['sehr erfreut', 'angenehm'],
     forms: ['encantada'], accept: ['encantada'],
     parts: [
@@ -197,7 +197,7 @@ export const words = [
     },
   },
   {
-    id: 'yo', level: 1, es: 'yo', pos: 'pronoun', syl: '*yo*', ipa: '/ˈʝo/',
+    id: 'yo', level: 1, es: 'yo', pos: 'pronoun', syl: '*yo*',
     en: ['I'], de: ['ich'],
     note: {
       en: 'The person speaking. It is often left out, because the verb ending already shows who is meant.',
@@ -205,7 +205,7 @@ export const words = [
     },
   },
   {
-    id: 'tu', level: 1, es: 'tú', pos: 'pronoun', syl: '*tú*', ipa: '/ˈtu/',
+    id: 'tu', level: 1, es: 'tú', pos: 'pronoun', syl: '*tú*',
     en: ['you'], de: ['du'],
     note: {
       en: 'Informal "you" for one person. The accent matters: tu without it means "your".',
@@ -213,7 +213,7 @@ export const words = [
     },
   },
   {
-    id: 'y', level: 1, es: 'y', pos: 'conjunction', syl: '*y*', ipa: '/i/',
+    id: 'y', level: 1, es: 'y', pos: 'conjunction', syl: '*y*',
     en: ['and'], de: ['und'],
     note: {
       en: 'Connects words or sentences. On its own the letter y is pronounced like the ee in "see".',
@@ -260,7 +260,7 @@ export const words = [
     },
   },
   {
-    id: 'perdon', level: 1, es: 'perdón', pos: 'expression', syl: 'per-*dón*', ipa: '/peɾˈdon/',
+    id: 'perdon', level: 1, es: 'perdón', pos: 'expression', syl: 'per-*dón*',
     en: ['excuse me', 'sorry', 'pardon'], de: ['Entschuldigung'],
     note: {
       en: 'For getting someone\'s attention, for passing through, and after a small mistake such as stepping on a foot.',
@@ -268,7 +268,7 @@ export const words = [
     },
   },
   {
-    id: 'adios', level: 1, es: 'adiós', pos: 'expression', syl: 'a-*diós*', ipa: '/aˈdjos/',
+    id: 'adios', level: 1, es: 'adiós', pos: 'expression', syl: 'a-*diós*',
     en: ['goodbye', 'farewell'], de: ['auf Wiedersehen', 'leb wohl'],
     parts: [
       { es: 'a', en: 'to', de: 'zu' },
@@ -281,7 +281,7 @@ export const words = [
     },
   },
   {
-    id: 'chao', level: 1, es: 'chao', pos: 'expression', syl: '*cha*-o', ipa: '/ˈtʃao/',
+    id: 'chao', level: 1, es: 'chao', pos: 'expression', syl: '*cha*-o',
     en: ['bye', 'ciao'], de: ['tschüss', 'ciao'],
     note: {
       en: 'The everyday goodbye in much of Latin America, taken from Italian ciao. Also written chau.',
@@ -315,7 +315,7 @@ export const words = [
     },
   },
   {
-    id: 'claro', level: 1, es: 'claro', pos: 'expression', syl: '*cla*-ro', ipa: '/ˈklaɾo/',
+    id: 'claro', level: 1, es: 'claro', pos: 'expression', syl: '*cla*-ro',
     en: ['of course', 'sure'], de: ['klar', 'natürlich'],
     note: {
       en: 'A friendly yes. Literally "clear".',
@@ -336,7 +336,7 @@ export const words = [
     },
   },
   {
-    id: 'amigo', level: 1, es: 'amigo', article: 'el', pos: 'noun', syl: 'a-*mi*-go', ipa: '/aˈmiɡo/',
+    id: 'amigo', level: 1, es: 'amigo', article: 'el', pos: 'noun', syl: 'a-*mi*-go',
     en: ['friend'], de: ['Freund'],
     forms: ['amiga', 'amigos', 'amigas'],
     note: {
@@ -345,7 +345,7 @@ export const words = [
     },
   },
   {
-    id: 'bailamos', level: 1, es: '¿bailamos?', pos: 'expression', syl: 'bai-*la*-mos', ipa: '/baiˈlamos/',
+    id: 'bailamos', level: 1, es: '¿bailamos?', pos: 'expression', syl: 'bai-*la*-mos',
     en: ['shall we dance?', 'do we dance?'], de: ['wollen wir tanzen?'],
     parts: [
       { es: 'bailamos', en: 'we dance', de: 'wir tanzen', form: { en: 'nosotros form of bailar, to dance', de: 'nosotros-Form von bailar, tanzen' } },
@@ -358,7 +358,7 @@ export const words = [
 
   // ── Level 2: Where are you from? ─────────────────────────────────────────
   {
-    id: 'ser', level: 2, es: 'ser', pos: 'verb', syl: '*ser*', ipa: '/ˈseɾ/',
+    id: 'ser', level: 2, es: 'ser', pos: 'verb', syl: '*ser*',
     en: ['to be'], de: ['sein'],
     hint: { en: 'identity, origin', de: 'Identität, Herkunft' },
     forms: ['soy', 'eres', 'es', 'somos', 'son'],
@@ -368,7 +368,7 @@ export const words = [
     },
   },
   {
-    id: 'de', level: 2, es: 'de', pos: 'preposition', syl: '*de*', ipa: '/de/',
+    id: 'de', level: 2, es: 'de', pos: 'preposition', syl: '*de*',
     en: ['from', 'of'], de: ['von', 'aus'],
     note: {
       en: 'Shows origin (soy de Alemania) and belonging (un amigo de Ana).',
@@ -403,7 +403,7 @@ export const words = [
     },
   },
   {
-    id: 'alemania', level: 2, es: 'Alemania', pos: 'name', syl: 'A-le-*ma*-nia', ipa: '/aleˈmanja/',
+    id: 'alemania', level: 2, es: 'Alemania', pos: 'name', syl: 'A-le-*ma*-nia',
     en: ['Germany'], de: ['Deutschland'],
     note: {
       en: 'Countries are written with a capital letter, as in English.',
@@ -411,7 +411,7 @@ export const words = [
     },
   },
   {
-    id: 'espana', level: 2, es: 'España', pos: 'name', syl: 'Es-*pa*-ña', ipa: '/esˈpaɲa/',
+    id: 'espana', level: 2, es: 'España', pos: 'name', syl: 'Es-*pa*-ña',
     en: ['Spain'], de: ['Spanien'],
     note: {
       en: 'The ñ is a letter of its own and sounds like the ny in "canyon".',
@@ -419,7 +419,7 @@ export const words = [
     },
   },
   {
-    id: 'aleman', level: 2, es: 'alemán', pos: 'adjective', syl: 'a-le-*mán*', ipa: '/aleˈman/',
+    id: 'aleman', level: 2, es: 'alemán', pos: 'adjective', syl: 'a-le-*mán*',
     en: ['German'], de: ['deutsch', 'Deutscher'],
     forms: ['alemana', 'alemanes', 'alemanas'], accept: ['alemana'],
     note: {
@@ -428,7 +428,7 @@ export const words = [
     },
   },
   {
-    id: 'espanol', level: 2, es: 'español', pos: 'adjective', syl: 'es-pa-*ñol*', ipa: '/espaˈɲol/',
+    id: 'espanol', level: 2, es: 'español', pos: 'adjective', syl: 'es-pa-*ñol*',
     en: ['Spanish'], de: ['spanisch', 'Spanier'],
     forms: ['española', 'españoles', 'españolas'], accept: ['española'],
     note: {
@@ -437,7 +437,7 @@ export const words = [
     },
   },
   {
-    id: 'ingles', level: 2, es: 'inglés', pos: 'adjective', syl: 'in-*glés*', ipa: '/inˈɡles/',
+    id: 'ingles', level: 2, es: 'inglés', pos: 'adjective', syl: 'in-*glés*',
     en: ['English'], de: ['englisch', 'Engländer'],
     forms: ['inglesa', 'ingleses', 'inglesas'], accept: ['inglesa'],
     note: {
@@ -446,7 +446,7 @@ export const words = [
     },
   },
   {
-    id: 'hablar', level: 2, es: 'hablar', pos: 'verb', syl: 'ha-*blar*', ipa: '/aˈblaɾ/',
+    id: 'hablar', level: 2, es: 'hablar', pos: 'verb', syl: 'ha-*blar*',
     en: ['to speak', 'to talk'], de: ['sprechen', 'reden'],
     forms: ['hablo', 'hablas', 'habla', 'hablamos', 'hablan'],
     note: {
@@ -588,7 +588,7 @@ export const words = [
     },
   },
   {
-    id: 'donde', level: 2, es: 'dónde', pos: 'question', syl: '*dón*-de', ipa: '/ˈdonde/',
+    id: 'donde', level: 2, es: 'dónde', pos: 'question', syl: '*dón*-de',
     en: ['where?'], de: ['wo?'],
     note: {
       en: 'Question words carry an accent mark in writing.',
@@ -596,7 +596,7 @@ export const words = [
     },
   },
   {
-    id: 'quien', level: 2, es: 'quién', pos: 'question', syl: '*quién*', ipa: '/ˈkjen/',
+    id: 'quien', level: 2, es: 'quién', pos: 'question', syl: '*quién*',
     en: ['who?'], de: ['wer?'],
     note: {
       en: 'Asks for a person: ¿Quién es? The u after q is silent.',
@@ -617,7 +617,7 @@ export const words = [
     },
   },
   {
-    id: 'en', level: 2, es: 'en', pos: 'preposition', syl: '*en*', ipa: '/en/',
+    id: 'en', level: 2, es: 'en', pos: 'preposition', syl: '*en*',
     en: ['in', 'on', 'at'], de: ['in', 'auf', 'an'],
     note: {
       en: 'Says where something is. It covers "in", "on" and often "at". For languages too: en alemán.',
@@ -625,7 +625,7 @@ export const words = [
     },
   },
   {
-    id: 'aqui', level: 2, es: 'aquí', pos: 'adverb', syl: 'a-*quí*', ipa: '/aˈki/',
+    id: 'aqui', level: 2, es: 'aquí', pos: 'adverb', syl: 'a-*quí*',
     en: ['here'], de: ['hier'],
     note: {
       en: 'The place where the speaker is.',
@@ -633,7 +633,7 @@ export const words = [
     },
   },
   {
-    id: 'el-pronoun', level: 2, es: 'él', pos: 'pronoun', syl: '*él*', ipa: '/ˈel/',
+    id: 'el-pronoun', level: 2, es: 'él', pos: 'pronoun', syl: '*él*',
     en: ['he'], de: ['er'],
     note: {
       en: 'The accent separates it from el, "the".',
@@ -641,7 +641,7 @@ export const words = [
     },
   },
   {
-    id: 'ella', level: 2, es: 'ella', pos: 'pronoun', syl: '*e*-lla', ipa: '/ˈeʝa/',
+    id: 'ella', level: 2, es: 'ella', pos: 'pronoun', syl: '*e*-lla',
     en: ['she'], de: ['sie'],
     note: {
       en: 'The ll sounds like the y in "yes".',
@@ -649,7 +649,7 @@ export const words = [
     },
   },
   {
-    id: 'pero', level: 2, es: 'pero', pos: 'conjunction', syl: '*pe*-ro', ipa: '/ˈpeɾo/',
+    id: 'pero', level: 2, es: 'pero', pos: 'conjunction', syl: '*pe*-ro',
     en: ['but'], de: ['aber'],
     note: {
       en: 'Connects two statements that contrast. The single r is one quick tap of the tongue.',
@@ -657,7 +657,7 @@ export const words = [
     },
   },
   {
-    id: 'tambien', level: 2, es: 'también', pos: 'adverb', syl: 'tam-*bién*', ipa: '/tamˈbjen/',
+    id: 'tambien', level: 2, es: 'también', pos: 'adverb', syl: 'tam-*bién*',
     en: ['also', 'too', 'as well'], de: ['auch'],
     note: {
       en: 'Usually placed before the verb: yo también soy de Alemania.',
@@ -680,7 +680,7 @@ export const words = [
     },
   },
   {
-    id: 'estar', level: 3, es: 'estar', pos: 'verb', syl: 'es-*tar*', ipa: '/esˈtaɾ/',
+    id: 'estar', level: 3, es: 'estar', pos: 'verb', syl: 'es-*tar*',
     en: ['to be'], de: ['sein'],
     hint: { en: 'condition, location', de: 'Zustand, Ort' },
     forms: ['estoy', 'estás', 'está', 'estamos', 'están'],
@@ -690,7 +690,7 @@ export const words = [
     },
   },
   {
-    id: 'cansado', level: 3, es: 'cansado', pos: 'adjective', syl: 'can-*sa*-do', ipa: '/kanˈsado/',
+    id: 'cansado', level: 3, es: 'cansado', pos: 'adjective', syl: 'can-*sa*-do',
     en: ['tired'], de: ['müde'],
     forms: ['cansada', 'cansados', 'cansadas'], accept: ['cansada'],
     note: {
@@ -699,7 +699,7 @@ export const words = [
     },
   },
   {
-    id: 'contento', level: 3, es: 'contento', pos: 'adjective', syl: 'con-*ten*-to', ipa: '/konˈtento/',
+    id: 'contento', level: 3, es: 'contento', pos: 'adjective', syl: 'con-*ten*-to',
     en: ['happy', 'glad', 'pleased'], de: ['zufrieden', 'froh'],
     forms: ['contenta', 'contentos', 'contentas'], accept: ['contenta'],
     note: {
@@ -708,7 +708,7 @@ export const words = [
     },
   },
   {
-    id: 'mal', level: 3, es: 'mal', pos: 'adverb', syl: '*mal*', ipa: '/ˈmal/',
+    id: 'mal', level: 3, es: 'mal', pos: 'adverb', syl: '*mal*',
     en: ['badly', 'bad', 'not well'], de: ['schlecht'],
     note: {
       en: 'The opposite of bien: estoy mal.',
@@ -716,7 +716,7 @@ export const words = [
     },
   },
   {
-    id: 'regular', level: 3, es: 'regular', pos: 'adjective', syl: 're-gu-*lar*', ipa: '/reɡuˈlaɾ/',
+    id: 'regular', level: 3, es: 'regular', pos: 'adjective', syl: 're-gu-*lar*',
     en: ['so-so', 'not great'], de: ['geht so', 'mittelmäßig'],
     note: {
       en: 'An honest answer to ¿qué tal? when things are neither good nor bad.',
@@ -738,7 +738,7 @@ export const words = [
     },
   },
   {
-    id: 'hoy', level: 3, es: 'hoy', pos: 'adverb', syl: '*hoy*', ipa: '/ˈoi/',
+    id: 'hoy', level: 3, es: 'hoy', pos: 'adverb', syl: '*hoy*',
     en: ['today'], de: ['heute'],
     note: {
       en: 'This day. The h is silent, so it sounds like "oy".',
@@ -746,7 +746,7 @@ export const words = [
     },
   },
   {
-    id: 'el', level: 3, es: 'el', pos: 'article', syl: '*el*', ipa: '/el/',
+    id: 'el', level: 3, es: 'el', pos: 'article', syl: '*el*',
     en: ['the'], de: ['der', 'die', 'das'],
     forms: ['la', 'los', 'las'], accept: ['la', 'los', 'las'],
     note: {
@@ -755,7 +755,7 @@ export const words = [
     },
   },
   {
-    id: 'un', level: 3, es: 'un', pos: 'article', syl: '*un*', ipa: '/un/',
+    id: 'un', level: 3, es: 'un', pos: 'article', syl: '*un*',
     en: ['a', 'an'], de: ['ein', 'eine'],
     forms: ['una'], accept: ['una'],
     note: {
@@ -764,7 +764,7 @@ export const words = [
     },
   },
   {
-    id: 'musica', level: 3, es: 'música', article: 'la', pos: 'noun', syl: '*mú*-si-ca', ipa: '/ˈmusika/',
+    id: 'musica', level: 3, es: 'música', article: 'la', pos: 'noun', syl: '*mú*-si-ca',
     en: ['music'], de: ['Musik'],
     note: {
       en: 'Stressed on the first syllable, which is why it has an accent mark.',
@@ -772,7 +772,7 @@ export const words = [
     },
   },
   {
-    id: 'cancion', level: 3, es: 'canción', article: 'la', pos: 'noun', syl: 'can-*ción*', ipa: '/kanˈsjon/',
+    id: 'cancion', level: 3, es: 'canción', article: 'la', pos: 'noun', syl: 'can-*ción*',
     en: ['song'], de: ['Lied', 'Song'],
     forms: ['canciones'],
     note: {
@@ -781,7 +781,7 @@ export const words = [
     },
   },
   {
-    id: 'fiesta', level: 3, es: 'fiesta', article: 'la', pos: 'noun', syl: '*fies*-ta', ipa: '/ˈfjesta/',
+    id: 'fiesta', level: 3, es: 'fiesta', article: 'la', pos: 'noun', syl: '*fies*-ta',
     en: ['party'], de: ['Party', 'Fest', 'Feier'],
     forms: ['fiestas'],
     note: {
@@ -830,7 +830,7 @@ export const words = [
     },
   },
   {
-    id: 'mucho', level: 3, es: 'mucho', pos: 'adverb', syl: '*mu*-cho', ipa: '/ˈmutʃo/',
+    id: 'mucho', level: 3, es: 'mucho', pos: 'adverb', syl: '*mu*-cho',
     en: ['a lot', 'much', 'very much'], de: ['viel', 'sehr'],
     forms: ['mucha', 'muchos', 'muchas'],
     note: {
@@ -839,7 +839,7 @@ export const words = [
     },
   },
   {
-    id: 'este', level: 3, es: 'este', pos: 'adjective', syl: '*es*-te', ipa: '/ˈeste/',
+    id: 'este', level: 3, es: 'este', pos: 'adjective', syl: '*es*-te',
     en: ['this'], de: ['dieser', 'diese', 'dieses'],
     forms: ['esta', 'estos', 'estas'], accept: ['esta'],
     note: {
@@ -848,7 +848,7 @@ export const words = [
     },
   },
   {
-    id: 'bailar', level: 3, es: 'bailar', pos: 'verb', syl: 'bai-*lar*', ipa: '/baiˈlaɾ/',
+    id: 'bailar', level: 3, es: 'bailar', pos: 'verb', syl: 'bai-*lar*',
     en: ['to dance'], de: ['tanzen'],
     forms: ['bailo', 'bailas', 'baila', 'bailamos', 'bailan'],
     note: {
@@ -857,7 +857,7 @@ export const words = [
     },
   },
   {
-    id: 'salsa', level: 3, es: 'salsa', article: 'la', pos: 'noun', syl: '*sal*-sa', ipa: '/ˈsalsa/',
+    id: 'salsa', level: 3, es: 'salsa', article: 'la', pos: 'noun', syl: '*sal*-sa',
     en: ['salsa'], de: ['Salsa'],
     note: {
       en: 'The music and the dance. The word also means "sauce".',
@@ -865,7 +865,7 @@ export const words = [
     },
   },
   {
-    id: 'bueno', level: 3, es: 'bueno', pos: 'adjective', syl: '*bue*-no', ipa: '/ˈbweno/',
+    id: 'bueno', level: 3, es: 'bueno', pos: 'adjective', syl: '*bue*-no',
     en: ['good'], de: ['gut'],
     hint: { en: 'describes a thing or person', de: 'beschreibt eine Sache oder Person' },
     forms: ['buena', 'buenos', 'buenas', 'buen'], accept: ['buena'],
@@ -875,7 +875,7 @@ export const words = [
     },
   },
   {
-    id: 'bonito', level: 3, es: 'bonito', pos: 'adjective', syl: 'bo-*ni*-to', ipa: '/boˈnito/',
+    id: 'bonito', level: 3, es: 'bonito', pos: 'adjective', syl: 'bo-*ni*-to',
     en: ['pretty', 'nice', 'beautiful', 'lovely'], de: ['schön', 'hübsch'],
     forms: ['bonita', 'bonitos', 'bonitas'], accept: ['bonita'],
     note: {
@@ -884,7 +884,7 @@ export const words = [
     },
   },
   {
-    id: 'genial', level: 3, es: 'genial', pos: 'adjective', syl: 'ge-*nial*', ipa: '/xeˈnjal/',
+    id: 'genial', level: 3, es: 'genial', pos: 'adjective', syl: 'ge-*nial*',
     en: ['great', 'brilliant', 'awesome'], de: ['toll', 'super', 'genial'],
     note: {
       en: 'Strong praise. The g before e sounds like the ch in Scottish "loch".',
@@ -905,7 +905,7 @@ export const words = [
     },
   },
   {
-    id: 'que', level: 3, es: 'qué', pos: 'question', syl: '*qué*', ipa: '/ˈke/',
+    id: 'que', level: 3, es: 'qué', pos: 'question', syl: '*qué*',
     en: ['what?'], de: ['was?'],
     note: {
       en: 'Asks for a thing: ¿Qué es? The u after q is silent.',
@@ -913,7 +913,7 @@ export const words = [
     },
   },
   {
-    id: 'verdad', level: 3, es: '¿verdad?', pos: 'expression', syl: 'ver-*dad*', ipa: '/beɾˈdad/',
+    id: 'verdad', level: 3, es: '¿verdad?', pos: 'expression', syl: 'ver-*dad*',
     en: ['right?', 'isn\'t it?'], de: ['nicht wahr?', 'oder?'],
     note: {
       en: 'Added to the end of a statement to ask for agreement. Verdad means "truth".',
@@ -921,7 +921,7 @@ export const words = [
     },
   },
   {
-    id: 'noche', level: 3, es: 'noche', article: 'la', pos: 'noun', syl: '*no*-che', ipa: '/ˈnotʃe/',
+    id: 'noche', level: 3, es: 'noche', article: 'la', pos: 'noun', syl: '*no*-che',
     en: ['night', 'evening'], de: ['Nacht', 'Abend'],
     forms: ['noches'],
     note: {
@@ -930,7 +930,7 @@ export const words = [
     },
   },
   {
-    id: 'dia', level: 3, es: 'día', article: 'el', pos: 'noun', syl: '*dí*-a', ipa: '/ˈdia/',
+    id: 'dia', level: 3, es: 'día', article: 'el', pos: 'noun', syl: '*dí*-a',
     en: ['day'], de: ['Tag'],
     forms: ['días'],
     note: {
@@ -939,7 +939,7 @@ export const words = [
     },
   },
   {
-    id: 'o', level: 3, es: 'o', pos: 'conjunction', syl: '*o*', ipa: '/o/',
+    id: 'o', level: 3, es: 'o', pos: 'conjunction', syl: '*o*',
     en: ['or'], de: ['oder'],
     note: {
       en: 'Offers a choice: ¿salsa o bachata?',

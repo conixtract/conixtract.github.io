@@ -4,7 +4,7 @@
    ctx: { speaking, listening, german: { isShown, toggle }, done(result) } */
 import { h, icon } from './dom.js';
 import {
-  es, speakButton, translationPair, wordByWord, toast,
+  es, speakButton, translationPair, wordByWord, ipaLine, toast,
 } from './components.js';
 import { speak } from './speech.js';
 import {
@@ -48,7 +48,10 @@ function showFeedback(box, result, { body = [], allowOverride = false, onNext })
   draw();
 }
 
-const solutionLine = (text, spoken = text) => h('p', { class: 'solution' }, es(text), speakButton(spoken));
+/* The Spanish of a word or sentence with its audio and phonetic spelling. */
+const solutionOf = (item) => h('div', { class: 'solution-block' },
+  h('p', { class: 'solution' }, es(spanishOf(item)), speakButton(spokenOf(item))),
+  ipaLine(item));
 
 /* A text field with the Spanish letters, a Check button and "Show answer". */
 function typedForm({ spanish, onAnswer, onGiveUp }) {
@@ -96,6 +99,7 @@ function present({ item }, ctx) {
   return h('div', { class: 'exercise' },
     taskRow(ctx, 'New'),
     h('h1', { class: 'prompt', tabindex: '-1' }, es(spanishOf(item)), speakButton(spokenOf(item))),
+    ipaLine(item),
     h('p', { class: 'present-meaning' }, translationPair(item)),
     wordByWord(item),
     h('p', null, item.note.en),
@@ -104,13 +108,14 @@ function present({ item }, ctx) {
 
 // ── Recall: from the meaning to the Spanish ────────────────────────────────
 /* Speaking mode: say it, reveal the answer, rate yourself. */
-function spokenAnswer(ctx, task, prompt, spanish, spoken) {
+function spokenAnswer(ctx, task, prompt, item) {
+  const spoken = spokenOf(item);
   const area = h('div', { class: 'answer-area' });
   const reveal = () => {
     if (ctx.listening) say(spoken);
     const yes = nextButton('I said it right', () => ctx.done({ correct: true }));
     area.replaceChildren(
-      solutionLine(spanish, spoken),
+      solutionOf(item),
       h('div', { class: 'button-row' }, yes,
         h('button', { type: 'button', class: 'button', onclick: () => ctx.done({ correct: false }) }, 'Not yet')));
     yes.focus({ preventScroll: true });
@@ -122,12 +127,12 @@ function spokenAnswer(ctx, task, prompt, spanish, spoken) {
 
 function recall({ item }, ctx) {
   const prompt = h('h1', { class: 'prompt', tabindex: '-1' }, translationPair(item));
-  if (ctx.speaking) return spokenAnswer(ctx, 'Say it in Spanish, aloud', prompt, spanishOf(item), spokenOf(item));
+  if (ctx.speaking) return spokenAnswer(ctx, 'Say it in Spanish, aloud', prompt, item);
 
   const box = h('div', { class: 'feedback', role: 'status' });
   const finish = ({ correct, note }, typed) => showFeedback(box, { correct }, {
     // After a miss, show how the phrase is built: understanding it helps more than repeating it.
-    body: [note && h('p', null, hintFor[note]), solutionLine(spanishOf(item), spokenOf(item)), !correct && wordByWord(item)],
+    body: [note && h('p', null, hintFor[note]), solutionOf(item), !correct && wordByWord(item)],
     allowOverride: Boolean(typed),
     onNext: ctx.done,
   });
@@ -159,14 +164,14 @@ function meaning({ target, options, audio }, ctx) {
         if (options[k] === target) mark('choice-right', 'check', '(correct answer)');
         else if (options[k] === option) mark('choice-wrong', 'cross', '(your answer, not correct)');
       });
-      showFeedback(box, { correct: option === target }, { body: [solutionLine(spanishOf(target), spoken)], onNext: ctx.done });
+      showFeedback(box, { correct: option === target }, { body: [solutionOf(target)], onNext: ctx.done });
     },
   }, translationPair(option)));
   return h('div', { class: 'exercise' },
     taskRow(ctx, audio ? 'Listen. What does it mean?' : 'What does it mean?'),
     audio
       ? h('div', { class: 'listen-prompt' }, h('h1', { class: 'visually-hidden', tabindex: '-1' }, 'Listening exercise'), listenButton(spoken))
-      : h('h1', { class: 'prompt prompt-sentence', tabindex: '-1' }, es(spanishOf(target))),
+      : [h('h1', { class: 'prompt prompt-sentence', tabindex: '-1' }, es(spanishOf(target))), ipaLine(target)],
     h('div', { class: 'choices' }, buttons),
     box);
 }
@@ -182,7 +187,7 @@ function dictation({ target }, ctx) {
     showFeedback(box, { correct }, {
       body: [
         correct && given !== wanted && h('p', null, hintFor.accent),
-        solutionLine(spanishOf(target), spoken),
+        solutionOf(target),
         h('p', { class: 'muted' }, translationPair(target)),
       ],
       onNext: ctx.done,
@@ -229,7 +234,7 @@ function build({ sentence, extra }, ctx) {
     controls.remove();
     const built = [...answer.children].map((tile) => tile.textContent).join(' ');
     showFeedback(box, { correct: checked && isSameSentence(built, sentence.es) }, {
-      body: [solutionLine(sentence.es, spokenOf(sentence))], onNext: ctx.done,
+      body: [solutionOf(sentence)], onNext: ctx.done,
     });
   }
 
@@ -242,7 +247,7 @@ function build({ sentence, extra }, ctx) {
 /* Speaking mode instead of tiles. */
 function saySentence({ sentence }, ctx) {
   const prompt = h('h1', { class: 'prompt prompt-sentence', tabindex: '-1' }, translationPair(sentence));
-  return spokenAnswer(ctx, 'Say it in Spanish, aloud', prompt, sentence.es, spokenOf(sentence));
+  return spokenAnswer(ctx, 'Say it in Spanish, aloud', prompt, sentence);
 }
 
 // ── Fluency: a fast round with items the learner knows well ────────────────
@@ -307,6 +312,7 @@ function shadow({ sentences }, ctx) {
     node.replaceChildren(
       taskRow(ctx, ctx.listening ? 'Listen, then say it aloud along with the voice' : 'Read it aloud, twice, the second time faster'),
       h('h1', { class: 'prompt prompt-sentence', tabindex: '-1' }, es(sentence.es)),
+      ipaLine(sentence),
       h('p', { class: 'present-meaning' }, translationPair(sentence)),
       h('div', { class: 'button-row' }, next, ctx.listening && listenButton(spoken)));
     next.focus({ preventScroll: true });

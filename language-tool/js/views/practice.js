@@ -1,7 +1,7 @@
 /* Vocabulary practice: setup → questions → result. */
 import { h, icon, choiceGroup } from '../dom.js';
 import {
-  es, speakButton, translationPair, germanControl, toast, plural,
+  es, speakButton, translationPair, ipaLine, germanControl, toast, plural,
 } from '../components.js';
 import {
   knownWords, knownSentences, settings, setSetting, recordOf, gradeItem, recordSentence,
@@ -16,7 +16,7 @@ const poolOf = (content) => (content === 'words' ? knownWords() : knownSentences
 export function practiceView({ setInSession }) {
   const node = h('div', { class: 'page-narrow practice' });
   const show = (...children) => {
-    node.replaceChildren(...children);
+    node.replaceChildren(...children.filter(Boolean));
     window.scrollTo(0, 0);
   };
 
@@ -81,6 +81,7 @@ export function practiceView({ setInSession }) {
           germanToggle()),
         h('h1', { class: content === 'words' ? 'prompt' : 'prompt prompt-sentence', tabindex: '-1' },
           toSpanish ? translationPair(item) : [es(spanishOf(item)), speakButton(spokenOf(item))]),
+        !toSpanish && ipaLine(item),
         answerArea,
         feedback);
 
@@ -179,6 +180,7 @@ export function practiceView({ setInSession }) {
           note && h('p', null, hints[note]),
           // The choices already show the solution; repeat it only where it can be listened to.
           (answer === 'type' || toSpanish) && solution,
+          toSpanish && ipaLine(item),
           h('div', { class: 'button-row' }, next, accept),
         ].filter(Boolean));
         next.focus({ preventScroll: true });

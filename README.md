@@ -52,6 +52,7 @@ language-tool/            the language tool, served at /language-tool/
   js/progress.js          the learner's saved state
   js/session.js           what a session and a level check contain
   js/exercises.js         the exercise screens
+  js/phonetics.js         phonetic spelling (IPA), worked out from the Spanish spelling
   js/                     further logic (content, practice, speech) and shared UI
   js/views/               one file per page
   tools/check-content.mjs checks the content in data/

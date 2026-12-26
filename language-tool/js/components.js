@@ -1,7 +1,8 @@
 /* Pieces used by several views. */
 import { h, svg, icon, choiceGroup } from './dom.js';
 import { speak } from './speech.js';
-import { translationOf } from './practice.js';
+import { translationOf, spokenOf } from './practice.js';
+import { ipaOf } from './phonetics.js';
 import { settings, setSetting } from './progress.js';
 
 /* Text in one of the languages, marked up so it is pronounced and hyphenated correctly. */
@@ -26,6 +27,10 @@ export function speakButton(text, { large = false } = {}) {
   return h('button', { type: 'button', class: large ? 'speak speak-large' : 'speak', 'aria-label': `Listen: ${text}`, onclick: say },
     icon('speaker'), large && 'Listen');
 }
+
+/* The phonetic spelling of a word, phrase or sentence, as shown next to the Spanish. */
+export const ipaFor = (item) => item.ipa ?? ipaOf(spokenOf(item));
+export const ipaLine = (item) => h('p', { class: 'ipa' }, ipaFor(item));
 
 /* The translation of a word or sentence. Both languages are always in the page.
    The German is only visible while an ancestor has the class show-german. */
