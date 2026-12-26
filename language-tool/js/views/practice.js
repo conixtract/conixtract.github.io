@@ -1,6 +1,6 @@
 /* Vocabulary practice: setup → questions → result. */
-import { h, choiceGroup } from '../dom.js';
-import { es, speakButton, plural } from '../components.js';
+import { h, icon, choiceGroup } from '../dom.js';
+import { es, langTag, speakButton, plural } from '../components.js';
 import { knownWords, knownSentences, settings, setSetting, statsOf, record } from '../progress.js';
 import {
   SESSION_LENGTH, pickItems, buildChoices, checkTyped, spanishOf, translationOf,
@@ -14,8 +14,8 @@ const poolOf = (content) => (content === 'words' ? knownWords() : knownSentences
 function translation(item) {
   const { en, de, hint } = translationOf(item);
   return h('span', { class: 'translation-pair' },
-    h('span', { lang: 'en' }, en, hint && h('small', null, ` (${hint.en})`)),
-    h('span', { lang: 'de', class: 'german' }, de, hint && h('small', null, ` (${hint.de})`)));
+    h('span', { lang: 'en' }, langTag('en'), en, hint && h('small', null, ` (${hint.en})`)),
+    h('span', { lang: 'de', class: 'german' }, langTag('de'), de, hint && h('small', null, ` (${hint.de})`)));
 }
 
 export function practiceView({ setInSession }) {
@@ -133,8 +133,12 @@ export function practiceView({ setInSession }) {
           onclick: () => {
             buttons.forEach((button, k) => {
               button.disabled = true;
-              if (options[k] === item) button.classList.add('choice-right');
-              else if (k === i) button.classList.add('choice-wrong');
+              const mark = (className, iconName, label) => {
+                button.classList.add(className);
+                button.append(icon(iconName), h('span', { class: 'visually-hidden' }, label));
+              };
+              if (options[k] === item) mark('choice-right', 'check', '(correct answer)');
+              else if (k === i) mark('choice-wrong', 'cross', '(your answer, not correct)');
             });
             showFeedback({ correct: option === item }, {});
           },
@@ -149,7 +153,7 @@ export function practiceView({ setInSession }) {
         results.push(result);
         const verdict = h('p', { class: 'verdict' });
         const setVerdict = () => {
-          verdict.textContent = result.correct ? 'Correct' : 'Not correct';
+          verdict.replaceChildren(icon(result.correct ? 'check' : 'cross'), result.correct ? 'Correct' : 'Not correct');
           feedback.classList.toggle('feedback-right', result.correct);
           feedback.classList.toggle('feedback-wrong', !result.correct);
         };

@@ -15,6 +15,13 @@ checked off once they are merged to `main`. Newest finished items first.
 
 ## Done
 
+### Language tool: calm colours
+- [x] New light and dark palette
+- [x] Accent only for clickable things and progress, one main button per screen
+- [x] Green and red only after an answer, always with ✓ or ✗
+- [x] Translations muted, with a small EN/DE label
+- [x] No colour coding for el/la (maybe later)
+
 ### Language tool: English first, settings, level overviews
 - [x] To-do list in the repo that is kept up to date from the chat
 - [x] Site in English throughout; German only in an opened dictionary word and behind toggles

@@ -1,6 +1,6 @@
 /* Overview of what one level contains. Also available for locked levels. */
 import { h, icon } from '../dom.js';
-import { es, backLink, example, plural } from '../components.js';
+import { es, langTag, backLink, example, plural } from '../components.js';
 import { levelTile } from '../tiles.js';
 import { levels, contentOfLevel, withArticle } from '../content.js';
 import { currentLevel } from '../progress.js';
@@ -42,7 +42,7 @@ export function levelView(param) {
         h('h2', null, plural(words.length, 'word')),
         h('ul', { class: 'word-list' }, words.map((word) => h('li', null,
           entry('word-entry', `#/dictionary/${word.id}`,
-            es(withArticle(word)), h('span', { class: 'muted' }, word.en[0])))))),
+            es(withArticle(word)), h('span', { class: 'muted' }, langTag('en'), word.en[0])))))),
       sentences.length > 0 && h('section', null,
         h('h2', null, `${plural(sentences.length, 'sentence')} to practise`),
         sentences.length > EXAMPLE_COUNT && h('p', { class: 'muted' }, 'For example:'),

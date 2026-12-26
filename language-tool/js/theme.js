@@ -4,7 +4,7 @@
 (() => {
   const KEY = 'lt-theme';
   const CHOICES = ['system', 'light', 'dark'];
-  const HEADER_COLOR = { light: '#1f45a8', dark: '#14204a' }; // same as --header in style.css
+  const HEADER_COLOR = { light: '#FAF8F5', dark: '#1B1A18' }; // same as --bg in style.css
   const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
 
   function stored() {

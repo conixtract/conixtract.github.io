@@ -13,4 +13,9 @@ Static GitHub Pages site, no build step and no server. See `README.md` for the s
 - **Language tool:** the interface is English. German appears only where the user asked
   for it: the translations in an opened dictionary word, and behind toggles.
   The user learns the Spanish of Spain and is a complete beginner.
+- **Colours of the language tool** (palette at the top of `style.css`, chosen by the user):
+  use the accent only for clickable things and progress, ideally with one filled button
+  per screen. Show green and red only after an answer, always with an icon or word (✓/✗).
+  Show translations in the muted colour with a small EN/DE label, so the Spanish stands
+  out. Do not colour-code gender for now. Do not add hues.
 - Run `node language-tool/tools/check-content.mjs` after changing `language-tool/data/`.

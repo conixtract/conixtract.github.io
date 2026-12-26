@@ -56,6 +56,6 @@ export function settingsView() {
         h('h2', null, 'Start again'),
         h('p', null, 'This deletes your level and all practice results on this device.'),
         h('div', { class: 'button-row' },
-          h('button', { type: 'button', class: 'button button-danger', onclick: clear }, 'Delete progress')))),
+          h('button', { type: 'button', class: 'button', onclick: clear }, 'Delete progress')))),
   };
 }

@@ -5,6 +5,9 @@ import { speak } from './speech.js';
 /* Text in one of the languages, marked up so it is pronounced and hyphenated correctly. */
 export const es = (text, props) => h('span', { lang: 'es', class: 'es', ...props }, text);
 
+/* Small EN/DE label in front of a translation. */
+export const langTag = (lang) => h('span', { class: 'lang-tag', lang: 'en' }, lang.toUpperCase());
+
 export function toast(message) {
   const region = document.getElementById('toast');
   region.textContent = message;
@@ -47,7 +50,7 @@ export const example = (sentence, lang = 'en') =>
     speakButton(sentence.es),
     h('div', null,
       h('p', null, es(sentence.es)),
-      h('p', { class: 'muted', lang }, [sentence[lang]].flat()[0])));
+      h('p', { class: 'muted', lang }, langTag(lang), [sentence[lang]].flat()[0])));
 
 export const backLink = (href, label) => h('a', { class: 'back', href }, icon('back'), label);
 

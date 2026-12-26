@@ -1,5 +1,5 @@
 import { h } from '../dom.js';
-import { es, speakButton, switchableEntry, example, plural } from '../components.js';
+import { es, langTag, speakButton, switchableEntry, example, plural } from '../components.js';
 import { getWord, withArticle, sentenceContains, grammar, words } from '../content.js';
 import { searchKey } from '../text.js';
 import {
@@ -46,8 +46,8 @@ function wordDetail(id) {
         syllables(word),
         h('span', { class: 'ipa' }, word.ipa)),
       h('dl', { class: 'translations' },
-        h('div', null, h('dt', null, 'English'), h('dd', { lang: 'en' }, word.en.join(', '))),
-        h('div', null, h('dt', { lang: 'de' }, 'Deutsch'), h('dd', { lang: 'de' }, word.de.join(', ')))),
+        h('div', null, h('dt', null, langTag('en')), h('dd', { lang: 'en' }, word.en.join(', '))),
+        h('div', null, h('dt', null, langTag('de')), h('dd', { lang: 'de' }, word.de.join(', ')))),
       h('section', null,
         h('div', { class: 'section-head' }, h('h2', null, 'Meaning'), languageSwitch),
         h('p', { lang }, word.note[lang])),
@@ -76,7 +76,7 @@ export const dictionaryView = (id) => lookupView({
       terms: [word.es, ...(word.forms ?? []), ...word.en, ...word.de],
       link: () => [
         headword(word),
-        h('span', { class: 'entry-note' }, word.en[0]),
+        h('span', { class: 'entry-note' }, langTag('en'), word.en[0]),
       ],
     })),
   footer: () => {
