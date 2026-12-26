@@ -9,16 +9,16 @@ const FORMAT = 1;
 export const LAST_LEVEL = levels.length;
 
 const DEFAULT_SETTINGS = {
-  explain: 'en',        // language of explanations: en | de
   content: 'words',     // words | sentences
   answer: 'type',       // type | choice
   direction: 'to-es',   // to-es | from-es
+  german: 'hide',       // hide | show: German next to the English in practice
 };
 const ALLOWED = {
-  explain: ['en', 'de'],
   content: ['words', 'sentences'],
   answer: ['type', 'choice'],
   direction: ['to-es', 'from-es'],
+  german: ['hide', 'show'],
 };
 
 /* Builds a valid state from anything, so damaged or older data cannot break the site. */

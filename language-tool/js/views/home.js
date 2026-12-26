@@ -1,7 +1,7 @@
 import { h, icon } from '../dom.js';
 import { plural } from '../components.js';
 import { levelTile } from '../tiles.js';
-import { levels, words, grammar } from '../content.js';
+import { levels, contentOfLevel } from '../content.js';
 import {
   currentLevel, setLevel, LAST_LEVEL, knownWords, knownSentences, unlockedTopics,
 } from '../progress.js';
@@ -30,14 +30,14 @@ function levelPanel(refresh) {
     h('h2', { id: 'levels-title' }, `Level ${now}: ${levels[now - 1].title}`),
     h('ol', { class: 'level-list' }, levels.map(({ id, title }) => {
       const unlocked = id <= now;
-      const newWords = words.filter((w) => w.level === id).length;
-      const newTopics = grammar.filter((g) => g.level === id).length;
-      return h('li', { class: unlocked ? 'level' : 'level level-locked', 'aria-current': id === now ? 'step' : null },
-        levelTile(id, unlocked),
-        h('div', null,
-          h('p', { class: 'level-name' }, `${id}. ${title}`),
-          h('p', { class: 'muted' }, `${plural(newWords, 'word')}, ${plural(newTopics, 'grammar topic')}`),
-          !unlocked && h('p', { class: 'muted level-state' }, icon('lock'), 'Locked')));
+      const { words, topics } = contentOfLevel(id);
+      return h('li', null,
+        h('a', { class: 'level', href: `#/level/${id}`, 'aria-current': id === now ? 'step' : null },
+          levelTile(id, unlocked),
+          h('span', { class: 'level-text' },
+            h('span', { class: 'level-name' }, `${id}. ${title}`),
+            h('span', { class: 'muted' }, `${plural(words.length, 'word')}, ${plural(topics.length, 'grammar topic')}`),
+            !unlocked && h('span', { class: 'muted level-state' }, icon('lock'), 'Locked'))));
     })),
     h('div', { class: 'debug' },
       h('p', null, h('strong', null, 'Debug'), ' Unlock rules come later. Until then, change the level here.'),

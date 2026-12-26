@@ -48,5 +48,15 @@ const sentenceVocabulary = new Map(sentences.map((s) => [s.id, vocabularyOf(s.es
 export const sentenceUsesOnly = (sentence, isKnown) =>
   sentenceVocabulary.get(sentence.id).every((part) => part.candidates.some(isKnown));
 
+/* What a level adds to the levels before it. */
+export function contentOfLevel(id) {
+  const upTo = (level) => (word) => word.level <= level;
+  return {
+    words: words.filter((w) => w.level === id),
+    topics: grammar.filter((g) => g.level === id),
+    sentences: sentences.filter((s) => sentenceUsesOnly(s, upTo(id)) && !sentenceUsesOnly(s, upTo(id - 1))),
+  };
+}
+
 export const sentenceContains = (sentence, word) =>
   sentenceVocabulary.get(sentence.id).some((part) => part.candidates.includes(word));

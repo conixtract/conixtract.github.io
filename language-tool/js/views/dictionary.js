@@ -1,9 +1,9 @@
 import { h } from '../dom.js';
-import { es, inLang, speakButton, explainSwitch, example, plural } from '../components.js';
+import { es, speakButton, switchableEntry, example, plural } from '../components.js';
 import { getWord, withArticle, sentenceContains, grammar, words } from '../content.js';
 import { searchKey } from '../text.js';
 import {
-  currentLevel, isKnown, isTopicUnlocked, knownWords, knownSentences, settings, statsOf,
+  currentLevel, isKnown, isTopicUnlocked, knownWords, knownSentences, statsOf,
 } from '../progress.js';
 import { lookupView } from './lookup.js';
 
@@ -24,7 +24,7 @@ function syllables(word) {
 const headword = (word) =>
   h('span', { lang: 'es', class: 'es' }, word.article && h('span', { class: 'article' }, `${word.article} `), word.es);
 
-function wordDetail(id, redraw) {
+function wordDetail(id) {
   const word = getWord(id);
   if (!word || !isKnown(word)) {
     return {
@@ -32,14 +32,13 @@ function wordDetail(id, redraw) {
       node: h('p', null, word ? `This word is part of level ${word.level}, which is still locked.` : 'This word does not exist.'),
     };
   }
-  const lang = settings().explain;
   const stats = statsOf('words', word.id);
   const examples = knownSentences().filter((s) => sentenceContains(s, word)).slice(0, 3);
   const topics = grammar.filter((g) => isTopicUnlocked(g) && g.words?.includes(word.id));
 
   return {
     title: withArticle(word),
-    node: h('article', { class: 'word' },
+    node: switchableEntry((lang, languageSwitch) => h('article', { class: 'word' },
       h('h1', { tabindex: '-1' }, headword(word)),
       h('p', { class: 'muted' }, wordClass(word)),
       h('div', { class: 'pronunciation' },
@@ -50,24 +49,24 @@ function wordDetail(id, redraw) {
         h('div', null, h('dt', null, 'English'), h('dd', { lang: 'en' }, word.en.join(', '))),
         h('div', null, h('dt', { lang: 'de' }, 'Deutsch'), h('dd', { lang: 'de' }, word.de.join(', ')))),
       h('section', null,
-        h('div', { class: 'section-head' }, h('h2', null, 'Meaning'), explainSwitch(redraw)),
+        h('div', { class: 'section-head' }, h('h2', null, 'Meaning'), languageSwitch),
         h('p', { lang }, word.note[lang])),
       word.forms && h('section', null, h('h2', null, 'Other forms'), h('p', null, es(word.forms.join(', ')))),
       examples.length > 0 && h('section', null,
         h('h2', null, 'In sentences'),
-        h('ul', { class: 'examples' }, examples.map((s) => example(s, ['en', 'de'])))),
+        h('ul', { class: 'examples' }, examples.map((s) => example(s, lang)))),
       topics.length > 0 && h('section', null,
         h('h2', null, 'Grammar'),
         h('ul', { class: 'link-list' }, topics.map((g) => h('li', { lang }, h('a', { href: `#/grammar/${g.id}` }, g.title[lang]))))),
       h('p', { class: 'muted word-stats' },
-        stats.seen ? `Practised ${plural(stats.seen, 'time')}, ${stats.right} correct.` : 'Not practised yet.')),
+        stats.seen ? `Practised ${plural(stats.seen, 'time')}, ${stats.right} correct.` : 'Not practised yet.'))),
   };
 }
 
 export const dictionaryView = (id) => lookupView({
   base: '#/dictionary',
   title: 'Dictionary',
-  searchLabel: 'Search Spanish, English or German',
+  searchLabel: 'Search words',
   emptyDetail: 'Select a word to see its pronunciation, translations and meaning.',
   entries: () => knownWords()
     .sort((a, b) => a.es.localeCompare(b.es, 'es'))
@@ -77,7 +76,7 @@ export const dictionaryView = (id) => lookupView({
       terms: [word.es, ...(word.forms ?? []), ...word.en, ...word.de],
       link: () => [
         headword(word),
-        h('span', { class: 'entry-note' }, inLang('en', word.en[0]), ' · ', inLang('de', word.de[0])),
+        h('span', { class: 'entry-note' }, word.en[0]),
       ],
     })),
   footer: () => {

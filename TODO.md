@@ -1,0 +1,38 @@
+# To-do
+
+Kept up to date by Claude: ideas and requests from the chat are added here, and
+checked off once they are merged to `main`. Newest finished items first.
+
+## Open
+
+### To decide or design together
+- [ ] Rules for unlocking the next level (replaces the debug buttons on the home page)
+- [ ] Daily exercises: curriculum with grammar and vocabulary exercises, new words and repetition
+- [ ] Decide when a word counts as learned (for now: as soon as its level is unlocked)
+
+### Content
+- [ ] Replace the placeholder vocabulary, sentences and grammar with the real curriculum
+
+## Done
+
+### Language tool: English first, settings, level overviews
+- [x] To-do list in the repo that is kept up to date from the chat
+- [x] Site in English throughout; German only in an opened dictionary word and behind toggles
+- [x] Word list and practice show Spanish and English only, with a German toggle in practice
+- [x] Levels on the home page open an overview of their content
+- [x] Settings page behind a gear icon on the home page
+- [x] Backup moved from the header to the settings
+- [x] Light and dark mode, selectable in the settings
+
+### Language tool: framework
+- [x] Home page with daily exercises, vocabulary practice, dictionary and grammar, in this order
+- [x] Vocabulary practice with single words or whole sentences, using known words only
+- [x] Typed answers and multiple choice
+- [x] Dictionary with pronunciation, translations and explanation (English, switchable to German)
+- [x] Grammar lookup
+- [x] Levels with a debug button to change them
+- [x] Progress saved per device, with a backup file to move it
+- [x] Usable on PC, tablet and phone
+
+### Site structure
+- [x] CV stays the landing page, language tool at `/language-tool/`

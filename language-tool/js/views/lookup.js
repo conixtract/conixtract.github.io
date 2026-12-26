@@ -1,6 +1,7 @@
 /* List with a search field and an entry view, shared by dictionary and grammar.
    Wide screens show both side by side, narrow screens one at a time (style.css). */
-import { h, icon } from '../dom.js';
+import { h } from '../dom.js';
+import { backLink } from '../components.js';
 import { searchKey } from '../text.js';
 
 /* config:
@@ -10,7 +11,7 @@ import { searchKey } from '../text.js';
      entries       () => [{ id, group, terms: [string] , link: () => Node|[Node] }]
      footer        () => Node | null
      emptyDetail   text shown while nothing is selected
-     detail(id, redraw)  => { title, node } */
+     detail(id)    => { title, node } */
 export function lookupView(config, selectedId) {
   let current = selectedId;
   let listScroll = 0;
@@ -49,16 +50,10 @@ export function lookupView(config, selectedId) {
       detailPane.replaceChildren(h('p', { class: 'muted lookup-empty' }, config.emptyDetail));
       return;
     }
-    // Switching the explanation language changes the list titles as well.
-    const redraw = () => {
-      drawList();
-      drawDetail();
-      detailPane.querySelector('.segmented input:checked')?.focus();
-    };
-    const detail = config.detail(current, redraw);
+    const detail = config.detail(current);
     view.title = detail.title;
     detailPane.replaceChildren(
-      h('a', { class: 'back', href: config.base }, icon('back'), config.title),
+      backLink(config.base, config.title),
       detail.node);
   }
 

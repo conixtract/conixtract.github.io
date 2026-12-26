@@ -40,6 +40,8 @@ cv/                       everything the CV site loads
   data.jsx                all content (about, career, projects, research, skills, hobbies, links)
   app.jsx                 mounts the React component
   assets/portrait.jpg     photo used in the hero
+TODO.md                   open and finished items
+CLAUDE.md                 working notes for Claude
 language-tool/            the language tool, served at /language-tool/
   index.html              entry point
   app.js                  page frame and routing (#/dictionary/casa etc.)
@@ -62,7 +64,8 @@ Sentences have no level: they appear once every word in them is unlocked. After 
 node language-tool/tools/check-content.mjs
 ```
 
-Progress is stored in the browser (`localStorage`, key `lt-progress`). What counts as a
+Progress is stored in the browser (`localStorage`, key `lt-progress`), the light/dark choice
+separately under `lt-theme`. What counts as a
 learned word is decided in one place, `isKnown` in `js/progress.js`.
 
 ## Run locally

@@ -9,11 +9,13 @@ import {
 const SPECIAL_LETTERS = ['á', 'é', 'í', 'ó', 'ú', 'ü', 'ñ'];
 const poolOf = (content) => (content === 'words' ? knownWords() : knownSentences());
 
+/* Both languages are always in the page. The German is only visible while the
+   toggle is on (class show-german), so it can be switched in mid-question. */
 function translation(item) {
   const { en, de, hint } = translationOf(item);
   return h('span', { class: 'translation-pair' },
     h('span', { lang: 'en' }, en, hint && h('small', null, ` (${hint.en})`)),
-    h('span', { lang: 'de' }, de, hint && h('small', null, ` (${hint.de})`)));
+    h('span', { lang: 'de', class: 'german' }, de, hint && h('small', null, ` (${hint.de})`)));
 }
 
 export function practiceView({ setInSession }) {
@@ -22,6 +24,16 @@ export function practiceView({ setInSession }) {
     node.replaceChildren(...children);
     window.scrollTo(0, 0);
   };
+
+  const germanShown = () => settings().german === 'show';
+  const applyGerman = () => node.classList.toggle('show-german', germanShown());
+  const germanToggle = () => h('label', { class: 'check' },
+    h('input', {
+      type: 'checkbox', checked: germanShown(),
+      onchange: (e) => { setSetting('german', e.target.checked ? 'show' : 'hide'); applyGerman(); },
+    }),
+    'Show German');
+  applyGerman();
 
   // ── Setup ────────────────────────────────────────────────────────────────
   function showSetup() {
@@ -38,7 +50,8 @@ export function practiceView({ setInSession }) {
           ['sentences', `Whole sentences (${knownSentences().length})`],
         ]),
         group('answer', 'Answer by', [['type', 'Typing'], ['choice', 'Multiple choice']]),
-        group('direction', 'Translate', [['to-es', 'Into Spanish'], ['from-es', 'From Spanish']]),
+        group('direction', 'Translate', [['to-es', 'Into Spanish'], ['from-es', 'Into English']]),
+        germanToggle(),
         h('button', { type: 'submit', class: 'button button-primary button-wide' }, 'Start practice'),
         h('p', { class: 'muted' }, `Up to ${SESSION_LENGTH} questions, all from what you have learned so far.`)));
   }
@@ -67,7 +80,11 @@ export function practiceView({ setInSession }) {
           h('button', { type: 'button', class: 'button button-quiet', onclick: showSetup }, 'Stop'),
           h('progress', { max: items.length, value: results.length, 'aria-label': 'Progress' }),
           h('span', { class: 'muted' }, `${results.length + 1} of ${items.length}`)),
-        h('p', { class: 'task' }, toSpanish ? 'Translate into Spanish' : 'Translate into English or German'),
+        h('div', { class: 'task-row' },
+          h('p', { class: 'task' }, toSpanish
+            ? 'Translate into Spanish'
+            : ['Translate into English', h('span', { class: 'german' }, ' or German')]),
+          germanToggle()),
         h('h1', { class: content === 'words' ? 'prompt' : 'prompt prompt-sentence', tabindex: '-1' },
           toSpanish ? translation(item) : [es(spanishOf(item)), speakButton(spanishOf(item))]),
         answerArea,
@@ -103,7 +120,7 @@ export function practiceView({ setInSession }) {
             e.preventDefault();
             if (input.readOnly) return;
             if (!input.value.trim()) return input.focus();
-            finish(checkTyped(item, direction, input.value));
+            finish(checkTyped(item, direction, input.value, germanShown() ? ['en', 'de'] : ['en']));
           },
         }, input, letters, buttons));
         input.focus();

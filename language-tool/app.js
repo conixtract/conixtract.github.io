@@ -9,7 +9,8 @@ import { dailyView } from './js/views/daily.js';
 import { practiceView } from './js/views/practice.js';
 import { dictionaryView } from './js/views/dictionary.js';
 import { grammarView } from './js/views/grammar.js';
-import { backupView } from './js/views/backup.js';
+import { levelView } from './js/views/level.js';
+import { settingsView } from './js/views/settings.js';
 
 const SITE = 'Spanish';
 const NAV = [
@@ -26,14 +27,15 @@ const VIEWS = {
   practice: () => practiceView(context),
   dictionary: dictionaryView,
   grammar: grammarView,
-  backup: backupView,
+  level: levelView,
+  settings: settingsView,
 };
 
 const main = document.getElementById('main');
 const navLinks = NAV.map(([section, label, iconName]) =>
   h('a', { href: `#/${section}`, 'data-section': section }, icon(iconName), h('span', null, label)));
 document.getElementById('nav').append(...navLinks);
-document.getElementById('backup-link').prepend(icon('backup'));
+document.getElementById('settings-link').append(icon('settings'));
 
 let section = null;
 let view = null;
@@ -54,8 +56,8 @@ function render() {
   section = name;
   view = VIEWS[name](id);
   main.replaceChildren(view.node);
-  document.body.dataset.section = name;
-  for (const link of document.querySelectorAll('[data-section]:not(body)')) {
+  document.body.classList.toggle('on-home', name === ''); // the settings icon is only shown there
+  for (const link of navLinks) {
     if (link.dataset.section === name) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
   }

@@ -35,8 +35,8 @@ export function translationOf(item) {
 export function buildChoices(item, pool, direction) {
   const label = (x) => {
     if (direction === 'to-es') return spanishOf(x);
-    const t = translationOf(x);
-    return `${t.en}|${t.de}`;
+    const { en, hint } = translationOf(x);
+    return `${en}|${hint?.en ?? ''}`;
   };
   const used = new Set([label(item)]);
   const others = shuffle(pool.filter((x) => x.id !== item.id))
@@ -51,10 +51,11 @@ export function buildChoices(item, pool, direction) {
   return shuffle([item, ...wrong]);
 }
 
-/* Checks a typed answer. note: 'accent' (accents differ) or 'article' (noun without its article). */
-export function checkTyped(item, direction, input) {
+/* Checks a typed answer. langs: the languages in which a translation is accepted.
+   note: 'accent' (accents differ) or 'article' (noun without its article). */
+export function checkTyped(item, direction, input, langs = ['en']) {
   const given = normalizeAnswer(input);
-  return direction === 'to-es' ? checkSpanish(item, given) : checkTranslation(item, given);
+  return direction === 'to-es' ? checkSpanish(item, given) : checkTranslation(item, given, langs);
 }
 
 function checkSpanish(item, given) {
@@ -73,7 +74,7 @@ function checkSpanish(item, given) {
   return { correct: false, note: null };
 }
 
-function checkTranslation(item, given) {
+function checkTranslation(item, given, langs) {
   const variants = (text) => {
     const full = normalizeAnswer(text);
     // For single words "the house", "to eat" and "das Haus" are as good as the bare word.
@@ -81,6 +82,6 @@ function checkTranslation(item, given) {
     return [foldGerman(bare), stripAccents(bare)];
   };
   const answer = variants(given);
-  const correct = [...item.en, ...item.de].some((t) => variants(t).some((v) => answer.includes(v)));
+  const correct = langs.flatMap((lang) => item[lang]).some((t) => variants(t).some((v) => answer.includes(v)));
   return { correct, note: null };
 }

@@ -6,7 +6,10 @@ const errors = [];
 const warnings = [];
 const LEVEL_IDS = new Set(levels.map((l) => l.id));
 
-levels.forEach((l, i) => { if (l.id !== i + 1) errors.push(`levels: expected id ${i + 1}, found ${l.id}`); });
+levels.forEach((l, i) => {
+  if (l.id !== i + 1) errors.push(`levels: expected id ${i + 1}, found ${l.id}`);
+  if (!l.title || !l.summary) errors.push(`level ${l.id}: needs a title and a summary`);
+});
 
 for (const [name, list] of Object.entries({ words, sentences, grammar })) {
   const seen = new Set();

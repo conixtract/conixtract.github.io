@@ -16,7 +16,7 @@
 @font-face { font-family: 'IPA'; font-display: swap; src: url(fonts/ipa-greek.woff2) format('woff2'); unicode-range: U+3B2, U+3B8, U+3C7; }
 
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
   --page: #f3f6fb;
   --surface: #ffffff;
   --line: #d3dbea;
@@ -45,28 +45,28 @@
   --tabbar: 0px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --page: #0e1530;
-    --surface: #17203f;
-    --line: #2c3862;
-    --line-strong: #7484b3;
-    --ink: #eef2fb;
-    --ink-soft: #a9b5d4;
-    --cobalt: #3d66d6;
-    --cobalt-hover: #4f77e3;
-    --link: #9db8ff;
-    --tint: #223060;
-    --ochre: #f0b43c;
-    --green: #8fd6a3;
-    --green-tint: #16382c;
-    --red: #ffab9b;
-    --red-tint: #43232c;
-    --header: #14204a;
-    --tile-blue: #3d66d6;
-    --tile-green: #4d9c68;
-    --tile-white: #e9eefa;
-  }
+/* data-theme is set by js/theme.js, which also follows the device setting. */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --page: #0e1530;
+  --surface: #17203f;
+  --line: #2c3862;
+  --line-strong: #7484b3;
+  --ink: #eef2fb;
+  --ink-soft: #a9b5d4;
+  --cobalt: #3d66d6;
+  --cobalt-hover: #4f77e3;
+  --link: #9db8ff;
+  --tint: #223060;
+  --ochre: #f0b43c;
+  --green: #8fd6a3;
+  --green-tint: #16382c;
+  --red: #ffab9b;
+  --red-tint: #43232c;
+  --header: #14204a;
+  --tile-blue: #3d66d6;
+  --tile-green: #4d9c68;
+  --tile-white: #e9eefa;
 }
 
 /* ── Base ────────────────────────────────────────────────────────────────── */
@@ -113,8 +113,9 @@ button:not(:disabled), label { cursor: pointer; }
 }
 .site-header a { color: inherit; text-decoration: none; }
 .brand { display: flex; align-items: center; min-height: 44px; font: 700 1.625rem/1 var(--serif); }
-.backup-link { display: flex; align-items: center; gap: 6px; min-height: 44px; font-weight: 500; }
-.backup-link:hover, .backup-link[aria-current] { text-decoration: underline; }
+.settings-link { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin-right: -10px; border-radius: var(--radius); }
+.settings-link:hover { background: rgb(255 255 255 / 0.15); }
+body:not(.on-home) .settings-link { display: none; }
 main {
   max-width: 1120px;
   margin: 0 auto;
@@ -265,7 +266,9 @@ main {
 .levels { display: grid; gap: 20px; align-content: start; }
 .levels h2 { font-size: 1.5rem; }
 .level-list { display: grid; gap: 16px; }
-.level { display: flex; align-items: center; gap: 16px; }
+.level { display: flex; align-items: center; gap: 16px; color: var(--ink); text-decoration: none; }
+.level:hover .level-name { text-decoration: underline; }
+.level-text { display: grid; }
 .level-name { font-weight: 700; line-height: 1.3; }
 .level-state { display: flex; align-items: center; gap: 4px; }
 .level-state .icon { width: 18px; height: 18px; }
@@ -287,6 +290,19 @@ main {
 @media (min-width: 560px) and (max-width: 899px) {
   .level-list { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
 }
+
+/* ── Level overview and settings ─────────────────────────────────────────── */
+.level-page section, .settings section { display: grid; gap: 12px; }
+.level-page, .settings { gap: 32px; }
+.level-head { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
+.level-head .tile { width: 120px; height: 120px; }
+.level-head > div { flex: 1 1 260px; display: grid; gap: 6px; }
+.word-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 4px 20px; }
+.word-list a, .word-list span.word-entry { display: grid; align-content: center; min-height: 56px; line-height: 1.3; color: var(--ink); text-decoration: none; }
+.word-list a:hover .es { text-decoration: underline; }
+.word-list .es { font-size: 1.3125rem; font-weight: 700; }
+.topic-list { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); overflow: hidden; }
+.topic-list li + li { border-top: 1px solid var(--line); }
 
 /* ── Dictionary and grammar ──────────────────────────────────────────────── */
 .lookup-list { display: grid; gap: 16px; align-content: start; }
@@ -323,7 +339,7 @@ a.entry[aria-current] { background: var(--tint); box-shadow: inset 4px 0 0 var(-
     border-radius: var(--radius);
     background: var(--surface);
   }
-  .back { display: none; }
+  .lookup .back { display: none; }
 }
 @media (min-width: 1000px) { .lookup { gap: 48px; } .lookup-detail { padding: 36px 44px; } }
 
@@ -360,12 +376,16 @@ tbody th { color: var(--ink-soft); }
 td .es { font-size: 1.1875rem; font-weight: 700; }
 
 /* ── Practice ────────────────────────────────────────────────────────────── */
+.check { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; }
+.check input { width: 22px; height: 22px; margin: 0; accent-color: var(--cobalt); }
+.practice:not(.show-german) .german { display: none; }
 .setup { display: grid; gap: 24px; }
 .session-bar { display: flex; align-items: center; gap: 12px; }
 .session-bar progress { flex: 1; min-width: 0; height: 10px; border: 0; border-radius: 5px; background: var(--line); overflow: hidden; -webkit-appearance: none; appearance: none; }
 .session-bar progress::-webkit-progress-bar { background: var(--line); }
 .session-bar progress::-webkit-progress-value { background: var(--ochre); }
 .session-bar progress::-moz-progress-bar { background: var(--ochre); }
+.task-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 16px; }
 .task { color: var(--ink-soft); }
 .prompt { font-size: 2.25rem; margin-top: -16px; }
 .prompt-sentence { font-size: 1.75rem; }
@@ -384,7 +404,7 @@ td .es { font-size: 1.1875rem; font-weight: 700; }
 .choice .es { font-size: 1.3125rem; }
 .choice .translation-pair { gap: 0; }
 .choice .translation-pair small { font-size: 0.875em; }
-.choice .translation-pair > :last-child { color: var(--ink-soft); }
+.choice .translation-pair .german { color: var(--ink-soft); }
 .choice:hover:not(:disabled) { background: var(--tint); }
 .choice:disabled { color: var(--ink-soft); border-color: var(--line); }
 .choice.choice-right { background: var(--green-tint); border-color: var(--green); box-shadow: inset 4px 0 0 var(--green); color: var(--ink); }

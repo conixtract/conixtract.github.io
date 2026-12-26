@@ -1,11 +1,9 @@
 /* Pieces used by several views. */
 import { h, icon, choiceGroup } from './dom.js';
 import { speak } from './speech.js';
-import { settings, setSetting } from './progress.js';
 
 /* Text in one of the languages, marked up so it is pronounced and hyphenated correctly. */
 export const es = (text, props) => h('span', { lang: 'es', class: 'es', ...props }, text);
-export const inLang = (lang, text, props) => h('span', { lang, ...props }, text);
 
 export function toast(message) {
   const region = document.getElementById('toast');
@@ -24,21 +22,33 @@ export function speakButton(text, { large = false } = {}) {
     icon('speaker'), large && 'Listen');
 }
 
-/* English/German switch for explanations. The choice is kept everywhere. */
-export const explainSwitch = (onchange) => choiceGroup({
-  legend: 'Language of the explanation',
-  compact: true,
-  options: [['en', 'English', 'en'], ['de', 'Deutsch', 'de']],
-  value: settings().explain,
-  onchange: (lang) => { setSetting('explain', lang); onchange(lang); },
-});
+/* An entry that opens in English and can be switched to German.
+   build(lang, languageSwitch) returns the whole entry for one language. */
+export function switchableEntry(build) {
+  const draw = (lang) => build(lang, choiceGroup({
+    legend: 'Language of the explanation',
+    compact: true,
+    options: [['en', 'English', 'en'], ['de', 'Deutsch', 'de']],
+    value: lang,
+    onchange: (next) => {
+      const fresh = draw(next);
+      node.replaceWith(fresh);
+      node = fresh;
+      node.querySelector('.segmented input:checked').focus({ preventScroll: true });
+    },
+  }));
+  let node = draw('en');
+  return node;
+}
 
-/* A Spanish sentence with its translations. */
-export const example = (sentence, langs) =>
+/* A Spanish sentence with its translation. */
+export const example = (sentence, lang = 'en') =>
   h('li', { class: 'example' },
     speakButton(sentence.es),
     h('div', null,
       h('p', null, es(sentence.es)),
-      langs.map((lang) => h('p', { class: 'muted', lang }, [sentence[lang]].flat()[0]))));
+      h('p', { class: 'muted', lang }, [sentence[lang]].flat()[0])));
+
+export const backLink = (href, label) => h('a', { class: 'back', href }, icon('back'), label);
 
 export const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
