@@ -12,8 +12,15 @@ ideas and decisions from the chat are collected here. Tasks that follow from the
 - **Goal: applied speaking, not school Spanish.** The learner dances salsa in a community in
   Germany where almost everyone speaks Spanish. Most festivals and online workshops are in
   Spanish. Talking to friends is the second reason.
-- Spanish of Spain was chosen before the goal was known. **Under review**, see finding 11
-  and the open questions.
+- **Spanish of Spain**, confirmed. The course does not have to be fitted closely to the
+  current community.
+- **Self-paced.** About 5 hours a week is the aim, but nothing may depend on a timetable.
+  Progress follows whatever pace works.
+- **Dance:** mainly Cuban salsa (son, rumba, afro, casino), also bachata and LA/NY style.
+- **Speaking aloud is possible about 20 percent of the time** (at home). The rest is
+  practice on the go.
+- **The site stands alone.** No outside material is part of the plan. Songs, videos and
+  films come on top as the learner likes.
 - The course is divided into levels. Each level unlocks new vocabulary and grammar, with
   increasing difficulty, once certain requirements are met.
 - Daily exercises are the core: grammar and vocabulary exercises, new words, repetition.
@@ -28,11 +35,188 @@ ideas and decisions from the chat are collected here. Tasks that follow from the
 - Answers can only be checked against accepted answers stored in the content.
 - Spoken answers cannot be checked reliably, see finding 15. The dependable way is: say it
   aloud, reveal the answer, rate yourself.
+- The device voice is the only audio the site has: one synthetic voice, no real speakers.
 - Saved for each word and sentence: times practised, times correct, times correct by
   typing, correct answers in a row, and the last date.
 - Current content is placeholder: 3 levels, 36 words, 20 sentences, 7 grammar topics.
 
+## Proposed method
+
+Follows from the findings and the settled points. **Proposal, not decided.**
+
+Learn what you will say and hear next, in whole phrases, and take it to the dance floor.
+Since the site stands alone, it has to cover all four kinds of activity from finding 1
+itself: listening, producing, deliberate study and fluency.
+
+### Sessions without a calendar
+
+- A session is a short unit of about 10 to 15 minutes. Do as many as you like, whenever
+  you like. No streaks, no daily targets, no deadlines.
+- **Reviews come first.** New material is only offered when few reviews are due. This sets
+  the pace by itself: with more time you move faster, and after a break you first get
+  back what faded.
+- After a long break the reviews are capped per session, weakest items first.
+- The page is called "Daily exercises" for now. It always offers the next session and does
+  not count days.
+
+### Two switches: can I speak, can I listen?
+
+Each session starts from two settings that are remembered:
+
+| | Silent (most sessions) | Speaking (at home) |
+|---|---|---|
+| Produce | type the Spanish | say it aloud, reveal, rate yourself |
+| Extra | | shadowing, islands, timed fluency rounds |
+
+With listening off (no headphones), audio exercises are replaced by reading.
+Speaking sessions put the exercises first that only work aloud, because that time is scarce.
+
+Limit to be aware of: typing trains recalling words and forms. Pronunciation and speed
+only come from the speaking sessions and from real conversations (finding 2).
+
+### What a session contains
+
+1. **Review:** due items by recall. See the English, produce the Spanish.
+2. **New:** a short dialogue or a handful of phrases from one situation, with audio. Each
+   new item is repeated a few times within the session (finding 5).
+3. **Listen:** hear a sentence without seeing it, then type it or pick its meaning.
+4. **Build:** make new sentences from known pieces. "You know quiero and bailar. How do you
+   say: I want to dance with you?" (the idea from finding 13)
+5. **Fluency:** a fast round with old material only.
+
+### Content types
+
+- **Words**, as now.
+- **Phrases:** whole units tied to a situation, such as "¿Quieres bailar?" (finding 7).
+- **Dialogues:** short exchanges made of known words and phrases, for listening and reading.
+- **Grammar topics**, as now, chosen by leverage: structures that let you say much with
+  few forms come first.
+- **Islands:** the learner's own short texts about themselves (finding 8).
+
+### Taking it to the dance floor
+
+Each level ends with a small **mission** for real life, for example: ask two people where
+they are from. A note field collects what you wanted to say and could not. No dates attached.
+
+### Rules that still need a decision, with my recommendation
+
+- **Learned:** an item counts as learned once it was recalled correctly, typed or spoken,
+  on three different days. Multiple choice does not count.
+- **Review timing:** a fixed ladder of growing gaps (1, 3, 7, 16, 35 days, then longer).
+  A wrong answer moves the item back to the start. The site keeps the full history, so
+  FSRS (finding 5) can replace the ladder later.
+- **Unlocking a level:** 80 percent of its items are learned, and a short check with mixed
+  tasks from the level is passed. The debug buttons stay until this works.
+
+## Level plan, first draft
+
+Part 1 leads to simple conversations in the community. In size it is roughly A1: 16
+levels of about 30 new items each. The order follows situations. **Draft from my own
+judgment, to be reviewed.** The Spanish examples show the direction and are not the final
+content.
+
+### A. First contact
+
+| Level | You can | Examples | Grammar and sounds |
+|---|---|---|---|
+| 1. Hello | greet, say your name, ask for a dance and say thanks | Hola, ¿qué tal? · Me llamo … · ¿Bailamos? · Gracias por el baile. | vowels, silent h, stress |
+| 2. Where are you from? | say and ask where someone is from, rescue a conversation | Soy de Alemania. · ¿De dónde eres? · Más despacio, por favor. · ¿Cómo se dice …? · Estoy aprendiendo español. | ser: soy, eres, es · questions |
+| 3. Small talk | say how you are and what you like | Muy bien, ¿y tú? · Me gusta esta canción. · ¡Qué bien bailas! | el, la, un, una · gender · me gusta |
+
+### B. In class
+
+| Level | You can | Examples | Grammar and sounds |
+|---|---|---|---|
+| 4. The count | follow the count and the basic words of a class | cinco, seis, siete, ocho · el paso · el básico · el ritmo · otra vez | numbers 1 to 8 · r and rr |
+| 5. Body and direction | understand which body part goes where | la mano derecha · el hombro · la cadera · adelante, atrás · arriba, abajo | plural · la mano |
+| 6. Instructions | follow commands and the first casino calls | Mira. · Gira. · Da una vuelta. · Dobla las rodillas. · cambio de pareja | commands as fixed phrases |
+
+### C. About me
+
+| Level | You can | Examples | Grammar and sounds |
+|---|---|---|---|
+| 7. What I do | talk about work and languages | Trabajo en … · Hablo alemán e inglés. · un poco de español | present of -ar verbs |
+| 8. My dancing | say what, how long and how often you dance | Bailo salsa desde hace dos años. · dos veces a la semana · Tengo clase los martes. | -er and -ir verbs · tener · numbers to 100 |
+| 9. People | introduce and describe others | Es mi amiga. · Se llama … · Es muy simpático. · Estoy cansado. | él, ella · adjectives · estar · hay |
+
+First islands are written here: who I am, my dancing, why I learn Spanish.
+
+### D. Making plans
+
+| Level | You can | Examples | Grammar and sounds |
+|---|---|---|---|
+| 10. When and where | talk about days, times and places | el sábado · esta noche · ¿A qué hora? · Voy a la fiesta. | ir: voy, vas, va · al |
+| 11. Want, can, must | invite, accept and decline | ¿Quieres venir? · No puedo. · Tengo que trabajar. · Voy a bailar. | verb + infinitive · voy a for the future |
+| 12. At the bar | order and offer something | ¿Quieres tomar algo? · una cerveza, por favor · ¿Cuánto cuesta? | vosotros forms · prices |
+
+### E. What happened
+
+| Level | You can | Examples | Grammar and sounds |
+|---|---|---|---|
+| 13. Today | say what you have done | Hoy he bailado mucho. · ¿Has ido al festival? | perfect: he, has, ha + participle |
+| 14. Yesterday | tell how something was | Ayer bailé. · Fui a la fiesta. · Estuvo genial. | first forms of the simple past |
+
+### F. Keeping a conversation going
+
+| Level | You can | Examples | Grammar and sounds |
+|---|---|---|---|
+| 15. Reactions and questions | react and ask back | ¿En serio? · Claro. · ¡Qué bien! · ¿Por qué? · Creo que … | question words · porque |
+| 16. Opinions | compare and give an opinion | Me gusta más la salsa cubana. · El taller fue difícil, pero me gustó. | más … que · mejor, peor |
+
+### Dance vocabulary
+
+Runs through all levels, with most of it in B. To be checked by the learner, who knows the
+words of the classes better than the sources do (finding 14).
+
+- **All styles:** el paso, el básico, la vuelta, el giro, el tiempo, el ritmo, la clave,
+  la pareja, cambio de pareja, body parts, directions.
+- **Casino and rueda:** the calls and what they literally mean, such as dame ("give me"),
+  dile que no ("tell her no"), enchufla, guapea, vacila, sombrero ("hat").
+- **Son, rumba, afro:** a contratiempo, the rumba styles (guaguancó, yambú, columbia),
+  the names of the orishas.
+- **Bachata and LA/NY style:** salsa en línea, en uno, en dos.
+
+### Later parts
+
+Part 2 would widen the past tenses, add the tú commands as grammar, object pronouns, and
+longer listening. Latin American usage (ustedes for a group, the s-sound) could be added
+there for understanding friends, without changing what the learner speaks.
+
+## Further ideas
+
+- A personal word list: add words you picked up at a social or in a song, and they join
+  your reviews.
+- Listening at different speeds.
+- Salsa songs as a source of phrases. Lyrics are copyrighted, so the site can teach single
+  phrases and link to songs, but not host lyrics.
+
+## Open questions
+
+- [ ] Are the three rules under "Proposed method" accepted: learned, review timing, unlocking?
+- [ ] Does the order of the level plan fit? What is missing from the dance vocabulary?
+- [ ] Should "Daily exercises" keep its name although it does not count days?
+- [ ] How long should one session be?
+
+## Decisions
+
+- **2026-12-26, goal:** applied speaking for the salsa community, workshops and friends.
+  Not a school-style or exam curriculum. Reason: stated by the learner.
+- **2026-12-26, base language:** learn and practise through English, German behind toggles.
+  Reason: English is closer to Spanish, and the learner is fluent.
+- **2026-12-26, variety:** Spain Spanish stays, at least for the beginning. Reason: the
+  course does not need to be adjusted closely to the current situation (learner).
+- **2026-12-26, pace:** self-paced. About 5 hours a week is the aim, but nothing depends
+  on a timetable. Reason: stated by the learner.
+- **2026-12-26, dance styles:** mainly Cuban salsa (son, rumba, afro, casino), also bachata
+  and LA/NY style.
+- **2026-12-26, speaking:** about 20 percent of practice can be aloud, 80 percent is on the
+  go. The course must work silently and use the speaking time well.
+- **2026-12-26, material:** the site stands alone. Songs, videos and films are the
+  learner's own addition and not part of the plan.
+
 ## Findings
+
+Reference for the sections above.
 
 Researched on 2026-12-26 by web search. Most sources were read as abstracts or summaries,
 not in full. Where a number comes from a secondary source, that is stated.
@@ -145,7 +329,7 @@ Sources: [MacLeod & Bodner 2017](https://journals.sagepub.com/doi/10.1177/096372
 
 ### This learner and this setting
 
-**11. Which Spanish: this needs a second look.** Guides agree that you should learn the
+**11. Which Spanish.** *Decided: Spain Spanish stays for the beginning, see Decisions.* Guides agree that you should learn the
 variety you will hear and use most, and that you are understood either way. Latin America
 does not use vosotros and pronounces c and z like s. If the friends and teachers come from
 the Caribbean (Cuba, Dominican Republic, Puerto Rico), listening gets harder: the s at the
@@ -180,7 +364,8 @@ course of 90 short lessons, about 14.5 hours. It builds Spanish sentences from E
 step by step and makes you say them. Reviewers call it a strong base for speaking that
 needs vocabulary and real listening next to it. Dreaming Spanish offers graded videos for
 listening.
-*Consequence:* both could run next to the site, which then does not have to do everything.
+*Decided: no outside material in the plan, see Decisions.* The site adopts the idea of
+building sentences step by step.
 Sources: [Language Transfer](https://www.languagetransfer.org/),
 [review](https://www.alllanguageresources.com/language-transfer/)
 
@@ -202,92 +387,3 @@ not when the site is added to the home screen. Firefox does not support it.
 *Consequence:* automatic checking of spoken answers can only be an optional extra.
 Sources: [caniuse](https://caniuse.com/speech-recognition),
 [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Web_Speech_API/Using_the_Web_Speech_API)
-
-## Ideas
-
-Proposals that follow from the findings. Nothing here is decided.
-
-### Method in short
-
-Learn what you will say and hear this month, in whole phrases, aloud, and take it to the
-dance floor every week. The site handles deliberate study, recall and fluency drills.
-Listening comes from outside material, and real speaking from the community.
-
-### What a daily session could contain
-
-1. **Review:** items that are due, by recall. See the English, say the Spanish aloud, then
-   check. Typing as the strict variant.
-2. **New:** a short dialogue or a handful of phrases from one situation, with audio. Each
-   new item is repeated a few times within the session.
-3. **Listen:** hear a sentence without seeing it, then say or pick what it means.
-4. **Build:** make new sentences from known pieces, in the style of Language Transfer:
-   "You know quiero and bailar. How do you say: I want to dance with you?"
-5. **Fluency:** a fast round with old material only, or shadowing a few sentences.
-
-Once a week, a **mission** for real life, for example: ask two people where they are from.
-Afterwards, note what you wanted to say and could not. Those gaps become new items.
-
-### Order by situations, not by school topics
-
-A draft from my own judgment, to be discussed:
-
-1. **First contact:** greetings, name, where you are from, "I'm learning Spanish", "more
-   slowly, please", "how do you say …?", asking for a dance, thanks and compliments.
-   Sounds and stress.
-2. **In class:** numbers one to eight, body parts, directions, commands as fixed phrases,
-   "again", "I don't understand".
-3. **About me:** first islands. Work, home, how long you have danced, why Spanish. Present
-   tense, ser, estar, tener, "me gusta".
-4. **Making plans:** voy a + verb for the future, quiero, puedo and tengo que + verb, days
-   and times, invitations, festivals.
-5. **What happened:** a past tense, "how was the party?". Which past tense comes first
-   depends on the variety.
-6. **Keeping a conversation going:** questions, reactions (¿en serio?, claro, qué bien),
-   opinions, connecting words.
-
-Grammar is chosen by leverage: structures that let you say much with few forms come first.
-Verb + infinitive is the best example, because one conjugated verb opens up every other verb.
-
-### Further ideas
-
-- Phrases as their own kind of content next to words and sentences.
-- A place for your own islands, with audio and a timer.
-- "Learned" could mean: recalled correctly on several different days. A level could unlock
-  when most of its items are in that state and you tick off its can-do list, for example
-  "I can introduce myself without notes".
-- Listening with other voices and speeds, and with Caribbean pronunciation if that is what
-  the community speaks.
-- Salsa songs as a source of phrases. Lyrics are copyrighted, so the site can teach single
-  phrases and link to songs, but not host lyrics.
-
-### Outside the site
-
-- Listening: Dreaming Spanish beginner videos, or any easy material you enjoy.
-- Language Transfer for the first weeks, as a base for building sentences.
-- The community: a few minutes of Spanish at every social, with the weekly mission.
-- Optional: a tutor or tandem partner for a regular longer conversation.
-
-## Open questions
-
-Most important first.
-
-- [ ] Where do the Spanish speakers in the community come from? This decides between
-      Spain and Latin American Spanish (finding 11).
-- [ ] How much time per day is realistic?
-- [ ] Which dance styles: Cuban salsa with rueda, salsa en línea, bachata? This decides
-      the dance vocabulary.
-- [ ] Can you speak aloud while practising, or do you mostly practise where you cannot?
-- [ ] Should outside material (audio course, videos) be part of the plan, or should the
-      site stand alone?
-- [ ] How far should the first complete curriculum go: A1, A2 or B1?
-- [ ] How many new items per day, and how are they introduced?
-- [ ] When does a word count as learned? For now: as soon as its level is unlocked.
-- [ ] When is an item repeated? Candidate: FSRS (finding 5).
-- [ ] What unlocks the next level? For now: a debug button.
-
-## Decisions
-
-- **2026-12-26, goal:** applied speaking for the salsa community, workshops and friends.
-  Not a school-style or exam curriculum. Reason: stated by the learner.
-- **2026-12-26, base language:** learn and practise through English, German behind toggles.
-  Reason: English is closer to Spanish, and the learner is fluent.

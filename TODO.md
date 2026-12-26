@@ -6,8 +6,11 @@ checked off once they are merged to `main`. Newest finished items first.
 ## Open
 
 ### To decide or design together
-- [ ] Answer the open questions in `CURRICULUM.md`, first: Spain or Latin American Spanish?
-- [ ] Decide on the method and the order of situations proposed in `CURRICULUM.md`
+- [ ] Accept or change the three proposed rules in `CURRICULUM.md`: learned, review timing, unlocking
+- [ ] Review the draft level plan (16 levels) and the dance vocabulary in `CURRICULUM.md`
+- [ ] Build the session engine: reviews first, new material when few are due, no calendar
+- [ ] Session switches for "can speak" and "can listen"
+- [ ] Phrases and dialogues as content types, listening and sentence-building exercises
 - [ ] Rules for unlocking the next level (replaces the debug buttons on the home page)
 - [ ] Daily exercises: curriculum with grammar and vocabulary exercises, new words and repetition
 - [ ] Decide when a word counts as learned (for now: as soon as its level is unlocked)
@@ -20,6 +23,8 @@ checked off once they are merged to `main`. Newest finished items first.
 ### Curriculum
 - [x] Research the best way to learn for applied speaking (findings in `CURRICULUM.md`)
 - [x] Goal recorded: speaking in the salsa community, learning through English
+- [x] Decided: Spain Spanish stays, self-paced without timetable, site stands alone,
+      about 20 percent of practice aloud, Cuban salsa first for dance vocabulary
 - [x] File for findings and ideas: `CURRICULUM.md`
 
 ### Language tool: level icons
