@@ -1,0 +1,51 @@
+/* Language tool styles. Independent of the CV site in ../cv/. */
+
+:root {
+  color-scheme: light dark;
+  --lt-bg: #fbfaf8;
+  --lt-fg: #1d1b26;
+  --lt-fg-2: #5d5a6b;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --lt-bg: #16141f;
+    --lt-fg: #f3f2f7;
+    --lt-fg-2: #a3a0b3;
+  }
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--lt-bg);
+  color: var(--lt-fg);
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  line-height: 1.5;
+}
+
+.lt-main {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.lt-main h1 {
+  margin: 0 0 8px;
+  font-size: clamp(1.75rem, 5vw, 2.5rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.lt-main p {
+  margin: 0;
+  color: var(--lt-fg-2);
+}

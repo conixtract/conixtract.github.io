@@ -83,7 +83,7 @@ function PKSpectrum() {
       <section className="spc-bento">
         <div className="spc-card spc-card-photo">
           <div className="spc-photo-frame">
-            <img className="spc-photo-img" src="assets/portrait.jpg" alt="Paul Kern" loading="lazy" />
+            <img className="spc-photo-img" src="cv/assets/portrait.jpg" alt="Paul Kern" loading="lazy" />
           </div>
           <div className="spc-photo-cap pk-mono">
             <span>portrait.jpg</span>
