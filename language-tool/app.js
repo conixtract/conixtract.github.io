@@ -23,12 +23,12 @@ const NAV = [
 const context = { refresh: () => render(), setInSession };
 const VIEWS = {
   '': () => homeView(context),
-  daily: dailyView,
+  daily: () => dailyView(context),
   practice: () => practiceView(context),
   dictionary: dictionaryView,
   grammar: grammarView,
   level: levelView,
-  settings: settingsView,
+  settings: () => settingsView(context),
 };
 
 const main = document.getElementById('main');

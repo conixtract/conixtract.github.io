@@ -42,6 +42,7 @@ export const grammarView = (id) => lookupView({
   base: '#/grammar',
   title: 'Grammar',
   searchLabel: 'Search grammar',
+  emptyList: 'No topics yet.',
   emptyDetail: 'Select a topic to read it.',
   entries: () => grammar.map((topic) => {
     const locked = !isTopicUnlocked(topic);

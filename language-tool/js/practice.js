@@ -1,5 +1,5 @@
 /* Practice logic: picking items, building choices, checking answers. No DOM. */
-import { withArticle } from './content.js';
+import { withArticle, keepsCapital } from './content.js';
 import { normalizeAnswer, stripAccents, foldGerman } from './text.js';
 
 export const SESSION_LENGTH = 10;
@@ -26,8 +26,21 @@ const isWord = (item) => 'pos' in item;
 
 /* What the learner reads for an item: Spanish side and translation side. */
 export const spanishOf = (item) => (isWord(item) ? withArticle(item) : item.es);
+/* The text to read out: without the gap of a phrase and without quotation marks. */
+export const spokenOf = (item) => spanishOf(item).replace(/…|["“”„]/g, '').trim();
+
+/* A sentence as tiles to put in order: 'Hola, ¿qué tal?' → ['hola', 'qué', 'tal'] */
+export function tilesOf(text) {
+  return text.split(/\s+/)
+    .map((word) => word.replace(/^[¿¡"“„]+|[.,;:?!"”“]+$/g, ''))
+    .filter(Boolean)
+    .map((word, i) => (i === 0 && !keepsCapital(word) ? word.toLowerCase() : word));
+}
+export const isSameSentence = (a, b) => normalizeAnswer(a) === normalizeAnswer(b);
 export function translationOf(item) {
-  const text = (list) => (isWord(item) ? list.join(', ') : list[0]);
+  // Questions and exclamations read badly with commas between them.
+  const separator = (list) => (list.some((t) => /[?!]$/.test(t)) ? ' / ' : ', ');
+  const text = (list) => (isWord(item) ? list.join(separator(list)) : list[0]);
   return { en: text(item.en), de: text(item.de), hint: item.hint };
 }
 
@@ -59,8 +72,8 @@ export function checkTyped(item, direction, input, langs = ['en']) {
 }
 
 function checkSpanish(item, given) {
-  const full = [spanishOf(item)];
-  if (item.pos === 'article') full.push(...item.forms);
+  const withItsArticle = (text) => (item.article ? `${item.article} ${text}` : text);
+  const full = [spanishOf(item), ...(item.accept ?? []).map(withItsArticle)];
   const accepted = [
     ...full.map((text) => ({ text, note: null })),
     ...(item.article ? [{ text: item.es, note: 'article' }] : []),

@@ -1,8 +1,13 @@
 /* Overview of what one level contains. Also available for locked levels. */
 import { h, icon } from '../dom.js';
-import { es, langTag, backLink, levelWord, example, plural } from '../components.js';
+import {
+  es, langTag, backLink, levelWord, example, checkbox, plural,
+} from '../components.js';
 import { levels, contentOfLevel, withArticle } from '../content.js';
-import { currentLevel } from '../progress.js';
+import {
+  currentLevel, reachedLevel, isKnown, canTakeCheck, isMissionDone, setMissionDone,
+} from '../progress.js';
+import { levelProgressBlock } from './daily.js';
 
 const EXAMPLE_COUNT = 3;
 
@@ -14,9 +19,9 @@ export function levelView(param) {
       node: h('div', { class: 'page-narrow' }, backLink('#/', 'Home'), h('p', null, 'This level does not exist.')),
     };
   }
-  const unlocked = level.id <= currentLevel();
+  const unlocked = level.id <= reachedLevel();
   const { words, topics, sentences } = contentOfLevel(level.id);
-  const entry = (className, href, ...content) => (unlocked
+  const entry = (className, href, open, ...content) => (open
     ? h('a', { class: className, href }, content)
     : h('span', { class: className }, content));
 
@@ -31,16 +36,25 @@ export function levelView(param) {
             h('h1', null, `Level ${level.id}: ${level.title}`),
             h('p', null, level.summary),
             !unlocked && h('p', { class: 'muted level-state' }, icon('lock'), 'Locked. This is a preview.')))),
+      unlocked && h('section', null,
+        h('h2', null, 'Progress'),
+        levelProgressBlock(level.id),
+        level.id === currentLevel() && canTakeCheck()
+          && h('p', null, h('a', { class: 'button button-primary', href: '#/daily' }, 'Go to the level check'))),
+      h('section', null,
+        h('h2', null, 'Practise it'),
+        h('p', null, level.mission),
+        unlocked && checkbox('Done', isMissionDone(level.id), (done) => setMissionDone(level.id, done))),
       h('section', null,
         h('h2', null, plural(topics.length, 'grammar topic')),
         h('ul', { class: 'topic-list' }, topics.map((topic) => h('li', null,
-          entry('entry', `#/grammar/${topic.id}`,
+          entry('entry', `#/grammar/${topic.id}`, unlocked,
             h('span', { class: 'entry-title' }, topic.title.en),
             h('span', { class: 'entry-note' }, topic.summary.en)))))),
       h('section', null,
-        h('h2', null, plural(words.length, 'word')),
+        h('h2', null, `${words.length} words and phrases`),
         h('ul', { class: 'word-list' }, words.map((word) => h('li', null,
-          entry('word-entry', `#/dictionary/${word.id}`,
+          entry('word-entry', `#/dictionary/${word.id}`, isKnown(word),
             es(withArticle(word)), h('span', { class: 'muted' }, langTag('en'), word.en[0])))))),
       sentences.length > 0 && h('section', null,
         h('h2', null, `${plural(sentences.length, 'sentence')} to practise`),

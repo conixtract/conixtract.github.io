@@ -40,19 +40,47 @@ ideas and decisions from the chat are collected here. Tasks that follow from the
 - Spoken answers cannot be checked reliably, see finding 15. The dependable way is: say it
   aloud, reveal the answer, rate yourself.
 - The device voice is the only audio the site has: one synthetic voice, no real speakers.
-- Saved for each word and sentence: times practised, times correct, times correct by
-  typing, correct answers in a row, and the last date.
-- Current content is placeholder: 3 levels, 36 words, 20 sentences, 7 grammar topics.
+- Saved for each word and phrase: when it was met, its place on the review ladder, the next
+  review day, on how many days it was recalled, and whether it is learned.
+- Content so far: levels 1 to 3 with 86 words and phrases, 76 sentences and 11 grammar topics.
 
-## Proposed method
+## Built so far
 
-Follows from the findings and the settled points. The adaptive pace is accepted. The
-rest is a proposal.
+State of 2026-12-26. Levels 1 to 3 are written, and the session system below is live.
 
-Learn the Spanish of everyday conversation, in whole phrases, and practise it on the dance
-floor. The content is general. The dance community supplies the situations to use it in.
-Since the site stands alone, it has to cover all four kinds of activity from finding 1
-itself: listening, producing, deliberate study and fluency.
+**Works as described under "Method":** sessions without a calendar, reviews first, the two
+switches, the exercise types review, new, listen, build and fluency, the rules for
+progress including the level check and stepping back, and a mission per level.
+
+**Details settled while building**, all to be tuned in use:
+
+- Only the first typed or spoken recall of an item on a day changes its state. Later
+  ones on the same day are practice. This is what "on three different days" needs.
+- The day an item is introduced counts, if its first recall in that session is right.
+  An item can therefore be learned after four days at the earliest: day 0, 1 and 4.
+- After a wrong answer an item keeps one of its three days and is asked again a few
+  steps later in the same session.
+- A session has at most 20 reviews. Five new items are offered while no more than ten
+  reviews are due. Then three listening tasks, two sentences to build and a fluency part.
+- With listening on: hear it and choose the meaning, and one dictation. With listening
+  off, the same sentences are read.
+- Building means putting word tiles in order. In speaking mode the sentence is said aloud.
+- Fluency is a timed round with five well-known items, or shadowing in speaking mode.
+  It does not change the progress.
+- The level check has ten tasks: six typed recalls, two meanings, two sentences to build.
+  Eight right answers pass. It is always typed, never self-rated.
+- In "Vocabulary practice", words typed into Spanish count like reviews. Multiple choice
+  and translating from Spanish do not count.
+- Sentences have no state of their own. They are material for listening and building.
+- The debug box on the home page can skip a day, learn the current level and make half
+  of the previous level fade.
+
+**Not built yet:** dialogues, islands, a note field for the missions, the personal word
+list, Latin American listening, and levels 4 to 17.
+
+## Method
+
+Follows from the findings and the settled points.
 
 ### Sessions without a calendar
 
@@ -108,7 +136,7 @@ they are from. A note field collects what you wanted to say and could not. No da
 ### Rules for progress
 
 The learner likes the adaptive approach. The numbers are starting values, to be tuned
-while testing.
+while testing. They are constants in `language-tool/js/schedule.js`.
 
 - **Item states:** new, learning, learned. An item becomes learned once it was recalled
   correctly, typed or spoken, on three different days. Multiple choice does not count.
@@ -117,7 +145,7 @@ while testing.
   A wrong answer moves the item back to the start. The site keeps the full history, so
   FSRS (finding 5) can replace the ladder later.
 - **Moving up:** 80 percent of the level's items are learned, and a short check with mixed
-  tasks from the level is passed. The debug buttons stay until this works.
+  tasks from the level is passed.
 - **Stepping back:** if the learned share of an earlier level falls below 60 percent, the
   site steps back to that level. New material pauses, and sessions concentrate on what
   slipped. Nothing is lost: items already met in the higher level keep their state and
@@ -129,6 +157,8 @@ while testing.
   - The dictionary keeps every word that was already introduced, also after a step back.
 
 ## Level plan, second draft
+
+Levels 1 to 3 are written as planned here. The others are still a plan.
 
 Part 1 leads to simple everyday conversations. In size it is roughly A1: 17 levels of
 about 30 new items each, with the dance level as the one exception. The content is general Spanish, ordered by what a conversation
@@ -229,12 +259,14 @@ understanding friends, without changing what the learner speaks.
 
 ## Open questions
 
-- [ ] Does the second draft of the level plan fit? Which everyday topics are missing?
+- [ ] After using it for a while: are the numbers right? Three days to learn, 80 and 60
+      percent, the review gaps, five new items, the size of a session.
+- [ ] Does the second draft of the level plan fit for levels 4 to 17? Which everyday
+      topics are missing?
 - [ ] Is level 15 the right place for the dance level? It comes after the past tenses, so
       sentences like "Me ha gustado mucho" are possible.
 - [ ] Which phrases are really used in the learner's classes and socials?
 - [ ] Should "Daily exercises" keep its name although it does not count days?
-- [ ] How long should one session be?
 
 ## Decisions
 
@@ -246,6 +278,8 @@ understanding friends, without changing what the learner speaks.
 - **2026-12-26, dance level:** one dedicated dance level among the later levels, in place of
   an optional pack of dance words. It is short on vocabulary and consists mostly of
   phrases and sentences that actually get used. Requested by the learner.
+- **2026-12-26, build:** the session system was built with the rules as proposed, and levels
+  1 to 3 were written. Reason: "get to work" (learner). Details under "Built so far".
 - **2026-12-26, adaptive pace:** accepted. Reviews first, new material when few are due,
   no calendar.
 - **2026-12-26, stepping back:** the level can go down when too much of the previous level

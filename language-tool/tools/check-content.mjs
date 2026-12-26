@@ -8,8 +8,8 @@ const LEVEL_IDS = new Set(levels.map((l) => l.id));
 
 levels.forEach((l, i) => {
   if (l.id !== i + 1) errors.push(`levels: expected id ${i + 1}, found ${l.id}`);
-  if (!words.some((w) => w.level <= l.id && w.es === l.word)) errors.push(`level ${l.id}: word "${l.word}" is not known at this level`);
-  if (!l.title || !l.summary) errors.push(`level ${l.id}: needs a title and a summary`);
+  if (!words.some((w) => w.level <= l.id && [w.es, ...(w.forms ?? [])].includes(l.word))) errors.push(`level ${l.id}: word "${l.word}" is not known at this level`);
+  if (!l.title || !l.summary || !l.mission) errors.push(`level ${l.id}: needs a title, a summary and a mission`);
 });
 
 for (const [name, list] of Object.entries({ words, sentences, grammar })) {
@@ -20,16 +20,22 @@ for (const [name, list] of Object.entries({ words, sentences, grammar })) {
   }
 }
 
+let previousLevel = 1;
 const mainTranslations = new Map();
 for (const w of words) {
   const where = `word "${w.id}"`;
-  for (const field of ['es', 'pos', 'syl', 'ipa']) if (!w[field]) errors.push(`${where}: ${field} is missing`);
+  if (w.level < previousLevel) errors.push(`${where}: words must be listed level by level`);
+  previousLevel = w.level;
+  const isPhrase = w.pos === 'phrase';
+  for (const field of ['es', 'pos']) if (!w[field]) errors.push(`${where}: ${field} is missing`);
+  if (isPhrase !== /\s/.test(w.es.replace(' …', ''))) errors.push(`${where}: pos 'phrase' is for entries of several words, and only for those`);
+  if (!isPhrase && (!w.syl || !w.ipa)) errors.push(`${where}: syl and ipa are missing`);
   if (!LEVEL_IDS.has(w.level)) errors.push(`${where}: unknown level ${w.level}`);
   if (!w.en?.length || !w.de?.length) errors.push(`${where}: needs English and German translations`);
   if (!w.note?.en || !w.note?.de) errors.push(`${where}: needs an English and a German note`);
   if (w.pos === 'noun' && !['el', 'la'].includes(w.article)) errors.push(`${where}: noun without article`);
-  if (w.syl?.replace(/[*-]/g, '') !== w.es) errors.push(`${where}: syllables do not spell "${w.es}"`);
-  if (w.syl?.split('*').length !== 3) errors.push(`${where}: mark exactly one stressed syllable with *`);
+  if (w.syl && w.syl.replace(/[*-]/g, '') !== w.es.replace(/[¿?¡!]/g, '')) errors.push(`${where}: syllables do not spell "${w.es}"`);
+  if (w.syl && w.syl.split('*').length !== 3) errors.push(`${where}: mark exactly one stressed syllable with *`);
   const twin = mainTranslations.get(w.en?.[0]);
   if (twin && !(w.hint && twin.hint)) errors.push(`${where} and "${twin.id}" share "${w.en[0]}": both need a hint`);
   mainTranslations.set(w.en?.[0], w);

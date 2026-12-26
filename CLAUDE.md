@@ -24,4 +24,6 @@ Static GitHub Pages site, no build step and no server. See `README.md` for the s
   per screen. Show green and red only after an answer, always with an icon or word (✓/✗).
   Show translations in the muted colour with a small EN/DE label, so the Spanish stands
   out. Do not colour-code gender for now. Do not add hues.
+- **Level system:** the rules and their numbers are in `language-tool/js/schedule.js` and
+  `js/session.js`, explained in `CURRICULUM.md` under "Built so far" and "Rules for progress".
 - Run `node language-tool/tools/check-content.mjs` after changing `language-tool/data/`.

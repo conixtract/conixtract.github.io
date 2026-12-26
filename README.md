@@ -47,8 +47,12 @@ language-tool/            the language tool, served at /language-tool/
   index.html              entry point
   app.js                  page frame and routing (#/dictionary/casa etc.)
   style.css               styles
-  data/                   all learning content: levels, words, sentences, grammar
-  js/                     logic (content, progress, practice, speech) and shared UI
+  data/                   all learning content: levels, words and phrases, sentences, grammar
+  js/schedule.js          the rules for progress: review gaps, learned, moving up, stepping back
+  js/progress.js          the learner's saved state
+  js/session.js           what a session and a level check contain
+  js/exercises.js         the exercise screens
+  js/                     further logic (content, practice, speech) and shared UI
   js/views/               one file per page
   tools/check-content.mjs checks the content in data/
   fonts/                  Alegreya, Alegreya Sans, phonetic symbols from Noto Serif
@@ -66,8 +70,8 @@ node language-tool/tools/check-content.mjs
 ```
 
 Progress is stored in the browser (`localStorage`, key `lt-progress`), the light/dark choice
-separately under `lt-theme`. What counts as a
-learned word is decided in one place, `isKnown` in `js/progress.js`.
+separately under `lt-theme`. The numbers behind the level system are constants at the top of
+`js/schedule.js` and `js/session.js`. The reasons for them are in `CURRICULUM.md`.
 
 ## Run locally
 

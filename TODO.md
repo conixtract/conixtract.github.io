@@ -6,21 +6,35 @@ checked off once they are merged to `main`. Newest finished items first.
 ## Open
 
 ### To decide or design together
-- [ ] Review the second draft of the level plan (17 levels) in `CURRICULUM.md`
-- [ ] Tune the numbers of the progress rules while testing (3 days, 80 and 60 percent, review gaps)
-- [ ] Step back a level when too much of an earlier level is missed, plus a manual step back
+- [ ] Tune the numbers of the progress rules after using them (3 days, 80 and 60 percent,
+      review gaps, 5 new items, session size)
+- [ ] Review the level plan for levels 4 to 17 in `CURRICULUM.md`
 - [ ] Collect the phrases really used in class and at socials for the dance level (level 15)
-- [ ] Build the session engine: reviews first, new material when few are due, no calendar
-- [ ] Session switches for "can speak" and "can listen"
-- [ ] Phrases and dialogues as content types, listening and sentence-building exercises
-- [ ] Rules for unlocking the next level (replaces the debug buttons on the home page)
-- [ ] Daily exercises: curriculum with grammar and vocabulary exercises, new words and repetition
-- [ ] Decide when a word counts as learned (for now: as soon as its level is unlocked)
+- [ ] Replace the debug box on the home page once testing is done
+
+### To build
+- [ ] Dialogues as a content type, for listening and reading
+- [ ] Islands: the learner's own short texts, with audio and a timer
+- [ ] A note field for the missions: what I wanted to say and could not
+- [ ] A personal word list that joins the reviews
+- [ ] Listening at different speeds, later also Latin American pronunciation
 
 ### Content
-- [ ] Replace the placeholder vocabulary, sentences and grammar with the real curriculum
+- [ ] Write levels 4 to 17 (plan in `CURRICULUM.md`)
 
 ## Done
+
+### Language tool: session system and levels 1 to 3
+- [x] Daily exercises: reviews first, new items when few are due, no calendar
+- [x] Exercises: new, recall, listening, dictation, building sentences, fluency round
+- [x] Switches for "I can speak aloud" and "I can listen"
+- [x] Item states (new, learning, learned) and the review ladder
+- [x] Level check to move up
+- [x] Stepping back a level when an earlier one fades, and a manual step back in the settings
+- [x] Phrases as content, next to words
+- [x] A mission for real life per level
+- [x] Real content for levels 1 to 3: 86 words and phrases, 76 sentences, 11 grammar topics
+- [x] Debug tools to test the level system: skip a day, learn a level, forget half a level
 
 ### Curriculum
 - [x] Research the best way to learn for applied speaking (findings in `CURRICULUM.md`)

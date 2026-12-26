@@ -12,7 +12,7 @@ export const searchKey = (text) => stripAccents(text.toLowerCase());
 const CONTRACTIONS = [
   [/\bcan't\b/g, 'cannot'], [/\bwon't\b/g, 'will not'], [/n't\b/g, ' not'],
   [/\bi'm\b/g, 'i am'], [/'re\b/g, ' are'], [/'ve\b/g, ' have'], [/'ll\b/g, ' will'],
-  [/\b(it|he|she|that)'s\b/g, '$1 is'],
+  [/'s\b/g, ' is'],
 ];
 
 /* Lower case, no punctuation, single spaces, English short forms written out. */

@@ -1,17 +1,24 @@
 import { h } from '../dom.js';
 import { es, langTag, speakButton, switchableEntry, example, plural } from '../components.js';
-import { getWord, withArticle, sentenceContains, grammar, words } from '../content.js';
+import { getWord, withArticle, sentenceContains, grammar } from '../content.js';
+import { spokenOf, translationOf } from '../practice.js';
+import { DAYS_TO_LEARN } from '../schedule.js';
+import { inDays } from './daily.js';
 import { searchKey } from '../text.js';
 import {
-  currentLevel, isKnown, isTopicUnlocked, knownWords, knownSentences, statsOf,
+  isKnown, isTopicUnlocked, knownWords, knownSentences, recordOf, newItems, today,
 } from '../progress.js';
 import { lookupView } from './lookup.js';
 
 const wordClass = (word) => {
+  if (word.pos === 'question') return 'question word';
   if (word.pos !== 'noun') return word.pos;
   const feminine = (word.gender ?? (word.article === 'la' ? 'f' : 'm')) === 'f';
   return `noun, ${feminine ? 'feminine' : 'masculine'}`;
 };
+
+/* The entry without opening punctuation, for sorting. */
+const plain = (word) => word.es.replace(/^[¿¡]/, '');
 
 /* 'a-*mi*-go' → a·mi·go with the stressed syllable marked */
 function syllables(word) {
@@ -29,10 +36,13 @@ function wordDetail(id) {
   if (!word || !isKnown(word)) {
     return {
       title: 'Dictionary',
-      node: h('p', null, word ? `This word is part of level ${word.level}, which is still locked.` : 'This word does not exist.'),
+      node: h('p', null, word ? `You have not met this word yet. It comes in level ${word.level}.` : 'This word does not exist.'),
     };
   }
-  const stats = statsOf('words', word.id);
+  const record = recordOf(word.id);
+  const progress = record.learned
+    ? `Learned. Next review ${record.due > today() ? inDays(record.due - today()) : 'is due'}.`
+    : `Learning: recalled on ${Math.min(record.days, DAYS_TO_LEARN)} of ${DAYS_TO_LEARN} days.`;
   const examples = knownSentences().filter((s) => sentenceContains(s, word)).slice(0, 3);
   const topics = grammar.filter((g) => isTopicUnlocked(g) && g.words?.includes(word.id));
 
@@ -42,12 +52,12 @@ function wordDetail(id) {
       h('h1', { tabindex: '-1' }, headword(word)),
       h('p', { class: 'muted' }, wordClass(word)),
       h('div', { class: 'pronunciation' },
-        speakButton(withArticle(word), { large: true }),
-        syllables(word),
-        h('span', { class: 'ipa' }, word.ipa)),
+        speakButton(spokenOf(word), { large: true }),
+        word.syl && syllables(word),
+        word.ipa && h('span', { class: 'ipa' }, word.ipa)),
       h('dl', { class: 'translations' },
-        h('div', null, h('dt', null, langTag('en')), h('dd', { lang: 'en' }, word.en.join(', '))),
-        h('div', null, h('dt', null, langTag('de')), h('dd', { lang: 'de' }, word.de.join(', ')))),
+        h('div', null, h('dt', null, langTag('en')), h('dd', { lang: 'en' }, translationOf(word).en)),
+        h('div', null, h('dt', null, langTag('de')), h('dd', { lang: 'de' }, translationOf(word).de))),
       h('section', null,
         h('div', { class: 'section-head' }, h('h2', null, 'Meaning'), languageSwitch),
         h('p', { lang }, word.note[lang])),
@@ -59,20 +69,21 @@ function wordDetail(id) {
         h('h2', null, 'Grammar'),
         h('ul', { class: 'link-list' }, topics.map((g) => h('li', { lang }, h('a', { href: `#/grammar/${g.id}` }, g.title[lang]))))),
       h('p', { class: 'muted word-stats' },
-        stats.seen ? `Practised ${plural(stats.seen, 'time')}, ${stats.right} correct.` : 'Not practised yet.'))),
+        progress, record.seen > 0 && ` Practised ${plural(record.seen, 'time')}, ${record.right} correct.`))),
   };
 }
 
 export const dictionaryView = (id) => lookupView({
   base: '#/dictionary',
   title: 'Dictionary',
-  searchLabel: 'Search words',
+  searchLabel: 'Search words and phrases',
+  emptyList: 'No words yet. The daily exercises introduce your first ones.',
   emptyDetail: 'Select a word to see its pronunciation, translations and meaning.',
   entries: () => knownWords()
-    .sort((a, b) => a.es.localeCompare(b.es, 'es'))
+    .sort((a, b) => plain(a).localeCompare(plain(b), 'es'))
     .map((word) => ({
       id: word.id,
-      group: searchKey(word.es[0]).toUpperCase(),
+      group: searchKey(plain(word)[0]).toUpperCase(),
       terms: [word.es, ...(word.forms ?? []), ...word.en, ...word.de],
       link: () => [
         headword(word),
@@ -80,8 +91,8 @@ export const dictionaryView = (id) => lookupView({
       ],
     })),
   footer: () => {
-    const next = words.filter((w) => w.level === currentLevel() + 1).length;
-    return next > 0 && h('p', { class: 'muted lookup-footer' }, `Level ${currentLevel() + 1} adds ${plural(next, 'word')}.`);
+    const left = newItems().length;
+    return left > 0 && h('p', { class: 'muted lookup-footer' }, `${left} more to come in this level.`);
   },
   detail: wordDetail,
 }, id);

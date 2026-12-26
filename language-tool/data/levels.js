@@ -1,19 +1,25 @@
 /* Levels, in order. Level ids must be 1, 2, 3, … without gaps.
-   Words and grammar topics point to a level by its id.
-   word:    Spanish word shown next to the level. Must be known by then, so from
-            this level or an earlier one.
-   summary: one or two sentences for the overview of the level. */
+   Words and grammar topics point to a level by its id. The plan for the levels
+   that are not written yet is in ../../CURRICULUM.md.
+
+   word:    Spanish word shown next to the level. Must be known by then: a word or
+            a form of a word from this level or an earlier one.
+   summary: one or two sentences for the overview of the level.
+   mission: a small task for real life. Not required for moving up. */
 export const levels = [
   {
-    id: 1, title: 'First words', word: 'hola',
-    summary: 'Greet people, say who you are, and name a few things.',
+    id: 1, title: 'Hello', word: 'hola',
+    summary: 'Greet people, say your name, say thanks and goodbye.',
+    mission: 'Greet three people in Spanish at your next social, and ask one of them: ¿Bailamos?',
   },
   {
-    id: 2, title: 'People and home', word: 'casa',
-    summary: 'Talk about people, pets and your home: what you have, what it is like and where it is.',
+    id: 2, title: 'Where are you from?', word: 'soy',
+    summary: 'Say and ask where someone is from, and rescue a conversation when you get stuck.',
+    mission: 'Ask someone where they are from, and tell them where you are from.',
   },
   {
-    id: 3, title: 'Eating and drinking', word: 'pan',
-    summary: 'Order something, say what you eat and drink, and ask politely.',
+    id: 3, title: 'Small talk', word: 'música',
+    summary: 'Say how you are and what you like.',
+    mission: 'Tell someone that you like the song that is playing.',
   },
 ];

@@ -26,6 +26,10 @@ for (const word of words) {
   }
 }
 const nameTokens = new Set(names.map((n) => n.toLowerCase()));
+const capitalised = new Set([...names, ...words.map((w) => w.es)].filter((t) => /^\p{Lu}/u.test(t)));
+
+/* True for names and other words that are written with a capital letter anywhere. */
+export const keepsCapital = (token) => capitalised.has(token);
 
 /* Splits a Spanish text into vocabulary: [{ text, candidates: [word] }].
    Proper names are skipped. No candidates means the dictionary lacks the word. */

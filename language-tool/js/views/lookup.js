@@ -8,6 +8,7 @@ import { searchKey } from '../text.js';
      base          route of the list, e.g. '#/dictionary'
      title         heading
      searchLabel
+     emptyList     text shown while there are no entries at all
      entries       () => [{ id, group, terms: [string] , link: () => Node|[Node] }]
      footer        () => Node | null
      emptyDetail   text shown while nothing is selected
@@ -40,7 +41,7 @@ export function lookupView(config, selectedId) {
         h('ul', null, entries.map((entry) => h('li', null, entry.locked
           ? h('span', { class: 'entry entry-locked' }, entry.link())
           : h('a', { class: 'entry', href: `${config.base}/${entry.id}`, 'aria-current': entry.id === current ? 'true' : null }, entry.link()))))))
-      : [h('p', { class: 'muted' }, `Nothing found for “${search.value.trim()}”.`)]));
+      : [h('p', { class: 'muted' }, query ? `Nothing found for “${search.value.trim()}”.` : config.emptyList)]));
   }
 
   function drawDetail() {

@@ -1,32 +1,76 @@
-/* PLACEHOLDER VOCABULARY.
+/* VOCABULARY: words and phrases, in the order in which they are introduced.
 
    id       unique, used in URLs and in saved progress. Do not change it later.
-   level    level that unlocks the word
-   es       dictionary form
+   level    level that teaches the item
+   es       dictionary form. A phrase with a gap ends in ' …'.
    article  nouns only: 'el' or 'la'
-   pos      noun | verb | adjective | pronoun | article | preposition | conjunction | adverb | possessive | expression
-   syl      syllables split by '-', the stressed one between '*'
-   ipa      Castilian pronunciation
+   pos      noun | verb | adjective | pronoun | article | preposition | conjunction |
+            adverb | question | name | expression | phrase
+            ('expression' is a single word, 'phrase' has several)
+   syl      syllables split by '-', the stressed one between '*', without ¿ ? ¡ !.
+            Not for phrases.
+   ipa      Castilian pronunciation. Not for phrases.
    en, de   translations; the first one is the main one, all are accepted as answers
-   hint     optional { en, de }: tells apart words that share a translation
+   hint     optional { en, de }: tells apart items that share a translation
    forms    other forms of the word that may appear in sentences
+   accept   other Spanish answers that are just as right, e.g. the feminine form
    note     { en, de }: short explanation */
 export const words = [
-  // ── Level 1 ──────────────────────────────────────────────────────────────
+  // ── Level 1: Hello ───────────────────────────────────────────────────────
   {
     id: 'hola', level: 1, es: 'hola', pos: 'expression', syl: '*ho*-la', ipa: '/ˈola/',
     en: ['hello', 'hi'], de: ['hallo'],
     note: {
-      en: 'The standard greeting, fine at any time of day and with anyone. The h is always silent in Spanish.',
-      de: 'Die übliche Begrüßung, passend zu jeder Tageszeit und bei jedem. Das h ist im Spanischen immer stumm.',
+      en: 'The standard greeting, fine at any time of day and with anyone. The h is silent.',
+      de: 'Die übliche Begrüßung, passend zu jeder Tageszeit und bei jedem. Das h ist stumm.',
     },
   },
   {
-    id: 'adios', level: 1, es: 'adiós', pos: 'expression', syl: 'a-*diós*', ipa: '/aˈdjos/',
-    en: ['goodbye', 'bye'], de: ['auf Wiedersehen', 'tschüss'],
+    id: 'buenos-dias', level: 1, es: 'buenos días', pos: 'phrase',
+    en: ['good morning'], de: ['guten Morgen', 'guten Tag'],
     note: {
-      en: 'Said when parting. The accent mark shows that the last syllable is stressed.',
-      de: 'Sagt man zum Abschied. Der Akzent zeigt, dass die letzte Silbe betont wird.',
+      en: 'Greeting until lunch, which in Spain is around two o\'clock.',
+      de: 'Gruß bis zum Mittagessen, das in Spanien gegen zwei Uhr ist.',
+    },
+  },
+  {
+    id: 'buenas-tardes', level: 1, es: 'buenas tardes', pos: 'phrase',
+    en: ['good afternoon', 'good evening'], de: ['guten Tag', 'guten Abend'],
+    note: {
+      en: 'Greeting from lunch until it gets dark.',
+      de: 'Gruß vom Mittagessen bis es dunkel wird.',
+    },
+  },
+  {
+    id: 'buenas-noches', level: 1, es: 'buenas noches', pos: 'phrase',
+    en: ['good night', 'good evening'], de: ['gute Nacht', 'guten Abend'],
+    note: {
+      en: 'Used after dark, both when you arrive and when you leave.',
+      de: 'Sagt man, wenn es dunkel ist, beim Kommen und beim Gehen.',
+    },
+  },
+  {
+    id: 'que-tal', level: 1, es: '¿qué tal?', pos: 'phrase',
+    en: ['how\'s it going?', 'how are you?', 'how are things?'], de: ['wie geht\'s?'],
+    note: {
+      en: 'Casual way to ask how someone is. Often said right after hola, as part of the greeting.',
+      de: 'Lockere Frage nach dem Befinden. Oft direkt nach hola, als Teil der Begrüßung.',
+    },
+  },
+  {
+    id: 'bien', level: 1, es: 'bien', pos: 'adverb', syl: '*bien*', ipa: '/ˈbjen/',
+    en: ['fine', 'well', 'good'], de: ['gut'],
+    note: {
+      en: 'The usual answer to ¿qué tal?. It describes how something is going or how it is done.',
+      de: 'Die übliche Antwort auf ¿qué tal?. Beschreibt, wie etwas läuft oder gemacht wird.',
+    },
+  },
+  {
+    id: 'muy', level: 1, es: 'muy', pos: 'adverb', syl: '*muy*', ipa: '/ˈmui/',
+    en: ['very'], de: ['sehr'],
+    note: {
+      en: 'Makes the next word stronger: muy bien, very well.',
+      de: 'Verstärkt das folgende Wort: muy bien, sehr gut.',
     },
   },
   {
@@ -35,6 +79,14 @@ export const words = [
     note: {
       en: 'Used to thank someone. In most of Spain the c before i or e sounds like the th in "think".',
       de: 'Damit bedankt man sich. In den meisten Teilen Spaniens klingt das c vor i oder e wie das englische th in „think“.',
+    },
+  },
+  {
+    id: 'y-tu', level: 1, es: '¿y tú?', pos: 'phrase',
+    en: ['and you?'], de: ['und du?'],
+    note: {
+      en: 'Returns a question to the other person.',
+      de: 'Gibt eine Frage an die andere Person zurück.',
     },
   },
   {
@@ -54,6 +106,31 @@ export const words = [
     },
   },
   {
+    id: 'me-llamo', level: 1, es: 'me llamo …', pos: 'phrase',
+    en: ['my name is …', 'I am called …'], de: ['ich heiße …'],
+    note: {
+      en: 'How you give your name. Literally "I call myself". The ll sounds like the y in "yes".',
+      de: 'So nennt man seinen Namen. Wörtlich „ich nenne mich“. Das ll klingt wie ein j.',
+    },
+  },
+  {
+    id: 'como-te-llamas', level: 1, es: '¿cómo te llamas?', pos: 'phrase',
+    en: ['what\'s your name?', 'what are you called?'], de: ['wie heißt du?'],
+    note: {
+      en: 'Asks for someone\'s name in the informal way, which is normal among dancers.',
+      de: 'Fragt in der Du-Form nach dem Namen, wie unter Tänzern üblich.',
+    },
+  },
+  {
+    id: 'encantado', level: 1, es: 'encantado', pos: 'expression', syl: 'en-can-*ta*-do', ipa: '/enkanˈtado/',
+    en: ['pleased to meet you', 'nice to meet you', 'delighted'], de: ['freut mich', 'sehr erfreut'],
+    forms: ['encantada'], accept: ['encantada'],
+    note: {
+      en: 'Said when you are introduced. A man says encantado, a woman says encantada.',
+      de: 'Sagt man beim Kennenlernen. Ein Mann sagt encantado, eine Frau encantada.',
+    },
+  },
+  {
     id: 'yo', level: 1, es: 'yo', pos: 'pronoun', syl: '*yo*', ipa: '/ˈʝo/',
     en: ['I'], de: ['ich'],
     note: {
@@ -70,34 +147,6 @@ export const words = [
     },
   },
   {
-    id: 'ser', level: 1, es: 'ser', pos: 'verb', syl: '*ser*', ipa: '/ˈseɾ/',
-    en: ['to be'], de: ['sein'],
-    hint: { en: 'identity, characteristics', de: 'Identität, Eigenschaften' },
-    forms: ['soy', 'eres', 'es', 'somos', 'sois', 'son'],
-    note: {
-      en: 'Used for what someone or something is: names, professions, origin, lasting characteristics. Spanish has a second verb for "to be", estar.',
-      de: 'Für das, was jemand oder etwas ist: Namen, Berufe, Herkunft, dauerhafte Eigenschaften. Das Spanische hat ein zweites Verb für „sein“: estar.',
-    },
-  },
-  {
-    id: 'el', level: 1, es: 'el', pos: 'article', syl: '*el*', ipa: '/el/',
-    en: ['the'], de: ['der', 'die', 'das'],
-    forms: ['la', 'los', 'las'],
-    note: {
-      en: 'The definite article. It is el for masculine and la for feminine nouns, los and las in the plural.',
-      de: 'Der bestimmte Artikel: el bei männlichen, la bei weiblichen Nomen, los und las im Plural.',
-    },
-  },
-  {
-    id: 'un', level: 1, es: 'un', pos: 'article', syl: '*un*', ipa: '/un/',
-    en: ['a', 'an'], de: ['ein', 'eine'],
-    forms: ['una'],
-    note: {
-      en: 'The indefinite article. It is un for masculine and una for feminine nouns.',
-      de: 'Der unbestimmte Artikel: un bei männlichen, una bei weiblichen Nomen.',
-    },
-  },
-  {
     id: 'y', level: 1, es: 'y', pos: 'conjunction', syl: '*y*', ipa: '/i/',
     en: ['and'], de: ['und'],
     note: {
@@ -106,21 +155,75 @@ export const words = [
     },
   },
   {
-    id: 'casa', level: 1, es: 'casa', article: 'la', pos: 'noun', syl: '*ca*-sa', ipa: '/ˈkasa/',
-    en: ['house', 'home'], de: ['Haus', 'Zuhause'],
-    forms: ['casas'],
+    id: 'por-favor', level: 1, es: 'por favor', pos: 'phrase',
+    en: ['please'], de: ['bitte'],
     note: {
-      en: 'A building people live in, and also "home". En casa means "at home".',
-      de: 'Ein Gebäude, in dem man wohnt, und auch das Zuhause. En casa heißt „zu Hause“.',
+      en: 'Makes a request polite. Usually placed at the end.',
+      de: 'Macht eine Bitte höflich. Steht meist am Ende.',
     },
   },
   {
-    id: 'libro', level: 1, es: 'libro', article: 'el', pos: 'noun', syl: '*li*-bro', ipa: '/ˈlibɾo/',
-    en: ['book'], de: ['Buch'],
-    forms: ['libros'],
+    id: 'muchas-gracias', level: 1, es: 'muchas gracias', pos: 'phrase',
+    en: ['thank you very much', 'thanks a lot', 'many thanks'], de: ['vielen Dank'],
     note: {
-      en: 'A book. Most nouns ending in -o are masculine, like this one.',
-      de: 'Ein Buch. Die meisten Nomen auf -o sind männlich, so auch dieses.',
+      en: 'A stronger gracias.',
+      de: 'Ein stärkeres gracias.',
+    },
+  },
+  {
+    id: 'de-nada', level: 1, es: 'de nada', pos: 'phrase',
+    en: ['you\'re welcome', 'not at all'], de: ['gern geschehen', 'bitte'],
+    note: {
+      en: 'The reply to gracias. Literally "of nothing".',
+      de: 'Die Antwort auf gracias. Wörtlich „für nichts“.',
+    },
+  },
+  {
+    id: 'perdon', level: 1, es: 'perdón', pos: 'expression', syl: 'per-*dón*', ipa: '/peɾˈdon/',
+    en: ['excuse me', 'sorry', 'pardon'], de: ['Entschuldigung'],
+    note: {
+      en: 'For getting someone\'s attention, for passing through, and after a small mistake such as stepping on a foot.',
+      de: 'Um jemanden anzusprechen, um vorbeizukommen und nach einem kleinen Missgeschick, etwa wenn man jemandem auf den Fuß tritt.',
+    },
+  },
+  {
+    id: 'adios', level: 1, es: 'adiós', pos: 'expression', syl: 'a-*diós*', ipa: '/aˈdjos/',
+    en: ['goodbye', 'bye'], de: ['tschüss', 'auf Wiedersehen'],
+    note: {
+      en: 'Said when parting. The accent mark shows that the last syllable is stressed.',
+      de: 'Sagt man zum Abschied. Der Akzent zeigt, dass die letzte Silbe betont wird.',
+    },
+  },
+  {
+    id: 'hasta-luego', level: 1, es: 'hasta luego', pos: 'phrase',
+    en: ['see you later', 'see you'], de: ['bis später', 'bis dann'],
+    note: {
+      en: 'The most common goodbye in Spain, also when you do not know when you will meet again.',
+      de: 'Der häufigste Abschiedsgruß in Spanien, auch wenn man nicht weiß, wann man sich wiedersieht.',
+    },
+  },
+  {
+    id: 'hasta-manana', level: 1, es: 'hasta mañana', pos: 'phrase',
+    en: ['see you tomorrow'], de: ['bis morgen'],
+    note: {
+      en: 'Goodbye when you will meet again the next day. The ñ sounds like the ny in "canyon".',
+      de: 'Abschied, wenn man sich am nächsten Tag wiedersieht. Das ñ klingt wie das gn in „Champagner“.',
+    },
+  },
+  {
+    id: 'claro', level: 1, es: 'claro', pos: 'expression', syl: '*cla*-ro', ipa: '/ˈklaɾo/',
+    en: ['of course', 'sure'], de: ['klar', 'natürlich'],
+    note: {
+      en: 'A friendly yes. Literally "clear".',
+      de: 'Ein freundliches Ja. Wörtlich „klar“.',
+    },
+  },
+  {
+    id: 'vale', level: 1, es: 'vale', pos: 'expression', syl: '*va*-le', ipa: '/ˈbale/',
+    en: ['OK', 'okay', 'all right'], de: ['okay', 'in Ordnung'],
+    note: {
+      en: 'The everyday word for agreeing in Spain. The v sounds like a b.',
+      de: 'Das Alltagswort für Zustimmung in Spanien. Das v klingt wie ein b.',
     },
   },
   {
@@ -128,190 +231,319 @@ export const words = [
     en: ['friend'], de: ['Freund'],
     forms: ['amiga', 'amigos', 'amigas'],
     note: {
-      en: 'A male friend. A female friend is una amiga.',
-      de: 'Ein Freund. Eine Freundin ist una amiga.',
+      en: 'A male friend. A female friend is la amiga.',
+      de: 'Ein Freund. Eine Freundin ist la amiga.',
+    },
+  },
+  {
+    id: 'bailamos', level: 1, es: '¿bailamos?', pos: 'expression', syl: 'bai-*la*-mos', ipa: '/baiˈlamos/',
+    en: ['shall we dance?', 'do we dance?'], de: ['wollen wir tanzen?'],
+    note: {
+      en: 'The shortest way to ask someone for a dance. Literally "do we dance?".',
+      de: 'Die kürzeste Art, jemanden zum Tanzen aufzufordern. Wörtlich „tanzen wir?“.',
     },
   },
 
-  // ── Level 2 ──────────────────────────────────────────────────────────────
+  // ── Level 2: Where are you from? ─────────────────────────────────────────
   {
-    id: 'mujer', level: 2, es: 'mujer', article: 'la', pos: 'noun', syl: 'mu-*jer*', ipa: '/muˈxeɾ/',
-    en: ['woman'], de: ['Frau'],
-    forms: ['mujeres'],
-    note: {
-      en: 'An adult woman. The j is a rough sound from the throat, like the ch in Scottish "loch".',
-      de: 'Eine erwachsene Frau. Das j klingt wie das deutsche ch in „Bach“.',
-    },
-  },
-  {
-    id: 'hombre', level: 2, es: 'hombre', article: 'el', pos: 'noun', syl: '*hom*-bre', ipa: '/ˈombɾe/',
-    en: ['man'], de: ['Mann'],
-    forms: ['hombres'],
-    note: {
-      en: 'An adult man. The h is silent.',
-      de: 'Ein erwachsener Mann. Das h ist stumm.',
-    },
-  },
-  {
-    id: 'nino', level: 2, es: 'niño', article: 'el', pos: 'noun', syl: '*ni*-ño', ipa: '/ˈniɲo/',
-    en: ['boy', 'child'], de: ['Junge', 'Kind'],
-    forms: ['niña', 'niños', 'niñas'],
-    note: {
-      en: 'A boy, or a child in general. A girl is una niña. The ñ sounds like the ny in "canyon".',
-      de: 'Ein Junge oder allgemein ein Kind. Ein Mädchen ist una niña. Das ñ klingt wie das gn in „Champagner“.',
-    },
-  },
-  {
-    id: 'perro', level: 2, es: 'perro', article: 'el', pos: 'noun', syl: '*pe*-rro', ipa: '/ˈpero/',
-    en: ['dog'], de: ['Hund'],
-    forms: ['perros'],
-    note: {
-      en: 'A dog. The double r is rolled, which separates it from pero, "but".',
-      de: 'Ein Hund. Das doppelte r wird gerollt und unterscheidet das Wort von pero, „aber“.',
-    },
-  },
-  {
-    id: 'gato', level: 2, es: 'gato', article: 'el', pos: 'noun', syl: '*ga*-to', ipa: '/ˈɡato/',
-    en: ['cat'], de: ['Katze', 'Kater'],
-    forms: ['gatos'],
-    note: {
-      en: 'A cat. The noun is masculine even when the sex of the cat is not known.',
-      de: 'Eine Katze. Anders als im Deutschen ist das Wort männlich, auch wenn das Geschlecht des Tiers nicht bekannt ist.',
-    },
-  },
-  {
-    id: 'grande', level: 2, es: 'grande', pos: 'adjective', syl: '*gran*-de', ipa: '/ˈɡɾande/',
-    en: ['big', 'large'], de: ['groß'],
-    forms: ['grandes'],
-    note: {
-      en: 'Describes size. The form is the same for masculine and feminine nouns.',
-      de: 'Beschreibt die Größe. Die Form ist bei männlichen und weiblichen Nomen gleich.',
-    },
-  },
-  {
-    id: 'pequeno', level: 2, es: 'pequeño', pos: 'adjective', syl: 'pe-*que*-ño', ipa: '/peˈkeɲo/',
-    en: ['small', 'little'], de: ['klein'],
-    forms: ['pequeña', 'pequeños', 'pequeñas'],
-    note: {
-      en: 'The opposite of grande. The ending changes with the noun: un perro pequeño, una casa pequeña.',
-      de: 'Das Gegenteil von grande. Die Endung richtet sich nach dem Nomen: un perro pequeño, una casa pequeña.',
-    },
-  },
-  {
-    id: 'tener', level: 2, es: 'tener', pos: 'verb', syl: 'te-*ner*', ipa: '/teˈneɾ/',
-    en: ['to have'], de: ['haben'],
-    forms: ['tengo', 'tienes', 'tiene', 'tenemos', 'tenéis', 'tienen'],
-    note: {
-      en: 'To have or own something. Also used for age: tengo treinta años, literally "I have thirty years".',
-      de: 'Etwas haben oder besitzen. Auch für das Alter: tengo treinta años, wörtlich „ich habe dreißig Jahre“.',
-    },
-  },
-  {
-    id: 'estar', level: 2, es: 'estar', pos: 'verb', syl: 'es-*tar*', ipa: '/esˈtaɾ/',
+    id: 'ser', level: 2, es: 'ser', pos: 'verb', syl: '*ser*', ipa: '/ˈseɾ/',
     en: ['to be'], de: ['sein'],
-    hint: { en: 'location, condition', de: 'Ort, Zustand' },
-    forms: ['estoy', 'estás', 'está', 'estamos', 'estáis', 'están'],
+    hint: { en: 'identity, origin', de: 'Identität, Herkunft' },
+    forms: ['soy', 'eres', 'es', 'somos', 'sois', 'son'],
     note: {
-      en: 'Used for where something is and how someone feels at the moment. For what something is, use ser.',
-      de: 'Dafür, wo etwas ist und wie es jemandem gerade geht. Für das, was etwas ist, nimmt man ser.',
+      en: 'Used for what someone or something is: names, origin, professions, lasting characteristics. Spanish has a second verb for "to be", estar.',
+      de: 'Für das, was jemand oder etwas ist: Namen, Herkunft, Berufe, dauerhafte Eigenschaften. Das Spanische hat ein zweites Verb für „sein“: estar.',
     },
   },
   {
-    id: 'mi', level: 2, es: 'mi', pos: 'possessive', syl: '*mi*', ipa: '/mi/',
-    en: ['my'], de: ['mein', 'meine'],
-    forms: ['mis'],
+    id: 'de', level: 2, es: 'de', pos: 'preposition', syl: '*de*', ipa: '/de/',
+    en: ['from', 'of'], de: ['von', 'aus'],
     note: {
-      en: 'Shows that something belongs to me. Before a plural noun it becomes mis.',
-      de: 'Zeigt, dass etwas mir gehört. Vor einem Nomen im Plural wird es zu mis.',
+      en: 'Shows origin (soy de Alemania) and belonging (un amigo de Ana).',
+      de: 'Zeigt Herkunft (soy de Alemania) und Zugehörigkeit (un amigo de Ana).',
+    },
+  },
+  {
+    id: 'soy-de', level: 2, es: 'soy de …', pos: 'phrase',
+    en: ['I am from …', 'I come from …'], de: ['ich bin aus …', 'ich komme aus …'],
+    note: {
+      en: 'Says where you are from: a country or a city.',
+      de: 'Sagt, woher man kommt: ein Land oder eine Stadt.',
+    },
+  },
+  {
+    id: 'de-donde-eres', level: 2, es: '¿de dónde eres?', pos: 'phrase',
+    en: ['where are you from?'], de: ['woher kommst du?', 'woher bist du?'],
+    note: {
+      en: 'Literally "from where are you?". The small word de comes first.',
+      de: 'Wörtlich „von wo bist du?“. Das kleine Wort de steht am Anfang.',
+    },
+  },
+  {
+    id: 'alemania', level: 2, es: 'Alemania', pos: 'name', syl: 'A-le-*ma*-nia', ipa: '/aleˈmanja/',
+    en: ['Germany'], de: ['Deutschland'],
+    note: {
+      en: 'Countries are written with a capital letter, as in English.',
+      de: 'Länder schreibt man groß, wie im Deutschen.',
+    },
+  },
+  {
+    id: 'espana', level: 2, es: 'España', pos: 'name', syl: 'Es-*pa*-ña', ipa: '/esˈpaɲa/',
+    en: ['Spain'], de: ['Spanien'],
+    note: {
+      en: 'The ñ is a letter of its own and sounds like the ny in "canyon".',
+      de: 'Das ñ ist ein eigener Buchstabe und klingt wie das gn in „Champagner“.',
+    },
+  },
+  {
+    id: 'aleman', level: 2, es: 'alemán', pos: 'adjective', syl: 'a-le-*mán*', ipa: '/aleˈman/',
+    en: ['German'], de: ['deutsch', 'Deutscher'],
+    forms: ['alemana', 'alemanes', 'alemanas'], accept: ['alemana'],
+    note: {
+      en: 'The nationality and the language. Written with a small letter. A woman is alemana.',
+      de: 'Die Nationalität und die Sprache. Man schreibt es klein. Eine Frau ist alemana.',
+    },
+  },
+  {
+    id: 'espanol', level: 2, es: 'español', pos: 'adjective', syl: 'es-pa-*ñol*', ipa: '/espaˈɲol/',
+    en: ['Spanish'], de: ['spanisch', 'Spanier'],
+    forms: ['española', 'españoles', 'españolas'], accept: ['española'],
+    note: {
+      en: 'The nationality and the language. A woman is española.',
+      de: 'Die Nationalität und die Sprache. Eine Frau ist española.',
+    },
+  },
+  {
+    id: 'ingles', level: 2, es: 'inglés', pos: 'adjective', syl: 'in-*glés*', ipa: '/inˈɡles/',
+    en: ['English'], de: ['englisch', 'Engländer'],
+    forms: ['inglesa', 'ingleses', 'inglesas'], accept: ['inglesa'],
+    note: {
+      en: 'The nationality and the language. The feminine form inglesa has no accent.',
+      de: 'Die Nationalität und die Sprache. Die weibliche Form inglesa hat keinen Akzent.',
+    },
+  },
+  {
+    id: 'hablar', level: 2, es: 'hablar', pos: 'verb', syl: 'ha-*blar*', ipa: '/aˈblaɾ/',
+    en: ['to speak', 'to talk'], de: ['sprechen', 'reden'],
+    forms: ['hablo', 'hablas', 'habla', 'hablamos', 'habláis', 'hablan'],
+    note: {
+      en: 'Hablo means "I speak", hablas "you speak". The ending shows the person.',
+      de: 'Hablo heißt „ich spreche“, hablas „du sprichst“. Die Endung zeigt die Person.',
+    },
+  },
+  {
+    id: 'hablas-espanol', level: 2, es: '¿hablas español?', pos: 'phrase',
+    en: ['do you speak Spanish?'], de: ['sprichst du Spanisch?'],
+    note: {
+      en: 'Spanish needs no "do" for questions. The voice goes up at the end.',
+      de: 'Wie im Deutschen ohne Hilfsverb. Die Stimme geht am Ende nach oben.',
+    },
+  },
+  {
+    id: 'un-poco', level: 2, es: 'un poco', pos: 'phrase',
+    en: ['a little', 'a bit', 'a little bit'], de: ['ein bisschen', 'ein wenig'],
+    note: {
+      en: 'Before a noun it takes de: un poco de español.',
+      de: 'Vor einem Nomen steht de: un poco de español.',
+    },
+  },
+  {
+    id: 'estoy-aprendiendo', level: 2, es: 'estoy aprendiendo español', pos: 'phrase',
+    en: ['I am learning Spanish'], de: ['ich lerne gerade Spanisch', 'ich lerne Spanisch'],
+    note: {
+      en: 'A sentence that makes people slow down and help. Learn it as one piece for now.',
+      de: 'Ein Satz, nach dem die Leute langsamer sprechen und helfen. Lerne ihn vorerst als Ganzes.',
+    },
+  },
+  {
+    id: 'no-entiendo', level: 2, es: 'no entiendo', pos: 'phrase',
+    en: ['I don\'t understand'], de: ['ich verstehe nicht'],
+    note: {
+      en: 'The most useful sentence for a beginner. Entiendo alone means "I understand".',
+      de: 'Der nützlichste Satz für Anfänger. Entiendo allein heißt „ich verstehe“.',
+    },
+  },
+  {
+    id: 'mas-despacio', level: 2, es: 'más despacio', pos: 'phrase',
+    en: ['more slowly', 'slower'], de: ['langsamer'],
+    note: {
+      en: 'Add por favor to ask someone to slow down.',
+      de: 'Mit por favor bittet man jemanden, langsamer zu sprechen.',
+    },
+  },
+  {
+    id: 'puedes-repetir', level: 2, es: '¿puedes repetir?', pos: 'phrase',
+    en: ['can you repeat that?', 'can you repeat?', 'could you repeat that?', 'can you say that again?'],
+    de: ['kannst du das wiederholen?'],
+    note: {
+      en: 'Asks someone to say it again.',
+      de: 'Bittet jemanden, es noch einmal zu sagen.',
+    },
+  },
+  {
+    id: 'otra-vez', level: 2, es: 'otra vez', pos: 'phrase',
+    en: ['again', 'once more', 'one more time'], de: ['noch einmal', 'nochmal'],
+    note: {
+      en: 'Literally "another time". You will hear it in every class.',
+      de: 'Wörtlich „ein anderes Mal“. Hört man in jedem Kurs.',
+    },
+  },
+  {
+    id: 'como-se-dice', level: 2, es: '¿cómo se dice …?', pos: 'phrase',
+    en: ['how do you say …?'], de: ['wie sagt man …?'],
+    note: {
+      en: 'Lets you ask for a word you are missing. You can say the missing word in English.',
+      de: 'Damit fragt man nach einem fehlenden Wort. Das fehlende Wort kann man auf Englisch sagen.',
+    },
+  },
+  {
+    id: 'que-significa', level: 2, es: '¿qué significa …?', pos: 'phrase',
+    en: ['what does … mean?'], de: ['was bedeutet …?'],
+    note: {
+      en: 'Asks for the meaning of a word you heard.',
+      de: 'Fragt nach der Bedeutung eines Wortes, das man gehört hat.',
+    },
+  },
+  {
+    id: 'lo-siento', level: 2, es: 'lo siento', pos: 'phrase',
+    en: ['I am sorry'], de: ['es tut mir leid', 'tut mir leid'],
+    note: {
+      en: 'Expresses regret. Stronger than perdón.',
+      de: 'Drückt Bedauern aus. Stärker als perdón.',
+    },
+  },
+  {
+    id: 'donde', level: 2, es: 'dónde', pos: 'question', syl: '*dón*-de', ipa: '/ˈdonde/',
+    en: ['where?'], de: ['wo?'],
+    note: {
+      en: 'Question words carry an accent mark in writing.',
+      de: 'Fragewörter tragen in der Schrift einen Akzent.',
+    },
+  },
+  {
+    id: 'quien', level: 2, es: 'quién', pos: 'question', syl: '*quién*', ipa: '/ˈkjen/',
+    en: ['who?'], de: ['wer?'],
+    note: {
+      en: 'Asks for a person: ¿Quién es? The u after q is silent.',
+      de: 'Fragt nach einer Person: ¿Quién es? Das u nach q ist stumm.',
+    },
+  },
+  {
+    id: 'vivo-en', level: 2, es: 'vivo en …', pos: 'phrase',
+    en: ['I live in …'], de: ['ich wohne in …', 'ich lebe in …'],
+    note: {
+      en: 'Says where you live. The v sounds like a b.',
+      de: 'Sagt, wo man wohnt. Das v klingt wie ein b.',
     },
   },
   {
     id: 'en', level: 2, es: 'en', pos: 'preposition', syl: '*en*', ipa: '/en/',
     en: ['in', 'on', 'at'], de: ['in', 'auf', 'an'],
     note: {
-      en: 'Says where something is. It covers "in", "on" and often "at".',
-      de: 'Gibt an, wo etwas ist. Es steht für „in“, „auf“ und oft auch „an“.',
+      en: 'Says where something is. It covers "in", "on" and often "at". For languages too: en alemán.',
+      de: 'Gibt an, wo etwas ist. Es steht für „in“, „auf“ und oft „an“. Auch bei Sprachen: en alemán.',
+    },
+  },
+  {
+    id: 'aqui', level: 2, es: 'aquí', pos: 'adverb', syl: 'a-*quí*', ipa: '/aˈki/',
+    en: ['here'], de: ['hier'],
+    note: {
+      en: 'The place where the speaker is.',
+      de: 'Der Ort, an dem man gerade ist.',
+    },
+  },
+  {
+    id: 'el-pronoun', level: 2, es: 'él', pos: 'pronoun', syl: '*él*', ipa: '/ˈel/',
+    en: ['he'], de: ['er'],
+    note: {
+      en: 'The accent separates it from el, "the".',
+      de: 'Der Akzent unterscheidet es von el, dem Artikel.',
+    },
+  },
+  {
+    id: 'ella', level: 2, es: 'ella', pos: 'pronoun', syl: '*e*-lla', ipa: '/ˈeʎa/',
+    en: ['she'], de: ['sie'],
+    note: {
+      en: 'The ll sounds like the y in "yes".',
+      de: 'Das ll klingt wie ein j.',
+    },
+  },
+  {
+    id: 'pero', level: 2, es: 'pero', pos: 'conjunction', syl: '*pe*-ro', ipa: '/ˈpeɾo/',
+    en: ['but'], de: ['aber'],
+    note: {
+      en: 'Connects two statements that contrast. The single r is one quick tap of the tongue.',
+      de: 'Verbindet zwei Aussagen, die im Gegensatz stehen. Das einfache r ist ein kurzer Zungenschlag.',
+    },
+  },
+  {
+    id: 'tambien', level: 2, es: 'también', pos: 'adverb', syl: 'tam-*bién*', ipa: '/tamˈbjen/',
+    en: ['also', 'too', 'as well'], de: ['auch'],
+    note: {
+      en: 'Usually placed before the verb: yo también soy de Alemania.',
+      de: 'Steht meist vor dem Verb: yo también soy de Alemania.',
     },
   },
 
-  // ── Level 3 ──────────────────────────────────────────────────────────────
+  // ── Level 3: Small talk ──────────────────────────────────────────────────
   {
-    id: 'comer', level: 3, es: 'comer', pos: 'verb', syl: 'co-*mer*', ipa: '/koˈmeɾ/',
-    en: ['to eat'], de: ['essen'],
-    forms: ['como', 'comes', 'come', 'comemos', 'coméis', 'comen'],
+    id: 'como-estas', level: 3, es: '¿cómo estás?', pos: 'phrase',
+    en: ['how are you?'], de: ['wie geht es dir?', 'wie geht\'s dir?'],
     note: {
-      en: 'To eat. In Spain it also means "to have lunch", the main meal of the day.',
-      de: 'Essen. In Spanien heißt es auch „zu Mittag essen“, die Hauptmahlzeit des Tages.',
+      en: 'Asks how someone is feeling. A little more personal than ¿qué tal?.',
+      de: 'Fragt, wie es jemandem geht. Etwas persönlicher als ¿qué tal?.',
     },
   },
   {
-    id: 'beber', level: 3, es: 'beber', pos: 'verb', syl: 'be-*ber*', ipa: '/beˈbeɾ/',
-    en: ['to drink'], de: ['trinken'],
-    forms: ['bebo', 'bebes', 'bebe', 'bebemos', 'bebéis', 'beben'],
+    id: 'estar', level: 3, es: 'estar', pos: 'verb', syl: 'es-*tar*', ipa: '/esˈtaɾ/',
+    en: ['to be'], de: ['sein'],
+    hint: { en: 'condition, location', de: 'Zustand, Ort' },
+    forms: ['estoy', 'estás', 'está', 'estamos', 'estáis', 'están'],
     note: {
-      en: 'To drink. The letters b and v sound the same in Spanish.',
-      de: 'Trinken. Die Buchstaben b und v klingen im Spanischen gleich.',
+      en: 'Used for how someone feels at the moment and for where something is. For what something is, use ser.',
+      de: 'Dafür, wie es jemandem gerade geht und wo etwas ist. Für das, was etwas ist, nimmt man ser.',
     },
   },
   {
-    id: 'querer', level: 3, es: 'querer', pos: 'verb', syl: 'que-*rer*', ipa: '/keˈɾeɾ/',
-    en: ['to want'], de: ['wollen'],
-    forms: ['quiero', 'quieres', 'quiere', 'queremos', 'queréis', 'quieren'],
+    id: 'cansado', level: 3, es: 'cansado', pos: 'adjective', syl: 'can-*sa*-do', ipa: '/kanˈsado/',
+    en: ['tired'], de: ['müde'],
+    forms: ['cansada', 'cansados', 'cansadas'], accept: ['cansada'],
     note: {
-      en: 'To want something. Said to a person, te quiero means "I love you".',
-      de: 'Etwas wollen. Zu einer Person gesagt bedeutet te quiero „ich hab dich lieb“ oder „ich liebe dich“.',
+      en: 'Goes with estar: estoy cansado. A woman says cansada.',
+      de: 'Steht mit estar: estoy cansado. Eine Frau sagt cansada.',
     },
   },
   {
-    id: 'agua', level: 3, es: 'agua', article: 'el', gender: 'f', pos: 'noun', syl: '*a*-gua', ipa: '/ˈaɡwa/',
-    en: ['water'], de: ['Wasser'],
-    forms: ['aguas'],
+    id: 'contento', level: 3, es: 'contento', pos: 'adjective', syl: 'con-*ten*-to', ipa: '/konˈtento/',
+    en: ['happy', 'glad', 'pleased'], de: ['zufrieden', 'froh'],
+    forms: ['contenta', 'contentos', 'contentas'], accept: ['contenta'],
     note: {
-      en: 'Water. The noun is feminine but takes el in the singular, because it starts with a stressed a.',
-      de: 'Wasser. Das Wort ist weiblich, steht im Singular aber mit el, weil es mit einem betonten a beginnt.',
+      en: 'Happy at the moment. Goes with estar. A woman says contenta.',
+      de: 'Im Moment froh. Steht mit estar. Eine Frau sagt contenta.',
     },
   },
   {
-    id: 'pan', level: 3, es: 'pan', article: 'el', pos: 'noun', syl: '*pan*', ipa: '/ˈpan/',
-    en: ['bread'], de: ['Brot'],
-    forms: ['panes'],
+    id: 'mal', level: 3, es: 'mal', pos: 'adverb', syl: '*mal*', ipa: '/ˈmal/',
+    en: ['badly', 'bad', 'not well'], de: ['schlecht'],
     note: {
-      en: 'Bread, served with nearly every meal in Spain.',
-      de: 'Brot, das in Spanien zu fast jeder Mahlzeit gehört.',
+      en: 'The opposite of bien: estoy mal.',
+      de: 'Das Gegenteil von bien: estoy mal.',
     },
   },
   {
-    id: 'cafe', level: 3, es: 'café', article: 'el', pos: 'noun', syl: 'ca-*fé*', ipa: '/kaˈfe/',
-    en: ['coffee', 'café'], de: ['Kaffee', 'Café'],
-    forms: ['cafés'],
+    id: 'regular', level: 3, es: 'regular', pos: 'adjective', syl: 're-gu-*lar*', ipa: '/reɡuˈlaɾ/',
+    en: ['so-so', 'not great'], de: ['geht so', 'mittelmäßig'],
     note: {
-      en: 'The drink, and also the place where you drink it.',
-      de: 'Das Getränk und auch der Ort, an dem man es trinkt.',
+      en: 'An honest answer to ¿qué tal? when things are neither good nor bad.',
+      de: 'Eine ehrliche Antwort auf ¿qué tal?, wenn es weder gut noch schlecht läuft.',
     },
   },
   {
-    id: 'leche', level: 3, es: 'leche', article: 'la', pos: 'noun', syl: '*le*-che', ipa: '/ˈletʃe/',
-    en: ['milk'], de: ['Milch'],
+    id: 'mas-o-menos', level: 3, es: 'más o menos', pos: 'phrase',
+    en: ['more or less'], de: ['mehr oder weniger', 'so lala'],
     note: {
-      en: 'Milk. The ch sounds like in "cheese".',
-      de: 'Milch. Das ch klingt wie das tsch in „Tschüss“.',
-    },
-  },
-  {
-    id: 'manzana', level: 3, es: 'manzana', article: 'la', pos: 'noun', syl: 'man-*za*-na', ipa: '/manˈθana/',
-    en: ['apple'], de: ['Apfel'],
-    forms: ['manzanas'],
-    note: {
-      en: 'An apple. In Spain it can also mean a block of houses.',
-      de: 'Ein Apfel. In Spanien kann es auch einen Häuserblock bezeichnen.',
-    },
-  },
-  {
-    id: 'con', level: 3, es: 'con', pos: 'preposition', syl: '*con*', ipa: '/kon/',
-    en: ['with'], de: ['mit'],
-    note: {
-      en: 'Links things or people that belong together: café con leche is coffee with milk.',
-      de: 'Verbindet Dinge oder Personen, die zusammengehören: café con leche ist Kaffee mit Milch.',
+      en: 'Works like in English, and also as an answer to ¿qué tal?.',
+      de: 'Wie im Deutschen, und auch als Antwort auf ¿qué tal?.',
     },
   },
   {
@@ -323,11 +555,184 @@ export const words = [
     },
   },
   {
-    id: 'por-favor', level: 3, es: 'por favor', pos: 'expression', syl: 'por fa-*vor*', ipa: '/poɾ faˈboɾ/',
-    en: ['please'], de: ['bitte'],
+    id: 'el', level: 3, es: 'el', pos: 'article', syl: '*el*', ipa: '/el/',
+    en: ['the'], de: ['der', 'die', 'das'],
+    forms: ['la', 'los', 'las'], accept: ['la', 'los', 'las'],
     note: {
-      en: 'Makes a request polite. Usually placed at the end: un café, por favor.',
-      de: 'Macht eine Bitte höflich. Steht meist am Ende: un café, por favor.',
+      en: 'The definite article. It is el for masculine and la for feminine nouns, los and las in the plural.',
+      de: 'Der bestimmte Artikel: el bei männlichen, la bei weiblichen Nomen, los und las im Plural.',
+    },
+  },
+  {
+    id: 'un', level: 3, es: 'un', pos: 'article', syl: '*un*', ipa: '/un/',
+    en: ['a', 'an'], de: ['ein', 'eine'],
+    forms: ['una'], accept: ['una'],
+    note: {
+      en: 'The indefinite article. It is un for masculine and una for feminine nouns.',
+      de: 'Der unbestimmte Artikel: un bei männlichen, una bei weiblichen Nomen.',
+    },
+  },
+  {
+    id: 'musica', level: 3, es: 'música', article: 'la', pos: 'noun', syl: '*mú*-si-ca', ipa: '/ˈmusika/',
+    en: ['music'], de: ['Musik'],
+    note: {
+      en: 'Stressed on the first syllable, which is why it has an accent mark.',
+      de: 'Auf der ersten Silbe betont, deshalb der Akzent.',
+    },
+  },
+  {
+    id: 'cancion', level: 3, es: 'canción', article: 'la', pos: 'noun', syl: 'can-*ción*', ipa: '/kanˈθjon/',
+    en: ['song'], de: ['Lied', 'Song'],
+    forms: ['canciones'],
+    note: {
+      en: 'Nouns ending in -ción are feminine. English words in -tion often match: nación, información.',
+      de: 'Nomen auf -ción sind weiblich. Deutsche Wörter auf -tion passen oft dazu: nación, información.',
+    },
+  },
+  {
+    id: 'fiesta', level: 3, es: 'fiesta', article: 'la', pos: 'noun', syl: '*fies*-ta', ipa: '/ˈfjesta/',
+    en: ['party'], de: ['Party', 'Fest', 'Feier'],
+    forms: ['fiestas'],
+    note: {
+      en: 'A party, and also a public festival or holiday.',
+      de: 'Eine Party, aber auch ein Volksfest oder Feiertag.',
+    },
+  },
+  {
+    id: 'me-gusta', level: 3, es: 'me gusta …', pos: 'phrase',
+    en: ['I like …'], de: ['ich mag …', 'mir gefällt …'],
+    note: {
+      en: 'Literally "… pleases me". Followed by a noun with its article or by a verb: me gusta la música, me gusta bailar.',
+      de: 'Wörtlich „… gefällt mir“. Danach folgt ein Nomen mit Artikel oder ein Verb: me gusta la música, me gusta bailar.',
+    },
+  },
+  {
+    id: 'te-gusta', level: 3, es: '¿te gusta …?', pos: 'phrase',
+    en: ['do you like …?'], de: ['magst du …?', 'gefällt dir …?'],
+    note: {
+      en: 'The question to me gusta. Only me changes to te.',
+      de: 'Die Frage zu me gusta. Nur me wird zu te.',
+    },
+  },
+  {
+    id: 'me-encanta', level: 3, es: 'me encanta …', pos: 'phrase',
+    en: ['I love …'], de: ['ich liebe …', 'ich finde … toll'],
+    hint: { en: 'things and activities', de: 'Dinge und Tätigkeiten' },
+    note: {
+      en: 'Stronger than me gusta, for things and activities. Not used for loving a person.',
+      de: 'Stärker als me gusta, für Dinge und Tätigkeiten. Nicht für die Liebe zu einer Person.',
+    },
+  },
+  {
+    id: 'mucho', level: 3, es: 'mucho', pos: 'adverb', syl: '*mu*-cho', ipa: '/ˈmutʃo/',
+    en: ['a lot', 'much', 'very much'], de: ['viel', 'sehr'],
+    forms: ['mucha', 'muchos', 'muchas'],
+    note: {
+      en: 'Goes with verbs: me gusta mucho. With adjectives use muy.',
+      de: 'Steht bei Verben: me gusta mucho. Bei Adjektiven nimmt man muy.',
+    },
+  },
+  {
+    id: 'este', level: 3, es: 'este', pos: 'adjective', syl: '*es*-te', ipa: '/ˈeste/',
+    en: ['this'], de: ['dieser', 'diese', 'dieses'],
+    forms: ['esta', 'estos', 'estas'], accept: ['esta'],
+    note: {
+      en: 'Points at something near you. It is este for masculine and esta for feminine nouns: esta canción.',
+      de: 'Zeigt auf etwas in der Nähe: este bei männlichen, esta bei weiblichen Nomen: esta canción.',
+    },
+  },
+  {
+    id: 'bailar', level: 3, es: 'bailar', pos: 'verb', syl: 'bai-*lar*', ipa: '/baiˈlaɾ/',
+    en: ['to dance'], de: ['tanzen'],
+    forms: ['bailo', 'bailas', 'baila', 'bailamos', 'bailáis', 'bailan'],
+    note: {
+      en: 'Bailo means "I dance", bailas "you dance".',
+      de: 'Bailo heißt „ich tanze“, bailas „du tanzt“.',
+    },
+  },
+  {
+    id: 'salsa', level: 3, es: 'salsa', article: 'la', pos: 'noun', syl: '*sal*-sa', ipa: '/ˈsalsa/',
+    en: ['salsa'], de: ['Salsa'],
+    note: {
+      en: 'The music and the dance. The word also means "sauce".',
+      de: 'Die Musik und der Tanz. Das Wort bedeutet auch „Soße“.',
+    },
+  },
+  {
+    id: 'bueno', level: 3, es: 'bueno', pos: 'adjective', syl: '*bue*-no', ipa: '/ˈbweno/',
+    en: ['good'], de: ['gut'],
+    hint: { en: 'describes a thing or person', de: 'beschreibt eine Sache oder Person' },
+    forms: ['buena', 'buenos', 'buenas', 'buen'], accept: ['buena'],
+    note: {
+      en: 'Describes a noun: la música es buena. Before a masculine noun it shortens to buen: un buen día.',
+      de: 'Beschreibt ein Nomen: la música es buena. Vor einem männlichen Nomen wird es zu buen: un buen día.',
+    },
+  },
+  {
+    id: 'bonito', level: 3, es: 'bonito', pos: 'adjective', syl: 'bo-*ni*-to', ipa: '/boˈnito/',
+    en: ['pretty', 'nice', 'beautiful', 'lovely'], de: ['schön', 'hübsch'],
+    forms: ['bonita', 'bonitos', 'bonitas'], accept: ['bonita'],
+    note: {
+      en: 'For things, places, songs. The ending follows the noun: una canción bonita.',
+      de: 'Für Dinge, Orte, Lieder. Die Endung richtet sich nach dem Nomen: una canción bonita.',
+    },
+  },
+  {
+    id: 'genial', level: 3, es: 'genial', pos: 'adjective', syl: 'ge-*nial*', ipa: '/xeˈnjal/',
+    en: ['great', 'brilliant', 'awesome'], de: ['toll', 'super', 'genial'],
+    note: {
+      en: 'Strong praise. The g before e sounds like the ch in Scottish "loch".',
+      de: 'Starkes Lob. Das g vor e klingt wie das deutsche ch in „Bach“.',
+    },
+  },
+  {
+    id: 'que-bien', level: 3, es: '¡qué bien!', pos: 'phrase',
+    en: ['how nice!', 'great!', 'how good!'], de: ['wie schön!', 'super!'],
+    note: {
+      en: 'A happy reaction to good news. Qué plus a describing word makes an exclamation.',
+      de: 'Eine freudige Reaktion auf gute Nachrichten. Qué mit einem beschreibenden Wort ergibt einen Ausruf.',
+    },
+  },
+  {
+    id: 'que', level: 3, es: 'qué', pos: 'question', syl: '*qué*', ipa: '/ˈke/',
+    en: ['what?'], de: ['was?'],
+    note: {
+      en: 'Asks for a thing: ¿Qué es? The u after q is silent.',
+      de: 'Fragt nach einer Sache: ¿Qué es? Das u nach q ist stumm.',
+    },
+  },
+  {
+    id: 'verdad', level: 3, es: '¿verdad?', pos: 'expression', syl: 'ver-*dad*', ipa: '/beɾˈdad/',
+    en: ['right?', 'isn\'t it?'], de: ['nicht wahr?', 'oder?'],
+    note: {
+      en: 'Added to the end of a statement to ask for agreement. Verdad means "truth".',
+      de: 'Hängt man an eine Aussage, um Zustimmung zu erfragen. Verdad heißt „Wahrheit“.',
+    },
+  },
+  {
+    id: 'noche', level: 3, es: 'noche', article: 'la', pos: 'noun', syl: '*no*-che', ipa: '/ˈnotʃe/',
+    en: ['night', 'evening'], de: ['Nacht', 'Abend'],
+    forms: ['noches'],
+    note: {
+      en: 'The time after dark. Esta noche means "tonight".',
+      de: 'Die Zeit nach Einbruch der Dunkelheit. Esta noche heißt „heute Abend“.',
+    },
+  },
+  {
+    id: 'dia', level: 3, es: 'día', article: 'el', pos: 'noun', syl: '*dí*-a', ipa: '/ˈdia/',
+    en: ['day'], de: ['Tag'],
+    forms: ['días'],
+    note: {
+      en: 'Masculine although it ends in -a: el día.',
+      de: 'Männlich, obwohl es auf -a endet: el día.',
+    },
+  },
+  {
+    id: 'o', level: 3, es: 'o', pos: 'conjunction', syl: '*o*', ipa: '/o/',
+    en: ['or'], de: ['oder'],
+    note: {
+      en: 'Offers a choice: ¿salsa o bachata?',
+      de: 'Stellt zur Wahl: ¿salsa o bachata?',
     },
   },
 ];

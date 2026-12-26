@@ -1,6 +1,8 @@
 /* Pieces used by several views. */
 import { h, svg, icon, choiceGroup } from './dom.js';
 import { speak } from './speech.js';
+import { translationOf } from './practice.js';
+import { settings, setSetting } from './progress.js';
 
 /* Text in one of the languages, marked up so it is pronounced and hyphenated correctly. */
 export const es = (text, props) => h('span', { lang: 'es', class: 'es', ...props }, text);
@@ -24,6 +26,32 @@ export function speakButton(text, { large = false } = {}) {
   return h('button', { type: 'button', class: large ? 'speak speak-large' : 'speak', 'aria-label': `Listen: ${text}`, onclick: say },
     icon('speaker'), large && 'Listen');
 }
+
+/* The translation of a word or sentence. Both languages are always in the page.
+   The German is only visible while an ancestor has the class show-german. */
+export function translationPair(item) {
+  const { en, de, hint } = translationOf(item);
+  return h('span', { class: 'translation-pair' },
+    h('span', { lang: 'en' }, langTag('en'), en, hint && h('small', null, ` (${hint.en})`)),
+    h('span', { lang: 'de', class: 'german' }, langTag('de'), de, hint && h('small', null, ` (${hint.de})`)));
+}
+
+/* Connects a container to the "Show German" setting. Returns a function that
+   makes a checkbox for it, so the German can be switched in mid-question. */
+export function germanControl(container) {
+  const isShown = () => settings().german === 'show';
+  const apply = () => container.classList.toggle('show-german', isShown());
+  apply();
+  const toggle = () => checkbox('Show German', isShown(), (on) => { setSetting('german', on ? 'show' : 'hide'); apply(); });
+  return { isShown, toggle };
+}
+
+export const checkbox = (label, checked, onchange) =>
+  h('label', { class: 'check' }, h('input', { type: 'checkbox', checked, onchange: (e) => onchange(e.target.checked) }), label);
+
+/* A filled bar for progress, with a label for screen readers. */
+export const progressBar = (value, max, label) =>
+  h('progress', { class: 'bar', value, max: Math.max(max, 1), 'aria-label': label });
 
 /* An entry that opens in English and can be switched to German.
    build(lang, languageSwitch) returns the whole entry for one language. */

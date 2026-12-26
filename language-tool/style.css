@@ -158,6 +158,7 @@ main {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 8px;
   min-height: 48px;
   padding: 8px 20px;
   border: 1px solid var(--control-border);
@@ -349,7 +350,7 @@ a.entry[aria-current] { background: var(--selected); box-shadow: inset 4px 0 0 v
 .example .es { font-size: 1.25rem; }
 .example > div { padding-top: 6px; line-height: 1.35; }
 .link-list { display: flex; flex-wrap: wrap; gap: 4px 20px; }
-.link-list a { display: inline-flex; align-items: center; min-height: 44px; }
+.link-list a { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; }
 .link-list .es { font-size: 1.1875rem; }
 .topic-language { justify-self: start; }
 
@@ -370,13 +371,31 @@ td .es { font-size: 1.1875rem; font-weight: 700; }
 .translation-pair .german { color: var(--text-muted); font-weight: 400; }
 .setup { display: grid; gap: 24px; }
 .session-bar { display: flex; align-items: center; gap: 12px; }
-.session-bar progress { flex: 1; min-width: 0; height: 10px; border: 0; border-radius: 5px; background: var(--border); overflow: hidden; -webkit-appearance: none; appearance: none; }
-.session-bar progress::-webkit-progress-bar { background: var(--border); }
-.session-bar progress::-webkit-progress-value { background: var(--accent); }
-.session-bar progress::-moz-progress-bar { background: var(--accent); }
+.bar { display: block; width: 100%; min-width: 0; height: 10px; border: 0; border-radius: 5px; background: var(--border); overflow: hidden; -webkit-appearance: none; appearance: none; }
+.bar::-webkit-progress-bar { background: var(--border); }
+.bar::-webkit-progress-value { background: var(--accent); }
+.bar::-moz-progress-bar { background: var(--accent); }
+.session-bar .bar { flex: 1; width: auto; }
+.level-progress { display: grid; gap: 6px; }
+.notice { padding: 14px 16px; border: 1px solid var(--control-border); border-radius: var(--radius); background: var(--surface); }
+.switches { display: grid; gap: 0 24px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); }
+.switches legend { margin-bottom: 4px; font-weight: 700; }
+.session section, .exercise { display: grid; gap: 12px; }
+.session > *, .exercise > * { min-width: 0; }
+.exercise { gap: 20px; }
+.exercise .prompt { margin-top: -16px; }
+.present-meaning { font-size: 1.25rem; line-height: 1.3; }
+.listen-prompt { display: flex; }
+.facts { display: grid; gap: 4px; font-size: 1.25rem; }
+.tiles { display: flex; flex-wrap: wrap; gap: 8px; min-height: 52px; align-content: flex-start; }
+.tiles-answer { padding-bottom: 8px; border-bottom: 2px solid var(--control-border); }
+.tile { min-width: 44px; min-height: 44px; padding: 6px 14px; border: 1px solid var(--control-border); border-radius: var(--radius); background: var(--surface); font: 500 1.25rem/1.2 var(--serif); }
+.tile:hover:not(:disabled) { background: var(--hover); }
+.tile:disabled { color: var(--text-muted); border-color: var(--border); }
 .task-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 16px; }
 .task { color: var(--text-muted); }
 .prompt { font-size: 2.25rem; margin-top: -16px; }
+.prompt .speak { vertical-align: middle; }
 .prompt-sentence { font-size: 1.75rem; }
 .prompt .es { font-weight: 700; margin-right: 8px; }
 .translation-pair { display: grid; gap: 4px; }

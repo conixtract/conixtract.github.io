@@ -1,22 +1,17 @@
 /* Vocabulary practice: setup → questions → result. */
 import { h, icon, choiceGroup } from '../dom.js';
-import { es, langTag, speakButton, plural } from '../components.js';
-import { knownWords, knownSentences, settings, setSetting, statsOf, record } from '../progress.js';
 import {
-  SESSION_LENGTH, pickItems, buildChoices, checkTyped, spanishOf, translationOf,
+  es, speakButton, translationPair, germanControl, toast, plural,
+} from '../components.js';
+import {
+  knownWords, knownSentences, settings, setSetting, recordOf, gradeItem, recordSentence,
+} from '../progress.js';
+import {
+  SESSION_LENGTH, pickItems, buildChoices, checkTyped, spanishOf, spokenOf,
 } from '../practice.js';
 
 const SPECIAL_LETTERS = ['á', 'é', 'í', 'ó', 'ú', 'ü', 'ñ'];
 const poolOf = (content) => (content === 'words' ? knownWords() : knownSentences());
-
-/* Both languages are always in the page. The German is only visible while the
-   toggle is on (class show-german), so it can be switched in mid-question. */
-function translation(item) {
-  const { en, de, hint } = translationOf(item);
-  return h('span', { class: 'translation-pair' },
-    h('span', { lang: 'en' }, langTag('en'), en, hint && h('small', null, ` (${hint.en})`)),
-    h('span', { lang: 'de', class: 'german' }, langTag('de'), de, hint && h('small', null, ` (${hint.de})`)));
-}
 
 export function practiceView({ setInSession }) {
   const node = h('div', { class: 'page-narrow practice' });
@@ -25,19 +20,17 @@ export function practiceView({ setInSession }) {
     window.scrollTo(0, 0);
   };
 
-  const germanShown = () => settings().german === 'show';
-  const applyGerman = () => node.classList.toggle('show-german', germanShown());
-  const germanToggle = () => h('label', { class: 'check' },
-    h('input', {
-      type: 'checkbox', checked: germanShown(),
-      onchange: (e) => { setSetting('german', e.target.checked ? 'show' : 'hide'); applyGerman(); },
-    }),
-    'Show German');
-  applyGerman();
+  const { isShown: germanShown, toggle: germanToggle } = germanControl(node);
 
   // ── Setup ────────────────────────────────────────────────────────────────
   function showSetup() {
     setInSession(false);
+    if (knownWords().length === 0) {
+      return show(
+        h('h1', { tabindex: '-1' }, 'Vocabulary practice'),
+        h('p', null, 'There is nothing to practise yet. The daily exercises introduce your first words.'),
+        h('p', null, h('a', { href: '#/daily', class: 'button button-primary' }, 'Go to the daily exercises')));
+    }
     const chosen = settings();
     const group = (key, legend, options) => choiceGroup({
       legend, options, value: chosen[key], onchange: (value) => setSetting(key, value),
@@ -46,23 +39,24 @@ export function practiceView({ setInSession }) {
       h('h1', { tabindex: '-1' }, 'Vocabulary practice'),
       h('form', { class: 'setup', onsubmit: (e) => { e.preventDefault(); start(pickFresh()); } },
         group('content', 'Practise', [
-          ['words', `Single words (${knownWords().length})`],
+          ['words', `Words and phrases (${knownWords().length})`],
           ['sentences', `Whole sentences (${knownSentences().length})`],
         ]),
         group('answer', 'Answer by', [['type', 'Typing'], ['choice', 'Multiple choice']]),
         group('direction', 'Translate', [['to-es', 'Into Spanish'], ['from-es', 'Into English']]),
         germanToggle(),
         h('button', { type: 'submit', class: 'button button-primary button-wide' }, 'Start practice'),
-        h('p', { class: 'muted' }, `Up to ${SESSION_LENGTH} questions, all from what you have learned so far.`)));
+        h('p', { class: 'muted' }, `Up to ${SESSION_LENGTH} questions, all from what you have met so far. Words you type in Spanish count towards your progress.`)));
   }
 
   function pickFresh() {
     const { content } = settings();
-    return pickItems(poolOf(content), (item) => statsOf(content, item.id).streak);
+    return pickItems(poolOf(content), (item) => (content === 'words' ? recordOf(item.id).step : 0));
   }
 
   // ── Questions ────────────────────────────────────────────────────────────
   function start(items) {
+    if (!items.length) return toast('No sentences yet. They appear as you learn more words.');
     // The settings of this session, independent of later changes.
     const { content, answer, direction } = settings();
     const results = [];
@@ -86,7 +80,7 @@ export function practiceView({ setInSession }) {
             : ['Translate into English', h('span', { class: 'german' }, ' or German')]),
           germanToggle()),
         h('h1', { class: content === 'words' ? 'prompt' : 'prompt prompt-sentence', tabindex: '-1' },
-          toSpanish ? translation(item) : [es(spanishOf(item)), speakButton(spanishOf(item))]),
+          toSpanish ? translationPair(item) : [es(spanishOf(item)), speakButton(spokenOf(item))]),
         answerArea,
         feedback);
 
@@ -142,13 +136,12 @@ export function practiceView({ setInSession }) {
             });
             showFeedback({ correct: option === item }, {});
           },
-        }, toSpanish ? es(spanishOf(option)) : translation(option)));
+        }, toSpanish ? es(spanishOf(option)) : translationPair(option)));
         answerArea.append(h('div', { class: 'choices' }, buttons));
         node.querySelector('h1').focus({ preventScroll: true });
       }
 
       function showFeedback({ correct, note }, { typed }) {
-        const change = record(content, item.id, correct, answer);
         const result = { item, correct };
         results.push(result);
         const verdict = h('p', { class: 'verdict' });
@@ -164,16 +157,21 @@ export function practiceView({ setInSession }) {
           article: 'Learn the noun with its article:',
         };
         const solution = h('p', { class: 'solution' },
-          toSpanish ? [es(spanishOf(item)), speakButton(spanishOf(item))] : translation(item));
+          toSpanish ? [es(spanishOf(item)), speakButton(spokenOf(item))] : translationPair(item));
         // Several wordings can be right, and the lists of accepted answers are never complete.
         const accept = typed && !correct && h('button', {
           type: 'button', class: 'button',
-          onclick: () => { change(true); result.correct = true; setVerdict(); accept.remove(); next.focus(); },
+          onclick: () => { result.correct = true; setVerdict(); accept.remove(); next.focus(); },
         }, 'Count as correct');
         const next = h('button', {
           type: 'button', class: 'button button-primary',
           onkeydown: (e) => { if (e.repeat) e.preventDefault(); }, // a held Enter key must not skip the feedback
-          onclick: () => (results.length < items.length ? ask() : showResult()),
+          onclick: () => {
+            // Saved when moving on, because "Count as correct" can still change the result.
+            if (content === 'sentences') recordSentence(item, result.correct);
+            else if (answer === 'type' && toSpanish) gradeItem(item, result.correct);
+            if (results.length < items.length) ask(); else showResult();
+          },
         }, results.length < items.length ? 'Next' : 'See result');
 
         feedback.append(...[
@@ -197,8 +195,8 @@ export function practiceView({ setInSession }) {
         missed.length > 0 && h('section', null,
           h('h2', null, 'To repeat'),
           h('ul', { class: 'missed' }, missed.map((item) => h('li', null,
-            speakButton(spanishOf(item)),
-            h('div', null, h('p', null, es(spanishOf(item))), h('p', { class: 'muted' }, translation(item))))))),
+            speakButton(spokenOf(item)),
+            h('div', null, h('p', null, es(spanishOf(item))), h('p', { class: 'muted' }, translationPair(item))))))),
         h('div', { class: 'button-row' },
           missed.length > 0 && h('button', { type: 'button', class: 'button button-primary', onclick: () => start(missed) },
             `Repeat ${plural(missed.length, 'mistake')}`),

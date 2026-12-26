@@ -1,6 +1,9 @@
 import { h, choiceGroup } from '../dom.js';
-import { toast, backLink } from '../components.js';
-import { exportJson, parseBackup, replaceState, reset, isSaveFailing } from '../progress.js';
+import { toast, backLink, checkbox } from '../components.js';
+import {
+  exportJson, parseBackup, replaceState, reset, isSaveFailing, settings, setSetting, currentLevel,
+  stepBackInfo, stepBackManually, returnFromStepBack,
+} from '../progress.js';
 
 function download() {
   const url = URL.createObjectURL(new Blob([exportJson()], { type: 'application/json' }));
@@ -14,7 +17,12 @@ function download() {
   setTimeout(() => URL.revokeObjectURL(url), 10000);
 }
 
-export function settingsView() {
+export function settingsView({ refresh }) {
+  const onOff = (key, label, on, off) =>
+    checkbox(label, settings()[key] === on, (checked) => setSetting(key, checked ? on : off));
+  const back = stepBackInfo();
+  const changeLevel = (action, message) => () => { action(); refresh(); toast(message()); };
+
   async function load(event) {
     const input = event.target;
     const file = input.files[0];
@@ -43,6 +51,27 @@ export function settingsView() {
         value: window.siteTheme.get(),
         onchange: window.siteTheme.set,
       })),
+      h('fieldset', { class: 'switches' },
+        h('legend', null, 'Practice'),
+        onOff('speak', 'I can speak aloud', 'on', 'off'),
+        onOff('listen', 'I can listen', 'on', 'off'),
+        onOff('german', 'Show German next to the English', 'show', 'hide')),
+      h('section', null,
+        h('h2', null, 'Level'),
+        back
+          ? h('p', null, `You are refreshing level ${currentLevel()}. `, back.manual
+            ? `Level ${back.from} stays open for you.`
+            : `Level ${back.from} opens again by itself once this one is solid.`)
+          : h('p', null, `You are on level ${currentLevel()}. If an earlier level feels shaky, step back: new words pause and nothing is lost.`),
+        h('div', { class: 'button-row' },
+          back?.manual && h('button', {
+            type: 'button', class: 'button',
+            onclick: changeLevel(returnFromStepBack, () => `Back on level ${currentLevel()}.`),
+          }, `Return to level ${back.from}`),
+          h('button', {
+            type: 'button', class: 'button', disabled: currentLevel() === 1,
+            onclick: changeLevel(stepBackManually, () => `Stepped back to level ${currentLevel()}.`),
+          }, 'Step back a level'))),
       h('section', null,
         h('h2', null, 'Backup'),
         h('p', null, 'Your progress is saved in this browser on this device. To continue on another device, save a backup file here and load it there.'),

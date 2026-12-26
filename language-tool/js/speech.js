@@ -11,6 +11,13 @@ function findVoice() {
 /* Some browsers only load the voice list after the first request for it. */
 synth?.getVoices();
 
+/* False if the device cannot read Spanish aloud. An empty voice list means "not known yet". */
+export function canListen() {
+  if (!synth) return false;
+  const voices = synth.getVoices();
+  return voices.length === 0 || voices.some((v) => langOf(v).startsWith('es'));
+}
+
 /* Speaks the text. Returns an error message, or null if it was started. */
 export function speak(text) {
   if (!synth) return 'This browser has no speech output.';
