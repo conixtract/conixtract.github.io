@@ -130,8 +130,8 @@ while testing.
 
 ## Level plan, second draft
 
-Part 1 leads to simple everyday conversations. In size it is roughly A1: 16 levels of
-about 30 new items each. The content is general Spanish, ordered by what a conversation
+Part 1 leads to simple everyday conversations. In size it is roughly A1: 17 levels of
+about 30 new items each, with the dance level as the one exception. The content is general Spanish, ordered by what a conversation
 needs first. The last column shows where the level can be practised in the dance
 community. **Draft from my own judgment, to be reviewed.** The Spanish examples show the
 direction and are not the final content.
@@ -177,25 +177,40 @@ First islands are written here: who I am, what I do, why I learn Spanish.
 | 13. Today | say what you have done | Hoy he trabajado mucho. · ¿Has comido? | perfect: he, has, ha + participle | say what you practised today |
 | 14. Yesterday | tell how something was | Ayer fui al cine. · Estuvo genial. | first forms of the simple past | tell how the festival was |
 
-### F. Keeping a conversation going
+### F. On the dance floor
+
+One dedicated dance level. It is short on new vocabulary, about 10 words where other
+levels have 30. The rest are phrases and sentences that actually get used, built mostly
+from words the learner already knows by then.
 
 | Level | You can | Examples | Grammar and sounds | Practise it |
 |---|---|---|---|---|
-| 15. Reactions and questions | react and ask back | ¿En serio? · Claro. · ¡Qué bien! · ¿Por qué? · Creo que … | question words · porque | keep a chat going between two songs |
-| 16. Opinions | compare and give an opinion | Me gusta más … · Es mejor. · Fue difícil, pero me gustó. | más … que · mejor, peor | say what you thought of a workshop |
+| 15. On the dance floor | get through a class, a social and a festival in Spanish | ¿Quieres bailar? · Gracias por el baile. · Bailas muy bien. · Otra vez, por favor. · No me sale. · ¿Con qué pie empiezo? · ¿A qué hora empieza el taller? | nothing new: uses what levels 1 to 14 taught | a whole evening with as much Spanish as possible |
 
-### Dance words
+Planned contents, to be checked by the learner, who knows what is really said in class
+better than the sources do (finding 14):
 
-A small part of the course. Proposal:
+- **In class:** asking to repeat, to slow down, which foot, which count. Saying that
+  something does not work yet.
+- **At a social:** asking for a dance, declining politely, thanking, a compliment, saying
+  sorry.
+- **At a festival or workshop:** when and where something starts, which level it is.
+- **Understanding the teacher:** the most common short instructions.
+- **A handful of words:** el paso, la vuelta, la pareja, el ritmo, and a few casino calls
+  with what they literally mean (dame "give me", dile que no "tell her no").
 
-- In the levels, at most about one new item in ten is a dance word, and only where it
-  fits the topic: the count in level 4, body parts and instructions in level 9.
-- Everything more specific goes into an optional pack "Dance words" that does not count
-  for moving up: casino calls and what they literally mean (dame "give me", dile que no
-  "tell her no", sombrero "hat"), the rumba styles, the names of the orishas, en uno and
-  en dos.
-- To be checked by the learner, who knows the words of the classes better than the
-  sources do (finding 14).
+### G. Keeping a conversation going
+
+| Level | You can | Examples | Grammar and sounds | Practise it |
+|---|---|---|---|---|
+| 16. Reactions and questions | react and ask back | ¿En serio? · Claro. · ¡Qué bien! · ¿Por qué? · Creo que … | question words · porque | keep a chat going between two songs |
+| 17. Opinions | compare and give an opinion | Me gusta más … · Es mejor. · Fue difícil, pero me gustó. | más … que · mejor, peor | say what you thought of a workshop |
+
+### Dance words outside the dance level
+
+In all other levels, at most about one new item in ten is a dance word, and only where it
+fits the topic: the count in level 4, body parts and instructions in level 9. The
+"Practise it" column uses everyday language in a dance setting and adds no vocabulary.
 
 ### Later parts
 
@@ -215,7 +230,9 @@ understanding friends, without changing what the learner speaks.
 ## Open questions
 
 - [ ] Does the second draft of the level plan fit? Which everyday topics are missing?
-- [ ] Is an optional pack the right place for the specific dance words?
+- [ ] Is level 15 the right place for the dance level? It comes after the past tenses, so
+      sentences like "Me ha gustado mucho" are possible.
+- [ ] Which phrases are really used in the learner's classes and socials?
 - [ ] Should "Daily exercises" keep its name although it does not count days?
 - [ ] How long should one session be?
 
@@ -226,6 +243,9 @@ understanding friends, without changing what the learner speaks.
 - **2026-12-26, goal made more precise:** learn Spanish in general and apply it in the
   dance context for practice. Dance vocabulary must not be the majority of the content.
   Reason: the goal is not Spanish only for dancing (learner).
+- **2026-12-26, dance level:** one dedicated dance level among the later levels, in place of
+  an optional pack of dance words. It is short on vocabulary and consists mostly of
+  phrases and sentences that actually get used. Requested by the learner.
 - **2026-12-26, adaptive pace:** accepted. Reviews first, new material when few are due,
   no calendar.
 - **2026-12-26, stepping back:** the level can go down when too much of the previous level

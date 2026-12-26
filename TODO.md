@@ -6,10 +6,10 @@ checked off once they are merged to `main`. Newest finished items first.
 ## Open
 
 ### To decide or design together
-- [ ] Review the second draft of the level plan (16 levels) in `CURRICULUM.md`
+- [ ] Review the second draft of the level plan (17 levels) in `CURRICULUM.md`
 - [ ] Tune the numbers of the progress rules while testing (3 days, 80 and 60 percent, review gaps)
 - [ ] Step back a level when too much of an earlier level is missed, plus a manual step back
-- [ ] Optional pack "Dance words" that does not count for moving up
+- [ ] Collect the phrases really used in class and at socials for the dance level (level 15)
 - [ ] Build the session engine: reviews first, new material when few are due, no calendar
 - [ ] Session switches for "can speak" and "can listen"
 - [ ] Phrases and dialogues as content types, listening and sentence-building exercises
@@ -27,6 +27,8 @@ checked off once they are merged to `main`. Newest finished items first.
 - [x] Goal recorded: speaking in the salsa community, learning through English
 - [x] Decided: general Spanish with the dance community as the place to practise; dance
       words stay a small part
+- [x] Decided: one dedicated dance level among the later levels, short on vocabulary and
+      mostly phrases and sentences that get used
 - [x] Decided: adaptive pace (reviews first, no calendar)
 - [x] Decided: Spain Spanish stays, self-paced without timetable, site stands alone,
       about 20 percent of practice aloud, Cuban salsa first for dance vocabulary
