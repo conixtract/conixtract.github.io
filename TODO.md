@@ -6,7 +6,8 @@ checked off once they are merged to `main`. Newest finished items first.
 ## Open
 
 ### To decide or design together
-- [ ] Work out the curriculum and learning method in `CURRICULUM.md`
+- [ ] Answer the open questions in `CURRICULUM.md`, first: Spain or Latin American Spanish?
+- [ ] Decide on the method and the order of situations proposed in `CURRICULUM.md`
 - [ ] Rules for unlocking the next level (replaces the debug buttons on the home page)
 - [ ] Daily exercises: curriculum with grammar and vocabulary exercises, new words and repetition
 - [ ] Decide when a word counts as learned (for now: as soon as its level is unlocked)
@@ -17,6 +18,8 @@ checked off once they are merged to `main`. Newest finished items first.
 ## Done
 
 ### Curriculum
+- [x] Research the best way to learn for applied speaking (findings in `CURRICULUM.md`)
+- [x] Goal recorded: speaking in the salsa community, learning through English
 - [x] File for findings and ideas: `CURRICULUM.md`
 
 ### Language tool: level icons
