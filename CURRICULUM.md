@@ -9,14 +9,18 @@ ideas and decisions from the chat are collected here. Tasks that follow from the
 - Complete beginner, no prior knowledge.
 - German native speaker, fluent in English. Learns and practises through English, because
   it is closer to Spanish. German is available behind toggles.
-- **Goal: applied speaking, not school Spanish.** The learner dances salsa in a community in
-  Germany where almost everyone speaks Spanish. Most festivals and online workshops are in
-  Spanish. Talking to friends is the second reason.
+- **Goal: general Spanish for speaking, not school Spanish and not dance Spanish.** The
+  learner dances salsa in a community in Germany where almost everyone speaks Spanish, and
+  most festivals and online workshops are in Spanish. That community is where the Spanish
+  gets applied and practised. Dance vocabulary stays a small part of the content.
 - **Spanish of Spain**, confirmed. The course does not have to be fitted closely to the
   current community.
 - **Self-paced.** About 5 hours a week is the aim, but nothing may depend on a timetable.
   Progress follows whatever pace works.
 - **Dance:** mainly Cuban salsa (son, rumba, afro, casino), also bachata and LA/NY style.
+  Relevant for the practice situations and a small set of dance words.
+- **The pace adapts by itself**, and the level can also go down when too much of the
+  previous level is missed.
 - **Speaking aloud is possible about 20 percent of the time** (at home). The rest is
   practice on the go.
 - **The site stands alone.** No outside material is part of the plan. Songs, videos and
@@ -42,9 +46,11 @@ ideas and decisions from the chat are collected here. Tasks that follow from the
 
 ## Proposed method
 
-Follows from the findings and the settled points. **Proposal, not decided.**
+Follows from the findings and the settled points. The adaptive pace is accepted. The
+rest is a proposal.
 
-Learn what you will say and hear next, in whole phrases, and take it to the dance floor.
+Learn the Spanish of everyday conversation, in whole phrases, and practise it on the dance
+floor. The content is general. The dance community supplies the situations to use it in.
 Since the site stands alone, it has to cover all four kinds of activity from finding 1
 itself: listening, producing, deliberate study and fluency.
 
@@ -89,6 +95,7 @@ only come from the speaking sessions and from real conversations (finding 2).
 - **Words**, as now.
 - **Phrases:** whole units tied to a situation, such as "¿Quieres bailar?" (finding 7).
 - **Dialogues:** short exchanges made of known words and phrases, for listening and reading.
+  Many are set at a social, in a class or at a festival, with everyday language.
 - **Grammar topics**, as now, chosen by leverage: structures that let you say much with
   few forms come first.
 - **Islands:** the learner's own short texts about themselves (finding 8).
@@ -98,89 +105,104 @@ only come from the speaking sessions and from real conversations (finding 2).
 Each level ends with a small **mission** for real life, for example: ask two people where
 they are from. A note field collects what you wanted to say and could not. No dates attached.
 
-### Rules that still need a decision, with my recommendation
+### Rules for progress
 
-- **Learned:** an item counts as learned once it was recalled correctly, typed or spoken,
-  on three different days. Multiple choice does not count.
+The learner likes the adaptive approach. The numbers are starting values, to be tuned
+while testing.
+
+- **Item states:** new, learning, learned. An item becomes learned once it was recalled
+  correctly, typed or spoken, on three different days. Multiple choice does not count.
+  A learned item that is answered wrong goes back to learning.
 - **Review timing:** a fixed ladder of growing gaps (1, 3, 7, 16, 35 days, then longer).
   A wrong answer moves the item back to the start. The site keeps the full history, so
   FSRS (finding 5) can replace the ladder later.
-- **Unlocking a level:** 80 percent of its items are learned, and a short check with mixed
+- **Moving up:** 80 percent of the level's items are learned, and a short check with mixed
   tasks from the level is passed. The debug buttons stay until this works.
+- **Stepping back:** if the learned share of an earlier level falls below 60 percent, the
+  site steps back to that level. New material pauses, and sessions concentrate on what
+  slipped. Nothing is lost: items already met in the higher level keep their state and
+  stay in the reviews. Back at 80 percent, the higher level opens again without a new
+  check.
+  - The gap between 60 and 80 keeps the level from flipping back and forth.
+  - The message stays neutral, for example "Level 4 needs a refresh". No penalty.
+  - A manual "step back a level" in the settings, for when the learner feels shaky.
+  - The dictionary keeps every word that was already introduced, also after a step back.
 
-## Level plan, first draft
+## Level plan, second draft
 
-Part 1 leads to simple conversations in the community. In size it is roughly A1: 16
-levels of about 30 new items each. The order follows situations. **Draft from my own
-judgment, to be reviewed.** The Spanish examples show the direction and are not the final
-content.
+Part 1 leads to simple everyday conversations. In size it is roughly A1: 16 levels of
+about 30 new items each. The content is general Spanish, ordered by what a conversation
+needs first. The last column shows where the level can be practised in the dance
+community. **Draft from my own judgment, to be reviewed.** The Spanish examples show the
+direction and are not the final content.
 
 ### A. First contact
 
-| Level | You can | Examples | Grammar and sounds |
-|---|---|---|---|
-| 1. Hello | greet, say your name, ask for a dance and say thanks | Hola, ¿qué tal? · Me llamo … · ¿Bailamos? · Gracias por el baile. | vowels, silent h, stress |
-| 2. Where are you from? | say and ask where someone is from, rescue a conversation | Soy de Alemania. · ¿De dónde eres? · Más despacio, por favor. · ¿Cómo se dice …? · Estoy aprendiendo español. | ser: soy, eres, es · questions |
-| 3. Small talk | say how you are and what you like | Muy bien, ¿y tú? · Me gusta esta canción. · ¡Qué bien bailas! | el, la, un, una · gender · me gusta |
+| Level | You can | Examples | Grammar and sounds | Practise it |
+|---|---|---|---|---|
+| 1. Hello | greet, say your name, say thanks and goodbye | Hola, ¿qué tal? · Me llamo … · Gracias. · Hasta luego. | vowels, silent h, stress | greet people at a social, ask for a dance: ¿Bailamos? |
+| 2. Where are you from? | say and ask where someone is from, rescue a conversation | Soy de Alemania. · ¿De dónde eres? · Más despacio, por favor. · ¿Cómo se dice …? | ser: soy, eres, es · questions | ask a dance partner where they are from |
+| 3. Small talk | say how you are and what you like | Muy bien, ¿y tú? · Me gusta la música. · Estoy cansado. | el, la, un, una · gender · me gusta | say that you like the song |
 
-### B. In class
+### B. My world
 
-| Level | You can | Examples | Grammar and sounds |
-|---|---|---|---|
-| 4. The count | follow the count and the basic words of a class | cinco, seis, siete, ocho · el paso · el básico · el ritmo · otra vez | numbers 1 to 8 · r and rr |
-| 5. Body and direction | understand which body part goes where | la mano derecha · el hombro · la cadera · adelante, atrás · arriba, abajo | plural · la mano |
-| 6. Instructions | follow commands and the first casino calls | Mira. · Gira. · Da una vuelta. · Dobla las rodillas. · cambio de pareja | commands as fixed phrases |
+| Level | You can | Examples | Grammar and sounds | Practise it |
+|---|---|---|---|---|
+| 4. Numbers and time | count, say the time and the day | ¿Qué hora es? · Son las ocho. · el lunes · mañana | numbers · r and rr | follow the count in class, ask when it starts |
+| 5. Family and friends | introduce and describe people | Es mi hermana. · Se llama … · Es muy simpático. | él, ella · adjectives · mi, tu | introduce a friend |
+| 6. Work and free time | talk about your job and what you do for fun | Trabajo en … · Hablo alemán e inglés. · Bailo desde hace dos años. | present of -ar verbs | tell someone how long you have danced |
+| 7. My day | describe a normal day and week | Por la mañana trabajo. · Como en casa. · dos veces a la semana | -er and -ir verbs · tener | say when you have class |
 
-### C. About me
+First islands are written here: who I am, what I do, why I learn Spanish.
 
-| Level | You can | Examples | Grammar and sounds |
-|---|---|---|---|
-| 7. What I do | talk about work and languages | Trabajo en … · Hablo alemán e inglés. · un poco de español | present of -ar verbs |
-| 8. My dancing | say what, how long and how often you dance | Bailo salsa desde hace dos años. · dos veces a la semana · Tengo clase los martes. | -er and -ir verbs · tener · numbers to 100 |
-| 9. People | introduce and describe others | Es mi amiga. · Se llama … · Es muy simpático. · Estoy cansado. | él, ella · adjectives · estar · hay |
+### C. Out and about
 
-First islands are written here: who I am, my dancing, why I learn Spanish.
+| Level | You can | Examples | Grammar and sounds | Practise it |
+|---|---|---|---|---|
+| 8. Places and directions | ask the way and say where things are | ¿Dónde está …? · a la derecha · cerca de aquí · Hay un bar. | estar · hay · al, del | left and right in class, find the venue |
+| 9. Body and instructions | name body parts, understand simple instructions | la mano · la espalda · Mira. · Espera. · Otra vez, por favor. | commands as fixed phrases · plural | follow a teacher's instructions |
+| 10. Eating and drinking | order, offer and pay | ¿Quieres tomar algo? · una cerveza, por favor · ¿Cuánto cuesta? | prices · vosotros forms | offer someone a drink |
 
 ### D. Making plans
 
-| Level | You can | Examples | Grammar and sounds |
-|---|---|---|---|
-| 10. When and where | talk about days, times and places | el sábado · esta noche · ¿A qué hora? · Voy a la fiesta. | ir: voy, vas, va · al |
-| 11. Want, can, must | invite, accept and decline | ¿Quieres venir? · No puedo. · Tengo que trabajar. · Voy a bailar. | verb + infinitive · voy a for the future |
-| 12. At the bar | order and offer something | ¿Quieres tomar algo? · una cerveza, por favor · ¿Cuánto cuesta? | vosotros forms · prices |
+| Level | You can | Examples | Grammar and sounds | Practise it |
+|---|---|---|---|---|
+| 11. When and where | arrange a time and a place | el sábado · esta noche · ¿A qué hora? · Voy a la fiesta. | ir: voy, vas, va | arrange to go to a party |
+| 12. Want, can, must | invite, accept and decline | ¿Quieres venir? · No puedo. · Tengo que trabajar. · Voy a descansar. | verb + infinitive · voy a for the future | invite someone to a workshop |
 
 ### E. What happened
 
-| Level | You can | Examples | Grammar and sounds |
-|---|---|---|---|
-| 13. Today | say what you have done | Hoy he bailado mucho. · ¿Has ido al festival? | perfect: he, has, ha + participle |
-| 14. Yesterday | tell how something was | Ayer bailé. · Fui a la fiesta. · Estuvo genial. | first forms of the simple past |
+| Level | You can | Examples | Grammar and sounds | Practise it |
+|---|---|---|---|---|
+| 13. Today | say what you have done | Hoy he trabajado mucho. · ¿Has comido? | perfect: he, has, ha + participle | say what you practised today |
+| 14. Yesterday | tell how something was | Ayer fui al cine. · Estuvo genial. | first forms of the simple past | tell how the festival was |
 
 ### F. Keeping a conversation going
 
-| Level | You can | Examples | Grammar and sounds |
-|---|---|---|---|
-| 15. Reactions and questions | react and ask back | ¿En serio? · Claro. · ¡Qué bien! · ¿Por qué? · Creo que … | question words · porque |
-| 16. Opinions | compare and give an opinion | Me gusta más la salsa cubana. · El taller fue difícil, pero me gustó. | más … que · mejor, peor |
+| Level | You can | Examples | Grammar and sounds | Practise it |
+|---|---|---|---|---|
+| 15. Reactions and questions | react and ask back | ¿En serio? · Claro. · ¡Qué bien! · ¿Por qué? · Creo que … | question words · porque | keep a chat going between two songs |
+| 16. Opinions | compare and give an opinion | Me gusta más … · Es mejor. · Fue difícil, pero me gustó. | más … que · mejor, peor | say what you thought of a workshop |
 
-### Dance vocabulary
+### Dance words
 
-Runs through all levels, with most of it in B. To be checked by the learner, who knows the
-words of the classes better than the sources do (finding 14).
+A small part of the course. Proposal:
 
-- **All styles:** el paso, el básico, la vuelta, el giro, el tiempo, el ritmo, la clave,
-  la pareja, cambio de pareja, body parts, directions.
-- **Casino and rueda:** the calls and what they literally mean, such as dame ("give me"),
-  dile que no ("tell her no"), enchufla, guapea, vacila, sombrero ("hat").
-- **Son, rumba, afro:** a contratiempo, the rumba styles (guaguancó, yambú, columbia),
-  the names of the orishas.
-- **Bachata and LA/NY style:** salsa en línea, en uno, en dos.
+- In the levels, at most about one new item in ten is a dance word, and only where it
+  fits the topic: the count in level 4, body parts and instructions in level 9.
+- Everything more specific goes into an optional pack "Dance words" that does not count
+  for moving up: casino calls and what they literally mean (dame "give me", dile que no
+  "tell her no", sombrero "hat"), the rumba styles, the names of the orishas, en uno and
+  en dos.
+- To be checked by the learner, who knows the words of the classes better than the
+  sources do (finding 14).
 
 ### Later parts
 
-Part 2 would widen the past tenses, add the tú commands as grammar, object pronouns, and
-longer listening. Latin American usage (ustedes for a group, the s-sound) could be added
-there for understanding friends, without changing what the learner speaks.
+Part 2 would widen the past tenses, add the tú commands as grammar, object pronouns,
+more everyday topics (home, shopping, travel, health, weather), and longer listening.
+Latin American usage (ustedes for a group, the s-sound) could be added there for
+understanding friends, without changing what the learner speaks.
 
 ## Further ideas
 
@@ -192,8 +214,8 @@ there for understanding friends, without changing what the learner speaks.
 
 ## Open questions
 
-- [ ] Are the three rules under "Proposed method" accepted: learned, review timing, unlocking?
-- [ ] Does the order of the level plan fit? What is missing from the dance vocabulary?
+- [ ] Does the second draft of the level plan fit? Which everyday topics are missing?
+- [ ] Is an optional pack the right place for the specific dance words?
 - [ ] Should "Daily exercises" keep its name although it does not count days?
 - [ ] How long should one session be?
 
@@ -201,6 +223,13 @@ there for understanding friends, without changing what the learner speaks.
 
 - **2026-12-26, goal:** applied speaking for the salsa community, workshops and friends.
   Not a school-style or exam curriculum. Reason: stated by the learner.
+- **2026-12-26, goal made more precise:** learn Spanish in general and apply it in the
+  dance context for practice. Dance vocabulary must not be the majority of the content.
+  Reason: the goal is not Spanish only for dancing (learner).
+- **2026-12-26, adaptive pace:** accepted. Reviews first, new material when few are due,
+  no calendar.
+- **2026-12-26, stepping back:** the level can go down when too much of the previous level
+  is missed. Requested by the learner. Details under "Rules for progress".
 - **2026-12-26, base language:** learn and practise through English, German behind toggles.
   Reason: English is closer to Spanish, and the learner is fluent.
 - **2026-12-26, variety:** Spain Spanish stays, at least for the beginning. Reason: the
@@ -373,8 +402,9 @@ Sources: [Language Transfer](https://www.languagetransfer.org/),
 parts, directions (a la derecha, a la izquierda, adelante, atrás), commands (gira, da una
 vuelta), and words such as el paso and la pareja. The calls in rueda de casino are Spanish
 words (dame, pelota "ball", candela "flame").
-*Consequence:* a salsa track from the first level. Commands come as fixed phrases long
+*Consequence:* useful words for practising, and commands can come as fixed phrases long
 before the grammar behind them, which school courses teach late.
+*Decided: dance words stay a small part of the content, see Decisions.*
 The lists are general vocabulary pages. Usage differs by teacher and style.
 Sources: [dance vocabulary](https://www.spanish.academy/blog/80-dance-vocabulary-words-in-spanish/),
 [dance terms](https://www.fluentu.com/blog/spanish/spanish-dance-terms/),

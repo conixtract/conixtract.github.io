@@ -15,7 +15,8 @@ Static GitHub Pages site, no build step and no server. See `README.md` for the s
 - **Language tool:** the interface is English. German appears only where the user asked
   for it: the translations in an opened dictionary word, and behind toggles.
   The user learns the Spanish of Spain and is a complete beginner.
-- **Course design:** the goal is applied speaking in a salsa community, not school Spanish.
+- **Course design:** the goal is general Spanish for speaking, not school Spanish. The salsa
+  community is where it gets practised; dance vocabulary must stay a small part.
   Self-paced: no timetables, streaks, daily targets or deadlines. The site stands alone,
   with no outside material in the plan. Most practice is silent and on the go.
 - **Colours of the language tool** (palette at the top of `style.css`, chosen by the user):
