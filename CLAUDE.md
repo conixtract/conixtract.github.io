@@ -26,6 +26,11 @@ Static GitHub Pages site, no build step and no server. See `README.md` for the s
   out. Do not colour-code gender for now. Do not add hues.
 - **Level system:** the rules and their numbers are in `language-tool/js/schedule.js` and
   `js/session.js`, explained in `CURRICULUM.md` under "Built so far" and "Rules for progress".
+- **Saved progress must never be lost.** The user does not want to start again when the
+  curriculum changes. Never change a word `id` or a level `key` (a renamed word goes into
+  `renamedIds` in `data/words.js`). When the save format changes, add a migration and a
+  save file as described at the top of `language-tool/js/progress.js`, and run
+  `node language-tool/tools/check-saves.mjs` before merging anything that touches progress.
 - **Phrases:** every phrase in `data/words.js` needs `parts` (meaning and form of each word)
   and `literal` (word for word). The user wants to understand phrases, not memorise them.
 - Run `node language-tool/tools/check-content.mjs` after changing `language-tool/data/`.

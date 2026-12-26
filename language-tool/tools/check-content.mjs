@@ -10,6 +10,7 @@ const LEVEL_IDS = new Set(levels.map((l) => l.id));
 levels.forEach((l, i) => {
   if (l.id !== i + 1) errors.push(`levels: expected id ${i + 1}, found ${l.id}`);
   if (!words.some((w) => w.level <= l.id && [w.es, ...(w.forms ?? [])].includes(l.word))) errors.push(`level ${l.id}: word "${l.word}" is not known at this level`);
+  if (!/^[a-z0-9-]+$/.test(l.key ?? '') || levels.filter((x) => x.key === l.key).length > 1) errors.push(`level ${l.id}: needs a unique key`);
   if (!l.title || !l.summary || !l.mission) errors.push(`level ${l.id}: needs a title, a summary and a mission`);
 });
 

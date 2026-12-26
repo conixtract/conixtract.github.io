@@ -5,7 +5,7 @@ import {
 } from '../components.js';
 import { levels, contentOfLevel, withArticle } from '../content.js';
 import {
-  currentLevel, reachedLevel, isKnown, canTakeCheck, isMissionDone, setMissionDone,
+  currentLevel, isLevelUnlocked, isKnown, canTakeCheck, isMissionDone, setMissionDone,
 } from '../progress.js';
 import { levelProgressBlock } from './daily.js';
 
@@ -19,7 +19,7 @@ export function levelView(param) {
       node: h('div', { class: 'page-narrow' }, backLink('#/', 'Home'), h('p', null, 'This level does not exist.')),
     };
   }
-  const unlocked = level.id <= reachedLevel();
+  const unlocked = isLevelUnlocked(level.id);
   const { words, topics, sentences } = contentOfLevel(level.id);
   const entry = (className, href, open, ...content) => (open
     ? h('a', { class: className, href }, content)

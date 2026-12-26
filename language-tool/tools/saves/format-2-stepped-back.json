@@ -1,0 +1,376 @@
+{
+  "app": "language-tool",
+  "format": 2,
+  "level": 1,
+  "reached": 2,
+  "stepBack": {
+    "from": 2,
+    "manual": false
+  },
+  "finished": false,
+  "skippedDays": 1,
+  "settings": {
+    "content": "words",
+    "answer": "type",
+    "direction": "to-es",
+    "german": "show",
+    "speak": "on",
+    "listen": "on"
+  },
+  "items": {
+    "hola": {
+      "intro": 20813,
+      "step": 0,
+      "due": 20814,
+      "days": 1,
+      "gradedOn": null,
+      "learned": false,
+      "seen": 0,
+      "right": 0
+    },
+    "buenos-dias": {
+      "intro": 20813,
+      "step": 0,
+      "due": 20814,
+      "days": 1,
+      "gradedOn": null,
+      "learned": false,
+      "seen": 0,
+      "right": 0
+    },
+    "buenas-tardes": {
+      "intro": 20813,
+      "step": 0,
+      "due": 20814,
+      "days": 1,
+      "gradedOn": null,
+      "learned": false,
+      "seen": 0,
+      "right": 0
+    },
+    "buenas-noches": {
+      "intro": 20813,
+      "step": 0,
+      "due": 20814,
+      "days": 1,
+      "gradedOn": null,
+      "learned": false,
+      "seen": 0,
+      "right": 0
+    },
+    "que-tal": {
+      "intro": 20813,
+      "step": 0,
+      "due": 20814,
+      "days": 1,
+      "gradedOn": null,
+      "learned": false,
+      "seen": 0,
+      "right": 0
+    },
+    "bien": {
+      "intro": 20813,
+      "step": 0,
+      "due": 20814,
+      "days": 1,
+      "gradedOn": null,
+      "learned": false,
+      "seen": 0,
+      "right": 0
+    },
+    "muy": {
+      "intro": 20813,
+      "step": 0,
+      "due": 20814,
+      "days": 1,
+      "gradedOn": null,
+      "learned": false,
+      "seen": 0,
+      "right": 0
+    },
+    "gracias": {
+      "intro": 20813,
+      "step": 0,
+      "due": 20814,
+      "days": 1,
+      "gradedOn": null,
+      "learned": false,
+      "seen": 0,
+      "right": 0
+    },
+    "y-tu": {
+      "intro": 20813,
+      "step": 0,
+      "due": 20814,
+      "days": 1,
+      "gradedOn": null,
+      "learned": false,
+      "seen": 0,
+      "right": 0
+    },
+    "si": {
+      "intro": 20813,
+      "step": 0,
+      "due": 20814,
+      "days": 1,
+      "gradedOn": null,
+      "learned": false,
+      "seen": 0,
+      "right": 0
+    },
+    "no": {
+      "intro": 20813,
+      "step": 0,
+      "due": 20814,
+      "days": 1,
+      "gradedOn": null,
+      "learned": false,
+      "seen": 0,
+      "right": 0
+    },
+    "me-llamo": {
+      "intro": 20813,
+      "step": 0,
+      "due": 20814,
+      "days": 1,
+      "gradedOn": null,
+      "learned": false,
+      "seen": 0,
+      "right": 0
+    },
+    "como-te-llamas": {
+      "intro": 20813,
+      "step": 0,
+      "due": 20814,
+      "days": 1,
+      "gradedOn": null,
+      "learned": false,
+      "seen": 0,
+      "right": 0
+    },
+    "encantado": {
+      "intro": 20813,
+      "step": 0,
+      "due": 20814,
+      "days": 1,
+      "gradedOn": null,
+      "learned": false,
+      "seen": 0,
+      "right": 0
+    },
+    "yo": {
+      "intro": 20813,
+      "step": 2,
+      "due": 20820,
+      "days": 3,
+      "gradedOn": 20813,
+      "learned": true,
+      "seen": 0,
+      "right": 0
+    },
+    "tu": {
+      "intro": 20813,
+      "step": 2,
+      "due": 20820,
+      "days": 3,
+      "gradedOn": 20813,
+      "learned": true,
+      "seen": 0,
+      "right": 0
+    },
+    "y": {
+      "intro": 20813,
+      "step": 2,
+      "due": 20820,
+      "days": 3,
+      "gradedOn": 20813,
+      "learned": true,
+      "seen": 0,
+      "right": 0
+    },
+    "por-favor": {
+      "intro": 20813,
+      "step": 2,
+      "due": 20820,
+      "days": 3,
+      "gradedOn": 20813,
+      "learned": true,
+      "seen": 0,
+      "right": 0
+    },
+    "muchas-gracias": {
+      "intro": 20813,
+      "step": 2,
+      "due": 20820,
+      "days": 3,
+      "gradedOn": 20813,
+      "learned": true,
+      "seen": 0,
+      "right": 0
+    },
+    "de-nada": {
+      "intro": 20813,
+      "step": 2,
+      "due": 20820,
+      "days": 3,
+      "gradedOn": 20813,
+      "learned": true,
+      "seen": 0,
+      "right": 0
+    },
+    "perdon": {
+      "intro": 20813,
+      "step": 2,
+      "due": 20820,
+      "days": 3,
+      "gradedOn": 20813,
+      "learned": true,
+      "seen": 0,
+      "right": 0
+    },
+    "adios": {
+      "intro": 20813,
+      "step": 2,
+      "due": 20820,
+      "days": 3,
+      "gradedOn": 20813,
+      "learned": true,
+      "seen": 0,
+      "right": 0
+    },
+    "hasta-luego": {
+      "intro": 20813,
+      "step": 2,
+      "due": 20820,
+      "days": 3,
+      "gradedOn": 20813,
+      "learned": true,
+      "seen": 0,
+      "right": 0
+    },
+    "hasta-manana": {
+      "intro": 20813,
+      "step": 2,
+      "due": 20820,
+      "days": 3,
+      "gradedOn": 20813,
+      "learned": true,
+      "seen": 0,
+      "right": 0
+    },
+    "claro": {
+      "intro": 20813,
+      "step": 2,
+      "due": 20820,
+      "days": 3,
+      "gradedOn": 20813,
+      "learned": true,
+      "seen": 0,
+      "right": 0
+    },
+    "vale": {
+      "intro": 20813,
+      "step": 2,
+      "due": 20820,
+      "days": 3,
+      "gradedOn": 20813,
+      "learned": true,
+      "seen": 0,
+      "right": 0
+    },
+    "amigo": {
+      "intro": 20813,
+      "step": 2,
+      "due": 20820,
+      "days": 3,
+      "gradedOn": 20813,
+      "learned": true,
+      "seen": 0,
+      "right": 0
+    },
+    "bailamos": {
+      "intro": 20813,
+      "step": 2,
+      "due": 20820,
+      "days": 3,
+      "gradedOn": 20813,
+      "learned": true,
+      "seen": 0,
+      "right": 0
+    },
+    "ser": {
+      "intro": 20813,
+      "step": 2,
+      "due": 20817,
+      "days": 2,
+      "gradedOn": 20814,
+      "learned": false,
+      "seen": 2,
+      "right": 2
+    },
+    "de": {
+      "intro": 20813,
+      "step": 2,
+      "due": 20817,
+      "days": 2,
+      "gradedOn": 20814,
+      "learned": false,
+      "seen": 2,
+      "right": 2
+    },
+    "soy-de": {
+      "intro": 20813,
+      "step": 1,
+      "due": 20814,
+      "days": 1,
+      "gradedOn": 20813,
+      "learned": false,
+      "seen": 1,
+      "right": 1
+    },
+    "de-donde-eres": {
+      "intro": 20813,
+      "step": 1,
+      "due": 20814,
+      "days": 1,
+      "gradedOn": 20813,
+      "learned": false,
+      "seen": 1,
+      "right": 1
+    },
+    "alemania": {
+      "intro": 20813,
+      "step": 0,
+      "due": 20814,
+      "days": 0,
+      "gradedOn": 20813,
+      "learned": false,
+      "seen": 1,
+      "right": 0
+    },
+    "espana": {
+      "intro": 20813,
+      "step": 0,
+      "due": 20813,
+      "days": 0,
+      "gradedOn": null,
+      "learned": false,
+      "seen": 0,
+      "right": 0
+    },
+    "aleman": {
+      "intro": 20813,
+      "step": 0,
+      "due": 20813,
+      "days": 0,
+      "gradedOn": null,
+      "learned": false,
+      "seen": 0,
+      "right": 0
+    }
+  },
+  "sentences": {},
+  "missions": {
+    "1": true
+  }
+}

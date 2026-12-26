@@ -55,6 +55,8 @@ language-tool/            the language tool, served at /language-tool/
   js/                     further logic (content, practice, speech) and shared UI
   js/views/               one file per page
   tools/check-content.mjs checks the content in data/
+  tools/check-saves.mjs   checks that saved progress of every format still loads
+  tools/saves/            one or more save files per format that ever existed
   fonts/                  Alegreya, Alegreya Sans, phonetic symbols from Noto Serif
 ```
 
@@ -70,7 +72,18 @@ node language-tool/tools/check-content.mjs
 ```
 
 Progress is stored in the browser (`localStorage`, key `lt-progress`), the light/dark choice
-separately under `lt-theme`. The numbers behind the level system are constants at the top of
+separately under `lt-theme`.
+
+Saved progress has to survive every change to the course and to the code. It refers to
+words by `id` and to levels by `key`, so both can be added, removed, moved and reordered.
+Older save formats are migrated when they are loaded. After changing how progress is
+stored, run
+
+```sh
+node language-tool/tools/check-saves.mjs
+```
+
+The rules are at the top of `js/progress.js`. The numbers behind the level system are constants at the top of
 `js/schedule.js` and `js/session.js`. The reasons for them are in `CURRICULUM.md`.
 
 ## Run locally

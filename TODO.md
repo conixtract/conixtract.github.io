@@ -24,7 +24,15 @@ checked off once they are merged to `main`. Newest finished items first.
 
 ## Done
 
+### Language tool: progress that lasts
+- [x] Saved progress and backup files stay usable when words or levels are added, removed,
+      moved, renamed or reordered
+- [x] Older save formats are migrated, including progress from before this change
+- [x] A check with real save files of every format (`tools/check-saves.mjs`)
+- [x] "Delete progress" keeps the settings
+
 ### Language tool: phrases explained word by word
+- [x] The greetings say why it is buenos días but buenas tardes
 - [x] Each phrase shows what its words mean and which form they are, plus a word-for-word version
 - [x] Shown when a phrase is introduced, in the dictionary, and after a wrong answer
 

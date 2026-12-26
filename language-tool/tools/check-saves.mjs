@@ -1,0 +1,126 @@
+/* Checks that saved progress survives: every save file in tools/saves/ (one or more
+   per format that ever existed) must still load, and the course may change without
+   progress being lost. Run from anywhere:
+     node language-tool/tools/check-saves.mjs
+
+   When the save format changes, keep the old files here and add new ones. */
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+
+const store = {};
+globalThis.localStorage = { getItem: (k) => store[k] ?? null, setItem: (k, v) => { store[k] = v; } };
+globalThis.window = { addEventListener() {} };
+const P = await import('../js/progress.js');
+const { words, levels } = await import('../js/content.js');
+
+const dir = new URL('./saves/', import.meta.url);
+const read = (name) => fs.readFileSync(new URL(name, dir), 'utf8');
+const use = (save) => { const backup = P.parseBackup(typeof save === 'string' ? save : JSON.stringify({ app: 'language-tool', ...save })); assert(backup, 'not accepted as a backup'); P.replaceState(backup.state); return backup; };
+const current = () => JSON.parse(P.exportJson());
+const ofLevel = (n) => words.filter((w) => w.level === n);
+const learned = (list, today) => Object.fromEntries(list.map((w) => [w.id, { intro: today - 9, step: 2, due: today + 5, days: 3, gradedOn: today - 2, learned: true, seen: 3, right: 3 }]));
+let checks = 0;
+const check = (name, run) => { try { run(); checks += 1; } catch (error) { console.error(`error    ${name}: ${error.message}`); process.exitCode = 1; } };
+
+// ── Every save file that was ever written ──────────────────────────────────
+const expected = {
+  'format-1-placeholder.json': { level: 1, known: 0, settings: { german: 'show', answer: 'choice' } },
+  'format-2-beginner.json': { level: 1, known: 10, stepBack: null },
+  'format-2-stepped-back.json': { level: 1, known: 35, stepBack: { from: 2, manual: false }, unlocked: [1, 2], mission: 1, settings: { german: 'show', speak: 'on' } },
+  'format-2-finished.json': { level: 3, known: 86, finished: true, unlocked: [1, 2, 3] },
+  'format-3-level-2.json': { level: 2, known: 34, stepBack: null, unlocked: [1, 2], mission: 1 },
+};
+for (const name of fs.readdirSync(dir).filter((f) => f.endsWith('.json'))) {
+  check(name, () => {
+    const want = expected[name];
+    assert(want, 'add what this file should load as to check-saves.mjs');
+    const original = JSON.parse(read(name));
+    const backup = use(read(name));
+    assert.equal(backup.level, want.level, 'level');
+    assert.equal(P.currentLevel(), want.level, 'level');
+    assert.equal(P.knownWords().length, want.known, 'words met');
+    if ('stepBack' in want) assert.deepEqual(P.stepBackInfo(), want.stepBack, 'step back');
+    assert.equal(P.isCourseFinished(), want.finished === true, 'finished');
+    for (const id of want.unlocked ?? []) assert(P.isLevelUnlocked(id), `level ${id} unlocked`);
+    if (want.mission) assert(P.isMissionDone(want.mission), 'mission');
+    for (const [key, value] of Object.entries(want.settings ?? {})) assert.equal(P.settings()[key], value, `setting ${key}`);
+    if (original.format >= 2) { // every record arrives unchanged
+      for (const [id, record] of Object.entries(original.items)) assert.deepEqual(current().items[id], record, `record of ${id}`);
+      assert.deepEqual(current().sentences, original.sentences, 'sentences');
+      assert.equal(current().skippedDays, original.skippedDays);
+    }
+    // loading is stable: a second round changes nothing
+    const once = current();
+    use(P.exportJson());
+    assert.deepEqual(current(), once, 'second load differs');
+    // and the site works with it
+    P.dueItems(); P.newItems(); P.canTakeCheck(); P.levelProgress(P.currentLevel());
+  });
+}
+for (const name of Object.keys(expected)) check(name, () => assert(fs.existsSync(new URL(name, dir)), 'save file is missing'));
+
+// ── The course changes ─────────────────────────────────────────────────────
+P.replaceState(P.restore(null)); // the day counter of the last file must not leak into these
+const today = P.today();
+const base = () => ({ format: P.FORMAT, passed: ['hello'], focus: null, items: learned(ofLevel(1), today), sentences: {}, missions: {}, settings: {} });
+
+check('a word was removed from the course', () => {
+  const save = base(); save.items['word-that-is-gone'] = { intro: 1, step: 3, due: 9, days: 3, gradedOn: 5, learned: true, seen: 4, right: 4 };
+  use(save);
+  assert.equal(P.knownWords().length, ofLevel(1).length); assert.equal(P.currentLevel(), 2);
+  assert(current().items['word-that-is-gone'], 'its record is kept in case the word returns');
+});
+check('words were added to a level that is already passed', () => {
+  const save = base(); const kept = ofLevel(1).slice(0, 10); save.items = learned(kept, today); // as if level 1 had only had these 10
+  use(save);
+  assert.equal(P.currentLevel(), 2); assert.equal(P.stepBackInfo(), null, 'unknown words are not faded words');
+  const fresh = P.newItems(); assert.equal(fresh[0].level, 1, 'the added words come first'); assert.equal(fresh.filter((w) => w.level === 1).length, ofLevel(1).length - 10);
+  P.gradeItem(kept[0], false); assert.equal(P.stepBackInfo(), null); assert.equal(P.currentLevel(), 2);
+});
+check('a level was inserted before the ones already passed', () => {
+  const save = base(); save.passed = ['where-from', 'small-talk']; save.items = learned([...ofLevel(2), ...ofLevel(3)], today); // "hello" is the new one
+  use(save);
+  assert.equal(P.currentLevel(), 1); assert(P.isLevelUnlocked(2) && P.isLevelUnlocked(3), 'passed levels stay open'); assert.equal(P.stepBackInfo(), null);
+  assert(P.newItems().every((w) => w.level === 1)); assert.equal(P.knownWords().length, ofLevel(2).length + ofLevel(3).length);
+  P.debug.learnLevel(); assert(P.canTakeCheck()); assert.equal(P.moveUp(), null, 'after its check the learner is back where they were'); assert(P.isCourseFinished());
+});
+check('a level was removed', () => {
+  const save = base(); save.passed = ['a-level-that-is-gone', 'hello']; save.focus = { key: 'another-gone-level', manual: false }; save.missions = { 'a-level-that-is-gone': true };
+  use(save);
+  assert.equal(P.currentLevel(), 2); assert.equal(P.stepBackInfo(), null);
+  assert(current().passed.includes('a-level-that-is-gone'), 'kept in case the level returns');
+});
+check('levels were added after the course was finished', () => {
+  const save = base(); save.passed = levels.slice(0, -1).map((l) => l.key); save.items = learned(words, today); // as if the last level were new
+  use(save);
+  assert(!P.isCourseFinished()); assert.equal(P.currentLevel(), levels.length);
+});
+check('a word was renamed', () => {
+  const state = P.restore({ format: P.FORMAT, items: { 'old-id': { days: 3, learned: true, due: 7 }, 'other-old': { days: 1 }, hola: { days: 2 } } }, { 'old-id': 'gracias', 'other-old': 'hola' });
+  assert.equal(state.items.gracias.days, 3); assert(state.items.gracias.learned); assert.equal(state.items['old-id'], undefined);
+  assert.equal(state.items.hola.days, 2, 'an existing record is not overwritten');
+});
+check('a save from a newer version of the site', () => {
+  const save = base(); save.format = P.FORMAT + 4; save.somethingNew = { a: 1 }; save.items.hola.ease = 2.5; save.settings.newSetting = 'x';
+  use(save);
+  assert.equal(P.currentLevel(), 2);
+  const after = current(); assert.equal(after.format, P.FORMAT + 4); assert.deepEqual(after.somethingNew, { a: 1 }); assert.equal(after.items.hola.ease, 2.5); assert.equal(after.settings.newSetting, 'x');
+});
+check('the review ladder became shorter', () => {
+  const save = base(); save.items.hola = { ...save.items.hola, step: 40, due: today, gradedOn: null };
+  use(save);
+  P.gradeItem(words.find((w) => w.id === 'hola'), true); assert(Number.isInteger(current().items.hola.due) && current().items.hola.due > today);
+});
+check('damaged parts fall back one by one', () => {
+  use({ format: P.FORMAT, passed: 'hello', focus: 7, items: { hola: { due: 'x', learned: 1, days: 2 }, gracias: 'nonsense' }, sentences: [], missions: null, settings: { speak: 'loud', german: 'show' }, skippedDays: -3 });
+  assert.equal(P.currentLevel(), 1); assert.equal(P.knownWords().length, 1); assert.equal(current().items.hola.days, 2); assert.equal(current().items.hola.learned, false);
+  assert.equal(P.settings().speak, 'off'); assert.equal(P.settings().german, 'show');
+  for (const junk of ['', 'null', '[]', '"text"', '{"app":"other","format":3}', '{"app":"language-tool"}', '{"app":"language-tool","format":"3"}']) assert.equal(P.parseBackup(junk), null, junk);
+  for (const junk of [null, 5, [], 'x', { format: 'new' }]) assert.equal(P.restore(junk).passed.length, 0);
+});
+check('deleting progress keeps the settings', () => {
+  use({ ...base(), settings: { german: 'show' } }); P.reset();
+  assert.equal(P.knownWords().length, 0); assert.equal(P.currentLevel(), 1); assert.equal(P.settings().german, 'show');
+});
+
+console.log(process.exitCode ? 'Saved progress is NOT safe.' : `Saved progress is safe: ${checks} checks passed.`);

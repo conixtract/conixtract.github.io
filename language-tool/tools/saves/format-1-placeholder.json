@@ -1,0 +1,10 @@
+{
+  "app": "language-tool",
+  "format": 1,
+  "level": 2,
+  "settings": { "explain": "de", "content": "sentences", "answer": "choice", "direction": "from-es", "german": "show" },
+  "stats": {
+    "words": { "hola": { "seen": 3, "right": 2, "typedRight": 1, "streak": 1, "last": 1798280000000 } },
+    "sentences": { "s-soy-ana": { "seen": 1, "right": 1, "typedRight": 0, "streak": 1, "last": 1798280000000 } }
+  }
+}

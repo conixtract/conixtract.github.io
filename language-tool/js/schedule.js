@@ -38,8 +38,9 @@ export function grade(record, correct, today) {
   }
   record.days += 1;
   if (record.due <= today) { // an early repetition counts as a day but does not move the review
-    record.due = today + REVIEW_GAPS[record.step];
-    record.step = Math.min(record.step + 1, REVIEW_GAPS.length - 1);
+    const step = Math.min(record.step, REVIEW_GAPS.length - 1); // the ladder may have changed since
+    record.due = today + REVIEW_GAPS[step];
+    record.step = Math.min(step + 1, REVIEW_GAPS.length - 1);
   }
   record.learned = record.days >= DAYS_TO_LEARN;
   return { counted: true, becameLearned: record.learned && !wasLearned, lapsed: false };

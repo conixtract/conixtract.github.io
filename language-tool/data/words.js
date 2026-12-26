@@ -1,6 +1,8 @@
 /* VOCABULARY: words and phrases, in the order in which they are introduced.
 
-   id       unique, used in URLs and in saved progress. Do not change it later.
+   id       unique, used in URLs and in saved progress. Do not change it later. If it
+            cannot be avoided, add the change to renamedIds below, so that saved
+            progress follows the word.
    level    level that teaches the item
    es       dictionary form. A phrase with a gap ends in ' …'.
    article  nouns only: 'el' or 'la'
@@ -20,6 +22,9 @@
    literal  { en, de }: the item word for word, in Spanish word order. A hyphen joins
             what one Spanish word says: 'not I-understand'. Required for phrases.
    note     { en, de }: short explanation */
+/* Old id → new id, for words whose id had to change. Entries stay here for good. */
+export const renamedIds = {};
+
 export const words = [
   // ── Level 1: Hello ───────────────────────────────────────────────────────
   {
@@ -39,8 +44,8 @@ export const words = [
     ],
     literal: { en: 'good days', de: 'gute Tage' },
     note: {
-      en: 'Greeting until lunch, which in Spain is around two o\'clock. Spanish greetings are in the plural.',
-      de: 'Gruß bis zum Mittagessen, das in Spanien gegen zwei Uhr ist. Spanische Grüße stehen in der Mehrzahl.',
+      en: 'Greeting until lunch, which in Spain is around two o\'clock. Spanish greetings are in the plural. It is buenos because día is masculine. With tardes and noches, which are feminine, it becomes buenas.',
+      de: 'Gruß bis zum Mittagessen, das in Spanien gegen zwei Uhr ist. Spanische Grüße stehen in der Mehrzahl. Es heißt buenos, weil día männlich ist. Bei tardes und noches, die weiblich sind, wird es zu buenas.',
     },
   },
   {
@@ -52,8 +57,8 @@ export const words = [
     ],
     literal: { en: 'good afternoons', de: 'gute Nachmittage' },
     note: {
-      en: 'Greeting from lunch until it gets dark.',
-      de: 'Gruß vom Mittagessen bis es dunkel wird.',
+      en: 'Greeting from lunch until it gets dark. It is buenas, not buenos, because tarde is feminine: the word for "good" takes the gender and number of its noun.',
+      de: 'Gruß vom Mittagessen bis es dunkel wird. Es heißt buenas, nicht buenos, weil tarde weiblich ist: Das Wort für „gut“ richtet sich in Geschlecht und Zahl nach seinem Nomen.',
     },
   },
   {
@@ -65,8 +70,8 @@ export const words = [
     ],
     literal: { en: 'good nights', de: 'gute Nächte' },
     note: {
-      en: 'Used after dark, both when you arrive and when you leave.',
-      de: 'Sagt man, wenn es dunkel ist, beim Kommen und beim Gehen.',
+      en: 'Used after dark, both when you arrive and when you leave. Buenas again, because noche is feminine.',
+      de: 'Sagt man, wenn es dunkel ist, beim Kommen und beim Gehen. Wieder buenas, weil noche weiblich ist.',
     },
   },
   {

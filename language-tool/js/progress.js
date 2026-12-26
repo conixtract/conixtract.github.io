@@ -1,15 +1,35 @@
 /* The learner's progress, saved in this browser only.
 
    localStorage is shared with the CV site (same origin), which uses the keys
-   'pk-theme' and 'pk-lang'. Everything here lives under one 'lt-' key. */
-import { levels, words, sentences, grammar, sentenceUsesOnly } from './content.js';
+   'pk-theme' and 'pk-lang'. Everything here lives under one 'lt-' key.
+
+   SAVED PROGRESS MUST SURVIVE CHANGES TO THE COURSE AND TO THIS FILE.
+   - The save refers to words by id and to levels by key, never by position. Words and
+     levels can therefore be added, removed, moved and reordered.
+   - Records of words that no longer exist are kept and ignored, in case they return.
+   - Fields this version does not know are kept as they are.
+   - When the shape of the save changes: raise FORMAT, add a step to MIGRATIONS, add a
+     save of the old format to tools/saves/ and run  node language-tool/tools/check-saves.mjs
+   Never throw progress away because it is old. */
+import {
+  levels, words, renamedIds, sentences, grammar, sentenceUsesOnly,
+} from './content.js';
 import {
   dayOf, newRecord, grade, stateOf, SHARE_TO_MOVE_UP, SHARE_TO_STEP_BACK, DAYS_TO_LEARN,
 } from './schedule.js';
 
 const KEY = 'lt-progress';
-const FORMAT = 2;
+const APP = 'language-tool';
+export const FORMAT = 3;
 export const LAST_LEVEL = levels.length;
+
+/* Format 3:
+   passed     keys of the levels whose check was passed
+   focus      null, or { key, manual }: an earlier level that is being refreshed
+   items      word id → record, see schedule.js
+   sentences  sentence id → { seen, right }
+   missions   level key → true
+   settings, skippedDays */
 
 const DEFAULT_SETTINGS = {
   content: 'words',     // vocabulary practice: words | sentences
@@ -27,51 +47,78 @@ const ALLOWED = {
   speak: ['off', 'on'],
   listen: ['on', 'off'],
 };
-const wordIds = new Set(words.map((w) => w.id));
 const wordsOfLevel = (level) => words.filter((w) => w.level === level);
+const levelByKey = new Map(levels.map((l) => [l.key, l]));
+const isObject = (x) => x !== null && typeof x === 'object' && !Array.isArray(x);
 
-/* Builds a valid state from anything, so damaged or older data cannot break the site. */
-function sanitize(raw) {
+/* One step per format: takes a save of format n and returns it in format n + 1.
+   The level keys of an old format are written out here, because the list of
+   levels may look different by the time an old save is loaded. */
+const MIGRATIONS = {
+  // Format 1 was the placeholder course. Only its settings carry over.
+  1: (old) => ({ settings: old.settings }),
+  // Format 2 stored the level as a number.
+  2: (old) => {
+    const keys = ['hello', 'where-from', 'small-talk'];
+    const number = (n, fallback) => (Number.isInteger(n) && n >= 1 && n <= keys.length ? n : fallback);
+    const level = number(old.level, 1);
+    const reached = Math.max(level, number(old.reached, 1), number(old.stepBack?.from, 1));
+    const { level: _l, reached: _r, stepBack, finished, missions, ...rest } = old;
+    return {
+      ...rest,
+      passed: keys.slice(0, finished === true ? keys.length : reached - 1),
+      focus: stepBack && level < reached ? { key: keys[level - 1], manual: stepBack.manual === true } : null,
+      missions: Object.fromEntries(Object.entries(isObject(missions) ? missions : {}).map(([n, done]) => [keys[n - 1], done])),
+    };
+  },
+};
+
+/* Builds a valid state from a save of any format, or from nothing. Damaged parts
+   fall back to their defaults one by one, so the rest is kept. */
+export function restore(raw, renamed = renamedIds) {
+  let save = isObject(raw) ? { ...raw } : {};
+  for (let format = Number.isInteger(save.format) ? save.format : FORMAT; format < FORMAT; format++) {
+    save = { ...MIGRATIONS[format]?.(save) };
+  }
   const count = (n) => (Number.isInteger(n) && n >= 0 ? n : 0);
-  const levelOr = (n, fallback) => (Number.isInteger(n) && n >= 1 && n <= LAST_LEVEL ? n : fallback);
-  const level = levelOr(raw?.level, 1);
   const state = {
-    format: FORMAT,
-    level,
-    reached: Math.max(level, levelOr(raw?.reached, 1)),
-    stepBack: null,
-    finished: raw?.finished === true,
-    skippedDays: count(raw?.skippedDays),
-    settings: { ...DEFAULT_SETTINGS },
+    ...save, // keeps what a newer version may have added
+    format: Math.max(FORMAT, Number.isInteger(save.format) ? save.format : 0),
+    passed: [...new Set((Array.isArray(save.passed) ? save.passed : []).filter((k) => typeof k === 'string'))],
+    focus: null,
+    skippedDays: count(save.skippedDays),
+    settings: { ...(isObject(save.settings) ? save.settings : {}) },
     items: {},
     sentences: {},
     missions: {},
   };
-  const from = levelOr(raw?.stepBack?.from, 0);
-  if (from > level) state.stepBack = { from, manual: raw.stepBack.manual === true };
+  if (typeof save.focus?.key === 'string') state.focus = { key: save.focus.key, manual: save.focus.manual === true };
   for (const key of Object.keys(ALLOWED)) {
-    if (ALLOWED[key].includes(raw?.settings?.[key])) state.settings[key] = raw.settings[key];
+    if (!ALLOWED[key].includes(state.settings[key])) state.settings[key] = DEFAULT_SETTINGS[key];
   }
-  for (const [id, r] of Object.entries(raw?.items ?? {})) {
-    if (!wordIds.has(id) || !r || typeof r !== 'object') continue;
-    state.items[id] = {
+  for (const [id, r] of Object.entries(isObject(save.items) ? save.items : {})) {
+    if (!isObject(r)) continue;
+    const record = {
+      ...r,
       intro: count(r.intro), step: count(r.step), due: count(r.due), days: count(r.days),
       gradedOn: Number.isInteger(r.gradedOn) ? r.gradedOn : null,
       learned: r.learned === true, seen: count(r.seen), right: count(r.right),
     };
+    // A renamed word takes its record along, unless the new id already has one.
+    const target = Object.hasOwn(renamed, id) && !isObject(save.items[renamed[id]]) ? renamed[id] : id;
+    state.items[target] = record;
   }
-  for (const [id, r] of Object.entries(raw?.sentences ?? {})) {
-    if (r && typeof r === 'object') state.sentences[id] = { seen: count(r.seen), right: count(r.right) };
+  for (const [id, r] of Object.entries(isObject(save.sentences) ? save.sentences : {})) {
+    if (isObject(r)) state.sentences[id] = { ...r, seen: count(r.seen), right: count(r.right) };
   }
-  for (const { id } of levels) if (raw?.missions?.[id] === true) state.missions[id] = true;
+  for (const [key, done] of Object.entries(isObject(save.missions) ? save.missions : {})) {
+    if (done === true) state.missions[key] = true;
+  }
   return state;
 }
 
 function load() {
-  try {
-    const raw = JSON.parse(localStorage.getItem(KEY));
-    return sanitize(raw?.format === FORMAT ? raw : null);
-  } catch { return sanitize(null); }
+  try { return restore(JSON.parse(localStorage.getItem(KEY))); } catch { return restore(null); }
 }
 
 let state = load();
@@ -133,7 +180,9 @@ export const dueItems = () => knownWords().filter((w) => {
   const r = state.items[w.id];
   return r.due <= today() && r.gradedOn !== today();
 });
-export const newItems = () => (state.stepBack ? [] : wordsOfLevel(state.level).filter((w) => !isKnown(w)));
+/* Words the learner has not met, up to the current level, earlier levels first. Words
+   that were added to an earlier level later on are picked up this way. */
+export const newItems = () => words.filter((w) => w.level <= currentLevel() && !isKnown(w)).sort((a, b) => a.level - b.level);
 
 /* Day of the next review that is not due yet, or null. */
 export function nextReviewInDays() {
@@ -142,73 +191,76 @@ export function nextReviewInDays() {
 }
 
 // ── Levels ─────────────────────────────────────────────────────────────────
-export const currentLevel = () => state.level;
-export const reachedLevel = () => state.reached;
-export const stepBackInfo = () => state.stepBack;
-export const isCourseFinished = () => state.finished;
+/* The first level whose check is not passed yet. After the last check, the last level. */
+const frontier = () => levels.find((l) => !state.passed.includes(l.key))?.id ?? LAST_LEVEL;
+const focusLevel = () => levelByKey.get(state.focus?.key)?.id ?? null;
 
+export const currentLevel = () => focusLevel() ?? frontier();
+export const isCourseFinished = () => levels.every((l) => state.passed.includes(l.key));
+export const isLevelUnlocked = (id) => id <= frontier() || state.passed.includes(levels[id - 1]?.key);
+/* { from, manual } while an earlier level is being refreshed, otherwise null. */
+export const stepBackInfo = () => (focusLevel() ? { from: frontier(), manual: state.focus.manual } : null);
+
+/* share: learned of all items, decides about moving up.
+   metShare: learned of the items the learner has met, decides about stepping back.
+   The difference matters when words are added to a level later. */
 export function levelProgress(level) {
   const all = wordsOfLevel(level);
   const learned = all.filter((w) => state.items[w.id]?.learned).length;
   const met = all.filter(isKnown).length;
-  return { total: all.length, met, learned, share: all.length ? learned / all.length : 1 };
+  return {
+    total: all.length, met, learned,
+    share: all.length ? learned / all.length : 1,
+    metShare: met ? learned / met : 1,
+  };
 }
 
 /* Steps back when an earlier level has faded, and returns when it is solid again.
    Returns { type: 'stepped-back' | 'returned', level } or null. */
 function adjustLevel() {
   let change = null;
-  if (state.stepBack && !state.stepBack.manual && levelProgress(state.level).share >= SHARE_TO_MOVE_UP) {
-    state.level = state.stepBack.from;
-    state.stepBack = null;
-    change = { type: 'returned', level: state.level };
+  if (state.focus && (!focusLevel() || (!state.focus.manual && levelProgress(focusLevel()).metShare >= SHARE_TO_MOVE_UP))) {
+    state.focus = null;
+    change = { type: 'returned', level: frontier() };
   }
-  for (let level = 1; level < state.level; level++) {
-    if (levelProgress(level).share < SHARE_TO_STEP_BACK) {
-      state.stepBack = { from: Math.max(state.stepBack?.from ?? 0, state.level), manual: false };
-      state.level = level;
-      return { type: 'stepped-back', level };
+  for (const { id, key } of levels) {
+    const behind = id < frontier() || state.passed.includes(key);
+    if (id < currentLevel() && behind && levelProgress(id).metShare < SHARE_TO_STEP_BACK) {
+      state.focus = { key, manual: false };
+      return { type: 'stepped-back', level: id };
     }
   }
   return change;
 }
 
 export const canTakeCheck = () =>
-  !state.stepBack && !state.finished && levelProgress(state.level).share >= SHARE_TO_MOVE_UP;
+  !stepBackInfo() && !isCourseFinished() && levelProgress(frontier()).share >= SHARE_TO_MOVE_UP;
 
-/* The level check was passed: the next level opens. Returns the new level, or null after the last one. */
+/* The level check was passed. Returns the level that is current now, or null after the last one. */
 export function moveUp() {
-  if (state.level === LAST_LEVEL) {
-    state.finished = true;
-    save();
-    return null;
-  }
-  state.level += 1;
-  state.reached = Math.max(state.reached, state.level);
+  state.passed.push(levels[frontier() - 1].key);
   save();
-  return state.level;
+  return isCourseFinished() ? null : frontier();
 }
 
 export function stepBackManually() {
-  if (state.level === 1) return;
-  state.stepBack = { from: Math.max(state.stepBack?.from ?? 0, state.level), manual: true };
-  state.level -= 1;
+  if (currentLevel() === 1) return;
+  state.focus = { key: levels[currentLevel() - 2].key, manual: true };
   save();
 }
 export function returnFromStepBack() {
-  if (!state.stepBack) return;
-  state.level = state.stepBack.from;
-  state.stepBack = null;
+  state.focus = null;
   adjustLevel(); // an earlier level that is still weak takes over again
   save();
 }
 
-export const isTopicUnlocked = (topic) => topic.level <= state.reached;
+export const isTopicUnlocked = (topic) => isLevelUnlocked(topic.level);
 export const unlockedTopics = () => grammar.filter(isTopicUnlocked);
 
-export const isMissionDone = (level) => state.missions[level] === true;
+export const isMissionDone = (level) => state.missions[levels[level - 1].key] === true;
 export function setMissionDone(level, done) {
-  if (done) state.missions[level] = true; else delete state.missions[level];
+  const { key } = levels[level - 1];
+  if (done) state.missions[key] = true; else delete state.missions[key];
   save();
 }
 
@@ -224,7 +276,7 @@ export const debug = {
   skipDay() { state.skippedDays += 1; save(); },
   /* Marks every item of the current level as learned. */
   learnLevel() {
-    for (const word of wordsOfLevel(state.level)) {
+    for (const word of wordsOfLevel(currentLevel())) {
       state.items[word.id] = {
         ...newRecord(today()), ...state.items[word.id],
         days: DAYS_TO_LEARN, learned: true, step: 2, due: today() + 7, gradedOn: today(),
@@ -235,7 +287,7 @@ export const debug = {
   },
   /* Makes half of the previous level fade, which triggers a step back. */
   forgetPreviousLevel() {
-    const previous = wordsOfLevel(state.level - 1);
+    const previous = wordsOfLevel(currentLevel() - 1).filter(isKnown);
     for (const word of previous.slice(0, Math.ceil(previous.length / 2))) {
       Object.assign(state.items[word.id], { learned: false, days: 1, step: 0, due: today(), gradedOn: null });
     }
@@ -246,14 +298,21 @@ export const debug = {
 };
 
 // ── Backup ─────────────────────────────────────────────────────────────────
-export const exportJson = () => JSON.stringify({ app: 'language-tool', ...state }, null, 2);
+export const exportJson = () => JSON.stringify({ app: APP, ...state }, null, 2);
 
-/* Returns the state in a backup file, or null if it is not one of ours. */
+/* Reads a backup file of this or any older format. Returns { state, level },
+   or null if the file is not a backup of this site. */
 export function parseBackup(text) {
   try {
     const raw = JSON.parse(text);
-    return raw?.app === 'language-tool' && raw.format === FORMAT ? sanitize(raw) : null;
+    if (raw?.app !== APP || !Number.isInteger(raw.format) || raw.format < 1) return null;
+    const restored = restore(raw);
+    const before = state;
+    state = restored; // to read its level with the functions above
+    const level = currentLevel();
+    state = before;
+    return { state: restored, level };
   } catch { return null; }
 }
 export function replaceState(next) { state = next; save(); }
-export function reset() { state = sanitize(null); save(); }
+export function reset() { state = restore({ settings: state.settings }); save(); }

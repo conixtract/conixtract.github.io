@@ -73,6 +73,11 @@ progress including the level check and stepping back, and a mission per level.
   and translating from Spanish do not count.
 - Sentences have no state of their own. They are material for listening and building.
 - Phrases come with a word-by-word breakdown, see "Content types".
+- When the course changes, progress stays. Words added to an earlier level are offered
+  as new items first. They do not count as faded: stepping back looks only at the words
+  the learner has met, moving up at all words of the level. A level that is inserted
+  before the learner's position has to be passed, and then the learner is back where
+  they were.
 - The debug box on the home page can skip a day, learn the current level and make half
   of the previous level fade.
 
@@ -282,6 +287,10 @@ understanding friends, without changing what the learner speaks.
 - **2026-12-26, dance level:** one dedicated dance level among the later levels, in place of
   an optional pack of dance words. It is short on vocabulary and consists mostly of
   phrases and sentences that actually get used. Requested by the learner.
+- **2026-12-26, saved progress is permanent:** progress must survive every change to the
+  curriculum. The save refers to words by id and to levels by a lasting key, and older
+  formats are migrated. Reason: the learner does not want to start from scratch each time
+  the curriculum changes.
 - **2026-12-26, phrases word by word:** each phrase shows the meaning and form of its words
   and a word-for-word version. Shown when the phrase is introduced, in the dictionary and
   after a wrong answer. Single words that are a form of another word get the same

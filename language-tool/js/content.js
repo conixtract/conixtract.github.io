@@ -1,11 +1,11 @@
 /* Read access to the learning content. Knows nothing about the user. */
 import { levels } from '../data/levels.js';
-import { words } from '../data/words.js';
+import { words, renamedIds } from '../data/words.js';
 import { sentences, names } from '../data/sentences.js';
 import { grammar } from '../data/grammar.js';
 import { tokenize } from './text.js';
 
-export { levels, words, sentences, grammar };
+export { levels, words, renamedIds, sentences, grammar };
 
 const wordById = new Map(words.map((w) => [w.id, w]));
 const topicById = new Map(grammar.map((g) => [g.id, g]));

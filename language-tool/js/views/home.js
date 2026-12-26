@@ -2,7 +2,7 @@ import { h, icon } from '../dom.js';
 import { levelWord, plural, toast } from '../components.js';
 import { levels, contentOfLevel } from '../content.js';
 import {
-  currentLevel, reachedLevel, LAST_LEVEL, knownWords, knownSentences, unlockedTopics, stepBackInfo,
+  currentLevel, isLevelUnlocked, LAST_LEVEL, knownWords, knownSentences, unlockedTopics, stepBackInfo,
   skippedDays, debug,
 } from '../progress.js';
 import { outlook } from '../session.js';
@@ -56,7 +56,7 @@ function levelPanel(refresh) {
     levelProgressBlock(),
     levelNotice(),
     h('ol', { class: 'level-list' }, levels.map(({ id, title, word }) => {
-      const unlocked = id <= reachedLevel();
+      const unlocked = isLevelUnlocked(id);
       return h('li', null,
         h('a', { class: 'level', href: `#/level/${id}`, 'aria-current': id === now ? 'step' : null },
           levelWord(word, unlocked),
@@ -65,7 +65,7 @@ function levelPanel(refresh) {
             h('span', { class: 'muted' }, `${contentOfLevel(id).words.length} words and phrases`),
             !unlocked && h('span', { class: 'muted level-state' }, icon('lock'), 'Locked'))));
     })),
-    reachedLevel() === LAST_LEVEL && h('p', { class: 'muted' }, 'More levels will follow.'),
+    isLevelUnlocked(LAST_LEVEL) && h('p', { class: 'muted' }, 'More levels will follow.'),
     debugBox(refresh));
 }
 

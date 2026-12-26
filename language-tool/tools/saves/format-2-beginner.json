@@ -1,0 +1,126 @@
+{
+  "app": "language-tool",
+  "format": 2,
+  "level": 1,
+  "reached": 1,
+  "stepBack": null,
+  "finished": false,
+  "skippedDays": 1,
+  "settings": {
+    "content": "words",
+    "answer": "type",
+    "direction": "to-es",
+    "german": "hide",
+    "speak": "off",
+    "listen": "on"
+  },
+  "items": {
+    "hola": {
+      "intro": 20813,
+      "step": 2,
+      "due": 20817,
+      "days": 2,
+      "gradedOn": 20814,
+      "learned": false,
+      "seen": 2,
+      "right": 2
+    },
+    "buenos-dias": {
+      "intro": 20813,
+      "step": 2,
+      "due": 20817,
+      "days": 2,
+      "gradedOn": 20814,
+      "learned": false,
+      "seen": 2,
+      "right": 2
+    },
+    "buenas-tardes": {
+      "intro": 20813,
+      "step": 2,
+      "due": 20817,
+      "days": 2,
+      "gradedOn": 20814,
+      "learned": false,
+      "seen": 2,
+      "right": 2
+    },
+    "buenas-noches": {
+      "intro": 20813,
+      "step": 2,
+      "due": 20817,
+      "days": 2,
+      "gradedOn": 20814,
+      "learned": false,
+      "seen": 2,
+      "right": 2
+    },
+    "que-tal": {
+      "intro": 20813,
+      "step": 2,
+      "due": 20817,
+      "days": 2,
+      "gradedOn": 20814,
+      "learned": false,
+      "seen": 2,
+      "right": 2
+    },
+    "bien": {
+      "intro": 20813,
+      "step": 1,
+      "due": 20814,
+      "days": 1,
+      "gradedOn": 20813,
+      "learned": false,
+      "seen": 1,
+      "right": 1
+    },
+    "muy": {
+      "intro": 20813,
+      "step": 1,
+      "due": 20814,
+      "days": 1,
+      "gradedOn": 20813,
+      "learned": false,
+      "seen": 1,
+      "right": 1
+    },
+    "gracias": {
+      "intro": 20813,
+      "step": 1,
+      "due": 20814,
+      "days": 1,
+      "gradedOn": 20813,
+      "learned": false,
+      "seen": 1,
+      "right": 1
+    },
+    "y-tu": {
+      "intro": 20813,
+      "step": 0,
+      "due": 20813,
+      "days": 0,
+      "gradedOn": null,
+      "learned": false,
+      "seen": 0,
+      "right": 0
+    },
+    "si": {
+      "intro": 20813,
+      "step": 0,
+      "due": 20813,
+      "days": 0,
+      "gradedOn": null,
+      "learned": false,
+      "seen": 0,
+      "right": 0
+    }
+  },
+  "sentences": {
+    "s-hola-que-tal": {
+      "seen": 1,
+      "right": 1
+    }
+  },
+  "missions": {}
+}

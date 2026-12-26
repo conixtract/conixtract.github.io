@@ -31,12 +31,12 @@ export function settingsView({ refresh }) {
     input.value = '';
     if (!backup) return toast('This file is not a progress backup. Nothing was changed.');
     if (!confirm(`Replace the progress on this device with the backup (level ${backup.level})?`)) return;
-    replaceState(backup);
+    replaceState(backup.state);
     toast(`Backup loaded. You are on level ${backup.level}.`);
   }
 
   function clear() {
-    if (!confirm('Delete all progress on this device and start again at level 1?')) return;
+    if (!confirm('Delete all progress on this device and start again at level 1? Your settings are kept.')) return;
     reset();
     toast('Progress deleted. You are on level 1.');
   }
