@@ -36,6 +36,21 @@ export function translationPair(item) {
     h('span', { lang: 'de', class: 'german' }, langTag('de'), de, hint && h('small', null, ` (${hint.de})`)));
 }
 
+/* How a phrase is built: what each word means and which form it is.
+   langs: ['en'] or ['de'] for one language, or ['en', 'de'] where the German
+   follows the "Show German" setting like in translationPair. */
+export function wordByWord(word, langs = ['en', 'de']) {
+  if (!word.parts) return null;
+  const both = langs.length > 1;
+  const inLangs = (content) => langs.map((lang) =>
+    h('span', { lang, class: both && lang === 'de' ? 'german' : null }, both && langTag(lang), content(lang)));
+  return h('div', { class: 'parts' },
+    h('dl', null, word.parts.map((part) => h('div', null,
+      h('dt', { lang: 'es', class: 'es' }, part.es),
+      h('dd', null, inLangs((lang) => [part[lang], part.form && h('small', null, ` · ${part.form[lang]}`)]))))),
+    word.literal && h('p', { class: 'parts-literal' }, 'Word for word: ', inLangs((lang) => word.literal[lang])));
+}
+
 /* Connects a container to the "Show German" setting. Returns a function that
    makes a checkbox for it, so the German can be switched in mid-question. */
 export function germanControl(container) {

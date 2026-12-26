@@ -3,7 +3,9 @@
 
    ctx: { speaking, listening, german: { isShown, toggle }, done(result) } */
 import { h, icon } from './dom.js';
-import { es, speakButton, translationPair, toast } from './components.js';
+import {
+  es, speakButton, translationPair, wordByWord, toast,
+} from './components.js';
 import { speak } from './speech.js';
 import {
   checkTyped, spanishOf, spokenOf, tilesOf, isSameSentence, shuffle,
@@ -95,6 +97,7 @@ function present({ item }, ctx) {
     taskRow(ctx, 'New'),
     h('h1', { class: 'prompt', tabindex: '-1' }, es(spanishOf(item)), speakButton(spokenOf(item))),
     h('p', { class: 'present-meaning' }, translationPair(item)),
+    wordByWord(item),
     h('p', null, item.note.en),
     h('div', { class: 'button-row' }, nextButton('Next', () => ctx.done({}))));
 }
@@ -123,7 +126,8 @@ function recall({ item }, ctx) {
 
   const box = h('div', { class: 'feedback', role: 'status' });
   const finish = ({ correct, note }, typed) => showFeedback(box, { correct }, {
-    body: [note && h('p', null, hintFor[note]), solutionLine(spanishOf(item), spokenOf(item))],
+    // After a miss, show how the phrase is built: understanding it helps more than repeating it.
+    body: [note && h('p', null, hintFor[note]), solutionLine(spanishOf(item), spokenOf(item)), !correct && wordByWord(item)],
     allowOverride: Boolean(typed),
     onNext: ctx.done,
   });

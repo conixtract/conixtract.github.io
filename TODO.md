@@ -24,6 +24,10 @@ checked off once they are merged to `main`. Newest finished items first.
 
 ## Done
 
+### Language tool: phrases explained word by word
+- [x] Each phrase shows what its words mean and which form they are, plus a word-for-word version
+- [x] Shown when a phrase is introduced, in the dictionary, and after a wrong answer
+
 ### Language tool: small fixes
 - [x] On phones the top bar is only shown on the home page
 - [x] Grammar "Letters that surprise": the example for c + a, o, u now contains ca and co

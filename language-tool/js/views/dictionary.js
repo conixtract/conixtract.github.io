@@ -1,5 +1,7 @@
 import { h } from '../dom.js';
-import { es, langTag, speakButton, switchableEntry, example, plural } from '../components.js';
+import {
+  es, langTag, speakButton, switchableEntry, wordByWord, example, plural,
+} from '../components.js';
 import { getWord, withArticle, sentenceContains, grammar } from '../content.js';
 import { spokenOf, translationOf } from '../practice.js';
 import { DAYS_TO_LEARN } from '../schedule.js';
@@ -61,6 +63,7 @@ function wordDetail(id) {
       h('section', null,
         h('div', { class: 'section-head' }, h('h2', null, 'Meaning'), languageSwitch),
         h('p', { lang }, word.note[lang])),
+      word.parts && h('section', null, h('h2', null, word.parts.length > 1 ? 'Word by word' : 'Where it comes from'), wordByWord(word, [lang])),
       word.forms && h('section', null, h('h2', null, 'Other forms'), h('p', null, es(word.forms.join(', ')))),
       examples.length > 0 && h('section', null,
         h('h2', null, 'In sentences'),

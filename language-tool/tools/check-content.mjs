@@ -1,6 +1,7 @@
 /* Checks the content in ../data. Run from anywhere:
      node language-tool/tools/check-content.mjs */
 import { levels, words, sentences, grammar, getWord, vocabularyOf, sentenceUsesOnly } from '../js/content.js';
+import { tokenize } from '../js/text.js';
 
 const errors = [];
 const warnings = [];
@@ -30,6 +31,13 @@ for (const w of words) {
   for (const field of ['es', 'pos']) if (!w[field]) errors.push(`${where}: ${field} is missing`);
   if (isPhrase !== /\s/.test(w.es.replace(' …', ''))) errors.push(`${where}: pos 'phrase' is for entries of several words, and only for those`);
   if (!isPhrase && (!w.syl || !w.ipa)) errors.push(`${where}: syl and ipa are missing`);
+  if (isPhrase && (!w.parts || !w.literal?.en || !w.literal?.de)) errors.push(`${where}: a phrase needs parts and a literal meaning`);
+  if (isPhrase && w.parts && tokenize(w.parts.map((p) => p.es).join(' ')).join(' ') !== tokenize(w.es).join(' ')) {
+    errors.push(`${where}: the parts do not spell the phrase`);
+  }
+  for (const part of w.parts ?? []) {
+    if (!part.es || !part.en || !part.de || (part.form && (!part.form.en || !part.form.de))) errors.push(`${where}: part "${part.es}" is incomplete`);
+  }
   if (!LEVEL_IDS.has(w.level)) errors.push(`${where}: unknown level ${w.level}`);
   if (!w.en?.length || !w.de?.length) errors.push(`${where}: needs English and German translations`);
   if (!w.note?.en || !w.note?.de) errors.push(`${where}: needs an English and a German note`);

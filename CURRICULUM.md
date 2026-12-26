@@ -72,6 +72,7 @@ progress including the level check and stepping back, and a mission per level.
 - In "Vocabulary practice", words typed into Spanish count like reviews. Multiple choice
   and translating from Spanish do not count.
 - Sentences have no state of their own. They are material for listening and building.
+- Phrases come with a word-by-word breakdown, see "Content types".
 - The debug box on the home page can skip a day, learn the current level and make half
   of the previous level fade.
 
@@ -122,6 +123,9 @@ only come from the speaking sessions and from real conversations (finding 2).
 
 - **Words**, as now.
 - **Phrases:** whole units tied to a situation, such as "¿Quieres bailar?" (finding 7).
+  Every phrase is explained word by word: what each word means, which form of which word
+  it is, and the phrase in Spanish word order ("not I-understand"). The learner wants to
+  understand how a phrase is built and not memorise it as a block.
 - **Dialogues:** short exchanges made of known words and phrases, for listening and reading.
   Many are set at a social, in a class or at a festival, with everyday language.
 - **Grammar topics**, as now, chosen by leverage: structures that let you say much with
@@ -278,6 +282,10 @@ understanding friends, without changing what the learner speaks.
 - **2026-12-26, dance level:** one dedicated dance level among the later levels, in place of
   an optional pack of dance words. It is short on vocabulary and consists mostly of
   phrases and sentences that actually get used. Requested by the learner.
+- **2026-12-26, phrases word by word:** each phrase shows the meaning and form of its words
+  and a word-for-word version. Shown when the phrase is introduced, in the dictionary and
+  after a wrong answer. Single words that are a form of another word get the same
+  (gracias, vale, adiós). Reason: understanding instead of plain memorising (learner).
 - **2026-12-26, build:** the session system was built with the rules as proposed, and levels
   1 to 3 were written. Reason: "get to work" (learner). Details under "Built so far".
 - **2026-12-26, adaptive pace:** accepted. Reviews first, new material when few are due,

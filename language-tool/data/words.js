@@ -14,6 +14,11 @@
    hint     optional { en, de }: tells apart items that share a translation
    forms    other forms of the word that may appear in sentences
    accept   other Spanish answers that are just as right, e.g. the feminine form
+   parts    how the item is built: [{ es, en, de, form? }], one entry per word of a
+            phrase, in order. form: { en, de } says which form of which word it is.
+            Required for phrases. Useful for single words that are a form of another.
+   literal  { en, de }: the item word for word, in Spanish word order. A hyphen joins
+            what one Spanish word says: 'not I-understand'. Required for phrases.
    note     { en, de }: short explanation */
 export const words = [
   // ── Level 1: Hello ───────────────────────────────────────────────────────
@@ -28,14 +33,24 @@ export const words = [
   {
     id: 'buenos-dias', level: 1, es: 'buenos días', pos: 'phrase',
     en: ['good morning'], de: ['guten Morgen', 'guten Tag'],
+    parts: [
+      { es: 'buenos', en: 'good', de: 'gut', form: { en: 'masculine plural of bueno, to match días', de: 'männliche Mehrzahl von bueno, passend zu días' } },
+      { es: 'días', en: 'days', de: 'Tage', form: { en: 'plural of el día', de: 'Mehrzahl von el día' } },
+    ],
+    literal: { en: 'good days', de: 'gute Tage' },
     note: {
-      en: 'Greeting until lunch, which in Spain is around two o\'clock.',
-      de: 'Gruß bis zum Mittagessen, das in Spanien gegen zwei Uhr ist.',
+      en: 'Greeting until lunch, which in Spain is around two o\'clock. Spanish greetings are in the plural.',
+      de: 'Gruß bis zum Mittagessen, das in Spanien gegen zwei Uhr ist. Spanische Grüße stehen in der Mehrzahl.',
     },
   },
   {
     id: 'buenas-tardes', level: 1, es: 'buenas tardes', pos: 'phrase',
     en: ['good afternoon', 'good evening'], de: ['guten Tag', 'guten Abend'],
+    parts: [
+      { es: 'buenas', en: 'good', de: 'gut', form: { en: 'feminine plural of bueno, to match tardes', de: 'weibliche Mehrzahl von bueno, passend zu tardes' } },
+      { es: 'tardes', en: 'afternoons', de: 'Nachmittage', form: { en: 'plural of la tarde, afternoon or early evening', de: 'Mehrzahl von la tarde, Nachmittag oder früher Abend' } },
+    ],
+    literal: { en: 'good afternoons', de: 'gute Nachmittage' },
     note: {
       en: 'Greeting from lunch until it gets dark.',
       de: 'Gruß vom Mittagessen bis es dunkel wird.',
@@ -44,6 +59,11 @@ export const words = [
   {
     id: 'buenas-noches', level: 1, es: 'buenas noches', pos: 'phrase',
     en: ['good night', 'good evening'], de: ['gute Nacht', 'guten Abend'],
+    parts: [
+      { es: 'buenas', en: 'good', de: 'gut', form: { en: 'feminine plural of bueno, to match noches', de: 'weibliche Mehrzahl von bueno, passend zu noches' } },
+      { es: 'noches', en: 'nights', de: 'Nächte', form: { en: 'plural of la noche', de: 'Mehrzahl von la noche' } },
+    ],
+    literal: { en: 'good nights', de: 'gute Nächte' },
     note: {
       en: 'Used after dark, both when you arrive and when you leave.',
       de: 'Sagt man, wenn es dunkel ist, beim Kommen und beim Gehen.',
@@ -52,9 +72,14 @@ export const words = [
   {
     id: 'que-tal', level: 1, es: '¿qué tal?', pos: 'phrase',
     en: ['how\'s it going?', 'how are you?', 'how are things?'], de: ['wie geht\'s?'],
+    parts: [
+      { es: 'qué', en: 'what, how', de: 'was, wie' },
+      { es: 'tal', en: 'such, so', de: 'solch, so' },
+    ],
+    literal: { en: 'what such?', de: 'was so?' },
     note: {
-      en: 'Casual way to ask how someone is. Often said right after hola, as part of the greeting.',
-      de: 'Lockere Frage nach dem Befinden. Oft direkt nach hola, als Teil der Begrüßung.',
+      en: 'Casual way to ask how someone is. Often said right after hola, as part of the greeting. A fixed expression: the two words do not add up to its meaning.',
+      de: 'Lockere Frage nach dem Befinden. Oft direkt nach hola, als Teil der Begrüßung. Eine feste Wendung: Die zwei Wörter ergeben zusammen nicht die Bedeutung.',
     },
   },
   {
@@ -76,6 +101,9 @@ export const words = [
   {
     id: 'gracias', level: 1, es: 'gracias', pos: 'expression', syl: '*gra*-cias', ipa: '/ˈɡɾaθjas/',
     en: ['thank you', 'thanks'], de: ['danke'],
+    parts: [
+      { es: 'gracias', en: 'thanks', de: 'Dank', form: { en: 'plural of la gracia, grace or favour', de: 'Mehrzahl von la gracia, Gnade oder Gunst' } },
+    ],
     note: {
       en: 'Used to thank someone. In most of Spain the c before i or e sounds like the th in "think".',
       de: 'Damit bedankt man sich. In den meisten Teilen Spaniens klingt das c vor i oder e wie das englische th in „think“.',
@@ -84,6 +112,11 @@ export const words = [
   {
     id: 'y-tu', level: 1, es: '¿y tú?', pos: 'phrase',
     en: ['and you?'], de: ['und du?'],
+    parts: [
+      { es: 'y', en: 'and', de: 'und' },
+      { es: 'tú', en: 'you', de: 'du', form: { en: 'informal, one person', de: 'vertraut, eine Person' } },
+    ],
+    literal: { en: 'and you?', de: 'und du?' },
     note: {
       en: 'Returns a question to the other person.',
       de: 'Gibt eine Frage an die andere Person zurück.',
@@ -108,14 +141,25 @@ export const words = [
   {
     id: 'me-llamo', level: 1, es: 'me llamo …', pos: 'phrase',
     en: ['my name is …', 'I am called …'], de: ['ich heiße …'],
+    parts: [
+      { es: 'me', en: 'myself', de: 'mich', form: { en: 'goes with yo', de: 'gehört zu yo' } },
+      { es: 'llamo', en: 'I call', de: 'ich nenne', form: { en: 'yo form of llamar, to call', de: 'yo-Form von llamar, nennen oder rufen' } },
+    ],
+    literal: { en: 'myself I-call …', de: 'mich ich-nenne …' },
     note: {
-      en: 'How you give your name. Literally "I call myself". The ll sounds like the y in "yes".',
-      de: 'So nennt man seinen Namen. Wörtlich „ich nenne mich“. Das ll klingt wie ein j.',
+      en: 'How you give your name. The ll sounds like the y in "yes".',
+      de: 'So nennt man seinen Namen. Das ll klingt wie ein j.',
     },
   },
   {
     id: 'como-te-llamas', level: 1, es: '¿cómo te llamas?', pos: 'phrase',
     en: ['what\'s your name?', 'what are you called?'], de: ['wie heißt du?'],
+    parts: [
+      { es: 'cómo', en: 'how', de: 'wie' },
+      { es: 'te', en: 'yourself', de: 'dich', form: { en: 'goes with tú', de: 'gehört zu tú' } },
+      { es: 'llamas', en: 'you call', de: 'du nennst', form: { en: 'tú form of llamar, to call', de: 'tú-Form von llamar, nennen oder rufen' } },
+    ],
+    literal: { en: 'how yourself you-call?', de: 'wie dich du-nennst?' },
     note: {
       en: 'Asks for someone\'s name in the informal way, which is normal among dancers.',
       de: 'Fragt in der Du-Form nach dem Namen, wie unter Tänzern üblich.',
@@ -125,9 +169,12 @@ export const words = [
     id: 'encantado', level: 1, es: 'encantado', pos: 'expression', syl: 'en-can-*ta*-do', ipa: '/enkanˈtado/',
     en: ['pleased to meet you', 'nice to meet you', 'delighted'], de: ['freut mich', 'sehr erfreut'],
     forms: ['encantada'], accept: ['encantada'],
+    parts: [
+      { es: 'encantado', en: 'enchanted, delighted', de: 'bezaubert, begeistert', form: { en: 'from encantar, to delight', de: 'von encantar, begeistern' } },
+    ],
     note: {
-      en: 'Said when you are introduced. A man says encantado, a woman says encantada.',
-      de: 'Sagt man beim Kennenlernen. Ein Mann sagt encantado, eine Frau encantada.',
+      en: 'Said when you are introduced. A man says encantado, a woman says encantada. The same verb is in me encanta.',
+      de: 'Sagt man beim Kennenlernen. Ein Mann sagt encantado, eine Frau encantada. Dasselbe Verb steckt in me encanta.',
     },
   },
   {
@@ -157,6 +204,11 @@ export const words = [
   {
     id: 'por-favor', level: 1, es: 'por favor', pos: 'phrase',
     en: ['please'], de: ['bitte'],
+    parts: [
+      { es: 'por', en: 'for, by', de: 'für, durch' },
+      { es: 'favor', en: 'favour', de: 'Gefallen', form: { en: 'el favor', de: 'el favor' } },
+    ],
+    literal: { en: 'for favour', de: 'für Gefallen' },
     note: {
       en: 'Makes a request polite. Usually placed at the end.',
       de: 'Macht eine Bitte höflich. Steht meist am Ende.',
@@ -165,6 +217,11 @@ export const words = [
   {
     id: 'muchas-gracias', level: 1, es: 'muchas gracias', pos: 'phrase',
     en: ['thank you very much', 'thanks a lot', 'many thanks'], de: ['vielen Dank'],
+    parts: [
+      { es: 'muchas', en: 'many', de: 'viele', form: { en: 'feminine plural of mucho, to match gracias', de: 'weibliche Mehrzahl von mucho, passend zu gracias' } },
+      { es: 'gracias', en: 'thanks', de: 'Dank', form: { en: 'plural of la gracia, grace or favour', de: 'Mehrzahl von la gracia, Gnade oder Gunst' } },
+    ],
+    literal: { en: 'many thanks', de: 'vielen Dank' },
     note: {
       en: 'A stronger gracias.',
       de: 'Ein stärkeres gracias.',
@@ -173,9 +230,14 @@ export const words = [
   {
     id: 'de-nada', level: 1, es: 'de nada', pos: 'phrase',
     en: ['you\'re welcome', 'not at all'], de: ['gern geschehen', 'bitte'],
+    parts: [
+      { es: 'de', en: 'of, from', de: 'von' },
+      { es: 'nada', en: 'nothing', de: 'nichts' },
+    ],
+    literal: { en: 'of nothing', de: 'von nichts' },
     note: {
-      en: 'The reply to gracias. Literally "of nothing".',
-      de: 'Die Antwort auf gracias. Wörtlich „für nichts“.',
+      en: 'The reply to gracias, like "it was nothing".',
+      de: 'Die Antwort auf gracias, wie „nichts zu danken“.',
     },
   },
   {
@@ -189,6 +251,11 @@ export const words = [
   {
     id: 'adios', level: 1, es: 'adiós', pos: 'expression', syl: 'a-*diós*', ipa: '/aˈdjos/',
     en: ['goodbye', 'bye'], de: ['tschüss', 'auf Wiedersehen'],
+    parts: [
+      { es: 'a', en: 'to', de: 'zu' },
+      { es: 'Dios', en: 'God', de: 'Gott' },
+    ],
+    literal: { en: 'to God', de: 'zu Gott' },
     note: {
       en: 'Said when parting. The accent mark shows that the last syllable is stressed.',
       de: 'Sagt man zum Abschied. Der Akzent zeigt, dass die letzte Silbe betont wird.',
@@ -197,6 +264,11 @@ export const words = [
   {
     id: 'hasta-luego', level: 1, es: 'hasta luego', pos: 'phrase',
     en: ['see you later', 'see you'], de: ['bis später', 'bis dann'],
+    parts: [
+      { es: 'hasta', en: 'until', de: 'bis' },
+      { es: 'luego', en: 'later, then', de: 'später, dann' },
+    ],
+    literal: { en: 'until later', de: 'bis später' },
     note: {
       en: 'The most common goodbye in Spain, also when you do not know when you will meet again.',
       de: 'Der häufigste Abschiedsgruß in Spanien, auch wenn man nicht weiß, wann man sich wiedersieht.',
@@ -205,6 +277,11 @@ export const words = [
   {
     id: 'hasta-manana', level: 1, es: 'hasta mañana', pos: 'phrase',
     en: ['see you tomorrow'], de: ['bis morgen'],
+    parts: [
+      { es: 'hasta', en: 'until', de: 'bis' },
+      { es: 'mañana', en: 'tomorrow', de: 'morgen', form: { en: 'la mañana is also the morning', de: 'la mañana ist auch der Morgen' } },
+    ],
+    literal: { en: 'until tomorrow', de: 'bis morgen' },
     note: {
       en: 'Goodbye when you will meet again the next day. The ñ sounds like the ny in "canyon".',
       de: 'Abschied, wenn man sich am nächsten Tag wiedersieht. Das ñ klingt wie das gn in „Champagner“.',
@@ -221,6 +298,9 @@ export const words = [
   {
     id: 'vale', level: 1, es: 'vale', pos: 'expression', syl: '*va*-le', ipa: '/ˈbale/',
     en: ['OK', 'okay', 'all right'], de: ['okay', 'in Ordnung'],
+    parts: [
+      { es: 'vale', en: 'it is worth', de: 'es gilt', form: { en: 'él/ella form of valer, to be worth', de: 'él/ella-Form von valer, wert sein oder gelten' } },
+    ],
     note: {
       en: 'The everyday word for agreeing in Spain. The v sounds like a b.',
       de: 'Das Alltagswort für Zustimmung in Spanien. Das v klingt wie ein b.',
@@ -238,9 +318,12 @@ export const words = [
   {
     id: 'bailamos', level: 1, es: '¿bailamos?', pos: 'expression', syl: 'bai-*la*-mos', ipa: '/baiˈlamos/',
     en: ['shall we dance?', 'do we dance?'], de: ['wollen wir tanzen?'],
+    parts: [
+      { es: 'bailamos', en: 'we dance', de: 'wir tanzen', form: { en: 'nosotros form of bailar, to dance', de: 'nosotros-Form von bailar, tanzen' } },
+    ],
     note: {
-      en: 'The shortest way to ask someone for a dance. Literally "do we dance?".',
-      de: 'Die kürzeste Art, jemanden zum Tanzen aufzufordern. Wörtlich „tanzen wir?“.',
+      en: 'The shortest way to ask someone for a dance.',
+      de: 'Die kürzeste Art, jemanden zum Tanzen aufzufordern.',
     },
   },
 
@@ -266,6 +349,11 @@ export const words = [
   {
     id: 'soy-de', level: 2, es: 'soy de …', pos: 'phrase',
     en: ['I am from …', 'I come from …'], de: ['ich bin aus …', 'ich komme aus …'],
+    parts: [
+      { es: 'soy', en: 'I am', de: 'ich bin', form: { en: 'yo form of ser', de: 'yo-Form von ser' } },
+      { es: 'de', en: 'from', de: 'aus, von' },
+    ],
+    literal: { en: 'I-am from …', de: 'ich-bin aus …' },
     note: {
       en: 'Says where you are from: a country or a city.',
       de: 'Sagt, woher man kommt: ein Land oder eine Stadt.',
@@ -274,9 +362,15 @@ export const words = [
   {
     id: 'de-donde-eres', level: 2, es: '¿de dónde eres?', pos: 'phrase',
     en: ['where are you from?'], de: ['woher kommst du?', 'woher bist du?'],
+    parts: [
+      { es: 'de', en: 'from', de: 'von' },
+      { es: 'dónde', en: 'where', de: 'wo' },
+      { es: 'eres', en: 'you are', de: 'du bist', form: { en: 'tú form of ser', de: 'tú-Form von ser' } },
+    ],
+    literal: { en: 'from where you-are?', de: 'von wo du-bist?' },
     note: {
-      en: 'Literally "from where are you?". The small word de comes first.',
-      de: 'Wörtlich „von wo bist du?“. Das kleine Wort de steht am Anfang.',
+      en: 'The small word de comes first and never goes to the end, unlike "from" in English.',
+      de: 'Das kleine Wort de steht am Anfang, wie „von“ in „von wo“.',
     },
   },
   {
@@ -334,6 +428,11 @@ export const words = [
   {
     id: 'hablas-espanol', level: 2, es: '¿hablas español?', pos: 'phrase',
     en: ['do you speak Spanish?'], de: ['sprichst du Spanisch?'],
+    parts: [
+      { es: 'hablas', en: 'you speak', de: 'du sprichst', form: { en: 'tú form of hablar', de: 'tú-Form von hablar' } },
+      { es: 'español', en: 'Spanish', de: 'Spanisch' },
+    ],
+    literal: { en: 'you-speak Spanish?', de: 'du-sprichst Spanisch?' },
     note: {
       en: 'Spanish needs no "do" for questions. The voice goes up at the end.',
       de: 'Wie im Deutschen ohne Hilfsverb. Die Stimme geht am Ende nach oben.',
@@ -342,6 +441,11 @@ export const words = [
   {
     id: 'un-poco', level: 2, es: 'un poco', pos: 'phrase',
     en: ['a little', 'a bit', 'a little bit'], de: ['ein bisschen', 'ein wenig'],
+    parts: [
+      { es: 'un', en: 'a', de: 'ein' },
+      { es: 'poco', en: 'little', de: 'wenig' },
+    ],
+    literal: { en: 'a little', de: 'ein wenig' },
     note: {
       en: 'Before a noun it takes de: un poco de español.',
       de: 'Vor einem Nomen steht de: un poco de español.',
@@ -350,6 +454,12 @@ export const words = [
   {
     id: 'estoy-aprendiendo', level: 2, es: 'estoy aprendiendo español', pos: 'phrase',
     en: ['I am learning Spanish'], de: ['ich lerne gerade Spanisch', 'ich lerne Spanisch'],
+    parts: [
+      { es: 'estoy', en: 'I am', de: 'ich bin', form: { en: 'yo form of estar', de: 'yo-Form von estar' } },
+      { es: 'aprendiendo', en: 'learning', de: 'lernend', form: { en: 'the -ing form of aprender, to learn', de: 'Verlaufsform von aprender, lernen' } },
+      { es: 'español', en: 'Spanish', de: 'Spanisch' },
+    ],
+    literal: { en: 'I-am learning Spanish', de: 'ich-bin lernend Spanisch' },
     note: {
       en: 'A sentence that makes people slow down and help. Learn it as one piece for now.',
       de: 'Ein Satz, nach dem die Leute langsamer sprechen und helfen. Lerne ihn vorerst als Ganzes.',
@@ -358,6 +468,11 @@ export const words = [
   {
     id: 'no-entiendo', level: 2, es: 'no entiendo', pos: 'phrase',
     en: ['I don\'t understand'], de: ['ich verstehe nicht'],
+    parts: [
+      { es: 'no', en: 'not', de: 'nicht' },
+      { es: 'entiendo', en: 'I understand', de: 'ich verstehe', form: { en: 'yo form of entender; the e becomes ie', de: 'yo-Form von entender; das e wird zu ie' } },
+    ],
+    literal: { en: 'not I-understand', de: 'nicht ich-verstehe' },
     note: {
       en: 'The most useful sentence for a beginner. Entiendo alone means "I understand".',
       de: 'Der nützlichste Satz für Anfänger. Entiendo allein heißt „ich verstehe“.',
@@ -366,6 +481,11 @@ export const words = [
   {
     id: 'mas-despacio', level: 2, es: 'más despacio', pos: 'phrase',
     en: ['more slowly', 'slower'], de: ['langsamer'],
+    parts: [
+      { es: 'más', en: 'more', de: 'mehr' },
+      { es: 'despacio', en: 'slowly', de: 'langsam' },
+    ],
+    literal: { en: 'more slowly', de: 'mehr langsam' },
     note: {
       en: 'Add por favor to ask someone to slow down.',
       de: 'Mit por favor bittet man jemanden, langsamer zu sprechen.',
@@ -375,6 +495,11 @@ export const words = [
     id: 'puedes-repetir', level: 2, es: '¿puedes repetir?', pos: 'phrase',
     en: ['can you repeat that?', 'can you repeat?', 'could you repeat that?', 'can you say that again?'],
     de: ['kannst du das wiederholen?'],
+    parts: [
+      { es: 'puedes', en: 'you can', de: 'du kannst', form: { en: 'tú form of poder; the o becomes ue', de: 'tú-Form von poder; das o wird zu ue' } },
+      { es: 'repetir', en: 'to repeat', de: 'wiederholen', form: { en: 'basic form of the verb', de: 'Grundform des Verbs' } },
+    ],
+    literal: { en: 'you-can repeat?', de: 'du-kannst wiederholen?' },
     note: {
       en: 'Asks someone to say it again.',
       de: 'Bittet jemanden, es noch einmal zu sagen.',
@@ -383,14 +508,25 @@ export const words = [
   {
     id: 'otra-vez', level: 2, es: 'otra vez', pos: 'phrase',
     en: ['again', 'once more', 'one more time'], de: ['noch einmal', 'nochmal'],
+    parts: [
+      { es: 'otra', en: 'another', de: 'eine andere', form: { en: 'feminine of otro, to match vez', de: 'weibliche Form von otro, passend zu vez' } },
+      { es: 'vez', en: 'time, occasion', de: 'Mal', form: { en: 'la vez', de: 'la vez' } },
+    ],
+    literal: { en: 'another time', de: 'anderes Mal' },
     note: {
-      en: 'Literally "another time". You will hear it in every class.',
-      de: 'Wörtlich „ein anderes Mal“. Hört man in jedem Kurs.',
+      en: 'You will hear it in every class.',
+      de: 'Hört man in jedem Kurs.',
     },
   },
   {
     id: 'como-se-dice', level: 2, es: '¿cómo se dice …?', pos: 'phrase',
     en: ['how do you say …?'], de: ['wie sagt man …?'],
+    parts: [
+      { es: 'cómo', en: 'how', de: 'wie' },
+      { es: 'se', en: 'one', de: 'man', form: { en: 'makes the verb impersonal', de: 'macht das Verb unpersönlich' } },
+      { es: 'dice', en: 'says', de: 'sagt', form: { en: 'él/ella form of decir, to say', de: 'él/ella-Form von decir, sagen' } },
+    ],
+    literal: { en: 'how one says …?', de: 'wie man sagt …?' },
     note: {
       en: 'Lets you ask for a word you are missing. You can say the missing word in English.',
       de: 'Damit fragt man nach einem fehlenden Wort. Das fehlende Wort kann man auf Englisch sagen.',
@@ -399,6 +535,11 @@ export const words = [
   {
     id: 'que-significa', level: 2, es: '¿qué significa …?', pos: 'phrase',
     en: ['what does … mean?'], de: ['was bedeutet …?'],
+    parts: [
+      { es: 'qué', en: 'what', de: 'was' },
+      { es: 'significa', en: 'means', de: 'bedeutet', form: { en: 'él/ella form of significar, to mean', de: 'él/ella-Form von significar, bedeuten' } },
+    ],
+    literal: { en: 'what means …?', de: 'was bedeutet …?' },
     note: {
       en: 'Asks for the meaning of a word you heard.',
       de: 'Fragt nach der Bedeutung eines Wortes, das man gehört hat.',
@@ -407,6 +548,11 @@ export const words = [
   {
     id: 'lo-siento', level: 2, es: 'lo siento', pos: 'phrase',
     en: ['I am sorry'], de: ['es tut mir leid', 'tut mir leid'],
+    parts: [
+      { es: 'lo', en: 'it', de: 'es' },
+      { es: 'siento', en: 'I feel', de: 'ich fühle', form: { en: 'yo form of sentir, to feel or regret; the e becomes ie', de: 'yo-Form von sentir, fühlen oder bedauern; das e wird zu ie' } },
+    ],
+    literal: { en: 'it I-feel', de: 'es ich-fühle' },
     note: {
       en: 'Expresses regret. Stronger than perdón.',
       de: 'Drückt Bedauern aus. Stärker als perdón.',
@@ -431,6 +577,11 @@ export const words = [
   {
     id: 'vivo-en', level: 2, es: 'vivo en …', pos: 'phrase',
     en: ['I live in …'], de: ['ich wohne in …', 'ich lebe in …'],
+    parts: [
+      { es: 'vivo', en: 'I live', de: 'ich wohne', form: { en: 'yo form of vivir, to live', de: 'yo-Form von vivir, wohnen oder leben' } },
+      { es: 'en', en: 'in', de: 'in' },
+    ],
+    literal: { en: 'I-live in …', de: 'ich-wohne in …' },
     note: {
       en: 'Says where you live. The v sounds like a b.',
       de: 'Sagt, wo man wohnt. Das v klingt wie ein b.',
@@ -489,6 +640,11 @@ export const words = [
   {
     id: 'como-estas', level: 3, es: '¿cómo estás?', pos: 'phrase',
     en: ['how are you?'], de: ['wie geht es dir?', 'wie geht\'s dir?'],
+    parts: [
+      { es: 'cómo', en: 'how', de: 'wie' },
+      { es: 'estás', en: 'you are', de: 'du bist', form: { en: 'tú form of estar', de: 'tú-Form von estar' } },
+    ],
+    literal: { en: 'how you-are?', de: 'wie du-bist?' },
     note: {
       en: 'Asks how someone is feeling. A little more personal than ¿qué tal?.',
       de: 'Fragt, wie es jemandem geht. Etwas persönlicher als ¿qué tal?.',
@@ -541,6 +697,12 @@ export const words = [
   {
     id: 'mas-o-menos', level: 3, es: 'más o menos', pos: 'phrase',
     en: ['more or less'], de: ['mehr oder weniger', 'so lala'],
+    parts: [
+      { es: 'más', en: 'more', de: 'mehr' },
+      { es: 'o', en: 'or', de: 'oder' },
+      { es: 'menos', en: 'less', de: 'weniger' },
+    ],
+    literal: { en: 'more or less', de: 'mehr oder weniger' },
     note: {
       en: 'Works like in English, and also as an answer to ¿qué tal?.',
       de: 'Wie im Deutschen, und auch als Antwort auf ¿qué tal?.',
@@ -601,14 +763,24 @@ export const words = [
   {
     id: 'me-gusta', level: 3, es: 'me gusta …', pos: 'phrase',
     en: ['I like …'], de: ['ich mag …', 'mir gefällt …'],
+    parts: [
+      { es: 'me', en: 'to me', de: 'mir' },
+      { es: 'gusta', en: 'pleases', de: 'gefällt', form: { en: 'él/ella form of gustar, to please', de: 'él/ella-Form von gustar, gefallen' } },
+    ],
+    literal: { en: 'to-me pleases …', de: 'mir gefällt …' },
     note: {
-      en: 'Literally "… pleases me". Followed by a noun with its article or by a verb: me gusta la música, me gusta bailar.',
-      de: 'Wörtlich „… gefällt mir“. Danach folgt ein Nomen mit Artikel oder ein Verb: me gusta la música, me gusta bailar.',
+      en: 'The thing you like is what does the pleasing. Followed by a noun with its article or by a verb: me gusta la música, me gusta bailar.',
+      de: 'Gebaut wie „mir gefällt“. Danach folgt ein Nomen mit Artikel oder ein Verb: me gusta la música, me gusta bailar.',
     },
   },
   {
     id: 'te-gusta', level: 3, es: '¿te gusta …?', pos: 'phrase',
     en: ['do you like …?'], de: ['magst du …?', 'gefällt dir …?'],
+    parts: [
+      { es: 'te', en: 'to you', de: 'dir' },
+      { es: 'gusta', en: 'pleases', de: 'gefällt', form: { en: 'él/ella form of gustar, to please', de: 'él/ella-Form von gustar, gefallen' } },
+    ],
+    literal: { en: 'to-you pleases …?', de: 'dir gefällt …?' },
     note: {
       en: 'The question to me gusta. Only me changes to te.',
       de: 'Die Frage zu me gusta. Nur me wird zu te.',
@@ -618,6 +790,11 @@ export const words = [
     id: 'me-encanta', level: 3, es: 'me encanta …', pos: 'phrase',
     en: ['I love …'], de: ['ich liebe …', 'ich finde … toll'],
     hint: { en: 'things and activities', de: 'Dinge und Tätigkeiten' },
+    parts: [
+      { es: 'me', en: 'me', de: 'mich' },
+      { es: 'encanta', en: 'delights', de: 'begeistert', form: { en: 'él/ella form of encantar, to delight', de: 'él/ella-Form von encantar, begeistern' } },
+    ],
+    literal: { en: 'me delights …', de: 'mich begeistert …' },
     note: {
       en: 'Stronger than me gusta, for things and activities. Not used for loving a person.',
       de: 'Stärker als me gusta, für Dinge und Tätigkeiten. Nicht für die Liebe zu einer Person.',
@@ -688,6 +865,11 @@ export const words = [
   {
     id: 'que-bien', level: 3, es: '¡qué bien!', pos: 'phrase',
     en: ['how nice!', 'great!', 'how good!'], de: ['wie schön!', 'super!'],
+    parts: [
+      { es: 'qué', en: 'how', de: 'wie', form: { en: 'in exclamations', de: 'in Ausrufen' } },
+      { es: 'bien', en: 'well', de: 'gut' },
+    ],
+    literal: { en: 'how well!', de: 'wie gut!' },
     note: {
       en: 'A happy reaction to good news. Qué plus a describing word makes an exclamation.',
       de: 'Eine freudige Reaktion auf gute Nachrichten. Qué mit einem beschreibenden Wort ergibt einen Ausruf.',

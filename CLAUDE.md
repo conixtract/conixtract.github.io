@@ -26,4 +26,6 @@ Static GitHub Pages site, no build step and no server. See `README.md` for the s
   out. Do not colour-code gender for now. Do not add hues.
 - **Level system:** the rules and their numbers are in `language-tool/js/schedule.js` and
   `js/session.js`, explained in `CURRICULUM.md` under "Built so far" and "Rules for progress".
+- **Phrases:** every phrase in `data/words.js` needs `parts` (meaning and form of each word)
+  and `literal` (word for word). The user wants to understand phrases, not memorise them.
 - Run `node language-tool/tools/check-content.mjs` after changing `language-tool/data/`.

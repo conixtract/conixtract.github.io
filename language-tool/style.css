@@ -391,6 +391,14 @@ td .es { font-size: 1.1875rem; font-weight: 700; }
 .exercise { gap: 20px; }
 .exercise .prompt { margin-top: -16px; }
 .present-meaning { font-size: 1.25rem; line-height: 1.3; }
+.parts { display: grid; gap: 8px; }
+.parts dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 16px; align-items: baseline; }
+.parts dl > div { display: contents; }
+.parts dt { font-size: 1.25rem; font-weight: 700; }
+.parts dd, .parts-literal { color: var(--text-muted); line-height: 1.35; }
+.parts dd > span, .parts-literal > span { display: block; }
+.parts-literal > span:only-of-type, .practice:not(.show-german) .parts-literal > span:not(.german) { display: inline; }
+.practice:not(.show-german) .parts .lang-tag { display: none; }
 .listen-prompt { display: flex; }
 .facts { display: grid; gap: 4px; font-size: 1.25rem; }
 .tiles { display: flex; flex-wrap: wrap; gap: 8px; min-height: 52px; align-content: flex-start; }
