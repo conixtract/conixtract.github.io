@@ -24,11 +24,11 @@ const check = (name, run) => { try { run(); checks += 1; } catch (error) { conso
 
 // ── Every save file that was ever written ──────────────────────────────────
 const expected = {
-  'format-1-placeholder.json': { level: 1, known: 0, settings: { german: 'show', answer: 'choice' } },
-  'format-2-beginner.json': { level: 1, known: 10, stepBack: null },
-  'format-2-stepped-back.json': { level: 1, known: 35, stepBack: { from: 2, manual: false }, unlocked: [1, 2], mission: 1, settings: { german: 'show', speak: 'on' } },
-  'format-2-finished.json': { level: 3, known: 86, finished: true, unlocked: [1, 2, 3] },
-  'format-3-level-2.json': { level: 2, known: 34, stepBack: null, unlocked: [1, 2], mission: 1 },
+  'format-1-placeholder.json': { level: 1, settings: { german: 'show', answer: 'choice' } },
+  'format-2-beginner.json': { level: 1, stepBack: null },
+  'format-2-stepped-back.json': { level: 1, stepBack: { from: 2, manual: false }, unlocked: [1, 2], mission: 1, settings: { german: 'show', speak: 'on' } },
+  'format-2-finished.json': { level: 3, finished: true, unlocked: [1, 2, 3] },
+  'format-3-level-2.json': { level: 2, stepBack: null, unlocked: [1, 2], mission: 1 },
 };
 for (const name of fs.readdirSync(dir).filter((f) => f.endsWith('.json'))) {
   check(name, () => {
@@ -38,7 +38,9 @@ for (const name of fs.readdirSync(dir).filter((f) => f.endsWith('.json'))) {
     const backup = use(read(name));
     assert.equal(backup.level, want.level, 'level');
     assert.equal(P.currentLevel(), want.level, 'level');
-    assert.equal(P.knownWords().length, want.known, 'words met');
+    // Words that have left the course since are ignored, everything else is still known.
+    const stillInCourse = Object.keys(original.items ?? {}).filter((id) => words.some((w) => w.id === id)).length;
+    assert.equal(P.knownWords().length, stillInCourse, 'words met');
     if ('stepBack' in want) assert.deepEqual(P.stepBackInfo(), want.stepBack, 'step back');
     assert.equal(P.isCourseFinished(), want.finished === true, 'finished');
     for (const id of want.unlocked ?? []) assert(P.isLevelUnlocked(id), `level ${id} unlocked`);

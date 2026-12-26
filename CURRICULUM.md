@@ -13,8 +13,9 @@ ideas and decisions from the chat are collected here. Tasks that follow from the
   learner dances salsa in a community in Germany where almost everyone speaks Spanish, and
   most festivals and online workshops are in Spanish. That community is where the Spanish
   gets applied and practised. Dance vocabulary stays a small part of the content.
-- **Spanish of Spain**, confirmed. The course does not have to be fitted closely to the
-  current community.
+- **Latin American Spanish**, in a neutral form that is not tied to one country: c and z
+  sound like s, a group is addressed with ustedes, one person with tú. Regional slang is
+  left out. Spain's forms (vosotros, the th-sound) are only explained for recognising them.
 - **Self-paced.** About 5 hours a week is the aim, but nothing may depend on a timetable.
   Progress follows whatever pace works.
 - **Dance:** mainly Cuban salsa (son, rumba, afro, casino), also bachata and LA/NY style.
@@ -35,14 +36,15 @@ ideas and decisions from the chat are collected here. Tasks that follow from the
 
 - No server: everything runs in the browser, and progress is stored per device.
 - Audio comes from the Spanish voice of the device. Quality differs, and some devices have
-  none. Devices usually offer several Spanish voices (Spain, Mexico, United States).
+  none. Devices usually offer several Spanish voices (Spain, Mexico, United States). The site
+  picks a Latin American one if there is one.
 - Answers can only be checked against accepted answers stored in the content.
 - Spoken answers cannot be checked reliably, see finding 15. The dependable way is: say it
   aloud, reveal the answer, rate yourself.
 - The device voice is the only audio the site has: one synthetic voice, no real speakers.
 - Saved for each word and phrase: when it was met, its place on the review ladder, the next
   review day, on how many days it was recalled, and whether it is learned.
-- Content so far: levels 1 to 3 with 86 words and phrases, 76 sentences and 11 grammar topics.
+- Content so far: levels 1 to 3 with 88 words and phrases, 79 sentences and 11 grammar topics.
 
 ## Built so far
 
@@ -200,7 +202,7 @@ First islands are written here: who I am, what I do, why I learn Spanish.
 |---|---|---|---|---|
 | 8. Places and directions | ask the way and say where things are | ¿Dónde está …? · a la derecha · cerca de aquí · Hay un bar. | estar · hay · al, del | left and right in class, find the venue |
 | 9. Body and instructions | name body parts, understand simple instructions | la mano · la espalda · Mira. · Espera. · Otra vez, por favor. | commands as fixed phrases · plural | follow a teacher's instructions |
-| 10. Eating and drinking | order, offer and pay | ¿Quieres tomar algo? · una cerveza, por favor · ¿Cuánto cuesta? | prices · vosotros forms | offer someone a drink |
+| 10. Eating and drinking | order, offer and pay | ¿Quieres tomar algo? · una cerveza, por favor · ¿Cuánto cuesta? | prices · ustedes for a group | offer someone a drink |
 
 ### D. Making plans
 
@@ -213,8 +215,8 @@ First islands are written here: who I am, what I do, why I learn Spanish.
 
 | Level | You can | Examples | Grammar and sounds | Practise it |
 |---|---|---|---|---|
-| 13. Today | say what you have done | Hoy he trabajado mucho. · ¿Has comido? | perfect: he, has, ha + participle | say what you practised today |
-| 14. Yesterday | tell how something was | Ayer fui al cine. · Estuvo genial. | first forms of the simple past | tell how the festival was |
+| 13. Today and yesterday | say what you did and how it was | Hoy trabajé mucho. · Ayer fui al cine. · Estuvo genial. | simple past: first forms | tell how the festival was |
+| 14. Have you ever? | talk about experiences | ¿Has estado en Cuba? · Nunca he bailado bachata. | perfect: he, has, ha + participle | ask someone where they have danced |
 
 ### F. On the dance floor
 
@@ -255,8 +257,8 @@ fits the topic: the count in level 4, body parts and instructions in level 9. Th
 
 Part 2 would widen the past tenses, add the tú commands as grammar, object pronouns,
 more everyday topics (home, shopping, travel, health, weather), and longer listening.
-Latin American usage (ustedes for a group, the s-sound) could be added there for
-understanding friends, without changing what the learner speaks.
+Spain's usage (vosotros for a group, the th-sound) could be added there for
+recognising it, without changing what the learner speaks.
 
 ## Further ideas
 
@@ -273,7 +275,7 @@ understanding friends, without changing what the learner speaks.
 - [ ] Does the second draft of the level plan fit for levels 4 to 17? Which everyday
       topics are missing?
 - [ ] Is level 15 the right place for the dance level? It comes after the past tenses, so
-      sentences like "Me ha gustado mucho" are possible.
+      sentences like "Me gustó mucho" are possible.
 - [ ] Which phrases are really used in the learner's classes and socials?
 - [ ] Should "Daily exercises" keep its name although it does not count days?
 
@@ -303,7 +305,13 @@ understanding friends, without changing what the learner speaks.
   is missed. Requested by the learner. Details under "Rules for progress".
 - **2026-12-26, base language:** learn and practise through English, German behind toggles.
   Reason: English is closer to Spanish, and the learner is fluent.
-- **2026-12-26, variety:** Spain Spanish stays, at least for the beginning. Reason: the
+- **2026-12-26, variety changed to Latin American Spanish.** Neutral, not tied to one
+  country: s-sound for c and z, ustedes for groups, tú for one person, a Latin American
+  voice. In levels 1 to 3: vale left the course (está bien took its place), mucho gusto
+  and chao were added, the vosotros forms were removed, and the past tense that Latin
+  America uses most now comes first in the plan. Reason: decided by the learner. This
+  replaces the decision below.
+- **2026-12-26, variety (replaced):** Spain Spanish stays, at least for the beginning. Reason: the
   course does not need to be adjusted closely to the current situation (learner).
 - **2026-12-26, pace:** self-paced. About 5 hours a week is the aim, but nothing depends
   on a timetable. Reason: stated by the learner.
@@ -429,7 +437,7 @@ Sources: [MacLeod & Bodner 2017](https://journals.sagepub.com/doi/10.1177/096372
 
 ### This learner and this setting
 
-**11. Which Spanish.** *Decided: Spain Spanish stays for the beginning, see Decisions.* Guides agree that you should learn the
+**11. Which Spanish.** *Decided: Latin American Spanish, see Decisions.* Guides agree that you should learn the
 variety you will hear and use most, and that you are understood either way. Latin America
 does not use vosotros and pronounces c and z like s. If the friends and teachers come from
 the Caribbean (Cuba, Dominican Republic, Puerto Rico), listening gets harder: the s at the

@@ -8,7 +8,7 @@
    en, de   translations; the first one is shown, all are accepted as answers */
 
 /* Names and words that may appear in sentences without being vocabulary. */
-export const names = ['Ana', 'Pablo', 'Lucía', 'Carlos', 'Madrid', 'Berlín', 'Cuba', 'bachata'];
+export const names = ['Ana', 'Pablo', 'Lucía', 'Carlos', 'Berlín', 'Cuba', 'Colombia', 'México', 'Bogotá', 'bachata'];
 
 export const sentences = [
   // ── usable in level 1 ────────────────────────────────────────────────────
@@ -17,7 +17,7 @@ export const sentences = [
   { id: 's-bien-y-tu', es: 'Bien, ¿y tú?', en: ['Fine, and you?', 'Good, and you?', 'Well, and you?'], de: ['Gut, und du?'] },
   { id: 's-me-llamo-ana', es: 'Hola, me llamo Ana.', en: ['Hello, my name is Ana.', 'Hi, my name is Ana.', 'Hello, I am called Ana.'], de: ['Hallo, ich heiße Ana.'] },
   { id: 's-me-llamo-pablo', es: 'Me llamo Pablo, ¿y tú?', en: ['My name is Pablo, and you?', 'I am called Pablo, and you?'], de: ['Ich heiße Pablo, und du?'] },
-  { id: 's-encantada-pablo', es: 'Encantada, Pablo.', en: ['Pleased to meet you, Pablo.', 'Nice to meet you, Pablo.'], de: ['Freut mich, Pablo.'] },
+  { id: 's-encantada-pablo', es: 'Encantada, Pablo.', en: ['Delighted to meet you, Pablo.', 'Pleased to meet you, Pablo.', 'Nice to meet you, Pablo.'], de: ['Sehr erfreut, Pablo.', 'Freut mich, Pablo.'] },
   { id: 's-buenos-dias-lucia', es: 'Buenos días, Lucía.', en: ['Good morning, Lucía.'], de: ['Guten Morgen, Lucía.', 'Guten Tag, Lucía.'] },
   { id: 's-buenas-tardes', es: 'Buenas tardes, ¿qué tal?', en: ['Good afternoon, how\'s it going?', 'Good afternoon, how is it going?', 'Good afternoon, how are you?'], de: ['Guten Tag, wie geht\'s?'] },
   { id: 's-buenas-noches-manana', es: 'Buenas noches y hasta mañana.', en: ['Good night and see you tomorrow.'], de: ['Gute Nacht und bis morgen.'] },
@@ -28,9 +28,11 @@ export const sentences = [
   { id: 's-hola-bailamos', es: 'Hola, ¿bailamos?', en: ['Hello, shall we dance?', 'Hi, shall we dance?'], de: ['Hallo, wollen wir tanzen?'] },
   { id: 's-de-nada-amigo', es: 'De nada, amigo.', en: ['You\'re welcome, my friend.', 'You are welcome, friend.'], de: ['Gern geschehen, mein Freund.', 'Gern geschehen, Freund.'] },
   { id: 's-perdon-como-te-llamas', es: 'Perdón, ¿cómo te llamas?', en: ['Excuse me, what\'s your name?', 'Excuse me, what is your name?', 'Sorry, what\'s your name?', 'Sorry, what is your name?'], de: ['Entschuldigung, wie heißt du?'] },
-  { id: 's-vale-hasta-manana', es: 'Vale, hasta mañana.', en: ['OK, see you tomorrow.', 'Okay, see you tomorrow.', 'All right, see you tomorrow.'], de: ['Okay, bis morgen.', 'In Ordnung, bis morgen.'] },
+  { id: 's-esta-bien-hasta-manana', es: 'Está bien, hasta mañana.', en: ['OK, see you tomorrow.', 'Okay, see you tomorrow.', 'All right, see you tomorrow.'], de: ['Okay, bis morgen.', 'In Ordnung, bis morgen.'] },
   { id: 's-yo-me-llamo-carlos', es: 'Yo me llamo Carlos.', en: ['My name is Carlos.', 'I am called Carlos.'], de: ['Ich heiße Carlos.'] },
   { id: 's-muchas-gracias-ana', es: 'Muchas gracias, Ana.', en: ['Thank you very much, Ana.', 'Thanks a lot, Ana.', 'Many thanks, Ana.'], de: ['Vielen Dank, Ana.'] },
+  { id: 's-chao-hasta-luego', es: 'Chao, hasta luego.', en: ['Bye, see you later.'], de: ['Tschüss, bis später.', 'Tschüss, bis dann.'] },
+  { id: 's-mucho-gusto-ana', es: 'Mucho gusto, Ana.', en: ['Nice to meet you, Ana.'], de: ['Freut mich, Ana.'] },
   { id: 's-hola-amiga', es: 'Hola, amiga, ¿qué tal?', en: ['Hello, my friend, how\'s it going?', 'Hello, my friend, how are you?', 'Hi, my friend, how\'s it going?', 'Hi, my friend, how are you?'], de: ['Hallo, meine Freundin, wie geht\'s?', 'Hallo, Freundin, wie geht\'s?'] },
 
   // ── usable in level 2 ────────────────────────────────────────────────────
@@ -39,7 +41,9 @@ export const sentences = [
   { id: 's-lucia-alemana', es: 'Lucía es alemana.', en: ['Lucía is German.'], de: ['Lucía ist Deutsche.', 'Lucía ist deutsch.'] },
   { id: 's-ana-de-espana', es: 'Ana es de España.', en: ['Ana is from Spain.', 'Ana comes from Spain.'], de: ['Ana ist aus Spanien.', 'Ana kommt aus Spanien.'] },
   { id: 's-ella-espanola', es: 'Ella es española.', en: ['She is Spanish.'], de: ['Sie ist Spanierin.', 'Sie ist spanisch.'] },
-  { id: 's-el-de-madrid', es: 'Él es de Madrid.', en: ['He is from Madrid.', 'He comes from Madrid.'], de: ['Er ist aus Madrid.', 'Er kommt aus Madrid.'] },
+  { id: 's-el-de-bogota', es: 'Él es de Bogotá.', en: ['He is from Bogotá.', 'He comes from Bogotá.'], de: ['Er ist aus Bogotá.', 'Er kommt aus Bogotá.'] },
+  { id: 's-carlos-de-colombia', es: 'Carlos es de Colombia.', en: ['Carlos is from Colombia.', 'Carlos comes from Colombia.'], de: ['Carlos ist aus Kolumbien.', 'Carlos kommt aus Kolumbien.'] },
+  { id: 's-eres-de-mexico', es: '¿Eres de México?', en: ['Are you from Mexico?'], de: ['Bist du aus Mexiko?', 'Kommst du aus Mexiko?'] },
   { id: 's-de-donde-es-carlos', es: '¿De dónde es Carlos?', en: ['Where is Carlos from?', 'Where does Carlos come from?'], de: ['Woher kommt Carlos?', 'Woher ist Carlos?'] },
   { id: 's-y-tu-de-donde', es: '¿Y tú, de dónde eres?', en: ['And you, where are you from?', 'And where are you from?'], de: ['Und du, woher kommst du?', 'Und woher kommst du?'] },
   { id: 's-eres-de-aqui', es: '¿Eres de aquí?', en: ['Are you from here?'], de: ['Bist du von hier?', 'Kommst du von hier?'] },
@@ -57,7 +61,7 @@ export const sentences = [
   { id: 's-otra-vez-por-favor', es: 'Otra vez, por favor.', en: ['Again, please.', 'Once more, please.', 'One more time, please.'], de: ['Noch einmal, bitte.', 'Nochmal, bitte.'] },
   { id: 's-mas-despacio-por-favor', es: 'Más despacio, por favor.', en: ['More slowly, please.', 'Slower, please.'], de: ['Langsamer, bitte.'] },
   { id: 's-como-se-dice-gracias', es: '¿Cómo se dice "gracias" en alemán?', en: ['How do you say "gracias" in German?'], de: ['Wie sagt man „gracias“ auf Deutsch?'] },
-  { id: 's-que-significa-vale', es: '¿Qué significa "vale"?', en: ['What does "vale" mean?'], de: ['Was bedeutet „vale“?'] },
+  { id: 's-que-significa-claro', es: '¿Qué significa "claro"?', en: ['What does "claro" mean?'], de: ['Was bedeutet „claro“?'] },
   { id: 's-quien-es-ella', es: '¿Quién es ella?', en: ['Who is she?'], de: ['Wer ist sie?'] },
   { id: 's-es-ana-de-cuba', es: 'Es Ana, es de Cuba.', en: ['It is Ana, she is from Cuba.', 'That is Ana, she is from Cuba.', 'She is Ana, she is from Cuba.'], de: ['Das ist Ana, sie ist aus Kuba.', 'Das ist Ana, sie kommt aus Kuba.'] },
 

@@ -3,9 +3,17 @@
 const synth = window.speechSynthesis;
 const langOf = (voice) => voice.lang.replace('_', '-').toLowerCase();
 
+/* Latin American voices first. A voice from Spain is still better than none. */
+const PREFERRED = ['es-mx', 'es-us', 'es-419', 'es-co', 'es-ar', 'es-cl', 'es-pe', 'es-ve', 'es-cu'];
+
 function findVoice() {
   const voices = synth.getVoices().filter((v) => langOf(v).startsWith('es'));
-  return voices.find((v) => langOf(v) === 'es-es') ?? voices[0];
+  const rank = (voice) => {
+    const index = PREFERRED.indexOf(langOf(voice));
+    if (index >= 0) return index;
+    return langOf(voice) === 'es-es' || langOf(voice) === 'es' ? PREFERRED.length + 1 : PREFERRED.length;
+  };
+  return voices.sort((a, b) => rank(a) - rank(b))[0];
 }
 
 /* Some browsers only load the voice list after the first request for it. */
@@ -27,7 +35,7 @@ export function speak(text) {
   }
   synth.cancel();
   const utterance = new SpeechSynthesisUtterance(text);
-  utterance.lang = 'es-ES';
+  utterance.lang = voice ? voice.lang.replace('_', '-') : 'es-MX';
   if (voice) utterance.voice = voice;
   utterance.rate = 0.85;
   synth.speak(utterance);

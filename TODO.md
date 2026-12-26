@@ -17,12 +17,20 @@ checked off once they are merged to `main`. Newest finished items first.
 - [ ] Islands: the learner's own short texts, with audio and a timer
 - [ ] A note field for the missions: what I wanted to say and could not
 - [ ] A personal word list that joins the reviews
-- [ ] Listening at different speeds, later also Latin American pronunciation
+- [ ] Listening at different speeds, later also Caribbean pronunciation (weak s at the end
+      of a syllable), which is what much of the salsa community speaks
 
 ### Content
 - [ ] Write levels 4 to 17 (plan in `CURRICULUM.md`)
 
 ## Done
+
+### Language tool: Latin American Spanish
+- [x] Pronunciation, phonetic spelling and sound notes follow Latin America (c and z like s)
+- [x] The voice prefers a Latin American one
+- [x] ustedes in place of vosotros in the grammar; the vosotros forms are gone
+- [x] Level 1: "está bien" replaces "vale"; "mucho gusto" and "chao" are new
+- [x] Level plan: the simple past now comes before the perfect
 
 ### Language tool: progress that lasts
 - [x] Saved progress and backup files stay usable when words or levels are added, removed,

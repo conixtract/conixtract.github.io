@@ -11,7 +11,8 @@
             ('expression' is a single word, 'phrase' has several)
    syl      syllables split by '-', the stressed one between '*', without ¿ ? ¡ !.
             Not for phrases.
-   ipa      Castilian pronunciation. Not for phrases.
+   ipa      Latin American pronunciation: c before e or i and z sound like s, ll like y.
+            Not for phrases.
    en, de   translations; the first one is the main one, all are accepted as answers
    hint     optional { en, de }: tells apart items that share a translation
    forms    other forms of the word that may appear in sentences
@@ -44,8 +45,8 @@ export const words = [
     ],
     literal: { en: 'good days', de: 'gute Tage' },
     note: {
-      en: 'Greeting until lunch, which in Spain is around two o\'clock. Spanish greetings are in the plural. It is buenos because día is masculine. With tardes and noches, which are feminine, it becomes buenas.',
-      de: 'Gruß bis zum Mittagessen, das in Spanien gegen zwei Uhr ist. Spanische Grüße stehen in der Mehrzahl. Es heißt buenos, weil día männlich ist. Bei tardes und noches, die weiblich sind, wird es zu buenas.',
+      en: 'Greeting in the morning, until about noon. Spanish greetings are in the plural. It is buenos because día is masculine. With tardes and noches, which are feminine, it becomes buenas.',
+      de: 'Gruß am Morgen, bis etwa zum Mittag. Spanische Grüße stehen in der Mehrzahl. Es heißt buenos, weil día männlich ist. Bei tardes und noches, die weiblich sind, wird es zu buenas.',
     },
   },
   {
@@ -57,8 +58,8 @@ export const words = [
     ],
     literal: { en: 'good afternoons', de: 'gute Nachmittage' },
     note: {
-      en: 'Greeting from lunch until it gets dark. It is buenas, not buenos, because tarde is feminine: the word for "good" takes the gender and number of its noun.',
-      de: 'Gruß vom Mittagessen bis es dunkel wird. Es heißt buenas, nicht buenos, weil tarde weiblich ist: Das Wort für „gut“ richtet sich in Geschlecht und Zahl nach seinem Nomen.',
+      en: 'Greeting from noon until it gets dark. It is buenas, not buenos, because tarde is feminine: the word for "good" takes the gender and number of its noun.',
+      de: 'Gruß vom Mittag bis es dunkel wird. Es heißt buenas, nicht buenos, weil tarde weiblich ist: Das Wort für „gut“ richtet sich in Geschlecht und Zahl nach seinem Nomen.',
     },
   },
   {
@@ -104,14 +105,14 @@ export const words = [
     },
   },
   {
-    id: 'gracias', level: 1, es: 'gracias', pos: 'expression', syl: '*gra*-cias', ipa: '/ˈɡɾaθjas/',
+    id: 'gracias', level: 1, es: 'gracias', pos: 'expression', syl: '*gra*-cias', ipa: '/ˈɡɾasjas/',
     en: ['thank you', 'thanks'], de: ['danke'],
     parts: [
       { es: 'gracias', en: 'thanks', de: 'Dank', form: { en: 'plural of la gracia, grace or favour', de: 'Mehrzahl von la gracia, Gnade oder Gunst' } },
     ],
     note: {
-      en: 'Used to thank someone. In most of Spain the c before i or e sounds like the th in "think".',
-      de: 'Damit bedankt man sich. In den meisten Teilen Spaniens klingt das c vor i oder e wie das englische th in „think“.',
+      en: 'Used to thank someone. The c before i or e sounds like s. In most of Spain it sounds like the th in "think".',
+      de: 'Damit bedankt man sich. Das c vor i oder e klingt wie ein scharfes s. In den meisten Teilen Spaniens klingt es wie das englische th in „think“.',
     },
   },
   {
@@ -171,15 +172,28 @@ export const words = [
     },
   },
   {
+    id: 'mucho-gusto', level: 1, es: 'mucho gusto', pos: 'phrase',
+    en: ['nice to meet you'], de: ['freut mich'],
+    parts: [
+      { es: 'mucho', en: 'much', de: 'viel', form: { en: 'masculine, to match gusto', de: 'männlich, passend zu gusto' } },
+      { es: 'gusto', en: 'pleasure', de: 'Vergnügen', form: { en: 'el gusto, related to me gusta', de: 'el gusto, verwandt mit me gusta' } },
+    ],
+    literal: { en: 'much pleasure', de: 'viel Vergnügen' },
+    note: {
+      en: 'The usual thing to say in Latin America when you are introduced to someone.',
+      de: 'Das sagt man in Lateinamerika üblicherweise, wenn man jemandem vorgestellt wird.',
+    },
+  },
+  {
     id: 'encantado', level: 1, es: 'encantado', pos: 'expression', syl: 'en-can-*ta*-do', ipa: '/enkanˈtado/',
-    en: ['pleased to meet you', 'nice to meet you', 'delighted'], de: ['freut mich', 'sehr erfreut'],
+    en: ['delighted to meet you', 'delighted', 'pleased to meet you'], de: ['sehr erfreut', 'angenehm'],
     forms: ['encantada'], accept: ['encantada'],
     parts: [
       { es: 'encantado', en: 'enchanted, delighted', de: 'bezaubert, begeistert', form: { en: 'from encantar, to delight', de: 'von encantar, begeistern' } },
     ],
     note: {
-      en: 'Said when you are introduced. A man says encantado, a woman says encantada. The same verb is in me encanta.',
-      de: 'Sagt man beim Kennenlernen. Ein Mann sagt encantado, eine Frau encantada. Dasselbe Verb steckt in me encanta.',
+      en: 'Said when you are introduced, a little more formal than mucho gusto. A man says encantado, a woman says encantada. The same verb is in me encanta.',
+      de: 'Sagt man beim Kennenlernen, etwas förmlicher als mucho gusto. Ein Mann sagt encantado, eine Frau encantada. Dasselbe Verb steckt in me encanta.',
     },
   },
   {
@@ -255,15 +269,23 @@ export const words = [
   },
   {
     id: 'adios', level: 1, es: 'adiós', pos: 'expression', syl: 'a-*diós*', ipa: '/aˈdjos/',
-    en: ['goodbye', 'bye'], de: ['tschüss', 'auf Wiedersehen'],
+    en: ['goodbye', 'farewell'], de: ['auf Wiedersehen', 'leb wohl'],
     parts: [
       { es: 'a', en: 'to', de: 'zu' },
       { es: 'Dios', en: 'God', de: 'Gott' },
     ],
     literal: { en: 'to God', de: 'zu Gott' },
     note: {
-      en: 'Said when parting. The accent mark shows that the last syllable is stressed.',
-      de: 'Sagt man zum Abschied. Der Akzent zeigt, dass die letzte Silbe betont wird.',
+      en: 'Said when parting, and it can sound a little final. The accent mark shows that the last syllable is stressed.',
+      de: 'Sagt man zum Abschied, es kann etwas endgültig klingen. Der Akzent zeigt, dass die letzte Silbe betont wird.',
+    },
+  },
+  {
+    id: 'chao', level: 1, es: 'chao', pos: 'expression', syl: '*cha*-o', ipa: '/ˈtʃao/',
+    en: ['bye', 'ciao'], de: ['tschüss', 'ciao'],
+    note: {
+      en: 'The everyday goodbye in much of Latin America, taken from Italian ciao. Also written chau.',
+      de: 'Der alltägliche Abschiedsgruß in weiten Teilen Lateinamerikas, vom italienischen ciao. Auch chau geschrieben.',
     },
   },
   {
@@ -275,8 +297,8 @@ export const words = [
     ],
     literal: { en: 'until later', de: 'bis später' },
     note: {
-      en: 'The most common goodbye in Spain, also when you do not know when you will meet again.',
-      de: 'Der häufigste Abschiedsgruß in Spanien, auch wenn man nicht weiß, wann man sich wiedersieht.',
+      en: 'A common goodbye, also when you do not know when you will meet again.',
+      de: 'Ein häufiger Abschiedsgruß, auch wenn man nicht weiß, wann man sich wiedersieht.',
     },
   },
   {
@@ -301,14 +323,16 @@ export const words = [
     },
   },
   {
-    id: 'vale', level: 1, es: 'vale', pos: 'expression', syl: '*va*-le', ipa: '/ˈbale/',
-    en: ['OK', 'okay', 'all right'], de: ['okay', 'in Ordnung'],
+    id: 'esta-bien', level: 1, es: 'está bien', pos: 'phrase',
+    en: ['OK', 'okay', 'all right', 'that is fine'], de: ['okay', 'in Ordnung', 'ist gut'],
     parts: [
-      { es: 'vale', en: 'it is worth', de: 'es gilt', form: { en: 'él/ella form of valer, to be worth', de: 'él/ella-Form von valer, wert sein oder gelten' } },
+      { es: 'está', en: 'it is', de: 'es ist', form: { en: 'él/ella form of estar, to be', de: 'él/ella-Form von estar, sein' } },
+      { es: 'bien', en: 'well, fine', de: 'gut' },
     ],
+    literal: { en: 'it-is well', de: 'es-ist gut' },
     note: {
-      en: 'The everyday word for agreeing in Spain. The v sounds like a b.',
-      de: 'Das Alltagswort für Zustimmung in Spanien. Das v klingt wie ein b.',
+      en: 'The everyday way to agree or to accept something. In Spain you will hear vale for this.',
+      de: 'Die alltägliche Art, zuzustimmen oder etwas anzunehmen. In Spanien hört man dafür vale.',
     },
   },
   {
@@ -337,7 +361,7 @@ export const words = [
     id: 'ser', level: 2, es: 'ser', pos: 'verb', syl: '*ser*', ipa: '/ˈseɾ/',
     en: ['to be'], de: ['sein'],
     hint: { en: 'identity, origin', de: 'Identität, Herkunft' },
-    forms: ['soy', 'eres', 'es', 'somos', 'sois', 'son'],
+    forms: ['soy', 'eres', 'es', 'somos', 'son'],
     note: {
       en: 'Used for what someone or something is: names, origin, professions, lasting characteristics. Spanish has a second verb for "to be", estar.',
       de: 'Für das, was jemand oder etwas ist: Namen, Herkunft, Berufe, dauerhafte Eigenschaften. Das Spanische hat ein zweites Verb für „sein“: estar.',
@@ -424,7 +448,7 @@ export const words = [
   {
     id: 'hablar', level: 2, es: 'hablar', pos: 'verb', syl: 'ha-*blar*', ipa: '/aˈblaɾ/',
     en: ['to speak', 'to talk'], de: ['sprechen', 'reden'],
-    forms: ['hablo', 'hablas', 'habla', 'hablamos', 'habláis', 'hablan'],
+    forms: ['hablo', 'hablas', 'habla', 'hablamos', 'hablan'],
     note: {
       en: 'Hablo means "I speak", hablas "you speak". The ending shows the person.',
       de: 'Hablo heißt „ich spreche“, hablas „du sprichst“. Die Endung zeigt die Person.',
@@ -617,7 +641,7 @@ export const words = [
     },
   },
   {
-    id: 'ella', level: 2, es: 'ella', pos: 'pronoun', syl: '*e*-lla', ipa: '/ˈeʎa/',
+    id: 'ella', level: 2, es: 'ella', pos: 'pronoun', syl: '*e*-lla', ipa: '/ˈeʝa/',
     en: ['she'], de: ['sie'],
     note: {
       en: 'The ll sounds like the y in "yes".',
@@ -659,7 +683,7 @@ export const words = [
     id: 'estar', level: 3, es: 'estar', pos: 'verb', syl: 'es-*tar*', ipa: '/esˈtaɾ/',
     en: ['to be'], de: ['sein'],
     hint: { en: 'condition, location', de: 'Zustand, Ort' },
-    forms: ['estoy', 'estás', 'está', 'estamos', 'estáis', 'están'],
+    forms: ['estoy', 'estás', 'está', 'estamos', 'están'],
     note: {
       en: 'Used for how someone feels at the moment and for where something is. For what something is, use ser.',
       de: 'Dafür, wie es jemandem gerade geht und wo etwas ist. Für das, was etwas ist, nimmt man ser.',
@@ -748,7 +772,7 @@ export const words = [
     },
   },
   {
-    id: 'cancion', level: 3, es: 'canción', article: 'la', pos: 'noun', syl: 'can-*ción*', ipa: '/kanˈθjon/',
+    id: 'cancion', level: 3, es: 'canción', article: 'la', pos: 'noun', syl: 'can-*ción*', ipa: '/kanˈsjon/',
     en: ['song'], de: ['Lied', 'Song'],
     forms: ['canciones'],
     note: {
@@ -826,7 +850,7 @@ export const words = [
   {
     id: 'bailar', level: 3, es: 'bailar', pos: 'verb', syl: 'bai-*lar*', ipa: '/baiˈlaɾ/',
     en: ['to dance'], de: ['tanzen'],
-    forms: ['bailo', 'bailas', 'baila', 'bailamos', 'bailáis', 'bailan'],
+    forms: ['bailo', 'bailas', 'baila', 'bailamos', 'bailan'],
     note: {
       en: 'Bailo means "I dance", bailas "you dance".',
       de: 'Bailo heißt „ich tanze“, bailas „du tanzt“.',

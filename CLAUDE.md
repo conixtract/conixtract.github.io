@@ -14,7 +14,9 @@ Static GitHub Pages site, no build step and no server. See `README.md` for the s
 - **Devices:** the CV and the language tool must stay usable on PC, tablet and phone.
 - **Language tool:** the interface is English. German appears only where the user asked
   for it: the translations in an opened dictionary word, and behind toggles.
-  The user learns the Spanish of Spain and is a complete beginner.
+  The user learns Latin American Spanish and is a complete beginner. Keep it neutral, not
+  tied to one country: c and z sound like s, ustedes for a group, tú for one person, no
+  vosotros forms, no regional slang. Spain's forms are only mentioned for recognising them.
 - **Course design:** the goal is general Spanish for speaking, not school Spanish. The salsa
   community is where it gets practised; dance vocabulary must stay a small part.
   Self-paced: no timetables, streaks, daily targets or deadlines. The site stands alone,
