@@ -1,0 +1,63 @@
+/* Checks the content in ../data. Run from anywhere:
+     node language-tool/tools/check-content.mjs */
+import { levels, words, sentences, grammar, getWord, vocabularyOf, sentenceUsesOnly } from '../js/content.js';
+
+const errors = [];
+const warnings = [];
+const LEVEL_IDS = new Set(levels.map((l) => l.id));
+
+levels.forEach((l, i) => { if (l.id !== i + 1) errors.push(`levels: expected id ${i + 1}, found ${l.id}`); });
+
+for (const [name, list] of Object.entries({ words, sentences, grammar })) {
+  const seen = new Set();
+  for (const { id } of list) {
+    if (!id || seen.has(id)) errors.push(`${name}: missing or duplicate id "${id}"`);
+    seen.add(id);
+  }
+}
+
+const mainTranslations = new Map();
+for (const w of words) {
+  const where = `word "${w.id}"`;
+  for (const field of ['es', 'pos', 'syl', 'ipa']) if (!w[field]) errors.push(`${where}: ${field} is missing`);
+  if (!LEVEL_IDS.has(w.level)) errors.push(`${where}: unknown level ${w.level}`);
+  if (!w.en?.length || !w.de?.length) errors.push(`${where}: needs English and German translations`);
+  if (!w.note?.en || !w.note?.de) errors.push(`${where}: needs an English and a German note`);
+  if (w.pos === 'noun' && !['el', 'la'].includes(w.article)) errors.push(`${where}: noun without article`);
+  if (w.syl?.replace(/[*-]/g, '') !== w.es) errors.push(`${where}: syllables do not spell "${w.es}"`);
+  if (w.syl?.split('*').length !== 3) errors.push(`${where}: mark exactly one stressed syllable with *`);
+  const twin = mainTranslations.get(w.en?.[0]);
+  if (twin && !(w.hint && twin.hint)) errors.push(`${where} and "${twin.id}" share "${w.en[0]}": both need a hint`);
+  mainTranslations.set(w.en?.[0], w);
+}
+
+const checkVocabulary = (text, where, report) => {
+  const missing = vocabularyOf(text).filter((p) => !p.candidates.length).map((p) => p.text);
+  if (missing.length) report.push(`${where}: not in words.js: ${missing.join(', ')}`);
+};
+for (const s of sentences) {
+  if (!s.en?.length || !s.de?.length) errors.push(`sentence "${s.id}": needs English and German translations`);
+  checkVocabulary(s.es, `sentence "${s.id}"`, errors);
+}
+
+for (const g of grammar) {
+  if (!LEVEL_IDS.has(g.level)) errors.push(`grammar "${g.id}": unknown level ${g.level}`);
+  for (const id of g.words ?? []) if (!getWord(id)) errors.push(`grammar "${g.id}": unknown word "${id}"`);
+  for (const block of g.blocks) {
+    if (block.table?.rows.some((r) => r.length !== block.table.head.length)) {
+      errors.push(`grammar "${g.id}": table rows and head differ in length`);
+    }
+    for (const e of block.examples ?? []) checkVocabulary(e.es, `grammar "${g.id}" example`, warnings);
+  }
+}
+
+for (const { id, title } of levels) {
+  const known = (w) => w.level <= id;
+  const count = (list, test) => list.filter(test).length;
+  console.log(`Level ${id} ${title}: ${count(words, known)} words, `
+    + `${count(sentences, (s) => sentenceUsesOnly(s, known))} sentences, ${count(grammar, known)} grammar topics in total`);
+}
+warnings.forEach((w) => console.warn(`warning  ${w}`));
+errors.forEach((e) => console.error(`error    ${e}`));
+console.log(errors.length ? `${errors.length} error(s)` : 'Content is fine.');
+process.exit(errors.length ? 1 : 0);

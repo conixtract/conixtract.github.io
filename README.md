@@ -11,7 +11,7 @@ Live at **https://conixtract.github.io**.
 | --- | --- | --- |
 | `/` | `index.html` + `cv/` | CV / personal site (landing page) |
 | `/impressum.html`, `/privacy.html` | same files + `cv/` | legal pages of the CV site |
-| `/language-tool/` | `language-tool/` | personal language learning tool |
+| `/language-tool/` | `language-tool/` | personal tool for learning Spanish |
 
 ## Stack
 
@@ -24,7 +24,7 @@ CV site:
 - Babel Standalone (in-browser JSX transpile)
 - Inter Tight + JetBrains Mono (Google Fonts)
 
-Language tool: plain HTML + CSS + JS, independent of the CV site.
+Language tool: plain HTML + CSS + JS modules, independent of the CV site. Fonts are self-hosted.
 
 ## Structure
 
@@ -42,18 +42,35 @@ cv/                       everything the CV site loads
   assets/portrait.jpg     photo used in the hero
 language-tool/            the language tool, served at /language-tool/
   index.html              entry point
+  app.js                  page frame and routing (#/dictionary/casa etc.)
   style.css               styles
-  app.js                  script
+  data/                   all learning content: levels, words, sentences, grammar
+  js/                     logic (content, progress, practice, speech) and shared UI
+  js/views/               one file per page
+  tools/check-content.mjs checks the content in data/
+  fonts/                  Alegreya, Alegreya Sans, phonetic symbols from Noto Serif
 ```
 
 To change CV copy, edit **`cv/data.jsx`** — the rest of the code stays the same.
 
+## Language tool content
+
+Edit the files in `language-tool/data/`; the format is described at the top of each file.
+Sentences have no level: they appear once every word in them is unlocked. After editing, run
+
+```sh
+node language-tool/tools/check-content.mjs
+```
+
+Progress is stored in the browser (`localStorage`, key `lt-progress`). What counts as a
+learned word is decided in one place, `isKnown` in `js/progress.js`.
+
 ## Run locally
 
-Open `index.html` in any modern browser. No server, no install.
+For the CV, open `index.html` in any modern browser. No server, no install.
 
-If your browser blocks the inline Babel transpile when opened via `file://`, serve the
-folder with any static server, e.g.:
+The language tool needs a server, because browsers do not load JS modules via `file://`.
+So does the CV if your browser blocks the inline Babel transpile. Any static server works, e.g.:
 
 ```sh
 python3 -m http.server 8000

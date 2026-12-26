@@ -1,0 +1,52 @@
+/* Read access to the learning content. Knows nothing about the user. */
+import { levels } from '../data/levels.js';
+import { words } from '../data/words.js';
+import { sentences, names } from '../data/sentences.js';
+import { grammar } from '../data/grammar.js';
+import { tokenize } from './text.js';
+
+export { levels, words, sentences, grammar };
+
+const wordById = new Map(words.map((w) => [w.id, w]));
+const topicById = new Map(grammar.map((g) => [g.id, g]));
+export const getWord = (id) => wordById.get(id);
+export const getTopic = (id) => topicById.get(id);
+
+export const withArticle = (word) => (word.article ? `${word.article} ${word.es}` : word.es);
+
+/* Every spelling (dictionary form and other forms) → the words it can belong to. */
+const spellings = new Map();
+let longestPhrase = 1;
+for (const word of words) {
+  for (const form of [word.es, ...(word.forms ?? [])]) {
+    const tokens = tokenize(form);
+    longestPhrase = Math.max(longestPhrase, tokens.length);
+    const key = tokens.join(' ');
+    spellings.set(key, [...(spellings.get(key) ?? []), word]);
+  }
+}
+const nameTokens = new Set(names.map((n) => n.toLowerCase()));
+
+/* Splits a Spanish text into vocabulary: [{ text, candidates: [word] }].
+   Proper names are skipped. No candidates means the dictionary lacks the word. */
+export function vocabularyOf(text) {
+  const tokens = tokenize(text);
+  const parts = [];
+  for (let i = 0; i < tokens.length;) {
+    let length = Math.min(longestPhrase, tokens.length - i);
+    while (length > 1 && !spellings.has(tokens.slice(i, i + length).join(' '))) length--;
+    const key = tokens.slice(i, i + length).join(' ');
+    if (!nameTokens.has(key)) parts.push({ text: key, candidates: spellings.get(key) ?? [] });
+    i += length;
+  }
+  return parts;
+}
+
+const sentenceVocabulary = new Map(sentences.map((s) => [s.id, vocabularyOf(s.es)]));
+
+/* True if every word of the sentence satisfies isKnown. */
+export const sentenceUsesOnly = (sentence, isKnown) =>
+  sentenceVocabulary.get(sentence.id).every((part) => part.candidates.some(isKnown));
+
+export const sentenceContains = (sentence, word) =>
+  sentenceVocabulary.get(sentence.id).some((part) => part.candidates.includes(word));

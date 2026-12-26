@@ -1,0 +1,86 @@
+/* Practice logic: picking items, building choices, checking answers. No DOM. */
+import { withArticle } from './content.js';
+import { normalizeAnswer, stripAccents, foldGerman } from './text.js';
+
+export const SESSION_LENGTH = 10;
+
+export function shuffle(list) {
+  const out = [...list];
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [out[i], out[j]] = [out[j], out[i]];
+  }
+  return out;
+}
+
+/* Random selection that prefers items with fewer correct answers in a row. */
+export function pickItems(items, streakOf, count = SESSION_LENGTH) {
+  return items
+    .map((item) => ({ item, key: Math.random() ** (1 + streakOf(item)) }))
+    .sort((a, b) => b.key - a.key)
+    .slice(0, count)
+    .map((entry) => entry.item);
+}
+
+const isWord = (item) => 'pos' in item;
+
+/* What the learner reads for an item: Spanish side and translation side. */
+export const spanishOf = (item) => (isWord(item) ? withArticle(item) : item.es);
+export function translationOf(item) {
+  const text = (list) => (isWord(item) ? list.join(', ') : list[0]);
+  return { en: text(item.en), de: text(item.de), hint: item.hint };
+}
+
+/* The item plus up to three wrong ones, similar words first. */
+export function buildChoices(item, pool, direction) {
+  const label = (x) => {
+    if (direction === 'to-es') return spanishOf(x);
+    const t = translationOf(x);
+    return `${t.en}|${t.de}`;
+  };
+  const used = new Set([label(item)]);
+  const others = shuffle(pool.filter((x) => x.id !== item.id))
+    .sort((a, b) => (b.pos === item.pos) - (a.pos === item.pos));
+  const wrong = [];
+  for (const other of others) {
+    if (wrong.length === 3) break;
+    if (used.has(label(other))) continue;
+    used.add(label(other));
+    wrong.push(other);
+  }
+  return shuffle([item, ...wrong]);
+}
+
+/* Checks a typed answer. note: 'accent' (accents differ) or 'article' (noun without its article). */
+export function checkTyped(item, direction, input) {
+  const given = normalizeAnswer(input);
+  return direction === 'to-es' ? checkSpanish(item, given) : checkTranslation(item, given);
+}
+
+function checkSpanish(item, given) {
+  const full = [spanishOf(item)];
+  if (item.pos === 'article') full.push(...item.forms);
+  const accepted = [
+    ...full.map((text) => ({ text, note: null })),
+    ...(item.article ? [{ text: item.es, note: 'article' }] : []),
+  ];
+  for (const { text, note } of accepted) {
+    if (normalizeAnswer(text) === given) return { correct: true, note };
+  }
+  for (const { text } of accepted) {
+    if (stripAccents(normalizeAnswer(text)) === stripAccents(given)) return { correct: true, note: 'accent' };
+  }
+  return { correct: false, note: null };
+}
+
+function checkTranslation(item, given) {
+  const variants = (text) => {
+    const full = normalizeAnswer(text);
+    // For single words "the house", "to eat" and "das Haus" are as good as the bare word.
+    const bare = isWord(item) ? full.replace(/^(the|an?|to|der|die|das|eine?) (?=.)/, '') : full;
+    return [foldGerman(bare), stripAccents(bare)];
+  };
+  const answer = variants(given);
+  const correct = [...item.en, ...item.de].some((t) => variants(t).some((v) => answer.includes(v)));
+  return { correct, note: null };
+}
