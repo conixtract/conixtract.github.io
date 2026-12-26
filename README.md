@@ -41,6 +41,7 @@ cv/                       everything the CV site loads
   app.jsx                 mounts the React component
   assets/portrait.jpg     photo used in the hero
 TODO.md                   open and finished items
+CURRICULUM.md             findings, ideas and decisions about the Spanish course
 CLAUDE.md                 working notes for Claude
 language-tool/            the language tool, served at /language-tool/
   index.html              entry point

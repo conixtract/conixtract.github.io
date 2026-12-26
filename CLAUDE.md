@@ -5,6 +5,8 @@ Static GitHub Pages site, no build step and no server. See `README.md` for the s
 
 - **To-do list:** keep `TODO.md` current without being asked. Add what the user suggests
   in a prompt, including ideas for later, and check items off when they are done.
+- **Curriculum:** collect findings (with sources), ideas and decisions about the course and
+  the learning method in `CURRICULUM.md`. Read it before working on content or exercises.
 - **Questions:** the user welcomes up to 5 clarifying questions before the work starts.
   Skip them when everything is clear.
 - **Branches:** work and test on a feature branch. When the task is finished, merge to
