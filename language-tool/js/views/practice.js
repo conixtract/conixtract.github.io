@@ -3,7 +3,7 @@ import {
   h, icon, fill, choiceGroup,
 } from '../dom.js';
 import {
-  es, speakButton, translationPair, ipaLine, germanControl, progressBar, toast, plural,
+  es, speakButton, translationPair, ipaLine, germanControl, progressBar, toast, plural, thinkFirst,
 } from '../components.js';
 import {
   knownWords, knownSentences, settings, setSetting, recordOf, gradeItem, recordSentence,
@@ -140,19 +140,9 @@ export function practiceView({ setInSession }) {
             showFeedback({ correct: option === item }, {});
           },
         }, toSpanish ? es(spanishOf(option)) : translationPair(option)));
-        // The answers stay hidden until asked for, so that the learner recalls first
-        // and is not led by what is on offer.
-        const reveal = h('button', {
-          type: 'button', class: 'button button-primary button-wide',
-          onclick: () => {
-            hint.remove();
-            reveal.replaceWith(h('div', { class: 'choices' }, buttons));
-            node.querySelector('h1').focus({ preventScroll: true });
-          },
-        }, 'Show answers');
-        const hint = h('p', { class: 'muted' }, 'Think of the answer first.');
-        answerArea.append(hint, reveal);
-        reveal.focus({ preventScroll: true });
+        const hidden = thinkFirst(buttons, () => node.querySelector('h1'));
+        answerArea.append(hidden);
+        hidden.querySelector('button').focus({ preventScroll: true });
       }
 
       function showFeedback({ correct, note }, { typed }) {

@@ -120,3 +120,20 @@ export function levelWord(word, unlocked) {
 export const backLink = (href, label) => h('a', { class: 'back', href }, icon('back'), label);
 
 export const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+
+/* Multiple-choice answers that stay hidden until asked for, so that the learner
+   recalls first and is not led by what is on offer.
+   focusAfter(): returns the element that takes the focus once they are shown. */
+export function thinkFirst(buttons, focusAfter) {
+  const box = h('div', { class: 'think-first' },
+    h('p', { class: 'muted' }, 'Think of the answer first.'),
+    h('button', {
+      type: 'button', class: 'button button-primary button-wide', 'data-autofocus': '',
+      onkeydown: (e) => { if (e.repeat) e.preventDefault(); }, // a held Enter key must not reveal them at once
+      onclick: () => {
+        box.replaceWith(h('div', { class: 'choices' }, buttons));
+        focusAfter()?.focus({ preventScroll: true });
+      },
+    }, 'Show answers'));
+  return box;
+}

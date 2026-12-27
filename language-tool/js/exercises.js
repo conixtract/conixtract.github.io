@@ -4,7 +4,7 @@
    ctx: { speaking, listening, german: { isShown, toggle }, done(result) } */
 import { h, icon, fill } from './dom.js';
 import {
-  es, speakButton, translationPair, wordByWord, ipaLine, toast, plural,
+  es, speakButton, translationPair, wordByWord, ipaLine, toast, plural, thinkFirst,
 } from './components.js';
 import { speak } from './speech.js';
 import {
@@ -167,13 +167,14 @@ function meaning({ target, options, audio }, ctx) {
       showFeedback(box, { correct: option === target }, { body: [solutionOf(target)], onNext: ctx.done });
     },
   }, translationPair(option)));
-  return h('div', { class: 'exercise' },
+  const exercise = h('div', { class: 'exercise' },
     taskRow(ctx, audio ? 'Listen. What does it mean?' : 'What does it mean?'),
     audio
       ? h('div', { class: 'listen-prompt' }, h('h1', { class: 'visually-hidden', tabindex: '-1' }, 'Listening exercise'), listenButton(spoken))
       : [h('h1', { class: 'prompt prompt-sentence', tabindex: '-1' }, es(spanishOf(target))), ipaLine(target)],
-    h('div', { class: 'choices' }, buttons),
+    thinkFirst(buttons, () => exercise.querySelector('h1')),
     box);
+  return exercise;
 }
 
 // ── Listening: type what you hear ──────────────────────────────────────────
