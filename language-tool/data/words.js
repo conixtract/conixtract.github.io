@@ -17,10 +17,14 @@
    hint     optional { en, de }: tells apart items that share a translation
    feminine the feminine form, for a word that has one: 'amiga', 'alemana'. Both forms
             are shown together (el amigo / la amiga) and both are right as an answer.
-   forms    further forms of the word that may appear in sentences
+   forms    further forms of the word that may appear in sentences. A verb lists its
+            present in this order: yo, tú, él/ella, nosotros, ellos/ustedes. Five forms
+            are shown with these persons, any other number as a plain list.
    accept   other Spanish answers that are just as right
    parts    how the item is built: [{ es, en, de, form? }], one entry per word of a
             phrase, in order. form: { en, de } says which form of which word it is.
+            person: 'yo' | 'tú' | 'nosotros' on a verb form that stands without its
+            pronoun. The entry then explains why no yo or tú is said.
             Required for phrases. Useful for single words that are a form of another.
    literal  { en, de }: the item word for word, in Spanish word order. A hyphen joins
             what one Spanish word says: 'not I-understand'. Required for phrases.
@@ -151,7 +155,7 @@ export const words = [
     en: ['my name is …', 'I am called …'], de: ['ich heiße …'],
     parts: [
       { es: 'me', en: 'myself', de: 'mich', form: { en: 'goes with yo', de: 'gehört zu yo' } },
-      { es: 'llamo', en: 'I call', de: 'ich nenne', form: { en: 'yo form of llamar, to call', de: 'yo-Form von llamar, nennen oder rufen' } },
+      { es: 'llamo', en: 'I call', de: 'ich nenne', person: 'yo', form: { en: 'yo form of llamar, to call', de: 'yo-Form von llamar, nennen oder rufen' } },
     ],
     literal: { en: 'myself I-call …', de: 'mich ich-nenne …' },
     note: {
@@ -165,7 +169,7 @@ export const words = [
     parts: [
       { es: 'cómo', en: 'how', de: 'wie' },
       { es: 'te', en: 'yourself', de: 'dich', form: { en: 'goes with tú', de: 'gehört zu tú' } },
-      { es: 'llamas', en: 'you call', de: 'du nennst', form: { en: 'tú form of llamar, to call', de: 'tú-Form von llamar, nennen oder rufen' } },
+      { es: 'llamas', en: 'you call', de: 'du nennst', person: 'tú', form: { en: 'tú form of llamar, to call', de: 'tú-Form von llamar, nennen oder rufen' } },
     ],
     literal: { en: 'how yourself you-call?', de: 'wie dich du-nennst?' },
     note: {
@@ -350,7 +354,7 @@ export const words = [
     id: 'bailamos', level: 1, es: '¿bailamos?', pos: 'expression', syl: 'bai-*la*-mos',
     en: ['shall we dance?', 'do we dance?'], de: ['wollen wir tanzen?'],
     parts: [
-      { es: 'bailamos', en: 'we dance', de: 'wir tanzen', form: { en: 'nosotros form of bailar, to dance', de: 'nosotros-Form von bailar, tanzen' } },
+      { es: 'bailamos', en: 'we dance', de: 'wir tanzen', person: 'nosotros', form: { en: 'nosotros form of bailar, to dance', de: 'nosotros-Form von bailar, tanzen' } },
     ],
     note: {
       en: 'The shortest way to ask someone for a dance.',
@@ -382,7 +386,7 @@ export const words = [
     id: 'soy-de', level: 2, es: 'soy de …', pos: 'phrase',
     en: ['I am from …', 'I come from …'], de: ['ich bin aus …', 'ich komme aus …'],
     parts: [
-      { es: 'soy', en: 'I am', de: 'ich bin', form: { en: 'yo form of ser', de: 'yo-Form von ser' } },
+      { es: 'soy', en: 'I am', de: 'ich bin', person: 'yo', form: { en: 'yo form of ser', de: 'yo-Form von ser' } },
       { es: 'de', en: 'from', de: 'aus, von' },
     ],
     literal: { en: 'I-am from …', de: 'ich-bin aus …' },
@@ -397,7 +401,7 @@ export const words = [
     parts: [
       { es: 'de', en: 'from', de: 'von' },
       { es: 'dónde', en: 'where', de: 'wo' },
-      { es: 'eres', en: 'you are', de: 'du bist', form: { en: 'tú form of ser', de: 'tú-Form von ser' } },
+      { es: 'eres', en: 'you are', de: 'du bist', person: 'tú', form: { en: 'tú form of ser', de: 'tú-Form von ser' } },
     ],
     literal: { en: 'from where you-are?', de: 'von wo du-bist?' },
     note: {
@@ -461,7 +465,7 @@ export const words = [
     id: 'hablas-espanol', level: 2, es: '¿hablas español?', pos: 'phrase',
     en: ['do you speak Spanish?'], de: ['sprichst du Spanisch?'],
     parts: [
-      { es: 'hablas', en: 'you speak', de: 'du sprichst', form: { en: 'tú form of hablar', de: 'tú-Form von hablar' } },
+      { es: 'hablas', en: 'you speak', de: 'du sprichst', person: 'tú', form: { en: 'tú form of hablar', de: 'tú-Form von hablar' } },
       { es: 'español', en: 'Spanish', de: 'Spanisch' },
     ],
     literal: { en: 'you-speak Spanish?', de: 'du-sprichst Spanisch?' },
@@ -487,7 +491,7 @@ export const words = [
     id: 'estoy-aprendiendo', level: 2, es: 'estoy aprendiendo español', pos: 'phrase',
     en: ['I am learning Spanish'], de: ['ich lerne gerade Spanisch', 'ich lerne Spanisch'],
     parts: [
-      { es: 'estoy', en: 'I am', de: 'ich bin', form: { en: 'yo form of estar', de: 'yo-Form von estar' } },
+      { es: 'estoy', en: 'I am', de: 'ich bin', person: 'yo', form: { en: 'yo form of estar', de: 'yo-Form von estar' } },
       { es: 'aprendiendo', en: 'learning', de: 'lernend', form: { en: 'the -ing form of aprender, to learn', de: 'Verlaufsform von aprender, lernen' } },
       { es: 'español', en: 'Spanish', de: 'Spanisch' },
     ],
@@ -502,7 +506,7 @@ export const words = [
     en: ['I don\'t understand'], de: ['ich verstehe nicht'],
     parts: [
       { es: 'no', en: 'not', de: 'nicht' },
-      { es: 'entiendo', en: 'I understand', de: 'ich verstehe', form: { en: 'yo form of entender; the e becomes ie', de: 'yo-Form von entender; das e wird zu ie' } },
+      { es: 'entiendo', en: 'I understand', de: 'ich verstehe', person: 'yo', form: { en: 'yo form of entender; the e becomes ie', de: 'yo-Form von entender; das e wird zu ie' } },
     ],
     literal: { en: 'not I-understand', de: 'nicht ich-verstehe' },
     note: {
@@ -528,7 +532,7 @@ export const words = [
     en: ['can you repeat that?', 'can you repeat?', 'could you repeat that?', 'can you say that again?'],
     de: ['kannst du das wiederholen?'],
     parts: [
-      { es: 'puedes', en: 'you can', de: 'du kannst', form: { en: 'tú form of poder; the o becomes ue', de: 'tú-Form von poder; das o wird zu ue' } },
+      { es: 'puedes', en: 'you can', de: 'du kannst', person: 'tú', form: { en: 'tú form of poder; the o becomes ue', de: 'tú-Form von poder; das o wird zu ue' } },
       { es: 'repetir', en: 'to repeat', de: 'wiederholen', form: { en: 'basic form of the verb', de: 'Grundform des Verbs' } },
     ],
     literal: { en: 'you-can repeat?', de: 'du-kannst wiederholen?' },
@@ -582,7 +586,7 @@ export const words = [
     en: ['I am sorry'], de: ['es tut mir leid', 'tut mir leid'],
     parts: [
       { es: 'lo', en: 'it', de: 'es' },
-      { es: 'siento', en: 'I feel', de: 'ich fühle', form: { en: 'yo form of sentir, to feel or regret; the e becomes ie', de: 'yo-Form von sentir, fühlen oder bedauern; das e wird zu ie' } },
+      { es: 'siento', en: 'I feel', de: 'ich fühle', person: 'yo', form: { en: 'yo form of sentir, to feel or regret; the e becomes ie', de: 'yo-Form von sentir, fühlen oder bedauern; das e wird zu ie' } },
     ],
     literal: { en: 'it I-feel', de: 'es ich-fühle' },
     note: {
@@ -610,7 +614,7 @@ export const words = [
     id: 'vivo-en', level: 2, es: 'vivo en …', pos: 'phrase',
     en: ['I live in …'], de: ['ich wohne in …', 'ich lebe in …'],
     parts: [
-      { es: 'vivo', en: 'I live', de: 'ich wohne', form: { en: 'yo form of vivir, to live', de: 'yo-Form von vivir, wohnen oder leben' } },
+      { es: 'vivo', en: 'I live', de: 'ich wohne', person: 'yo', form: { en: 'yo form of vivir, to live', de: 'yo-Form von vivir, wohnen oder leben' } },
       { es: 'en', en: 'in', de: 'in' },
     ],
     literal: { en: 'I-live in …', de: 'ich-wohne in …' },
@@ -674,7 +678,7 @@ export const words = [
     en: ['how are you?'], de: ['wie geht es dir?', 'wie geht\'s dir?'],
     parts: [
       { es: 'cómo', en: 'how', de: 'wie' },
-      { es: 'estás', en: 'you are', de: 'du bist', form: { en: 'tú form of estar', de: 'tú-Form von estar' } },
+      { es: 'estás', en: 'you are', de: 'du bist', person: 'tú', form: { en: 'tú form of estar', de: 'tú-Form von estar' } },
     ],
     literal: { en: 'how you-are?', de: 'wie du-bist?' },
     note: {
@@ -1554,7 +1558,7 @@ export const words = [
     parts: [
       { es: 'en', en: 'in', de: 'in' },
       { es: 'qué', en: 'what', de: 'was' },
-      { es: 'trabajas', en: 'you work', de: 'du arbeitest', form: { en: 'tú form of trabajar', de: 'tú-Form von trabajar' } },
+      { es: 'trabajas', en: 'you work', de: 'du arbeitest', person: 'tú', form: { en: 'tú form of trabajar', de: 'tú-Form von trabajar' } },
     ],
     literal: { en: 'in what you-work?', de: 'in was du-arbeitest?' },
     note: {
@@ -1901,7 +1905,7 @@ export const words = [
     en: ['what are you doing?', 'what do you do?'], de: ['was machst du?'],
     parts: [
       { es: 'qué', en: 'what', de: 'was' },
-      { es: 'haces', en: 'you do', de: 'du machst', form: { en: 'tú form of hacer', de: 'tú-Form von hacer' } },
+      { es: 'haces', en: 'you do', de: 'du machst', person: 'tú', form: { en: 'tú form of hacer', de: 'tú-Form von hacer' } },
     ],
     literal: { en: 'what you-do?', de: 'was du-machst?' },
     note: {
@@ -1968,7 +1972,7 @@ export const words = [
     en: ['I get up'], de: ['ich stehe auf'],
     parts: [
       { es: 'me', en: 'myself', de: 'mich' },
-      { es: 'levanto', en: 'I raise', de: 'ich hebe', form: { en: 'yo form of levantar', de: 'yo-Form von levantar' } },
+      { es: 'levanto', en: 'I raise', de: 'ich hebe', person: 'yo', form: { en: 'yo form of levantar', de: 'yo-Form von levantar' } },
     ],
     literal: { en: 'myself I-raise', de: 'mich ich-hebe' },
     note: {
@@ -2101,7 +2105,7 @@ export const words = [
     id: 'tengo-hambre', level: 7, es: 'tengo hambre', pos: 'phrase',
     en: ['I am hungry'], de: ['ich habe Hunger', 'ich bin hungrig'],
     parts: [
-      { es: 'tengo', en: 'I have', de: 'ich habe', form: { en: 'yo form of tener', de: 'yo-Form von tener' } },
+      { es: 'tengo', en: 'I have', de: 'ich habe', person: 'yo', form: { en: 'yo form of tener', de: 'yo-Form von tener' } },
       { es: 'hambre', en: 'hunger', de: 'Hunger' },
     ],
     literal: { en: 'I-have hunger', de: 'ich-habe Hunger' },
@@ -2114,7 +2118,7 @@ export const words = [
     id: 'tengo-sueno', level: 7, es: 'tengo sueño', pos: 'phrase',
     en: ['I am sleepy'], de: ['ich bin müde', 'ich bin schläfrig'],
     parts: [
-      { es: 'tengo', en: 'I have', de: 'ich habe', form: { en: 'yo form of tener', de: 'yo-Form von tener' } },
+      { es: 'tengo', en: 'I have', de: 'ich habe', person: 'yo', form: { en: 'yo form of tener', de: 'yo-Form von tener' } },
       { es: 'sueño', en: 'sleep, sleepiness', de: 'Schlaf, Müdigkeit' },
     ],
     literal: { en: 'I-have sleepiness', de: 'ich-habe Müdigkeit' },
@@ -2212,7 +2216,7 @@ export const words = [
     en: ['I don\'t know'], de: ['ich weiß nicht', 'ich weiß es nicht'],
     parts: [
       { es: 'no', en: 'not', de: 'nicht' },
-      { es: 'sé', en: 'I know', de: 'ich weiß', form: { en: 'yo form of saber, to know', de: 'yo-Form von saber, wissen' } },
+      { es: 'sé', en: 'I know', de: 'ich weiß', person: 'yo', form: { en: 'yo form of saber, to know', de: 'yo-Form von saber, wissen' } },
     ],
     literal: { en: 'not I-know', de: 'nicht ich-weiß' },
     note: {
@@ -2992,7 +2996,7 @@ export const words = [
     id: 'tengo-sed', level: 10, es: 'tengo sed', pos: 'phrase',
     en: ['I am thirsty'], de: ['ich habe Durst', 'ich bin durstig'],
     parts: [
-      { es: 'tengo', en: 'I have', de: 'ich habe', form: { en: 'yo form of tener', de: 'yo-Form von tener' } },
+      { es: 'tengo', en: 'I have', de: 'ich habe', person: 'yo', form: { en: 'yo form of tener', de: 'yo-Form von tener' } },
       { es: 'sed', en: 'thirst', de: 'Durst' },
     ],
     literal: { en: 'I-have thirst', de: 'ich-habe Durst' },

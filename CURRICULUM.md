@@ -44,7 +44,7 @@ ideas and decisions from the chat are collected here. Tasks that follow from the
 - The device voice is the only audio the site has: one synthetic voice, no real speakers.
 - Saved for each word and phrase: when it was met, its place on the review ladder, the next
   review day, on how many days it was recalled, and whether it is learned.
-- Content so far: levels 1 to 10 with 309 words and phrases, 340 sentences, 35 grammar
+- Content so far: levels 1 to 10 with 309 words and phrases, 340 sentences, 36 grammar
   topics and 10 texts for focused practice.
 
 ## Built so far
@@ -561,6 +561,11 @@ and 2.
 - **2026-12-26, dance level:** one dedicated dance level among the later levels, in place of
   an optional pack of dance words. It is short on vocabulary and consists mostly of
   phrases and sentences that actually get used. Requested by the learner.
+- **2026-12-27, the missing pronoun:** the learner asked why ¿hablas inglés? has no tú.
+  A grammar topic at level 1 explains it. The 19 phrases whose verb stands without yo, tú
+  or nosotros say so in their word-by-word part and link to the topic, and every verb
+  entry links to it and lists its forms with their persons. Sentences carry no such hint,
+  because most sentences leave the pronoun out.
 - **2026-12-27, dictionary links:** every box that says "Correct" or "Not correct" links
   to the dictionary (learner's wish). For a sentence, each of its words is linked.
 - **2026-12-27, multiple choice:** in vocabulary practice, the daily exercises and the

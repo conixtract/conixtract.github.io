@@ -446,6 +446,12 @@ td .es { font-size: 1.1875rem; font-weight: 700; }
 .parts dl > div { display: contents; }
 .parts dt { font-size: 1.25rem; font-weight: 700; }
 .parts dd, .parts-literal { color: var(--text-muted); line-height: 1.35; }
+.parts-note a { display: inline-block; padding-block: 10px; }
+.verb-forms { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 20px; align-items: baseline; margin: 0; }
+.verb-forms > div { display: contents; }
+.verb-forms dt { color: var(--text-muted); }
+.verb-forms dd { margin: 0; }
+.verb-forms .es { font-size: 1.1875rem; }
 .parts dd > span, .parts-literal > span { display: block; }
 .parts-literal > span:only-of-type, .practice:not(.show-german) .parts-literal > span:not(.german) { display: inline; }
 .practice:not(.show-german) .parts .lang-tag { display: none; }

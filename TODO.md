@@ -36,6 +36,9 @@ checked off once they are merged to `main`. Newest finished items first.
 - [x] Levels 1 to 3: a word is learned after two different days
 - [x] The learning day changes at 4 in the morning, so a night lies between two recalls that count
 - [x] The home page shows which level is open early and how many of its words are met
+- [x] Grammar topic "Leaving out yo and tú" (level 1). Phrases whose verb stands without
+      its pronoun explain it and link there; every verb links there and shows its forms
+      with their persons
 - [x] Every "Correct" / "Not correct" box links to the dictionary: the entry of the word, or
       the entries of each word of a sentence
 - [x] Stage C written: levels 8 to 10 (places and directions, body and instructions, eating

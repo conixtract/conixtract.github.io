@@ -48,4 +48,7 @@ Static GitHub Pages site, no build step and no server. See `README.md` for the s
   such words out of an exercise; where only one form fits, use that form (as in dictation).
 - **Phrases:** every phrase in `data/words.js` needs `parts` (meaning and form of each word)
   and `literal` (word for word). The user wants to understand phrases, not memorise them.
+  A verb form in a phrase that stands without yo, tú or nosotros gets `person`, which adds
+  the hint and the link to the grammar topic `no-pronoun`. A verb lists its five present
+  forms in the order yo, tú, él, nosotros, ellos.
 - Run `node language-tool/tools/check-content.mjs` after changing `language-tool/data/`.

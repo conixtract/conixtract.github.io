@@ -4,7 +4,7 @@ import { speak } from './speech.js';
 import { translationOf, formsOf, spanishOf } from './practice.js';
 import { ipaOf } from './phonetics.js';
 import { settings, setSetting, isKnown } from './progress.js';
-import { vocabularyOf } from './content.js';
+import { vocabularyOf, getTopic } from './content.js';
 
 /* Text in one of the languages, marked up so it is pronounced and hyphenated correctly. */
 export const es = (text, props) => h('span', { lang: 'es', class: 'es', ...props }, text);
@@ -54,7 +54,22 @@ export function wordByWord(word, langs = ['en', 'de']) {
     h('dl', null, word.parts.map((part) => h('div', null,
       h('dt', { lang: 'es', class: 'es' }, part.es),
       h('dd', null, inLangs((lang) => [part[lang], part.form && h('small', null, ` · ${part.form[lang]}`)]))))),
-    word.literal && h('p', { class: 'parts-literal' }, 'Word for word: ', inLangs((lang) => word.literal[lang])));
+    word.literal && h('p', { class: 'parts-literal' }, 'Word for word: ', inLangs((lang) => word.literal[lang])),
+    noPronounHint(word, langs[0], inLangs));
+}
+
+/* For a phrase whose verb stands without yo, tú or nosotros: why, and where to read more. */
+function noPronounHint(word, lang, inLangs) {
+  const verb = word.parts.find((part) => part.person);
+  const topic = getTopic('no-pronoun');
+  if (!verb || !topic) return null;
+  const text = {
+    en: () => ['No ', es(verb.person), ' here: ', es(verb.es), ` already means "${verb.en}".`],
+    de: () => ['Kein ', es(verb.person), ' nötig: ', es(verb.es), ` heißt schon „${verb.de}“.`],
+  };
+  return h('p', { class: 'parts-literal parts-note' },
+    inLangs((l) => text[l]()), ' ',
+    h('a', { href: `#/grammar/${topic.id}`, lang }, topic.title[lang]));
 }
 
 /* Connects a container to the "Show German" setting. Returns a function that

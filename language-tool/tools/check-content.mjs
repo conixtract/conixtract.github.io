@@ -35,6 +35,12 @@ for (const w of words) {
   if (isPhrase !== /\s/.test(w.es.replace(' …', ''))) errors.push(`${where}: pos 'phrase' is for entries of several words, and only for those`);
   if (!isPhrase && !w.syl) errors.push(`${where}: syl is missing`);
   if (isPhrase && (!w.parts || !w.literal?.en || !w.literal?.de)) errors.push(`${where}: a phrase needs parts and a literal meaning`);
+  for (const part of w.parts ?? []) {
+    // A verb form that stands without its pronoun is marked, so that the entry can explain it.
+    const said = /^(yo|tú|nosotros) form/.exec(part.form?.en ?? '')?.[1];
+    if (said !== part.person) errors.push(`${where}: part "${part.es}" is described as a ${said ?? 'different'} form, but person is ${part.person ?? 'missing'}`);
+  }
+  if (w.pos === 'verb' && w.forms && ![2, 5].includes(w.forms.length)) warnings.push(`${where}: a verb lists five forms (yo, tú, él, nosotros, ellos), or two for one that only has él and ellos`);
   if (isPhrase && w.parts && tokenize(w.parts.map((p) => p.es).join(' ')).join(' ') !== tokenize(w.es).join(' ')) {
     errors.push(`${where}: the parts do not spell the phrase`);
   }
@@ -71,6 +77,7 @@ for (const s of sentences) {
 for (const g of grammar) {
   if (!LEVEL_IDS.has(g.level)) errors.push(`grammar "${g.id}": unknown level ${g.level}`);
   for (const id of g.words ?? []) if (!getWord(id)) errors.push(`grammar "${g.id}": unknown word "${id}"`);
+  if (g.pos && !words.some((w) => w.pos === g.pos)) errors.push(`grammar "${g.id}": no word has the class "${g.pos}"`);
   for (const block of g.blocks) {
     if (block.table?.rows.some((r) => r.length !== block.table.head.length)) {
       errors.push(`grammar "${g.id}": table rows and head differ in length`);

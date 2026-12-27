@@ -9,7 +9,9 @@
                { p: { en, de } }                        paragraph
                { table: { head: [...], rows: [[...]] } } each cell is a Spanish
                  string, or { en, de } for a cell in the explanation language
-               { examples: [{ es, en, de }] } */
+               { examples: [{ es, en, de }] }
+   pos       optional word class, such as 'verb': every word of that class links to the
+             topic, without being listed on the topic's page */
 export const grammar = [
   // ── Level 1 ──────────────────────────────────────────────────────────────
   {
@@ -89,6 +91,49 @@ export const grammar = [
         en: 'The accent mark also tells apart short words that sound the same: sí (yes) and si (if), tú (you) and tu (your). Question words always carry one: qué, cómo.',
         de: 'Der Akzent unterscheidet auch kurze Wörter, die gleich klingen: sí (ja) und si (wenn), tú (du) und tu (dein). Fragewörter tragen immer einen: qué, cómo.',
       } },
+    ],
+  },
+  {
+    id: 'no-pronoun', level: 1, words: ['yo', 'tu', 'me-llamo', 'como-te-llamas', 'bailamos'], pos: 'verb',
+    title: { en: 'Leaving out yo and tú', de: 'Yo und tú weglassen' },
+    summary: { en: 'why many sentences have no word for "I" or "you"', de: 'warum viele Sätze kein Wort für „ich“ oder „du“ haben' },
+    blocks: [
+      { p: {
+        en: 'In Spanish the ending of the verb says who is meant. Me llamo can only be "I", te llamas can only be "you". Adding yo or tú would say the same thing twice, so it is normally left out.',
+        de: 'Im Spanischen sagt die Endung des Verbs, wer gemeint ist. Me llamo kann nur „ich“ sein, te llamas nur „du“. Yo oder tú hinzuzufügen würde dasselbe zweimal sagen, deshalb lässt man es normalerweise weg.',
+      } },
+      { table: {
+        head: [{ en: 'ending', de: 'Endung' }, { en: 'who', de: 'wer' }, { en: 'example', de: 'Beispiel' }, { en: 'meaning', de: 'Bedeutung' }],
+        rows: [
+          ['-o', 'yo', 'hablo', { en: 'I speak', de: 'ich spreche' }],
+          ['-as', 'tú', 'hablas', { en: 'you speak', de: 'du sprichst' }],
+          ['-a', 'él, ella', 'habla', { en: 'he, she speaks', de: 'er, sie spricht' }],
+          ['-amos', 'nosotros', 'hablamos', { en: 'we speak', de: 'wir sprechen' }],
+          ['-an', 'ellos, ustedes', 'hablan', { en: 'they speak, you all speak', de: 'sie sprechen, ihr sprecht' }],
+        ],
+      } },
+      { p: {
+        en: 'English and German need the pronoun, because their verb forms are mostly alike: I speak, you speak, we speak. Without "I" or "you" nobody could tell who is meant.',
+        de: 'Das Englische und das Deutsche brauchen das Pronomen, weil ihre Verbformen oft gleich sind: wir sprechen, sie sprechen. Ohne „wir“ oder „sie“ wüsste niemand, wer gemeint ist.',
+      } },
+      { p: {
+        en: 'The pronoun is added in two cases. First, for emphasis or contrast: yo hablo alemán, pero ella habla español. Second, when the form fits more than one person: habla can be he or she, so él or ella is added if it is not clear.',
+        de: 'Das Pronomen kommt in zwei Fällen dazu. Erstens zur Betonung oder zum Gegensatz: yo hablo alemán, pero ella habla español. Zweitens, wenn die Form zu mehreren Personen passt: habla kann er oder sie sein, also setzt man él oder ella dazu, wenn es nicht klar ist.',
+      } },
+      { p: {
+        en: 'A common beginner habit is to say yo in every sentence, as in English. It is not wrong, but it sounds like "I, for my part" each time.',
+        de: 'Anfänger sagen oft in jedem Satz yo, wie im Deutschen. Das ist nicht falsch, klingt aber jedes Mal wie „ich für meinen Teil“.',
+      } },
+      { p: {
+        en: 'There is also no word for the "it" of "it is easy" or "it is fine": es fácil, está bien.',
+        de: 'Auch für das „es“ in „es ist einfach“ oder „es ist gut“ gibt es kein Wort: es fácil, está bien.',
+      } },
+      { examples: [
+        { es: 'Me llamo Ana.', en: 'My name is Ana.', de: 'Ich heiße Ana.' },
+        { es: '¿Cómo te llamas?', en: 'What\'s your name?', de: 'Wie heißt du?' },
+        { es: '¿Bailamos?', en: 'Shall we dance?', de: 'Wollen wir tanzen?' },
+        { es: 'Yo me llamo Pablo. ¿Y tú?', en: 'My name is Pablo. And you?', de: 'Ich heiße Pablo. Und du?' },
+      ] },
     ],
   },
   {

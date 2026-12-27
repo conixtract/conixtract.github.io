@@ -38,6 +38,16 @@ const headword = (word) => {
     word.feminine && [' / ', article('la'), word.feminine]);
 };
 
+/* The persons of a verb's present, in the order of its forms in words.js. */
+const PERSONS = ['yo', 'tú', 'él, ella', 'nosotros', 'ellos, ustedes'];
+
+/* A verb with all five forms shows who each form belongs to. Everything else is a plain list. */
+function formsOfWord(word) {
+  if (word.pos !== 'verb' || word.forms.length !== PERSONS.length) return h('p', null, es(word.forms.join(', ')));
+  return h('dl', { class: 'verb-forms' }, word.forms.map((form, i) =>
+    h('div', null, h('dt', { lang: 'es' }, PERSONS[i]), h('dd', null, es(form)))));
+}
+
 function wordDetail(id) {
   const word = getWord(id);
   if (!word || !isKnown(word)) {
@@ -51,7 +61,7 @@ function wordDetail(id) {
     ? `Learned. Next review ${record.due > today() ? inDays(record.due - today()) : 'is due'}.`
     : `Learning: recalled on ${record.days} of ${daysToLearn(word.level)} days.`;
   const examples = knownSentences().filter((s) => sentenceContains(s, word)).slice(0, 3);
-  const topics = grammar.filter((g) => isTopicUnlocked(g) && g.words?.includes(word.id));
+  const topics = grammar.filter((g) => isTopicUnlocked(g) && (g.words?.includes(word.id) || (g.pos === word.pos && word.forms)));
 
   return {
     title: spanishOf(word),
@@ -69,7 +79,7 @@ function wordDetail(id) {
         h('div', { class: 'section-head' }, h('h2', null, 'Meaning'), languageSwitch),
         h('p', { lang }, word.note[lang])),
       word.parts && h('section', null, h('h2', null, word.parts.length > 1 ? 'Word by word' : 'Where it comes from'), wordByWord(word, [lang])),
-      word.forms && h('section', null, h('h2', null, 'Other forms'), h('p', null, es(word.forms.join(', ')))),
+      word.forms && h('section', null, h('h2', null, 'Other forms'), formsOfWord(word)),
       examples.length > 0 && h('section', null,
         h('h2', null, 'In sentences'),
         h('ul', { class: 'examples' }, examples.map((s) => example(s, lang)))),
