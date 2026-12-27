@@ -1,9 +1,8 @@
 import { h, icon } from '../dom.js';
-import { levelWord, plural, toast } from '../components.js';
+import { levelWord, plural } from '../components.js';
 import { levels, contentOfLevel } from '../content.js';
 import {
-  currentLevel, isLevelUnlocked, earlyLevel, levelProgress, LAST_LEVEL, knownWords, knownSentences, unlockedTopics, stepBackInfo,
-  skippedDays, debug,
+  currentLevel, isLevelUnlocked, earlyLevel, levelProgress, LAST_LEVEL, knownWords, knownSentences, unlockedTopics,
 } from '../progress.js';
 import { outlook } from '../session.js';
 import {
@@ -38,30 +37,7 @@ function focusStatus() {
   return `${latest.title}: ${stepsDone(latest)} of ${stepsOf(latest).length} steps done`;
 }
 
-/* Tools to test the level system without waiting for days. */
-function debugBox(refresh) {
-  const now = currentLevel();
-  const act = (action, message) => () => {
-    const index = [...document.querySelectorAll('.debug button')].indexOf(document.activeElement);
-    action();
-    refresh(); // rebuilds the page
-    toast(message());
-    document.querySelectorAll('.debug button')[index]?.focus({ preventScroll: true });
-  };
-  return h('div', { class: 'debug' },
-    h('p', null, h('strong', null, 'Debug '), 'For testing the level system.',
-      skippedDays() > 0 && ` ${plural(skippedDays(), 'day')} skipped.`),
-    h('div', { class: 'button-row' },
-      h('button', { type: 'button', class: 'button', onclick: act(debug.skipDay, () => 'One day later.') }, 'Skip a day'),
-      h('button', { type: 'button', class: 'button', onclick: act(debug.learnLevel, () => `Every item of level ${now} is learned.`) },
-        'Learn this level'),
-      h('button', {
-        type: 'button', class: 'button', disabled: now === 1 || Boolean(stepBackInfo()),
-        onclick: act(debug.forgetPreviousLevel, () => `Half of level ${now - 1} has faded.`),
-      }, 'Forget half of the previous level')));
-}
-
-function levelPanel(refresh) {
+function levelPanel() {
   const now = currentLevel();
   return h('section', { class: 'levels', 'aria-labelledby': 'levels-title' },
     h('h2', { id: 'levels-title' }, `Level ${now}: ${levels[now - 1].title}`),
@@ -79,11 +55,10 @@ function levelPanel(refresh) {
               : `${contentOfLevel(id).words.length} words and phrases`),
             !unlocked && h('span', { class: 'muted level-state' }, icon('lock'), 'Locked'))));
     })),
-    isLevelUnlocked(LAST_LEVEL) && h('p', { class: 'muted' }, 'More levels will follow.'),
-    debugBox(refresh));
+    isLevelUnlocked(LAST_LEVEL) && h('p', { class: 'muted' }, 'More levels will follow.'));
 }
 
-export function homeView({ refresh }) {
+export function homeView() {
   const known = knownWords().length;
   return {
     title: null,
@@ -104,6 +79,6 @@ export function homeView({ refresh }) {
           href: '#/grammar', iconName: 'grammar', title: 'Grammar lookup',
           status: `${plural(unlockedTopics().length, 'topic')} unlocked`,
         })),
-      levelPanel(refresh)),
+      levelPanel()),
   };
 }

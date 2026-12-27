@@ -10,7 +10,6 @@ checked off once they are merged to `main`. Newest finished items first.
       review gaps, 5 new items, session size)
 - [ ] Review the level plan for levels 8 to 17 in `CURRICULUM.md`
 - [ ] Collect the phrases really used in class and at socials for the dance level (level 15)
-- [ ] Replace the debug box on the home page once testing is done
 
 ### To build
 - [ ] Sentences like "Mi amigo es Carlos" once "mi" is taught (level 5 in the plan)
@@ -38,6 +37,7 @@ checked off once they are merged to `main`. Newest finished items first.
 - [x] The learning day changes at 4 in the morning, so a night lies between two recalls that count
 - [x] The home page shows which level is open early and how many of its words are met
 - [x] A failed level check cannot be retaken on the same day
+- [x] Debug box removed from the home page
 - [x] Stage B written: levels 4 to 7 (numbers and time, family and friends, work and free
       time, my day) with 126 words and phrases, 134 sentences, 13 grammar topics and 4 texts
 

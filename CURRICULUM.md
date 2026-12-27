@@ -89,8 +89,9 @@ progress including the level check and stepping back, and a mission per level.
   the learner has met, moving up at all words of the level. A level that is inserted
   before the learner's position has to be passed, and then the learner is back where
   they were.
-- The debug box on the home page can skip a day, learn the current level and make half
-  of the previous level fade.
+- The debug box that used to be on the home page is gone (2026-12-27). Its tools (skip a
+  day, learn the current level, make half of the previous level fade) remain in
+  `js/progress.js` for the checks, without a button.
 
 **Not built yet:** islands, a note field for the missions, the personal word
 list, Latin American listening, and levels 4 to 17.

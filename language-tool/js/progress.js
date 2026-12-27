@@ -168,7 +168,8 @@ export function onExternalChange(callback) {
 }
 
 // ── Time ───────────────────────────────────────────────────────────────────
-/* skippedDays only changes through the debug tools, to test the review timing. */
+/* skippedDays only changes through the test tools below. Saves made while the home page
+   still had its debug box can carry a value, and all their days are counted with it. */
 export const skippedDays = () => state.skippedDays;
 export const today = () => dayOf(Date.now()) + state.skippedDays;
 
@@ -346,7 +347,8 @@ export function setSetting(key, value) {
   save();
 }
 
-// ── Debug tools, to test the level system without waiting for days ──────────
+// ── Test tools: move time and progress without waiting for days ─────────────
+// No button in the interface. Used by tools/check-saves.mjs and by browser tests.
 export const debug = {
   skipDay() { state.skippedDays += 1; save(); },
   /* Marks every item of the current level as learned. */
