@@ -6,6 +6,8 @@ checked off once they are merged to `main`. Newest finished items first.
 ## Open
 
 ### To decide or design together
+- [ ] Hide the answers at first in the multiple-choice tasks of the daily exercises too?
+      (done for vocabulary practice only, as asked)
 - [ ] Tune the numbers of the progress rules after using them (3 days, 80 and 60 percent,
       review gaps, 5 new items, session size)
 - [ ] Review the level plan for levels 8 to 17 in `CURRICULUM.md`
@@ -38,6 +40,8 @@ checked off once they are merged to `main`. Newest finished items first.
 - [x] The home page shows which level is open early and how many of its words are met
 - [x] A failed level check cannot be retaken on the same day
 - [x] Debug box removed from the home page
+- [x] Vocabulary practice, multiple choice: the answers stay hidden until "Show answers",
+      so that there is time to think first
 - [x] Stage B written: levels 4 to 7 (numbers and time, family and friends, work and free
       time, my day) with 126 words and phrases, 134 sentences, 13 grammar topics and 4 texts
 

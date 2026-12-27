@@ -546,6 +546,9 @@ and 2.
 - **2026-12-26, dance level:** one dedicated dance level among the later levels, in place of
   an optional pack of dance words. It is short on vocabulary and consists mostly of
   phrases and sentences that actually get used. Requested by the learner.
+- **2026-12-27, multiple choice in vocabulary practice:** the answers are hidden until the
+  learner asks for them. Reason given by the learner: time to think before the offered
+  answers influence the recall.
 - **2026-12-27, faster early levels:** the learner chose a mix of four ideas: meet the
   next level early, a lighter rule for early levels, a recall that counts again after 16
   hours, and more levels. Reason: with several hours a day the early levels feel locked.
