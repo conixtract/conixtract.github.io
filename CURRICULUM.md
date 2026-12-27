@@ -604,14 +604,19 @@ Sources: [Spain and Latin America compared](https://www.fluentu.com/blog/spanish
 
 **12. The starting position is good.** For English speakers Spanish is in the easiest group
 of the US Foreign Service Institute: 600 to 750 class hours to professional working level.
-Third-party tables give about 90 to 100 hours for A1 and 190 to 250 in total for A2. I
-could not confirm these with the Council of Europe or the Instituto Cervantes. Research on
+Cambridge gives guided learning hours for English, counted from zero and meant as a
+guideline: about 180 to 200 for A2, 350 to 400 for B1, 500 to 600 for B2, 700 to 800 for
+C1 and 1,000 to 1,200 for C2. A1 is quoted at 90 to 100 hours in secondary sources. Guided
+hours are lessons plus set tasks. At 5 hours a week, a year gives about 260 hours:
+beyond A2, on the way to B1. Research on
 third languages shows that learners draw on the languages they already know. Which one
 dominates is debated, and I found no study of German, then English, then Spanish.
 My own assessment, not from a source: English supplies thousands of related words
 (nation, nación), and German supplies grammatical gender and the difference between du
 and Sie, which Spanish also has (tú, usted).
 Sources: [FSI, archived](https://webarchive.library.unt.edu/web/20210105072258/https://www.state.gov/foreign-language-training),
+[Cambridge, guided learning hours](https://support.cambridgeenglish.org/hc/en-gb/articles/202838506-Guided-learning-hours),
+[CEFR global scale](https://www.coe.int/en/web/common-european-framework-reference-languages/table-1-cefr-3.3-common-reference-levels-global-scale),
 [third language transfer](https://pmc.ncbi.nlm.nih.gov/articles/PMC8443555),
 [German and Spanish as third languages](https://hrcak.srce.hr/file/379591)
 
