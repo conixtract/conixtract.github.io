@@ -6,6 +6,8 @@ checked off once they are merged to `main`. Newest finished items first.
 ## Open
 
 ### To decide or design together
+- [ ] Pace with a lot of time: early levels feel locked after a few hours of practice.
+      Six ideas are in `CURRICULUM.md` under "Pace with a lot of time". Decide which to build
 - [ ] Tune the numbers of the progress rules after using them (3 days, 80 and 60 percent,
       review gaps, 5 new items, session size)
 - [ ] Review the level plan for levels 4 to 17 in `CURRICULUM.md`

@@ -402,6 +402,45 @@ more everyday topics (home, shopping, travel, health, weather), and longer liste
 Spain's usage (vosotros for a group, the th-sound) could be added there for
 recognising it, without changing what the learner speaks.
 
+## Pace with a lot of time: ideas
+
+Raised by the learner on 2026-12-27: with several hours a day, all words of a level are
+met within hours. After that there is only repetition, and about a week of waiting
+before the next level opens. The current rules are expected to fit again in later
+levels, where progress is slower anyway. **Ideas only, nothing decided.**
+
+What causes the wait: new words come only from the current level, moving up needs 80
+percent of the level learned plus the check, and "learned" needs a correct recall on
+three different days (day 0, 1 and 4 by the review ladder, or day 0, 1 and 2 when the
+words are also typed in vocabulary practice).
+
+1. **Meet the next level early.** Once every word of the current level has been met,
+   the words of the next level are offered as well. The level itself still only counts
+   as passed with 80 percent learned and the check. A limit on how many words may be
+   "learning" at once (for example 60) keeps the reviews manageable. Keeps the memory
+   rule untouched and removes the wall. Needs a look at stepping back, texts and
+   sentences, which all follow what has been met.
+2. **A lighter rule for early levels.** Levels 1 to 3 (or 1 to 5) need a recall on two
+   different days, later levels three. Short and simple. The early words are easy and
+   keep coming back in every later sentence anyway.
+3. **Easy words are learned sooner.** A word that was never answered wrong counts as
+   learned after two days, every other word after three. Adapts by itself to the
+   learner and the level, at the price of a rule that is harder to explain.
+4. **Test out.** The check can be taken as soon as every word of the level has been
+   met, in a longer and stricter form (for example 20 tasks, 18 right). Passing opens
+   the next level at once, and the words keep being reviewed. Stepping back would have
+   to change, because it currently reads "few words learned" as "faded".
+5. **Count sessions on the same day.** A second recall at least six or eight hours
+   after the first counts like another day. Speeds things up for someone who practises
+   morning and evening. Weakest in terms of memory, since a night in between is part of
+   why spacing works.
+6. **More levels.** Whatever the rule, only three levels exist. With several hours a
+   day they are finished within days, so writing levels 4 and up is needed in any case.
+
+Recommendation: 1 together with 2, plus 6. Idea 1 fixes the feeling of being locked
+without weakening what "learned" means, idea 2 shortens the early levels, and both stop
+mattering by themselves once levels take longer.
+
 ## Further ideas
 
 - A personal word list: add words you picked up at a social or in a song, and they join
