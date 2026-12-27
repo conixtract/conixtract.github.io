@@ -5,7 +5,9 @@ import {
   dueItems, newItems, knownWords, knownSentences, recordOf, stepBackInfo, currentLevel,
   today, canTakeCheck, nextReviewInDays, isKnown,
 } from './progress.js';
-import { shuffle, tilesOf, translationOf } from './practice.js';
+import {
+  shuffle, tilesOf, translationOf, formsOf,
+} from './practice.js';
 import { tokenize } from './text.js';
 
 export const LIMITS = {
@@ -119,11 +121,13 @@ export function resolveStep(step, used, { speaking, listening }) {
 
   if (step.type === 'listen') {
     if (step.dictation && listening) {
-      // Not words with two forms: nobody should have to type both of them.
-      const target = unusedFirst(texts.filter((t) => tokenize(t.es).length <= 5 && !t.feminine), used)[0];
+      const target = unusedFirst(texts.filter((t) => tokenize(t.es).length <= 5), used)[0];
       if (!target) return null;
       used.add(target.id);
-      return { ...step, type: 'dictation', target };
+      // A word with two forms is dictated in one of them: 'el amigo' or 'la amiga'.
+      const forms = formsOf(target);
+      const form = forms.length > 1 ? forms[Math.floor(Math.random() * forms.length)] : null;
+      return { ...step, type: 'dictation', target, form };
     }
     const task = meaningTask(known.length ? known : texts, texts, used);
     return task && { ...step, type: 'meaning', audio: listening, phase: listening ? 'Listen' : 'Read', ...task };

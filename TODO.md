@@ -13,6 +13,7 @@ checked off once they are merged to `main`. Newest finished items first.
 - [ ] Replace the debug box on the home page once testing is done
 
 ### To build
+- [ ] Sentences like "Mi amigo es Carlos" once "mi" is taught (level 5 in the plan)
 - [ ] Dialogues as a content type, for listening and reading
 - [ ] Islands: the learner's own short texts, with audio and a timer
 - [ ] A note field for the missions: what I wanted to say and could not
@@ -28,6 +29,8 @@ checked off once they are merged to `main`. Newest finished items first.
 ### Language tool: masculine and feminine forms
 - [x] Words with two forms show both together: el amigo / la amiga
 - [x] Either form is accepted as an answer, also both together
+- [x] Dictation includes these words again, read out in one form that has to be typed
+- [x] More sentences that use the masculine or the feminine form in context
 - [x] Fixed: the progress bar in vocabulary practice had lost its colour
 
 ### Language tool: bug fixes

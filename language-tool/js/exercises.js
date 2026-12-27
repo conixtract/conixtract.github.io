@@ -177,8 +177,10 @@ function meaning({ target, options, audio }, ctx) {
 }
 
 // ── Listening: type what you hear ──────────────────────────────────────────
-function dictation({ target }, ctx) {
-  const spoken = spokenOf(target);
+/* form: for a word with two forms, the one that is read out. */
+function dictation({ target, form: oneForm }, ctx) {
+  const heard = oneForm ? { es: oneForm } : target;
+  const spoken = spokenOf(heard);
   say(spoken);
   const box = h('div', { class: 'feedback', role: 'status' });
   const finish = (typed) => {
@@ -187,7 +189,7 @@ function dictation({ target }, ctx) {
     showFeedback(box, { correct }, {
       body: [
         correct && given !== wanted && h('p', null, hintFor.accent),
-        solutionOf(target),
+        solutionOf(heard),
         h('p', { class: 'muted' }, translationPair(target)),
       ],
       onNext: ctx.done,

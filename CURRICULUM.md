@@ -44,7 +44,7 @@ ideas and decisions from the chat are collected here. Tasks that follow from the
 - The device voice is the only audio the site has: one synthetic voice, no real speakers.
 - Saved for each word and phrase: when it was met, its place on the review ladder, the next
   review day, on how many days it was recalled, and whether it is learned.
-- Content so far: levels 1 to 3 with 88 words and phrases, 79 sentences and 11 grammar topics.
+- Content so far: levels 1 to 3 with 88 words and phrases, 88 sentences and 11 grammar topics.
 
 ## Built so far
 
@@ -76,7 +76,9 @@ progress including the level check and stepping back, and a mission per level.
 - Sentences have no state of their own. They are material for listening and building.
 - Phrases come with a word-by-word breakdown, see "Content types".
 - Words with a masculine and a feminine form show both together, "el amigo / la amiga",
-  and either form is accepted as an answer (requested by the learner).
+  and either form is accepted as an answer (requested by the learner). In dictation such
+  a word is read out in one form only, and that form has to be typed. Sentences use each
+  form in context: "Es un buen amigo", "Es una buena amiga".
 - The phonetic spelling (IPA) is shown in the dictionary, when an item is introduced, next
   to Spanish that is read, and in the feedback after an answer. Never before the answer
   of a task where it would give the answer away. It is worked out from the spelling by

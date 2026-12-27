@@ -94,6 +94,15 @@ export const sentences = [
   { id: 's-cancion-bonita-verdad', es: 'La canción es bonita, ¿verdad?', en: ['The song is pretty, isn\'t it?', 'The song is nice, isn\'t it?', 'The song is beautiful, isn\'t it?', 'The song is pretty, right?', 'The song is nice, right?', 'The song is beautiful, right?'], de: ['Das Lied ist schön, oder?', 'Das Lied ist schön, nicht wahr?'] },
   { id: 's-que-es-esta-musica', es: '¿Qué es esta música?', en: ['What is this music?'], de: ['Was ist das für Musik?', 'Was ist diese Musik?'] },
   { id: 's-hoy-buen-dia', es: 'Hoy es un buen día.', en: ['Today is a good day.'], de: ['Heute ist ein guter Tag.'] },
+  // masculine and feminine forms in use
+  { id: 's-ana-amiga-de-carlos', es: 'Ana es una amiga de Carlos.', en: ['Ana is a friend of Carlos.', 'Ana is a friend of Carlos\'s.', 'Ana is Carlos\'s friend.'], de: ['Ana ist eine Freundin von Carlos.'] },
+  { id: 's-carlos-amigo-aleman', es: 'Carlos es un amigo alemán.', en: ['Carlos is a German friend.'], de: ['Carlos ist ein deutscher Freund.'] },
+  { id: 's-lucia-amiga-espanola', es: 'Lucía es una amiga española.', en: ['Lucía is a Spanish friend.'], de: ['Lucía ist eine spanische Freundin.'] },
+  { id: 's-es-un-buen-amigo', es: 'Es un buen amigo.', en: ['He is a good friend.'], de: ['Er ist ein guter Freund.'] },
+  { id: 's-es-una-buena-amiga', es: 'Es una buena amiga.', en: ['She is a good friend.'], de: ['Sie ist eine gute Freundin.'] },
+  { id: 's-el-esta-cansado', es: 'Él está cansado.', en: ['He is tired.'], de: ['Er ist müde.'] },
+  { id: 's-ella-esta-cansada', es: 'Ella está cansada.', en: ['She is tired.'], de: ['Sie ist müde.'] },
+  { id: 's-pablo-muy-contento', es: 'Pablo está muy contento.', en: ['Pablo is very happy.', 'Pablo is very glad.', 'Pablo is very pleased.'], de: ['Pablo ist sehr froh.', 'Pablo ist sehr zufrieden.', 'Pablo ist sehr glücklich.'] },
   { id: 's-un-amigo-de-ana', es: 'Es un amigo de Ana.', en: ['He is a friend of Ana.', 'He is a friend of Ana\'s.', 'It is a friend of Ana.', 'That is a friend of Ana.'], de: ['Er ist ein Freund von Ana.', 'Das ist ein Freund von Ana.'] },
   { id: 's-fiesta-pero-cansado', es: 'Me gusta la fiesta, pero estoy cansado.', en: ['I like the party, but I am tired.'], de: ['Ich mag die Party, aber ich bin müde.', 'Mir gefällt die Party, aber ich bin müde.'] },
 ];
