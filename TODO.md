@@ -6,8 +6,12 @@ checked off once they are merged to `main`. Newest finished items first.
 ## Open
 
 ### To decide or design together
-- [ ] Pace with a lot of time: early levels feel locked after a few hours of practice.
-      Six ideas are in `CURRICULUM.md` under "Pace with a lot of time". Decide which to build
+- [ ] Faster early levels, chosen mix (details in `CURRICULUM.md`, "Pace with a lot of time"):
+  - [ ] Meet the next level early, with at most 60 words in "learning"
+  - [ ] Levels 1 to 3: learned after two different days
+  - [ ] Decide: a recall counts again after 16 hours (as asked), or the learning day
+        changes at 4 in the morning (suggested)
+  - [ ] Write stage B: levels 4 to 7, each with a text for focused practice
 - [ ] Tune the numbers of the progress rules after using them (3 days, 80 and 60 percent,
       review gaps, 5 new items, session size)
 - [ ] Review the level plan for levels 4 to 17 in `CURRICULUM.md`

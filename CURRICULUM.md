@@ -437,9 +437,63 @@ words are also typed in vocabulary practice).
 6. **More levels.** Whatever the rule, only three levels exist. With several hours a
    day they are finished within days, so writing levels 4 and up is needed in any case.
 
-Recommendation: 1 together with 2, plus 6. Idea 1 fixes the feeling of being locked
-without weakening what "learned" means, idea 2 shortens the early levels, and both stop
-mattering by themselves once levels take longer.
+### Chosen by the learner: ideas 1, 2, 5 and 6
+
+Decided on 2026-12-27 as the direction. Not built yet. One point is open, see idea 5.
+
+**Idea 1, meet the next level early.**
+- As soon as every word of the current level has been met, the words of the next level
+  are offered as new items. Only one level ahead.
+- A level still only counts as passed with 80 percent learned and its check.
+- At most 60 words may be in the state "learning" at once. Above that, no new words
+  are offered until some are learned.
+- The existing brake stays: new words only while no more than ten reviews are due.
+- The level that is open early can be read: its page, its grammar topics, and its text
+  for focused practice once all its words are met.
+- Stepping back needs no change. It only looks at levels that are already passed.
+
+**Idea 2, a lighter rule for early levels.**
+- In levels 1 to 3 a word is learned after a correct recall on two different days, from
+  level 4 on after three. The number of early levels is a setting and easy to change.
+- A learned word that is answered wrong keeps one day, as now, and then needs one more.
+
+**Idea 5, a recall counts again after 16 hours.** Wanted by the learner in this form:
+a recall counts as a new day when at least 16 hours have passed since the last one that
+counted. **Open: see the concern below before this is built.**
+
+**Idea 6, more levels.** Stage B of the level plan comes next: levels 4 to 7 (numbers and
+time, family and friends, work and free time, my day), each with about 30 words and
+phrases, sentences, grammar topics and a text for focused practice.
+
+**What the mix gives.** With ideas 1 and 2, a learner with a lot of time can meet two
+levels on the first day and, from the second day on, pass about one level a day. The
+waiting is gone. How far that goes depends on idea 6.
+
+### Concern about the 16 hours, and a suggestion
+
+- **Sixteen hours do not force a night's sleep.** A session at 7 in the morning and one
+  at 11 at night are 16 hours apart with no sleep in between.
+- **Sixteen hours are often slower than the rule now.** Today a session in the evening
+  and one the next morning count as two days. With 16 hours, a session at 10 at night
+  followed by one at 8 in the morning would not count, because only 10 hours have
+  passed. The learner would practise and see no progress.
+- **The fastest possible pace is not higher either.** Three recalls on different days
+  can already be done within little more than 24 hours. With 16 hours between them
+  they need at least 32.
+- **Sleep itself is worth keeping** (finding 29).
+
+Suggestion: keep "different days", but let the learning day change at 4 in the morning,
+not at midnight. A late session then still belongs to that evening, and the next
+morning counts as a new day. That keeps a night between two recalls that count, which
+is the aim, and it is never slower than the rule now. The speed-up comes from ideas 1
+and 2.
+
+### Further suggestions
+
+- Build ideas 1 and 2 first. They are small changes to the rules. Then write stage B.
+- Show on the home page which level is open early and how many of its words are met.
+- With several hours a day, new words are not the only use of the time. Focused
+  practice, listening and speaking are the parts a short session cannot cover (finding 1).
 
 ## Further ideas
 
@@ -470,6 +524,10 @@ mattering by themselves once levels take longer.
 - **2026-12-26, dance level:** one dedicated dance level among the later levels, in place of
   an optional pack of dance words. It is short on vocabulary and consists mostly of
   phrases and sentences that actually get used. Requested by the learner.
+- **2026-12-27, faster early levels:** the learner chose a mix of four ideas: meet the
+  next level early, a lighter rule for early levels, a recall that counts again after 16
+  hours, and more levels. Reason: with several hours a day the early levels feel locked.
+  The 16 hours are open, see "Pace with a lot of time".
 - **2026-12-27, focused practice:** a new kind of exercise for longer, concentrated work,
   including tasks on paper. The concept was worked out first, then decided by the learner
   and built in a first version. The decisions are listed under "Focused practice".
@@ -798,3 +856,13 @@ Source: [CEFR Companion Volume](https://rm.coe.int/16809ea0d4)
 **28. Copying by hand while speaking** (Arguelles' "scriptorium") is described by
 learners. I found no controlled study of it.
 Source: [scriptorium](https://learnanylanguage.fandom.com/wiki/Scriptorium)
+
+**29. A night's sleep between two sessions helps.** In Mazza and colleagues (2016), two
+groups practised foreign vocabulary in two sessions twelve hours apart. The group that
+slept in between needed about half the practice in the second session and remembered
+far more later. A weakness of the study: the two groups practised at different times of
+day.
+*Consequence:* recalls that count towards "learned" should be separated by a night.
+Sources: [Mazza and colleagues 2016](https://www.psychologicalscience.org/journals/psychological-science/0956797616659930/),
+[summary](https://www.psychologicalscience.org/news/releases/sleep-makes-relearning-faster-and-longer-lasting.html),
+[Scientific American](https://www.scientificamerican.com/article/a-study-power-move-sleep-between-sessions/)
