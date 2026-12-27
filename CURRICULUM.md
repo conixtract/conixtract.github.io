@@ -167,6 +167,9 @@ while testing. They are constants in `language-tool/js/schedule.js`.
   FSRS (finding 5) can replace the ladder later.
 - **Moving up:** 80 percent of the level's items are learned, and a short check with mixed
   tasks from the level is passed.
+- **A failed check:** the check cannot be taken again on the same learning day. It opens
+  again the next day (learner's wish, 2026-12-27). Nothing else is lost, and the words
+  of the next level stay available.
 - **Meeting the next level early:** once every word of the current level has been met,
   the words of the next level are offered, one level ahead at most. No new words while
   60 are still being learned.

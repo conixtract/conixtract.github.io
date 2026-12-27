@@ -125,6 +125,15 @@ check('more words are being learned than the limit allows', () => {
   use(save);
   assert.equal(P.knownWords().length, MAX_LEARNING + 5, 'nothing is taken away'); assert.deepEqual(P.newItems(), []); assert(P.isLearningFull());
 });
+check('a failed level check locks the check for that day only, and old saves have no lock', () => {
+  const save = base(); save.passed = []; save.items = learned(ofLevel(1), today); use(save);
+  assert.equal(current().checkFailed, null); assert(P.canTakeCheck()); assert(!P.isCheckLocked());
+  P.failCheck(); assert(!P.canTakeCheck()); assert(P.isCheckLocked());
+  use(JSON.stringify(current())); assert(!P.canTakeCheck(), 'the lock is saved');
+  P.debug.skipDay(); assert(P.canTakeCheck(), 'open again the next day'); assert.equal(P.moveUp(), 2); assert.equal(current().checkFailed, null);
+  use(JSON.stringify({ ...current(), checkFailed: 'nonsense' })); assert.equal(current().checkFailed, null);
+  use(JSON.stringify({ ...current(), checkFailed: { key: 'a-level-that-is-gone', day: P.today() } })); assert(!P.isCheckLocked(), 'a lock for another level does not count');
+});
 check('a word was renamed', () => {
   const state = P.restore({ format: P.FORMAT, items: { 'old-id': { days: 3, learned: true, due: 7 }, 'other-old': { days: 1 }, hola: { days: 2 } } }, { 'old-id': 'gracias', 'other-old': 'hola' });
   assert.equal(state.items.gracias.days, 3); assert(state.items.gracias.learned); assert.equal(state.items['old-id'], undefined);

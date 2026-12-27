@@ -37,6 +37,7 @@ checked off once they are merged to `main`. Newest finished items first.
 - [x] Levels 1 to 3: a word is learned after two different days
 - [x] The learning day changes at 4 in the morning, so a night lies between two recalls that count
 - [x] The home page shows which level is open early and how many of its words are met
+- [x] A failed level check cannot be retaken on the same day
 - [x] Stage B written: levels 4 to 7 (numbers and time, family and friends, work and free
       time, my day) with 126 words and phrases, 134 sentences, 13 grammar topics and 4 texts
 

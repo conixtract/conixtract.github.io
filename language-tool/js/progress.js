@@ -32,6 +32,8 @@ export const LAST_LEVEL = levels.length;
    work       focused practice: text id → { steps: { step id → { day, mode, right?,
               total? } }, writing }
    settings, skippedDays
+   checkFailed null, or { key, day }: the level check that was last failed, and on which
+              day. It cannot be taken again on that day.
 
    A new field that has a default when it is missing needs no new format. */
 
@@ -94,6 +96,7 @@ export function restore(raw, renamed = renamedIds) {
     format: Math.max(FORMAT, Number.isInteger(save.format) ? save.format : 0),
     passed: [...new Set((Array.isArray(save.passed) ? save.passed : []).filter((k) => typeof k === 'string'))],
     focus: null,
+    checkFailed: null,
     skippedDays: count(save.skippedDays),
     settings: { ...(isObject(save.settings) ? save.settings : {}) },
     items: {},
@@ -102,6 +105,9 @@ export function restore(raw, renamed = renamedIds) {
     work: {},
   };
   if (typeof save.focus?.key === 'string') state.focus = { key: save.focus.key, manual: save.focus.manual === true };
+  if (typeof save.checkFailed?.key === 'string' && Number.isInteger(save.checkFailed.day)) {
+    state.checkFailed = { key: save.checkFailed.key, day: save.checkFailed.day };
+  }
   for (const key of Object.keys(ALLOWED)) {
     if (!ALLOWED[key].includes(state.settings[key])) state.settings[key] = DEFAULT_SETTINGS[key];
   }
@@ -274,12 +280,24 @@ function adjustLevel() {
   return change;
 }
 
-export const canTakeCheck = () =>
+const isCheckReady = () =>
   !stepBackInfo() && !isCourseFinished() && levelProgress(frontier()).share >= SHARE_TO_MOVE_UP;
+/* True when the check of the current level was failed today. It opens again with the
+   next learning day, so that there is a night between two attempts. */
+export const isCheckLocked = () => isCheckReady()
+  && state.checkFailed?.key === levels[frontier() - 1].key && state.checkFailed.day === today();
+export const canTakeCheck = () => isCheckReady() && !isCheckLocked();
+
+/* The level check was not passed. */
+export function failCheck() {
+  state.checkFailed = { key: levels[frontier() - 1].key, day: today() };
+  save();
+}
 
 /* The level check was passed. Returns the level that is current now, or null after the last one. */
 export function moveUp() {
   state.passed.push(levels[frontier() - 1].key);
+  state.checkFailed = null;
   save();
   return isCourseFinished() ? null : frontier();
 }

@@ -6,7 +6,7 @@ import {
 import { levels, contentOfLevel } from '../content.js';
 import { spanishOf } from '../practice.js';
 import {
-  currentLevel, isLevelUnlocked, earlyLevel, isKnown, canTakeCheck, isMissionDone, setMissionDone,
+  currentLevel, isLevelUnlocked, earlyLevel, isKnown, canTakeCheck, isCheckLocked, isMissionDone, setMissionDone,
 } from '../progress.js';
 import { levelProgressBlock } from './daily.js';
 
@@ -41,6 +41,7 @@ export function levelView(param) {
         h('h2', null, 'Progress'),
         levelProgressBlock(level.id),
         level.id === earlyLevel() && h('p', { class: 'muted' }, `This level is open early: you can already meet its words. It counts once level ${level.id - 1} is passed.`),
+        level.id === currentLevel() && isCheckLocked() && h('p', { class: 'muted' }, 'The level check was not passed today. You can take it again tomorrow.'),
         level.id === currentLevel() && canTakeCheck()
           && h('p', null, h('a', { class: 'button button-primary', href: '#/daily' }, 'Go to the level check'))),
       h('section', null,

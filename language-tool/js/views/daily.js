@@ -7,7 +7,7 @@ import {
 import { levels } from '../content.js';
 import {
   settings, setSetting, introduce, gradeItem, recordSentence, currentLevel, levelProgress, moveUp,
-  stepBackInfo, isCourseFinished, earlyLevel,
+  stepBackInfo, isCourseFinished, earlyLevel, failCheck,
 } from '../progress.js';
 import {
   outlook, planSession, planCheck, resolveStep, passMark, LIMITS,
@@ -31,6 +31,8 @@ export function levelNotice() {
       ? `You stepped back yourself. Return to level ${back.from} in the settings whenever you like.`
       : `New words are paused. Level ${back.from} opens again once this one is solid.`);
 }
+
+const CHECK_TOMORROW = 'The level check was not passed today. You can take it again tomorrow.';
 
 /* The level whose words can already be met, with how far that has got. */
 export function earlyLevelNote() {
@@ -89,6 +91,9 @@ export function dailyView({ setInSession }) {
         checkbox('I can speak aloud', settings().speak === 'on', (on) => setSetting('speak', on ? 'on' : 'off')),
         checkbox('I can listen', settings().listen === 'on', (on) => setSetting('listen', on ? 'on' : 'off')),
         german.toggle()),
+      o.checkLocked && h('section', { class: 'check-offer' },
+        h('h2', null, 'Level check'),
+        h('p', null, CHECK_TOMORROW)),
       o.canCheck && h('section', { class: 'check-offer' },
         h('h2', null, 'Level check'),
         h('p', null, `You have learned enough of level ${currentLevel()}. Pass a short check to move up.`),
@@ -184,6 +189,7 @@ export function dailyView({ setInSession }) {
     ].filter(Boolean);
     const waiting = [];
     if (o.canCheck) waiting.push(`Level ${currentLevel()} is ready for its check.`);
+    else if (o.checkLocked) waiting.push(CHECK_TOMORROW);
     else if (more) waiting.push('More is waiting whenever you like.');
     else if (o.nextReview) waiting.push(`The next review is ${inDays(o.nextReview)}.`);
 
@@ -207,13 +213,14 @@ export function dailyView({ setInSession }) {
     const passed = stats.tasks > 0 && stats.tasksRight >= needed;
     const finishedLevel = currentLevel();
     const next = passed ? moveUp() : null;
+    if (!passed) failCheck();
     show(
       h('h1', { tabindex: '-1' }, passed ? 'Level check passed' : 'Not yet'),
       h('p', null, `${stats.tasksRight} of ${stats.tasks} correct. You need ${needed}.`),
       passed && h('p', { class: 'notice' }, next
         ? [h('strong', null, `${levelTitle(next)} is open. `), `Try level ${finishedLevel} for real: ${levels[finishedLevel - 1].mission}`]
         : 'You have completed every level that exists so far. More will follow.'),
-      !passed && h('p', null, 'Practise a little more and try again whenever you like.'),
+      !passed && h('p', null, 'Practise a little more. You can take the check again tomorrow.'),
       !passed && missedList([...stats.missed]),
       h('div', { class: 'button-row' },
         h('button', { type: 'button', class: 'button button-primary', onclick: showStart }, passed ? 'Continue' : 'Back')));

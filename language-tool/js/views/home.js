@@ -23,6 +23,7 @@ function sectionLink({ href, iconName, title, status }) {
 function dailyStatus() {
   const o = outlook();
   if (o.canCheck) return 'Level check ready';
+  if (o.checkLocked && !o.reviews && !o.fresh) return 'Level check again tomorrow';
   if (o.known === 0) return `Start here: your first ${plural(o.fresh, 'item')}`;
   const parts = [o.reviews && plural(o.reviews, 'review'), o.fresh && plural(o.fresh, 'new item')].filter(Boolean);
   if (parts.length) return parts.join(' and ');
