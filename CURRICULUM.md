@@ -175,6 +175,110 @@ while testing. They are constants in `language-tool/js/schedule.js`.
   - A manual "step back a level" in the settings, for when the learner feels shaky.
   - The dictionary keeps every word that was already introduced, also after a step back.
 
+## Focused work: concept
+
+For when there is more time and quiet: longer tasks that need concentration, on paper or
+on the screen. **Concept under discussion. Nothing is built or decided.** The reasons are
+in findings 16 to 27.
+
+### What the research suggests
+
+- **Longer tasks should do what the short sessions cannot:** work with connected text
+  and make the learner produce whole sentences and texts. That is where the site is
+  thinnest (finding 1).
+- **Writing your own sentences beats filling blanks.** Gap-fills are a good warm-up, not
+  the main course (finding 16).
+- **Translating into Spanish in a context is worth doing**, and so is translating there
+  and back, which checks itself (findings 17, 18).
+- **Dictation helps listening.** Rebuilding a short text from notes (dictogloss) did more
+  for grammar than plain dictation in one comparison (finding 19).
+- **Bare form drills are the weakest idea on the list.** "Give the feminine of these ten
+  words" has little support. The same forms inside sentences that mean something, and
+  mixed across topics over several sessions, have more (finding 21).
+- **Paper is fine but not magic.** Handwriting shows no clear memory advantage over
+  typing. It seems to help spelling, and typing is better for accents (finding 22).
+- **The hard problem is feedback.** The site cannot correct free writing, and beginners
+  judge their own work too kindly. Comparing with a model text helps to notice
+  differences (finding 23).
+
+### Proposal: one text per level, worked through in several ways
+
+Each level gets one short dialogue or text from its situation, for example two people
+meeting at a party. A focus session works through that one text. Doing several tasks on
+the same text gives depth and repetition (finding 9), and it keeps the writing effort
+for new levels small, because dictation and gap-fills come out of the text automatically.
+
+| Step | Task | How it is checked | From |
+|---|---|---|---|
+| 1 | **Listen and read.** Hear the text while reading it, then once without reading. | nothing to check | level 1 |
+| 2 | **Dictation.** The text line by line, replay as often as needed. | typed: by the site. Paper: compare line by line | level 1 |
+| 3 | **Fill the gaps.** The text with words or endings missing, no word list to pick from. | by the site | level 1 |
+| 4 | **Translate it.** The whole text from English into Spanish. | compare with the original, differences marked | level 1 |
+| 5 | **Change it.** Rewrite the text with a twist: for a woman, as a question, about someone else, later in the past. | by the site where one answer is right, else compare with a model | level 2 |
+| 6 | **Your version.** Write your own text on the same situation, from a few prompts. | model text, checklist, word check | level 3, short at first |
+
+Further task types, mixed in over time:
+
+- **There and back.** Translate a Spanish text into English on paper. In a later session
+  translate your English back into Spanish and compare with the original (finding 18).
+- **Rebuild it.** From about level 5: hear a short new text twice at normal speed, note
+  key words, write it down in your own words, compare (finding 19).
+- **Words in use.** The site picks the five words you know least well. Write one sentence
+  of your own with each, then compare with example sentences (finding 16).
+- **Mixed grammar.** Sentences from all earlier levels, each asking for one change. The
+  topics are mixed on purpose (finding 21).
+- **Journal.** From about level 7: free writing from a prompt ("yesterday", "my week"),
+  kept on the site and part of the backup (finding 24).
+- **Say it.** After writing a text about yourself, read it aloud, then say it without
+  looking. This turns the text into an island (findings 8, 25).
+- **My mistakes.** Items and sentences missed in the daily exercises, written out again.
+
+### Answers to the questions asked
+
+- **At all levels?** Yes, from level 1, but the task types grow with the level. Early
+  levels use copying, dictation, gaps and translation of short exchanges. Free writing
+  starts very small, because at this stage learners can write single phrases and
+  sentences about themselves, not paragraphs (finding 27).
+- **Fill in the blanks:** yes, as step 3, without a word list so the word has to be recalled.
+- **Paragraph translation in a context:** yes, as step 4, and as "there and back".
+- **Longer dictation:** yes, as step 2 with whole texts, and later "rebuild it". Normal
+  speed with unlimited replay. A slow voice is offered but not the default (finding 20).
+- **Creative writing:** yes, guided at first (step 6), free later (journal).
+- **Grammar exercises:** yes, but as changes to whole sentences and texts (step 5, mixed
+  grammar), not as lists of single forms.
+
+### How checking could work
+
+- **Typed answers with one right solution** (dictation, gaps, set changes): the site
+  checks them, with the same tolerance for accents as today.
+- **Typed answers with many right solutions** (translation, your version): the site shows
+  the model next to the answer and marks what differs. It can also mark words that are
+  not in the learner's dictionary, which catches many spelling mistakes.
+- **Paper:** the site shows the task, then the model, then a short checklist ("verb
+  endings", "el or la", "accents"), and the learner marks the result.
+- **Real correction** can only come from people. A level's mission could become: show
+  your text to a Spanish-speaking friend.
+
+### How it could fit into the site
+
+- Its own page next to the daily exercises, with a choice of how long to work: about 15,
+  30 or 45 minutes. No schedule and no counting of days, like everywhere else.
+- Every task is offered both ways: on paper or typed.
+- Texts the learner writes are saved in the browser and are part of the backup.
+- Progress in focused work is shown per level. Whether it counts for moving up is open.
+- Content per level: one text with translation, a handful of changes, one writing prompt
+  with a model and a checklist. Dialogues were planned as a content type anyway.
+
+### Open questions about focused work
+
+- [ ] Which tasks belong in the first version? Proposal: steps 1 to 6 for levels 1 to 3.
+- [ ] Paper or typed as the normal case?
+- [ ] Should focused work count for moving up a level?
+- [ ] Is a model text with a checklist enough for free writing, knowing that the site
+      cannot really correct it?
+- [ ] What is it called, and where does it go in the menu? The bar at the bottom of the
+      phone has five entries already.
+
 ## Level plan, second draft
 
 Levels 1 to 3 are written as planned here. The others are still a plan.
@@ -297,6 +401,9 @@ recognising it, without changing what the learner speaks.
 - **2026-12-26, dance level:** one dedicated dance level among the later levels, in place of
   an optional pack of dance words. It is short on vocabulary and consists mostly of
   phrases and sentences that actually get used. Requested by the learner.
+- **2026-12-27, focused work:** a new kind of exercise for longer, concentrated work,
+  including tasks on paper, is wanted. Ideas are collected and the concept is fleshed out
+  before anything is built (learner). See "Focused work: concept".
 - **2026-12-26, saved progress is permanent:** progress must survive every change to the
   curriculum. The save refers to words by id and to levels by a lasting key, and older
   formats are migrated. Reason: the learner does not want to start from scratch each time
@@ -504,3 +611,104 @@ not when the site is added to the home screen. Firefox does not support it.
 *Consequence:* automatic checking of spoken answers can only be an optional extra.
 Sources: [caniuse](https://caniuse.com/speech-recognition),
 [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Web_Speech_API/Using_the_Web_Speech_API)
+
+### Longer, focused tasks
+
+Researched on 2026-12-27 by web search, read as abstracts and summaries.
+
+**16. The more a task makes you do with a word, the better it sticks.** A meta-analysis
+(Yanagisawa & Webb) found the highest learning gains for writing a composition with the
+target words, then writing single sentences, then filling in blanks. One small direct
+comparison of gap-fill and sentence writing found no significant difference.
+*Consequence:* gap-fills as a start, own sentences and texts as the goal.
+Sources: [Yanagisawa & Webb](https://www.cambridge.org/core/product/5C5984B326F37FBF3A3DDA3C0EB2996C),
+[systematic review](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9598591/),
+[gap-fill and sentence writing compared](https://doaj.org/article/03544f6a19fe499e9fb6979e1eae8cfa)
+
+**17. Translation with a look at the differences helps.** Laufer and Girsai (2008)
+compared three ways of teaching vocabulary with equal time. The group that translated
+and compared the two languages did best on all tests. A 2022 replication criticises the
+method of that study. I did not get its results.
+*Consequence:* translating a whole short text into Spanish is a reasonable task, more so
+for a learner who works through English anyway.
+Sources: [Laufer & Girsai 2008](https://cris.haifa.ac.il/en/publications/form-focused-instruction-in-second-language-vocabulary-learning-a/),
+[replication](https://mextesol.net/journal/public/files/c5723aac98e0a05d67cf71cfd0e38c74.pdf)
+
+**18. Translating there and back.** An old self-study technique (Vives and Ascham, 16th
+century): translate a text into your language, later translate it back, compare with
+the original. The original serves as the answer key. The aim is not to hit it word for
+word, since a different wording can be right. I found no controlled studies of it.
+Sources: [Kerr, Reverse translation](https://www.cambridge.org/core/books/translation-and-ownlanguage-activities/reverse-translation/8FBDA5998A24654CD2C3C32DF8EB9712),
+[a self-study description](https://storylearning.com/blog/core-study-sequences-reverse-translation)
+
+**19. Dictation and dictogloss.** Several small studies found that dictation improves
+listening. Not all did. In dictogloss (Wajnryb 1990) learners hear a short text, take
+notes and rebuild it. One study found it better than dictation for grammar. It works
+better in groups than alone. Small studies throughout, no meta-analysis found.
+Sources: [dictogloss](https://en.wikipedia.org/wiki/Dictogloss),
+[dictogloss and dictation compared](https://www.jstage.jst.go.jp/article/jcrdajp/41/2/41_65/_article/-char/en),
+[alone and in groups](https://jalt-publications.org/sites/default/files/pdf-article/jalt2025-pcp-023.pdf),
+[dictation with reading](https://www.degruyterbrill.com/document/doi/10.1515/CJAL-2021-0026/html)
+
+**20. Slow audio feels easier but is not shown to help.** Reviews of speech rate do not
+agree. In one study learners chose slower playback, with no gain in understanding.
+*Consequence:* normal speed and free replay as the default, slow as an option.
+Source: [playback speed study](https://www.isca-archive.org/interspeech_2019/novak19_interspeech.html)
+
+**21. Grammar practice: meaning and mixing.** Explaining rules works (Norris & Ortega
+2000). Purely mechanical drills have little support (Wong & VanPatten 2003), though that
+paper was contested, and one study found the type of practice makes little difference
+once the rule was explained. For Spanish verb forms, mixing two tenses helped only when
+practice was spread over several sessions (Pan and colleagues 2019).
+*Consequence:* practise forms inside sentences that mean something, and mix topics from
+earlier levels across sessions.
+Sources: [Wong & VanPatten](https://web.pdx.edu/~fischerw/courses/advanced/methods_docs/pdf_doc/wbf_collection/0351_0400/0385_FLA_Wong_DrillsAreOUT.pdf),
+[reply to it](https://web.pdx.edu/~fischerw/courses/advanced/methods_docs/pdf_doc/wbf_collection/0351_0400/0396_FLA_2004_ContComment.pdf),
+[Norris & Ortega](https://www.deepdyve.com/lp/wiley/does-type-of-instruction-make-a-difference-substantive-findings-from-a-9dzVAhpcHv/),
+[Pan and colleagues](https://sc-pan.github.io/pdf/PTLOR_2019W.pdf)
+
+**22. Handwriting or typing.** In a study with 282 learners of French, handwriting and
+typing did not differ for vocabulary. Both beat multiple choice for spelling. Handwriting
+was better for writing the word, typing for accents. An EEG study found a stronger memory
+signal for handwritten words. Three experiments on word lists found no advantage of
+handwriting.
+*Consequence:* offer both. Paper for the pleasure of it and for spelling, not because it
+is proven to work better.
+Sources: [Van Hove and colleagues](https://eric.ed.gov/?id=EJ1169181),
+[EEG study](https://www.frontiersin.org/journals/human-neuroscience/articles/10.3389/fnhum.2021.679191/full),
+[Richardson & Lacroix](https://www.jowr.org/jowr/article/download/963/930/3361)
+
+**23. Feedback without a teacher.** Correction by a teacher has a moderate effect on
+accuracy in most meta-analyses, and a small negative one in Truscott's. Model texts are
+studied as a substitute: learners compare their text with a model and notice what they
+could have written. The studies are mostly from classrooms. Learners' judgement of their
+own level agrees only moderately with tests, and beginners tend to rate themselves too
+high.
+*Consequence:* give a model and a concrete checklist, not a general "how did it go?".
+Sources: [models as feedback](https://cambridge.org/core/journals/annual-review-of-applied-linguistics/article/use-of-models-as-written-corrective-feedback-in-english-as-a-foreign-language-eflwriting/4ED84FB321C3C44107E6A6FE1C992802),
+[model texts, 2023](https://www.frontiersin.org/articles/10.3389/fpsyg.2023.1156553/full),
+[self-assessment](https://www.cambridge.org/core/journals/language-teaching/article/selfassessment-in-second-language-learning/00D73BD54F6227D484297EEAB8F51BC0),
+[corrective feedback](https://scielo.sa.cr/j/edu/a/KmyDP5pMNGGSNRQCCt7z43h/?lang=en)
+
+**24. Keeping a journal improves writing fluency** in several small studies, also with
+weak learners. Whether the entries need feedback is not settled.
+Source: [Liao & Wong](https://nus.edu.sg/celc/wp-content/uploads/2022/11/139to170_liao.pdf)
+
+**25. Writing first helps speaking.** In one thesis, learners who rehearsed a story in
+writing then told it more fluently and with more varied words than those who rehearsed
+by speaking. Accuracy did not change.
+Source: [written and oral rehearsal](https://d.lib.msu.edu/etd/48603)
+
+**26. Reading while listening.** Results are mixed. One study with a graded reader found
+the same gains in meaning and better recognition of word forms.
+Source: [reading while listening](https://d.lib.msu.edu/etd/51331)
+
+**27. What beginners can write.** The European framework describes A1 writing as simple
+isolated phrases and sentences about oneself, and A2 as a series of simple sentences
+linked with "and", "but" and "because". Quoted from memory of the Companion Volume, not
+checked against it in this search.
+Source: [CEFR Companion Volume](https://rm.coe.int/16809ea0d4)
+
+**28. Copying by hand while speaking** (Arguelles' "scriptorium") is described by
+learners. I found no controlled study of it.
+Source: [scriptorium](https://learnanylanguage.fandom.com/wiki/Scriptorium)

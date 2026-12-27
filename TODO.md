@@ -6,6 +6,9 @@ checked off once they are merged to `main`. Newest finished items first.
 ## Open
 
 ### To decide or design together
+- [ ] Focused work (longer tasks, also on paper): decide the concept in `CURRICULUM.md`,
+      then build it. Ideas from the user: gap-fills, paragraph translation in a context,
+      longer dictation, creative writing, grammar exercises
 - [ ] Tune the numbers of the progress rules after using them (3 days, 80 and 60 percent,
       review gaps, 5 new items, session size)
 - [ ] Review the level plan for levels 4 to 17 in `CURRICULUM.md`
@@ -25,6 +28,9 @@ checked off once they are merged to `main`. Newest finished items first.
 - [ ] Write levels 4 to 17 (plan in `CURRICULUM.md`)
 
 ## Done
+
+### Focused work
+- [x] Research and a first concept for longer, focused tasks (in `CURRICULUM.md`)
 
 ### Language tool: masculine and feminine forms
 - [x] Words with two forms show both together: el amigo / la amiga
