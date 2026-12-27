@@ -15,8 +15,10 @@
             js/phonetics.js. Give it here only for a word where that is wrong.
    en, de   translations; the first one is the main one, all are accepted as answers
    hint     optional { en, de }: tells apart items that share a translation
-   forms    other forms of the word that may appear in sentences
-   accept   other Spanish answers that are just as right, e.g. the feminine form
+   feminine the feminine form, for a word that has one: 'amiga', 'alemana'. Both forms
+            are shown together (el amigo / la amiga) and both are right as an answer.
+   forms    further forms of the word that may appear in sentences
+   accept   other Spanish answers that are just as right
    parts    how the item is built: [{ es, en, de, form? }], one entry per word of a
             phrase, in order. form: { en, de } says which form of which word it is.
             Required for phrases. Useful for single words that are a form of another.
@@ -187,7 +189,7 @@ export const words = [
   {
     id: 'encantado', level: 1, es: 'encantado', pos: 'expression', syl: 'en-can-*ta*-do',
     en: ['delighted to meet you', 'delighted', 'pleased to meet you'], de: ['sehr erfreut', 'angenehm'],
-    forms: ['encantada'], accept: ['encantada'],
+    feminine: 'encantada',
     parts: [
       { es: 'encantado', en: 'enchanted, delighted', de: 'bezaubert, begeistert', form: { en: 'from encantar, to delight', de: 'von encantar, begeistern' } },
     ],
@@ -337,11 +339,11 @@ export const words = [
   },
   {
     id: 'amigo', level: 1, es: 'amigo', article: 'el', pos: 'noun', syl: 'a-*mi*-go',
-    en: ['friend'], de: ['Freund'],
-    forms: ['amiga', 'amigos', 'amigas'],
+    en: ['friend'], de: ['Freund', 'Freundin'],
+    feminine: 'amiga', forms: ['amigos', 'amigas'],
     note: {
-      en: 'A male friend. A female friend is la amiga.',
-      de: 'Ein Freund. Eine Freundin ist la amiga.',
+      en: 'El amigo for a man, la amiga for a woman. A mixed group is los amigos.',
+      de: 'El amigo für einen Mann, la amiga für eine Frau. Eine gemischte Gruppe heißt los amigos.',
     },
   },
   {
@@ -421,7 +423,7 @@ export const words = [
   {
     id: 'aleman', level: 2, es: 'alemán', pos: 'adjective', syl: 'a-le-*mán*',
     en: ['German'], de: ['deutsch', 'Deutscher'],
-    forms: ['alemana', 'alemanes', 'alemanas'], accept: ['alemana'],
+    feminine: 'alemana', forms: ['alemanes', 'alemanas'],
     note: {
       en: 'The nationality and the language. Written with a small letter. A woman is alemana.',
       de: 'Die Nationalität und die Sprache. Man schreibt es klein. Eine Frau ist alemana.',
@@ -430,7 +432,7 @@ export const words = [
   {
     id: 'espanol', level: 2, es: 'español', pos: 'adjective', syl: 'es-pa-*ñol*',
     en: ['Spanish'], de: ['spanisch', 'Spanier'],
-    forms: ['española', 'españoles', 'españolas'], accept: ['española'],
+    feminine: 'española', forms: ['españoles', 'españolas'],
     note: {
       en: 'The nationality and the language. A woman is española.',
       de: 'Die Nationalität und die Sprache. Eine Frau ist española.',
@@ -439,7 +441,7 @@ export const words = [
   {
     id: 'ingles', level: 2, es: 'inglés', pos: 'adjective', syl: 'in-*glés*',
     en: ['English'], de: ['englisch', 'Engländer'],
-    forms: ['inglesa', 'ingleses', 'inglesas'], accept: ['inglesa'],
+    feminine: 'inglesa', forms: ['ingleses', 'inglesas'],
     note: {
       en: 'The nationality and the language. The feminine form inglesa has no accent.',
       de: 'Die Nationalität und die Sprache. Die weibliche Form inglesa hat keinen Akzent.',
@@ -692,7 +694,7 @@ export const words = [
   {
     id: 'cansado', level: 3, es: 'cansado', pos: 'adjective', syl: 'can-*sa*-do',
     en: ['tired'], de: ['müde'],
-    forms: ['cansada', 'cansados', 'cansadas'], accept: ['cansada'],
+    feminine: 'cansada', forms: ['cansados', 'cansadas'],
     note: {
       en: 'Goes with estar: estoy cansado. A woman says cansada.',
       de: 'Steht mit estar: estoy cansado. Eine Frau sagt cansada.',
@@ -701,7 +703,7 @@ export const words = [
   {
     id: 'contento', level: 3, es: 'contento', pos: 'adjective', syl: 'con-*ten*-to',
     en: ['happy', 'glad', 'pleased'], de: ['zufrieden', 'froh'],
-    forms: ['contenta', 'contentos', 'contentas'], accept: ['contenta'],
+    feminine: 'contenta', forms: ['contentos', 'contentas'],
     note: {
       en: 'Happy at the moment. Goes with estar. A woman says contenta.',
       de: 'Im Moment froh. Steht mit estar. Eine Frau sagt contenta.',
@@ -748,7 +750,7 @@ export const words = [
   {
     id: 'el', level: 3, es: 'el', pos: 'article', syl: '*el*',
     en: ['the'], de: ['der', 'die', 'das'],
-    forms: ['la', 'los', 'las'], accept: ['la', 'los', 'las'],
+    feminine: 'la', forms: ['los', 'las'], accept: ['los', 'las'],
     note: {
       en: 'The definite article. It is el for masculine and la for feminine nouns, los and las in the plural.',
       de: 'Der bestimmte Artikel: el bei männlichen, la bei weiblichen Nomen, los und las im Plural.',
@@ -757,7 +759,7 @@ export const words = [
   {
     id: 'un', level: 3, es: 'un', pos: 'article', syl: '*un*',
     en: ['a', 'an'], de: ['ein', 'eine'],
-    forms: ['una'], accept: ['una'],
+    feminine: 'una',
     note: {
       en: 'The indefinite article. It is un for masculine and una for feminine nouns.',
       de: 'Der unbestimmte Artikel: un bei männlichen, una bei weiblichen Nomen.',
@@ -841,7 +843,7 @@ export const words = [
   {
     id: 'este', level: 3, es: 'este', pos: 'adjective', syl: '*es*-te',
     en: ['this'], de: ['dieser', 'diese', 'dieses'],
-    forms: ['esta', 'estos', 'estas'], accept: ['esta'],
+    feminine: 'esta', forms: ['estos', 'estas'],
     note: {
       en: 'Points at something near you. It is este for masculine and esta for feminine nouns: esta canción.',
       de: 'Zeigt auf etwas in der Nähe: este bei männlichen, esta bei weiblichen Nomen: esta canción.',
@@ -868,7 +870,7 @@ export const words = [
     id: 'bueno', level: 3, es: 'bueno', pos: 'adjective', syl: '*bue*-no',
     en: ['good'], de: ['gut'],
     hint: { en: 'describes a thing or person', de: 'beschreibt eine Sache oder Person' },
-    forms: ['buena', 'buenos', 'buenas', 'buen'], accept: ['buena'],
+    feminine: 'buena', forms: ['buenos', 'buenas', 'buen'],
     note: {
       en: 'Describes a noun: la música es buena. Before a masculine noun it shortens to buen: un buen día.',
       de: 'Beschreibt ein Nomen: la música es buena. Vor einem männlichen Nomen wird es zu buen: un buen día.',
@@ -877,7 +879,7 @@ export const words = [
   {
     id: 'bonito', level: 3, es: 'bonito', pos: 'adjective', syl: 'bo-*ni*-to',
     en: ['pretty', 'nice', 'beautiful', 'lovely'], de: ['schön', 'hübsch'],
-    forms: ['bonita', 'bonitos', 'bonitas'], accept: ['bonita'],
+    feminine: 'bonita', forms: ['bonitos', 'bonitas'],
     note: {
       en: 'For things, places, songs. The ending follows the noun: una canción bonita.',
       de: 'Für Dinge, Orte, Lieder. Die Endung richtet sich nach dem Nomen: una canción bonita.',

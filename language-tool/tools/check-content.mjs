@@ -43,6 +43,8 @@ for (const w of words) {
   if (!w.en?.length || !w.de?.length) errors.push(`${where}: needs English and German translations`);
   if (!w.note?.en || !w.note?.de) errors.push(`${where}: needs an English and a German note`);
   if (w.pos === 'noun' && !['el', 'la'].includes(w.article)) errors.push(`${where}: noun without article`);
+  if (w.feminine && w.article && w.article !== 'el') errors.push(`${where}: a noun with a feminine form is listed in its masculine form, with el`);
+  if (w.feminine && (w.forms ?? []).includes(w.feminine)) errors.push(`${where}: the feminine form does not belong in forms as well`);
   if (w.syl && w.syl.replace(/[*-]/g, '') !== w.es.replace(/[¿?¡!]/g, '')) errors.push(`${where}: syllables do not spell "${w.es}"`);
   if (w.syl && w.syl.split('*').length !== 3) errors.push(`${where}: mark exactly one stressed syllable with *`);
   const twin = mainTranslations.get(w.en?.[0]);

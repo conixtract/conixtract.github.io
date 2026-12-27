@@ -1,7 +1,7 @@
 /* Pieces used by several views. */
 import { h, svg, icon, choiceGroup } from './dom.js';
 import { speak } from './speech.js';
-import { translationOf, spokenOf } from './practice.js';
+import { translationOf, formsOf } from './practice.js';
 import { ipaOf } from './phonetics.js';
 import { settings, setSetting } from './progress.js';
 
@@ -29,7 +29,7 @@ export function speakButton(text, { large = false } = {}) {
 }
 
 /* The phonetic spelling of a word, phrase or sentence, as shown next to the Spanish. */
-export const ipaFor = (item) => item.ipa ?? ipaOf(spokenOf(item));
+export const ipaFor = (item) => item.ipa ?? formsOf(item).map(ipaOf).join(' ');
 export const ipaLine = (item) => h('p', { class: 'ipa' }, ipaFor(item));
 
 /* The translation of a word or sentence. Both languages are always in the page.

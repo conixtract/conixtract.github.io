@@ -119,7 +119,8 @@ export function resolveStep(step, used, { speaking, listening }) {
 
   if (step.type === 'listen') {
     if (step.dictation && listening) {
-      const target = unusedFirst(texts.filter((t) => tokenize(t.es).length <= 5), used)[0];
+      // Not words with two forms: nobody should have to type both of them.
+      const target = unusedFirst(texts.filter((t) => tokenize(t.es).length <= 5 && !t.feminine), used)[0];
       if (!target) return null;
       used.add(target.id);
       return { ...step, type: 'dictation', target };

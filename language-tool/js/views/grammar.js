@@ -1,6 +1,7 @@
 import { h, icon } from '../dom.js';
 import { es, switchableEntry, example } from '../components.js';
-import { grammar, getTopic, getWord, levels, withArticle } from '../content.js';
+import { grammar, getTopic, getWord, levels } from '../content.js';
+import { spanishOf } from '../practice.js';
 import { isKnown, isTopicUnlocked } from '../progress.js';
 import { lookupView } from './lookup.js';
 
@@ -34,7 +35,7 @@ function topicDetail(id) {
       related.length > 0 && h('section', null,
         h('h2', null, 'In the dictionary'),
         h('ul', { class: 'link-list' }, related.map((w) =>
-          h('li', null, h('a', { href: `#/dictionary/${w.id}` }, es(withArticle(w))))))))),
+          h('li', null, h('a', { href: `#/dictionary/${w.id}` }, es(spanishOf(w))))))))),
   };
 }
 

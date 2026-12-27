@@ -3,7 +3,8 @@ import { h, icon } from '../dom.js';
 import {
   es, langTag, backLink, levelWord, example, checkbox, plural,
 } from '../components.js';
-import { levels, contentOfLevel, withArticle } from '../content.js';
+import { levels, contentOfLevel } from '../content.js';
+import { spanishOf } from '../practice.js';
 import {
   currentLevel, isLevelUnlocked, isKnown, canTakeCheck, isMissionDone, setMissionDone,
 } from '../progress.js';
@@ -55,7 +56,7 @@ export function levelView(param) {
         h('h2', null, `${words.length} words and phrases`),
         h('ul', { class: 'word-list' }, words.map((word) => h('li', null,
           entry('word-entry', `#/dictionary/${word.id}`, isKnown(word),
-            es(withArticle(word)), h('span', { class: 'muted' }, langTag('en'), word.en[0])))))),
+            es(spanishOf(word)), h('span', { class: 'muted' }, langTag('en'), word.en[0])))))),
       sentences.length > 0 && h('section', null,
         h('h2', null, `${plural(sentences.length, 'sentence')} to practise`),
         sentences.length > EXAMPLE_COUNT && h('p', { class: 'muted' }, 'For example:'),

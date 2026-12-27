@@ -2,8 +2,8 @@ import { h } from '../dom.js';
 import {
   es, langTag, speakButton, switchableEntry, wordByWord, ipaFor, example, plural,
 } from '../components.js';
-import { getWord, withArticle, sentenceContains, grammar } from '../content.js';
-import { spokenOf, translationOf } from '../practice.js';
+import { getWord, sentenceContains, grammar } from '../content.js';
+import { spanishOf, spokenOf, translationOf } from '../practice.js';
 import { DAYS_TO_LEARN } from '../schedule.js';
 import { inDays } from './daily.js';
 import { searchKey } from '../text.js';
@@ -15,6 +15,7 @@ import { lookupView } from './lookup.js';
 const wordClass = (word) => {
   if (word.pos === 'question') return 'question word';
   if (word.pos !== 'noun') return word.pos;
+  if (word.feminine) return 'noun, masculine and feminine';
   const feminine = (word.gender ?? (word.article === 'la' ? 'f' : 'm')) === 'f';
   return `noun, ${feminine ? 'feminine' : 'masculine'}`;
 };
@@ -30,8 +31,12 @@ function syllables(word) {
   }));
 }
 
-const headword = (word) =>
-  h('span', { lang: 'es', class: 'es' }, word.article && h('span', { class: 'article' }, `${word.article} `), word.es);
+const headword = (word) => {
+  const article = (text) => word.article && h('span', { class: 'article' }, `${text} `);
+  return h('span', { lang: 'es', class: 'es' },
+    article(word.article), word.es,
+    word.feminine && [' / ', article('la'), word.feminine]);
+};
 
 function wordDetail(id) {
   const word = getWord(id);
@@ -49,7 +54,7 @@ function wordDetail(id) {
   const topics = grammar.filter((g) => isTopicUnlocked(g) && g.words?.includes(word.id));
 
   return {
-    title: withArticle(word),
+    title: spanishOf(word),
     node: switchableEntry((lang, languageSwitch) => h('article', { class: 'word' },
       h('h1', { tabindex: '-1' }, headword(word)),
       h('p', { class: 'muted' }, wordClass(word)),
@@ -87,7 +92,7 @@ export const dictionaryView = (id) => lookupView({
     .map((word) => ({
       id: word.id,
       group: searchKey(plain(word)[0]).toUpperCase(),
-      terms: [word.es, ...(word.forms ?? []), ...word.en, ...word.de],
+      terms: [word.es, word.feminine ?? '', ...(word.forms ?? []), ...word.en, ...word.de],
       link: () => [
         headword(word),
         h('span', { class: 'entry-note' }, langTag('en'), word.en[0]),

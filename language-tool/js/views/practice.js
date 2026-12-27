@@ -3,7 +3,7 @@ import {
   h, icon, fill, choiceGroup,
 } from '../dom.js';
 import {
-  es, speakButton, translationPair, ipaLine, germanControl, toast, plural,
+  es, speakButton, translationPair, ipaLine, germanControl, progressBar, toast, plural,
 } from '../components.js';
 import {
   knownWords, knownSentences, settings, setSetting, recordOf, gradeItem, recordSentence,
@@ -74,7 +74,7 @@ export function practiceView({ setInSession }) {
       show(
         h('div', { class: 'session-bar' },
           h('button', { type: 'button', class: 'button button-quiet', onclick: showSetup }, 'Stop'),
-          h('progress', { max: items.length, value: results.length, 'aria-label': 'Progress' }),
+          progressBar(results.length, items.length, 'Progress'),
           h('span', { class: 'muted' }, `${results.length + 1} of ${items.length}`)),
         h('div', { class: 'task-row' },
           h('p', { class: 'task' }, toSpanish

@@ -25,6 +25,11 @@ checked off once they are merged to `main`. Newest finished items first.
 
 ## Done
 
+### Language tool: masculine and feminine forms
+- [x] Words with two forms show both together: el amigo / la amiga
+- [x] Either form is accepted as an answer, also both together
+- [x] Fixed: the progress bar in vocabulary practice had lost its colour
+
 ### Language tool: bug fixes
 - [x] The quick round showed the word "false" when every answer was right
 

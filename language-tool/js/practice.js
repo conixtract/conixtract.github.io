@@ -25,9 +25,16 @@ export function pickItems(items, streakOf, count = SESSION_LENGTH) {
 const isWord = (item) => 'pos' in item;
 
 /* What the learner reads for an item: Spanish side and translation side. */
-export const spanishOf = (item) => (isWord(item) ? withArticle(item) : item.es);
+/* A word in each of its forms: ['el amigo', 'la amiga']. Most have one. */
+export function formsOf(item) {
+  if (!isWord(item)) return [item.es];
+  const feminine = item.feminine && (item.article ? `la ${item.feminine}` : item.feminine);
+  return [withArticle(item), feminine].filter(Boolean);
+}
+/* What the learner reads: 'el amigo / la amiga' */
+export const spanishOf = (item) => formsOf(item).join(' / ');
 /* The text to read out: without the gap of a phrase and without quotation marks. */
-export const spokenOf = (item) => spanishOf(item).replace(/…|["“”„]/g, '').trim();
+export const spokenOf = (item) => formsOf(item).join(', ').replace(/…|["“”„]/g, '').trim();
 
 /* A sentence as tiles to put in order: 'Hola, ¿qué tal?' → ['hola', 'qué', 'tal'] */
 export function tilesOf(text) {
@@ -72,11 +79,13 @@ export function checkTyped(item, direction, input, langs = ['en']) {
 }
 
 function checkSpanish(item, given) {
-  const withItsArticle = (text) => (item.article ? `${item.article} ${text}` : text);
-  const full = [spanishOf(item), ...(item.accept ?? []).map(withItsArticle)];
+  const forms = formsOf(item); // either form is right, and so are both together
+  const both = forms.length > 1 ? [forms.join(' '), [...forms].reverse().join(' ')] : [];
+  const others = (item.accept ?? []).map((text) => (item.article ? `${item.article} ${text}` : text));
+  const withoutArticle = item.article ? [item.es, item.feminine].filter(Boolean) : [];
   const accepted = [
-    ...full.map((text) => ({ text, note: null })),
-    ...(item.article ? [{ text: item.es, note: 'article' }] : []),
+    ...[...forms, ...both, ...others].map((text) => ({ text, note: null })),
+    ...withoutArticle.map((text) => ({ text, note: 'article' })),
   ];
   for (const { text, note } of accepted) {
     if (normalizeAnswer(text) === given) return { correct: true, note };

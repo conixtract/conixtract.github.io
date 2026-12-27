@@ -75,6 +75,8 @@ progress including the level check and stepping back, and a mission per level.
   and translating from Spanish do not count.
 - Sentences have no state of their own. They are material for listening and building.
 - Phrases come with a word-by-word breakdown, see "Content types".
+- Words with a masculine and a feminine form show both together, "el amigo / la amiga",
+  and either form is accepted as an answer (requested by the learner).
 - The phonetic spelling (IPA) is shown in the dictionary, when an item is introduced, next
   to Spanish that is read, and in the feedback after an answer. Never before the answer
   of a task where it would give the answer away. It is worked out from the spelling by

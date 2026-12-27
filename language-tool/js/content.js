@@ -18,7 +18,7 @@ export const withArticle = (word) => (word.article ? `${word.article} ${word.es}
 const spellings = new Map();
 let longestPhrase = 1;
 for (const word of words) {
-  for (const form of [word.es, ...(word.forms ?? [])]) {
+  for (const form of [word.es, word.feminine, ...(word.forms ?? [])].filter(Boolean)) {
     const tokens = tokenize(form);
     longestPhrase = Math.max(longestPhrase, tokens.length);
     const key = tokens.join(' ');

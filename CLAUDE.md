@@ -35,6 +35,8 @@ Static GitHub Pages site, no build step and no server. See `README.md` for the s
   `node language-tool/tools/check-saves.mjs` before merging anything that touches progress.
 - **Phonetic spelling** comes from `language-tool/js/phonetics.js`, not from the data. A word
   needs its own `ipa` only if the rules get it wrong.
+- **Masculine and feminine:** a word with both forms gets `feminine` in `data/words.js`. Both
+  are shown together (el amigo / la amiga), and either one is a right answer.
 - **Phrases:** every phrase in `data/words.js` needs `parts` (meaning and form of each word)
   and `literal` (word for word). The user wants to understand phrases, not memorise them.
 - Run `node language-tool/tools/check-content.mjs` after changing `language-tool/data/`.
