@@ -4,7 +4,7 @@ import {
 } from '../components.js';
 import { getWord, sentenceContains, grammar } from '../content.js';
 import { spanishOf, spokenOf, translationOf } from '../practice.js';
-import { DAYS_TO_LEARN } from '../schedule.js';
+import { daysToLearn } from '../schedule.js';
 import { inDays } from './daily.js';
 import { searchKey } from '../text.js';
 import {
@@ -49,7 +49,7 @@ function wordDetail(id) {
   const record = recordOf(word.id);
   const progress = record.learned
     ? `Learned. Next review ${record.due > today() ? inDays(record.due - today()) : 'is due'}.`
-    : `Learning: recalled on ${Math.min(record.days, DAYS_TO_LEARN)} of ${DAYS_TO_LEARN} days.`;
+    : `Learning: recalled on ${record.days} of ${daysToLearn(word.level)} days.`;
   const examples = knownSentences().filter((s) => sentenceContains(s, word)).slice(0, 3);
   const topics = grammar.filter((g) => isTopicUnlocked(g) && g.words?.includes(word.id));
 

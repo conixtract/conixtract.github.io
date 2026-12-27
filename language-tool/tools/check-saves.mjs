@@ -12,6 +12,7 @@ globalThis.localStorage = { getItem: (k) => store[k] ?? null, setItem: (k, v) =>
 globalThis.window = { addEventListener() {} };
 const P = await import('../js/progress.js');
 const { words, levels } = await import('../js/content.js');
+const { daysToLearn, MAX_LEARNING } = await import('../js/schedule.js');
 
 const dir = new URL('./saves/', import.meta.url);
 const read = (name) => fs.readFileSync(new URL(name, dir), 'utf8');
@@ -48,7 +49,11 @@ for (const name of fs.readdirSync(dir).filter((f) => f.endsWith('.json'))) {
     if (want.mission) assert(P.isMissionDone(want.mission), 'mission');
     for (const [key, value] of Object.entries(want.settings ?? {})) assert.equal(P.settings()[key], value, `setting ${key}`);
     if (original.format >= 2) { // every record arrives unchanged
-      for (const [id, record] of Object.entries(original.items)) assert.deepEqual(current().items[id], record, `record of ${id}`);
+      for (const [id, record] of Object.entries(original.items)) { // every record arrives unchanged, apart from "learned", which follows the rule of today
+        const word = words.find((w) => w.id === id);
+        const learned = word ? record.days >= daysToLearn(word.level) : record.learned;
+        assert.deepEqual(current().items[id], { ...record, learned }, `record of ${id}`);
+      }
       assert.deepEqual(current().sentences, original.sentences, 'sentences');
       assert.equal(current().skippedDays, original.skippedDays);
       assert.deepEqual(current().work, original.work ?? {}, 'focused practice');
@@ -107,6 +112,18 @@ check('a text of focused practice was removed, or the save is older than focused
   P.recordStep('t-at-the-party', 'listen', { mode: 'type' }); P.saveWriting('t-small-talk', 'Hola.');
   assert.equal(current().work['t-at-the-party'].steps.listen.mode, 'type'); assert.equal(current().work['t-small-talk'].writing, 'Hola.'); assert.deepEqual(current().work['t-small-talk'].steps, {});
 });
+check('the rule for "learned" changed after the progress was saved', () => {
+  const save = base(); const [first, second] = ofLevel(1);
+  save.items[first.id] = { ...save.items[first.id], days: daysToLearn(1), learned: false }; // enough days under the rule of today
+  save.items[second.id] = { ...save.items[second.id], days: daysToLearn(1) - 1, learned: true }; // too few
+  use(save);
+  assert.equal(current().items[first.id].learned, true); assert.equal(current().items[second.id].learned, false);
+});
+check('more words are being learned than the limit allows', () => {
+  const save = base(); save.passed = []; save.items = Object.fromEntries(words.slice(0, MAX_LEARNING + 5).map((w) => [w.id, { intro: today, step: 1, due: today + 1, days: 1, gradedOn: today, learned: false, seen: 1, right: 1 }]));
+  use(save);
+  assert.equal(P.knownWords().length, MAX_LEARNING + 5, 'nothing is taken away'); assert.deepEqual(P.newItems(), []); assert(P.isLearningFull());
+});
 check('a word was renamed', () => {
   const state = P.restore({ format: P.FORMAT, items: { 'old-id': { days: 3, learned: true, due: 7 }, 'other-old': { days: 1 }, hola: { days: 2 } } }, { 'old-id': 'gracias', 'other-old': 'hola' });
   assert.equal(state.items.gracias.days, 3); assert(state.items.gracias.learned); assert.equal(state.items['old-id'], undefined);
@@ -124,8 +141,8 @@ check('the review ladder became shorter', () => {
   P.gradeItem(words.find((w) => w.id === 'hola'), true); assert(Number.isInteger(current().items.hola.due) && current().items.hola.due > today);
 });
 check('damaged parts fall back one by one', () => {
-  use({ format: P.FORMAT, passed: 'hello', focus: 7, items: { hola: { due: 'x', learned: 1, days: 2 }, gracias: 'nonsense' }, sentences: [], missions: null, settings: { speak: 'loud', german: 'show' }, skippedDays: -3 });
-  assert.equal(P.currentLevel(), 1); assert.equal(P.knownWords().length, 1); assert.equal(current().items.hola.days, 2); assert.equal(current().items.hola.learned, false);
+  use({ format: P.FORMAT, passed: 'hello', focus: 7, items: { hola: { due: 'x', learned: 1, days: 1 }, gracias: 'nonsense' }, sentences: [], missions: null, settings: { speak: 'loud', german: 'show' }, skippedDays: -3 });
+  assert.equal(P.currentLevel(), 1); assert.equal(P.knownWords().length, 1); assert.equal(current().items.hola.days, 1); assert.equal(current().items.hola.learned, false);
   assert.equal(P.settings().speak, 'off'); assert.equal(P.settings().german, 'show');
   for (const junk of ['', 'null', '[]', '"text"', '{"app":"other","format":3}', '{"app":"language-tool"}', '{"app":"language-tool","format":"3"}']) assert.equal(P.parseBackup(junk), null, junk);
   for (const junk of [null, 5, [], 'x', { format: 'new' }]) assert.equal(P.restore(junk).passed.length, 0);

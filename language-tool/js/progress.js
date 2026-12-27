@@ -15,7 +15,7 @@ import {
   levels, words, renamedIds, sentences, grammar, sentenceUsesOnly,
 } from './content.js';
 import {
-  dayOf, newRecord, grade, stateOf, SHARE_TO_MOVE_UP, SHARE_TO_STEP_BACK, DAYS_TO_LEARN,
+  dayOf, newRecord, grade, stateOf, daysToLearn, SHARE_TO_MOVE_UP, SHARE_TO_STEP_BACK, MAX_LEARNING,
 } from './schedule.js';
 
 const KEY = 'lt-progress';
@@ -133,7 +133,17 @@ function load() {
   try { return restore(JSON.parse(localStorage.getItem(KEY))); } catch { return restore(null); }
 }
 
-let state = load();
+/* "Learned" follows from the days alone. Working it out again when progress is loaded
+   makes a change of the rule apply to what was saved before. */
+function settle(loaded) {
+  for (const word of words) {
+    const record = loaded.items[word.id];
+    if (record) record.learned = record.days >= daysToLearn(word.level);
+  }
+  return loaded;
+}
+
+let state = settle(load());
 let saveFailed = false;
 
 function save() {
@@ -147,7 +157,7 @@ export const isSaveFailing = () => saveFailed;
 /* Another tab changed the progress: take it over instead of overwriting it later. */
 export function onExternalChange(callback) {
   window.addEventListener('storage', (e) => {
-    if (e.key === KEY || e.key === null) { state = load(); callback(); }
+    if (e.key === KEY || e.key === null) { state = settle(load()); callback(); }
   });
 }
 
@@ -175,7 +185,7 @@ export function introduce(word) {
 /* A typed or spoken recall into Spanish. Returns what changed, including a level change. */
 export function gradeItem(word, correct) {
   if (!isKnown(word)) return { counted: false };
-  const result = grade(state.items[word.id], correct, today());
+  const result = grade(state.items[word.id], correct, today(), daysToLearn(word.level));
   const levelChange = result.counted ? adjustLevel() : null;
   save();
   return { ...result, levelChange };
@@ -192,9 +202,28 @@ export const dueItems = () => knownWords().filter((w) => {
   const r = state.items[w.id];
   return r.due <= today() && r.gradedOn !== today();
 });
-/* Words the learner has not met, up to the current level, earlier levels first. Words
-   that were added to an earlier level later on are picked up this way. */
-export const newItems = () => words.filter((w) => w.level <= currentLevel() && !isKnown(w)).sort((a, b) => a.level - b.level);
+const unmet = (test) => words.filter((w) => test(w) && !isKnown(w)).sort((a, b) => a.level - b.level);
+const learningCount = () => knownWords().filter((w) => !state.items[w.id].learned).length;
+/* True while so many words are still being learned that no new ones are offered. */
+export const isLearningFull = () => learningCount() >= MAX_LEARNING;
+
+/* The level whose words can be met before the current level is passed, or null.
+   It opens once every word up to the current level has been met. */
+export function earlyLevel() {
+  const next = frontier() + 1;
+  if (next > LAST_LEVEL || stepBackInfo() || isCourseFinished()) return null;
+  return unmet((w) => w.level < next).length === 0 ? next : null;
+}
+
+/* The words that can be met now, earlier levels first: everything up to the current
+   level (also words added to an earlier level later on), then the level that is open
+   early. Never more than fit under the limit of words being learned. */
+export function newItems() {
+  const room = MAX_LEARNING - learningCount();
+  if (room <= 0) return [];
+  const early = earlyLevel();
+  return unmet((w) => w.level <= (early ?? currentLevel())).slice(0, room);
+}
 
 /* Day of the next review that is not due yet, or null. */
 export function nextReviewInDays() {
@@ -209,7 +238,7 @@ const focusLevel = () => levelByKey.get(state.focus?.key)?.id ?? null;
 
 export const currentLevel = () => focusLevel() ?? frontier();
 export const isCourseFinished = () => levels.every((l) => state.passed.includes(l.key));
-export const isLevelUnlocked = (id) => id <= frontier() || state.passed.includes(levels[id - 1]?.key);
+export const isLevelUnlocked = (id) => id <= frontier() || id === earlyLevel() || state.passed.includes(levels[id - 1]?.key);
 /* { from, manual } while an earlier level is being refreshed, otherwise null. */
 export const stepBackInfo = () => (focusLevel() ? { from: frontier(), manual: state.focus.manual } : null);
 
@@ -307,7 +336,7 @@ export const debug = {
     for (const word of wordsOfLevel(currentLevel())) {
       state.items[word.id] = {
         ...newRecord(today()), ...state.items[word.id],
-        days: DAYS_TO_LEARN, learned: true, step: 2, due: today() + 7, gradedOn: today(),
+        days: daysToLearn(word.level), learned: true, step: 2, due: today() + 7, gradedOn: today(),
       };
     }
     adjustLevel();
@@ -342,5 +371,5 @@ export function parseBackup(text) {
     return { state: restored, level };
   } catch { return null; }
 }
-export function replaceState(next) { state = next; save(); }
+export function replaceState(next) { state = settle(next); save(); }
 export function reset() { state = restore({ settings: state.settings }); save(); }

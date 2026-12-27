@@ -27,7 +27,8 @@ Static GitHub Pages site, no build step and no server. See `README.md` for the s
   Show translations in the muted colour with a small EN/DE label, so the Spanish stands
   out. Do not colour-code gender for now. Do not add hues.
 - **Level system:** the rules and their numbers are in `language-tool/js/schedule.js` and
-  `js/session.js`, explained in `CURRICULUM.md` under "Built so far" and "Rules for progress".
+  `js/session.js` (two days to learn in early levels, three later; the day changes at 4 in
+  the morning; the next level's words can be met early), explained in `CURRICULUM.md` under "Built so far" and "Rules for progress".
 - **Saved progress must never be lost.** The user does not want to start again when the
   curriculum changes. Never change a word `id` or a level `key` (a renamed word goes into
   `renamedIds` in `data/words.js`). When the save format changes, add a migration and a

@@ -2,7 +2,7 @@ import { h, icon } from '../dom.js';
 import { levelWord, plural, toast } from '../components.js';
 import { levels, contentOfLevel } from '../content.js';
 import {
-  currentLevel, isLevelUnlocked, LAST_LEVEL, knownWords, knownSentences, unlockedTopics, stepBackInfo,
+  currentLevel, isLevelUnlocked, earlyLevel, levelProgress, LAST_LEVEL, knownWords, knownSentences, unlockedTopics, stepBackInfo,
   skippedDays, debug,
 } from '../progress.js';
 import { outlook } from '../session.js';
@@ -73,7 +73,9 @@ function levelPanel(refresh) {
           levelWord(word, unlocked),
           h('span', { class: 'level-text' },
             h('span', { class: 'level-name' }, `${id}. ${title}`),
-            h('span', { class: 'muted' }, `${contentOfLevel(id).words.length} words and phrases`),
+            h('span', { class: 'muted' }, id === earlyLevel()
+              ? `Open early · ${levelProgress(id).met} of ${levelProgress(id).total} met`
+              : `${contentOfLevel(id).words.length} words and phrases`),
             !unlocked && h('span', { class: 'muted level-state' }, icon('lock'), 'Locked'))));
     })),
     isLevelUnlocked(LAST_LEVEL) && h('p', { class: 'muted' }, 'More levels will follow.'),

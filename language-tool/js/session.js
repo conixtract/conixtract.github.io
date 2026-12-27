@@ -2,7 +2,7 @@
    The method behind it is described in ../../CURRICULUM.md. */
 import { words, contentOfLevel } from './content.js';
 import {
-  dueItems, newItems, knownWords, knownSentences, recordOf, stepBackInfo, currentLevel,
+  dueItems, newItems, knownWords, knownSentences, recordOf, stepBackInfo, currentLevel, isLearningFull,
   today, canTakeCheck, nextReviewInDays, isKnown,
 } from './progress.js';
 import {
@@ -45,6 +45,7 @@ export function outlook() {
     reviews: Math.min(due, LIMITS.reviews) + refreshItems().length,
     fresh: freshItems(due).length,
     waiting: newItems().length,
+    full: isLearningFull(),
     known: knownWords().length,
     canCheck: canTakeCheck(),
     nextReview: nextReviewInDays(),

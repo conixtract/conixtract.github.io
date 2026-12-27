@@ -3,14 +3,21 @@
 
 export const REVIEW_GAPS = [1, 3, 7, 16, 35, 75, 150]; // days until the next review
 export const DAYS_TO_LEARN = 3;     // correct recalls on this many different days
+export const EARLY_LEVELS = 3;      // up to this level the words are easy and return in every later sentence,
+export const DAYS_TO_LEARN_EARLY = 2; // so they need fewer days
+export const MAX_LEARNING = 60;     // no new words while this many are still being learned
+export const DAY_STARTS_AT_HOUR = 4; // a late session still belongs to its evening
 export const DAYS_AFTER_LAPSE = 1;  // what a learned item keeps of them after a wrong answer
 export const SHARE_TO_MOVE_UP = 0.8;
 export const SHARE_TO_STEP_BACK = 0.6;
 
-/* Day number in local time, so that a "day" changes at midnight where the learner is. */
+export const daysToLearn = (level) => (level <= EARLY_LEVELS ? DAYS_TO_LEARN_EARLY : DAYS_TO_LEARN);
+
+/* Day number in the learner's local time. The day changes at 4 in the morning, so
+   that two recalls on different days have a night between them (finding 29). */
 export function dayOf(timestamp) {
-  const date = new Date(timestamp);
-  return Math.floor((timestamp - date.getTimezoneOffset() * 60000) / 86400000);
+  const shifted = timestamp - DAY_STARTS_AT_HOUR * 3600000;
+  return Math.floor((shifted - new Date(shifted).getTimezoneOffset() * 60000) / 86400000);
 }
 
 /* A new item. It is due at once, so its first recall in the session counts. */
@@ -21,8 +28,9 @@ export const newRecord = (today) => ({
 /* Applies one recall (typed or spoken, never multiple choice) to a record.
    Only the first recall of an item on a day changes its state. Later ones on the
    same day are practice.
+   needed: on how many different days the item has to be recalled to count as learned.
    Returns { counted, becameLearned, lapsed }. */
-export function grade(record, correct, today) {
+export function grade(record, correct, today, needed = DAYS_TO_LEARN) {
   record.seen += 1;
   if (correct) record.right += 1;
   if (record.gradedOn === today) return { counted: false, becameLearned: false, lapsed: false };
@@ -42,7 +50,7 @@ export function grade(record, correct, today) {
     record.due = today + REVIEW_GAPS[step];
     record.step = Math.min(step + 1, REVIEW_GAPS.length - 1);
   }
-  record.learned = record.days >= DAYS_TO_LEARN;
+  record.learned = record.days >= needed;
   return { counted: true, becameLearned: record.learned && !wasLearned, lapsed: false };
 }
 

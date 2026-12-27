@@ -7,13 +7,14 @@ import {
 import { levels } from '../content.js';
 import {
   settings, setSetting, introduce, gradeItem, recordSentence, currentLevel, levelProgress, moveUp,
-  stepBackInfo, isCourseFinished,
+  stepBackInfo, isCourseFinished, earlyLevel,
 } from '../progress.js';
 import {
   outlook, planSession, planCheck, resolveStep, passMark, LIMITS,
 } from '../session.js';
 import { EXERCISES } from '../exercises.js';
 import { canListen } from '../speech.js';
+import { MAX_LEARNING } from '../schedule.js';
 import { spanishOf, spokenOf } from '../practice.js';
 
 const REPEATS_OF_A_MISS = 2;
@@ -29,6 +30,14 @@ export function levelNotice() {
     back.manual
       ? `You stepped back yourself. Return to level ${back.from} in the settings whenever you like.`
       : `New words are paused. Level ${back.from} opens again once this one is solid.`);
+}
+
+/* The level whose words can already be met, with how far that has got. */
+export function earlyLevelNote() {
+  const early = earlyLevel();
+  if (!early) return null;
+  const p = levelProgress(early);
+  return h('p', { class: 'muted' }, `Level ${early} is open early: ${p.met} of ${p.total} met. It counts once level ${early - 1} is passed.`);
 }
 
 export function levelProgressBlock(level = currentLevel()) {
@@ -67,12 +76,13 @@ export function dailyView({ setInSession }) {
       plan.push('You can still do a round of listening and building.');
     }
     if (o.waiting > 0 && o.fresh === 0 && !o.stepBack) plan.push('New items come back once fewer reviews are due.');
+    if (o.full) plan.push(`No new items for now: ${MAX_LEARNING} are still settling. They become learned over the next days.`);
 
     const startSession = () => run(planSession(), 'session');
     show(
       h('h1', { tabindex: '-1' }, 'Daily exercises'),
       levelNotice(),
-      h('section', null, h('h2', null, levelTitle(currentLevel())), levelProgressBlock()),
+      h('section', null, h('h2', null, levelTitle(currentLevel())), levelProgressBlock(), earlyLevelNote()),
       h('p', null, plan.join(' ')),
       h('fieldset', { class: 'switches' },
         h('legend', null, 'Right now'),

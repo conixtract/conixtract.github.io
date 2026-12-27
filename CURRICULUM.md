@@ -158,13 +158,17 @@ The learner likes the adaptive approach. The numbers are starting values, to be 
 while testing. They are constants in `language-tool/js/schedule.js`.
 
 - **Item states:** new, learning, learned. An item becomes learned once it was recalled
-  correctly, typed or spoken, on three different days. Multiple choice does not count.
+  correctly, typed or spoken, on three different days, in levels 1 to 3 on two. The
+  learning day changes at 4 in the morning, so a night lies between two such recalls. Multiple choice does not count.
   A learned item that is answered wrong goes back to learning.
 - **Review timing:** a fixed ladder of growing gaps (1, 3, 7, 16, 35 days, then longer).
   A wrong answer moves the item back to the start. The site keeps the full history, so
   FSRS (finding 5) can replace the ladder later.
 - **Moving up:** 80 percent of the level's items are learned, and a short check with mixed
   tasks from the level is passed.
+- **Meeting the next level early:** once every word of the current level has been met,
+  the words of the next level are offered, one level ahead at most. No new words while
+  60 are still being learned.
 - **Stepping back:** if the learned share of an earlier level falls below 60 percent, the
   site steps back to that level. New material pauses, and sessions concentrate on what
   slipped. Nothing is lost: items already met in the higher level keep their state and
@@ -439,7 +443,8 @@ words are also typed in vocabulary practice).
 
 ### Chosen by the learner: ideas 1, 2, 5 and 6
 
-Decided on 2026-12-27 as the direction. Not built yet. One point is open, see idea 5.
+Decided on 2026-12-27. Ideas 1, 2 and 5 are built, idea 5 in the form of the suggestion
+below: the learning day changes at 4 in the morning. Idea 6 is being written.
 
 **Idea 1, meet the next level early.**
 - As soon as every word of the current level has been met, the words of the next level
@@ -457,9 +462,9 @@ Decided on 2026-12-27 as the direction. Not built yet. One point is open, see id
   level 4 on after three. The number of early levels is a setting and easy to change.
 - A learned word that is answered wrong keeps one day, as now, and then needs one more.
 
-**Idea 5, a recall counts again after 16 hours.** Wanted by the learner in this form:
-a recall counts as a new day when at least 16 hours have passed since the last one that
-counted. **Open: see the concern below before this is built.**
+**Idea 5, a night between two recalls.** First wanted as "a recall counts again after
+16 hours". After the concern below, the learner chose the suggestion: recalls still
+count per day, and the learning day changes at 4 in the morning.
 
 **Idea 6, more levels.** Stage B of the level plan comes next: levels 4 to 7 (numbers and
 time, family and friends, work and free time, my day), each with about 30 words and
@@ -527,7 +532,8 @@ and 2.
 - **2026-12-27, faster early levels:** the learner chose a mix of four ideas: meet the
   next level early, a lighter rule for early levels, a recall that counts again after 16
   hours, and more levels. Reason: with several hours a day the early levels feel locked.
-  The 16 hours are open, see "Pace with a lot of time".
+  The 16 hours were replaced by a learning day that changes at 4 in the morning, after
+  the concern that 16 hours neither force a night's sleep nor are faster (learner agreed).
 - **2026-12-27, focused practice:** a new kind of exercise for longer, concentrated work,
   including tasks on paper. The concept was worked out first, then decided by the learner
   and built in a first version. The decisions are listed under "Focused practice".
