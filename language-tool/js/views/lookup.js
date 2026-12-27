@@ -1,6 +1,6 @@
 /* List with a search field and an entry view, shared by dictionary and grammar.
    Wide screens show both side by side, narrow screens one at a time (style.css). */
-import { h } from '../dom.js';
+import { h, fill } from '../dom.js';
 import { backLink } from '../components.js';
 import { searchKey } from '../text.js';
 
@@ -35,7 +35,7 @@ export function lookupView(config, selectedId) {
       if (query && !entry.terms.some((t) => searchKey(t).includes(query))) continue;
       groups.set(entry.group, [...(groups.get(entry.group) ?? []), entry]);
     }
-    list.replaceChildren(...(groups.size
+    fill(list, ...(groups.size
       ? [...groups].map(([name, entries]) => h('section', null,
         h('h2', { class: 'group-name' }, name),
         h('ul', null, entries.map((entry) => h('li', null, entry.locked
@@ -48,12 +48,12 @@ export function lookupView(config, selectedId) {
     node.classList.toggle('has-selection', Boolean(current));
     if (!current) {
       view.title = config.title;
-      detailPane.replaceChildren(h('p', { class: 'muted lookup-empty' }, config.emptyDetail));
+      fill(detailPane, h('p', { class: 'muted lookup-empty' }, config.emptyDetail));
       return;
     }
     const detail = config.detail(current);
     view.title = detail.title;
-    detailPane.replaceChildren(
+    fill(detailPane,
       backLink(config.base, config.title),
       detail.node);
   }

@@ -1,6 +1,6 @@
 /* Daily exercises: start screen → session → summary, and the level check.
    A session does not belong to a calendar day. Do as many as you like. */
-import { h } from '../dom.js';
+import { h, fill } from '../dom.js';
 import {
   es, speakButton, translationPair, germanControl, checkbox, progressBar, toast, plural,
 } from '../components.js';
@@ -48,7 +48,7 @@ export function dailyView({ setInSession }) {
   const node = h('div', { class: 'page-narrow practice session' });
   const german = germanControl(node);
   const show = (...children) => {
-    node.replaceChildren(...children.filter(Boolean));
+    fill(node, children);
     window.scrollTo(0, 0);
   };
   const levelTitle = (id) => `Level ${id}: ${levels[id - 1].title}`;

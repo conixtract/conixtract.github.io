@@ -1,5 +1,7 @@
 /* Vocabulary practice: setup → questions → result. */
-import { h, icon, choiceGroup } from '../dom.js';
+import {
+  h, icon, fill, choiceGroup,
+} from '../dom.js';
 import {
   es, speakButton, translationPair, ipaLine, germanControl, toast, plural,
 } from '../components.js';
@@ -16,7 +18,7 @@ const poolOf = (content) => (content === 'words' ? knownWords() : knownSentences
 export function practiceView({ setInSession }) {
   const node = h('div', { class: 'page-narrow practice' });
   const show = (...children) => {
-    node.replaceChildren(...children.filter(Boolean));
+    fill(node, children);
     window.scrollTo(0, 0);
   };
 
@@ -147,7 +149,7 @@ export function practiceView({ setInSession }) {
         results.push(result);
         const verdict = h('p', { class: 'verdict' });
         const setVerdict = () => {
-          verdict.replaceChildren(icon(result.correct ? 'check' : 'cross'), result.correct ? 'Correct' : 'Not correct');
+          fill(verdict, icon(result.correct ? 'check' : 'cross'), result.correct ? 'Correct' : 'Not correct');
           feedback.classList.toggle('feedback-right', result.correct);
           feedback.classList.toggle('feedback-wrong', !result.correct);
         };

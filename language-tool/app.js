@@ -2,7 +2,7 @@
 
    Routes live behind the # so that every page works on GitHub Pages, which
    can only serve files and knows nothing about addresses like /dictionary/casa. */
-import { h, icon } from './js/dom.js';
+import { h, icon, fill } from './js/dom.js';
 import { onExternalChange } from './js/progress.js';
 import { homeView } from './js/views/home.js';
 import { dailyView } from './js/views/daily.js';
@@ -55,7 +55,7 @@ function render() {
   setInSession(false);
   section = name;
   view = VIEWS[name](id);
-  main.replaceChildren(view.node);
+  fill(main, view.node);
   // On the home page only: the settings icon, and on small screens the whole header.
   document.documentElement.classList.toggle('on-home', name === '');
   for (const link of navLinks) {

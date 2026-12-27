@@ -2,13 +2,24 @@
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
+/* Children may be nested lists and may contain null, undefined or false, which are left
+   out. That allows  condition && h(...)  everywhere. */
+const clean = (children) => children.flat(Infinity).filter((c) => c !== null && c !== undefined && c !== false);
+
+/* Replaces what an element contains. Use this and never replaceChildren directly:
+   the browser would print a left-out child as the word "false". */
+export function fill(element, ...children) {
+  element.replaceChildren(...clean(children));
+  return element;
+}
+
 function build(element, props, children) {
   for (const [key, value] of Object.entries(props ?? {})) {
     if (value === null || value === undefined || value === false) continue;
     if (key.startsWith('on')) element.addEventListener(key.slice(2), value);
     else element.setAttribute(key, value === true ? '' : value);
   }
-  element.append(...children.flat(Infinity).filter((c) => c !== null && c !== undefined && c !== false));
+  element.append(...clean(children));
   return element;
 }
 

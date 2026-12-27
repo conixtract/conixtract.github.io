@@ -2,9 +2,9 @@
    ctx.done(result) when the learner moves on.
 
    ctx: { speaking, listening, german: { isShown, toggle }, done(result) } */
-import { h, icon } from './dom.js';
+import { h, icon, fill } from './dom.js';
 import {
-  es, speakButton, translationPair, wordByWord, ipaLine, toast,
+  es, speakButton, translationPair, wordByWord, ipaLine, toast, plural,
 } from './components.js';
 import { speak } from './speech.js';
 import {
@@ -41,7 +41,7 @@ function showFeedback(box, result, { body = [], allowOverride = false, onNext })
     const override = allowOverride && !result.correct && h('button', {
       type: 'button', class: 'button', onclick: () => { result.correct = true; draw(); },
     }, 'Count as correct');
-    box.replaceChildren(verdictLine(result.correct), ...body.filter(Boolean), h('div', { class: 'button-row' }, next, override));
+    fill(box, verdictLine(result.correct), ...body.filter(Boolean), h('div', { class: 'button-row' }, next, override));
     next.focus({ preventScroll: true });
     box.scrollIntoView({ block: 'nearest' });
   };
@@ -114,7 +114,7 @@ function spokenAnswer(ctx, task, prompt, item) {
   const reveal = () => {
     if (ctx.listening) say(spoken);
     const yes = nextButton('I said it right', () => ctx.done({ correct: true }));
-    area.replaceChildren(
+    fill(area,
       solutionOf(item),
       h('div', { class: 'button-row' }, yes,
         h('button', { type: 'button', class: 'button', onclick: () => ctx.done({ correct: false }) }, 'Not yet')));
@@ -258,7 +258,7 @@ function quick({ items }, ctx) {
   let startedAt = 0;
 
   const intro = () => {
-    node.replaceChildren(
+    fill(node,
       taskRow(ctx, 'Quick round'),
       h('h1', { tabindex: '-1' }, `${items.length} items you know well`),
       h('p', null, 'Answer as fast as you can. This round does not change your progress.'),
@@ -275,7 +275,7 @@ function quick({ items }, ctx) {
         if (index < items.length) ask(); else result();
       },
     });
-    node.replaceChildren(
+    fill(node,
       taskRow(ctx, `Quick round, ${index + 1} of ${items.length}`),
       h('h1', { class: 'prompt', tabindex: '-1' }, translationPair(item)),
       h('div', { class: 'answer-area' }, form));
@@ -284,9 +284,9 @@ function quick({ items }, ctx) {
   const result = () => {
     const seconds = Math.round((Date.now() - startedAt) / 1000);
     const next = nextButton('Next', () => ctx.done({}));
-    node.replaceChildren(
+    fill(node,
       taskRow(ctx, 'Quick round'),
-      h('h1', { tabindex: '-1' }, `${items.length - missed.length} of ${items.length} in ${seconds} seconds`),
+      h('h1', { tabindex: '-1' }, `${items.length - missed.length} of ${items.length} in ${plural(seconds, 'second')}`),
       missed.length > 0 && h('ul', { class: 'missed' }, missed.map((item) => h('li', null,
         speakButton(spokenOf(item)),
         h('div', null, h('p', null, es(spanishOf(item))), h('p', { class: 'muted' }, translationPair(item)))))),
@@ -309,7 +309,7 @@ function shadow({ sentences }, ctx) {
       index += 1;
       if (index < sentences.length) show(); else ctx.done({});
     });
-    node.replaceChildren(
+    fill(node,
       taskRow(ctx, ctx.listening ? 'Listen, then say it aloud along with the voice' : 'Read it aloud, twice, the second time faster'),
       h('h1', { class: 'prompt prompt-sentence', tabindex: '-1' }, es(sentence.es)),
       ipaLine(sentence),

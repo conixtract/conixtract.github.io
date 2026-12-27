@@ -25,6 +25,9 @@ checked off once they are merged to `main`. Newest finished items first.
 
 ## Done
 
+### Language tool: bug fixes
+- [x] The quick round showed the word "false" when every answer was right
+
 ### Language tool: phonetic spelling
 - [x] Phonetic spelling in the dictionary for every entry, phrases included
 - [x] Shown when a new item is introduced
