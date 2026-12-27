@@ -25,4 +25,24 @@ export const levels = [
     summary: 'Say how you are and what you like.',
     mission: 'Tell someone that you like the song that is playing.',
   },
+  {
+    id: 4, key: 'numbers-time', title: 'Numbers and time', word: 'ocho',
+    summary: 'Count to twelve, say the time and the day, and ask when something starts.',
+    mission: 'Count along in Spanish in your next class, and ask someone: ¿A qué hora empieza la clase?',
+  },
+  {
+    id: 5, key: 'family-friends', title: 'Family and friends', word: 'familia',
+    summary: 'Introduce the people around you and say what they are like.',
+    mission: 'Introduce a friend to someone in Spanish: Este es mi amigo … / Esta es mi amiga …',
+  },
+  {
+    id: 6, key: 'work-free-time', title: 'Work and free time', word: 'trabajo',
+    summary: 'Talk about your job, what you do for fun, and how long you have done it.',
+    mission: 'Tell someone how long you have been dancing: Bailo desde hace …',
+  },
+  {
+    id: 7, key: 'my-day', title: 'My day', word: 'día',
+    summary: 'Describe a normal day and week: what you do, when, and how often.',
+    mission: 'Tell someone on which days you have class and how often you dance.',
+  },
 ];

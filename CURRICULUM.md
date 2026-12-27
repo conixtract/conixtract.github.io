@@ -44,11 +44,12 @@ ideas and decisions from the chat are collected here. Tasks that follow from the
 - The device voice is the only audio the site has: one synthetic voice, no real speakers.
 - Saved for each word and phrase: when it was met, its place on the review ladder, the next
   review day, on how many days it was recalled, and whether it is learned.
-- Content so far: levels 1 to 3 with 88 words and phrases, 88 sentences and 11 grammar topics.
+- Content so far: levels 1 to 7 with 214 words and phrases, 224 sentences, 24 grammar
+  topics and 7 texts for focused practice.
 
 ## Built so far
 
-State of 2026-12-26. Levels 1 to 3 are written, and the session system below is live.
+State of 2026-12-27. Levels 1 to 7 are written, and the session system below is live.
 
 **Works as described under "Method":** sessions without a calendar, reviews first, the two
 switches, the exercise types review, new, listen, build and fluency, the rules for
@@ -185,7 +186,7 @@ For when there is more time and quiet: longer tasks that need concentration, on 
 on the screen. The reasons are in findings 16 to 27.
 
 **State on 2026-12-27:** the concept is decided and a first version is built: the six
-steps below for the texts of levels 1 to 3. The further task types are not built.
+steps below, with one text for each of levels 1 to 7. The further task types are not built.
 
 ### Decisions
 
@@ -315,7 +316,16 @@ Further task types, mixed in over time:
 
 ## Level plan, second draft
 
-Levels 1 to 3 are written as planned here. The others are still a plan.
+Levels 1 to 7 are written. The others are still a plan. What changed against the plan
+while writing stage B:
+- **tener** moved from level 7 to level 5, because family needs it (tengo dos hermanos).
+- **Level 4** stops at twelve, which is enough for the clock and the dance count. Higher
+  numbers come with prices in level 10.
+- **Level 7** teaches me levanto, tengo hambre and tengo sueño as explained phrases.
+  Reflexive verbs as a topic come later.
+- **ir** stays in level 11 as planned, so level 7 says llego a casa, not voy a casa.
+- Words with two forms and two meanings (el hermano / la hermana) are one entry, shown as
+  "brother / sister".
 
 Part 1 leads to simple everyday conversations. In size it is roughly A1: 17 levels of
 about 30 new items each, with the dance level as the one exception. The content is general Spanish, ordered by what a conversation
@@ -443,8 +453,8 @@ words are also typed in vocabulary practice).
 
 ### Chosen by the learner: ideas 1, 2, 5 and 6
 
-Decided on 2026-12-27. Ideas 1, 2 and 5 are built, idea 5 in the form of the suggestion
-below: the learning day changes at 4 in the morning. Idea 6 is being written.
+Decided on 2026-12-27. All four are built, idea 5 in the form of the suggestion below:
+the learning day changes at 4 in the morning.
 
 **Idea 1, meet the next level early.**
 - As soon as every word of the current level has been met, the words of the next level
@@ -466,13 +476,16 @@ below: the learning day changes at 4 in the morning. Idea 6 is being written.
 16 hours". After the concern below, the learner chose the suggestion: recalls still
 count per day, and the learning day changes at 4 in the morning.
 
-**Idea 6, more levels.** Stage B of the level plan comes next: levels 4 to 7 (numbers and
+**Idea 6, more levels.** Stage B of the level plan is written: levels 4 to 7 (numbers and
 time, family and friends, work and free time, my day), each with about 30 words and
-phrases, sentences, grammar topics and a text for focused practice.
+phrases, sentences, grammar topics and a text for focused practice. Stage C (levels 8
+to 10) is next.
 
 **What the mix gives.** With ideas 1 and 2, a learner with a lot of time can meet two
 levels on the first day and, from the second day on, pass about one level a day. The
-waiting is gone. How far that goes depends on idea 6.
+waiting is gone. Played through by a script that answers everything right and practises
+every word every day, the seven levels take seven days. That is the upper limit, not
+what to expect.
 
 ### Concern about the 16 hours, and a suggestion
 

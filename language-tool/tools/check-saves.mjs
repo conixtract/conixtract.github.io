@@ -28,7 +28,8 @@ const expected = {
   'format-1-placeholder.json': { level: 1, settings: { german: 'show', answer: 'choice' } },
   'format-2-beginner.json': { level: 1, stepBack: null },
   'format-2-stepped-back.json': { level: 1, stepBack: { from: 2, manual: false }, unlocked: [1, 2], mission: 1, settings: { german: 'show', speak: 'on' } },
-  'format-2-finished.json': { level: 3, finished: true, unlocked: [1, 2, 3] },
+  // Saved when the course had three levels and all were passed. With more levels written, it goes on at level 4.
+  'format-2-finished.json': { level: 4, stepBack: null, unlocked: [1, 2, 3, 4] },
   'format-3-level-2.json': { level: 2, stepBack: null, unlocked: [1, 2], mission: 1 },
   'format-3-focused-practice.json': { level: 2, stepBack: null, unlocked: [1, 2], settings: { exercise: 'focus', focusMode: 'paper' } },
 };
@@ -91,7 +92,7 @@ check('a level was inserted before the ones already passed', () => {
   use(save);
   assert.equal(P.currentLevel(), 1); assert(P.isLevelUnlocked(2) && P.isLevelUnlocked(3), 'passed levels stay open'); assert.equal(P.stepBackInfo(), null);
   assert(P.newItems().every((w) => w.level === 1)); assert.equal(P.knownWords().length, ofLevel(2).length + ofLevel(3).length);
-  P.debug.learnLevel(); assert(P.canTakeCheck()); assert.equal(P.moveUp(), null, 'after its check the learner is back where they were'); assert(P.isCourseFinished());
+  P.debug.learnLevel(); assert(P.canTakeCheck()); assert.equal(P.moveUp(), 4, 'after its check the learner is back where they were: at the first level not passed yet');
 });
 check('a level was removed', () => {
   const save = base(); save.passed = ['a-level-that-is-gone', 'hello']; save.focus = { key: 'another-gone-level', manual: false }; save.missions = { 'a-level-that-is-gone': true };

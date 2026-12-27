@@ -8,7 +8,7 @@ checked off once they are merged to `main`. Newest finished items first.
 ### To decide or design together
 - [ ] Tune the numbers of the progress rules after using them (3 days, 80 and 60 percent,
       review gaps, 5 new items, session size)
-- [ ] Review the level plan for levels 4 to 17 in `CURRICULUM.md`
+- [ ] Review the level plan for levels 8 to 17 in `CURRICULUM.md`
 - [ ] Collect the phrases really used in class and at socials for the dance level (level 15)
 - [ ] Replace the debug box on the home page once testing is done
 
@@ -25,7 +25,9 @@ checked off once they are merged to `main`. Newest finished items first.
       of a syllable), which is what much of the salsa community speaks
 
 ### Content
-- [ ] Write levels 4 to 17 (plan in `CURRICULUM.md`), each with a text for focused practice
+- [ ] Write levels 8 to 17 (plan in `CURRICULUM.md`), each with a text for focused practice.
+      Stage C is next: places and directions, body and instructions, eating and drinking
+- [ ] Have the Spanish and German of levels 1 to 7 checked by a native speaker or teacher
 
 ## Done
 
@@ -35,6 +37,8 @@ checked off once they are merged to `main`. Newest finished items first.
 - [x] Levels 1 to 3: a word is learned after two different days
 - [x] The learning day changes at 4 in the morning, so a night lies between two recalls that count
 - [x] The home page shows which level is open early and how many of its words are met
+- [x] Stage B written: levels 4 to 7 (numbers and time, family and friends, work and free
+      time, my day) with 126 words and phrases, 134 sentences, 13 grammar topics and 4 texts
 
 ### Focused practice
 - [x] Research and a first concept for longer, focused tasks (in `CURRICULUM.md`)

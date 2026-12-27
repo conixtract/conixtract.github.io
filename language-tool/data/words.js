@@ -948,4 +948,1222 @@ export const words = [
       de: 'Stellt zur Wahl: ¿salsa o bachata?',
     },
   },
+
+  // ── Level 4: Numbers and time ────────────────────────────────────────────────
+  {
+    id: 'uno', level: 4, es: 'uno', pos: 'number', syl: '*u*-no',
+    en: ['one'], de: ['eins'],
+    note: {
+      en: 'Before a masculine noun it shortens to un, before a feminine one it is una: un amigo, una amiga.',
+      de: 'Vor einem männlichen Nomen wird es zu un, vor einem weiblichen zu una: un amigo, una amiga.',
+    },
+  },
+  {
+    id: 'dos', level: 4, es: 'dos', pos: 'number', syl: '*dos*',
+    en: ['two'], de: ['zwei'],
+    note: {
+      en: 'Like all numbers from two on, it does not change with the noun.',
+      de: 'Wie alle Zahlen ab zwei bleibt sie unverändert.',
+    },
+  },
+  {
+    id: 'tres', level: 4, es: 'tres', pos: 'number', syl: '*tres*',
+    en: ['three'], de: ['drei'],
+    note: {
+      en: 'The r is a single quick tap of the tongue.',
+      de: 'Das r ist ein kurzer Zungenschlag.',
+    },
+  },
+  {
+    id: 'cuatro', level: 4, es: 'cuatro', pos: 'number', syl: '*cua*-tro',
+    en: ['four'], de: ['vier'],
+    note: {
+      en: 'The u glides into the a: it sounds like "kwa".',
+      de: 'Das u gleitet ins a: Es klingt wie „kwa“.',
+    },
+  },
+  {
+    id: 'cinco', level: 4, es: 'cinco', pos: 'number', syl: '*cin*-co',
+    en: ['five'], de: ['fünf'],
+    note: {
+      en: 'The first c sounds like s, the second like k. In salsa the count often starts again here.',
+      de: 'Das erste c klingt wie s, das zweite wie k. Im Salsa beginnt hier oft der zweite Teil des Zählens.',
+    },
+  },
+  {
+    id: 'seis', level: 4, es: 'seis', pos: 'number', syl: '*seis*',
+    en: ['six'], de: ['sechs'],
+    note: {
+      en: 'One syllable: the e and the i are spoken together.',
+      de: 'Eine Silbe: e und i werden zusammen gesprochen.',
+    },
+  },
+  {
+    id: 'siete', level: 4, es: 'siete', pos: 'number', syl: '*sie*-te',
+    en: ['seven'], de: ['sieben'],
+    note: {
+      en: 'The i glides into the e: "sye-te".',
+      de: 'Das i gleitet ins e: „sje-te“.',
+    },
+  },
+  {
+    id: 'ocho', level: 4, es: 'ocho', pos: 'number', syl: '*o*-cho',
+    en: ['eight'], de: ['acht'],
+    note: {
+      en: 'The ch sounds like in "cheese". Dancers count in eights.',
+      de: 'Das ch klingt wie tsch. Tänzer zählen in Achtern.',
+    },
+  },
+  {
+    id: 'nueve', level: 4, es: 'nueve', pos: 'number', syl: '*nue*-ve',
+    en: ['nine'], de: ['neun'],
+    note: {
+      en: 'The v sounds like a b.',
+      de: 'Das v klingt wie ein b.',
+    },
+  },
+  {
+    id: 'diez', level: 4, es: 'diez', pos: 'number', syl: '*diez*',
+    en: ['ten'], de: ['zehn'],
+    note: {
+      en: 'The z sounds like s.',
+      de: 'Das z klingt wie ein scharfes s.',
+    },
+  },
+  {
+    id: 'once', level: 4, es: 'once', pos: 'number', syl: '*on*-ce',
+    en: ['eleven'], de: ['elf'],
+    note: {
+      en: 'Two syllables: on-ce.',
+      de: 'Zwei Silben: on-ce.',
+    },
+  },
+  {
+    id: 'doce', level: 4, es: 'doce', pos: 'number', syl: '*do*-ce',
+    en: ['twelve'], de: ['zwölf'],
+    note: {
+      en: 'Enough numbers to read a clock.',
+      de: 'Genug Zahlen, um die Uhr zu lesen.',
+    },
+  },
+  {
+    id: 'numero', level: 4, es: 'número', article: 'el', pos: 'noun', syl: '*nú*-me-ro',
+    en: ['number'], de: ['Zahl', 'Nummer'],
+    forms: ['números'],
+    note: {
+      en: 'Stressed on the first syllable, shown by the accent. Also a phone number.',
+      de: 'Auf der ersten Silbe betont, das zeigt der Akzent. Auch eine Telefonnummer.',
+    },
+  },
+  {
+    id: 'hora', level: 4, es: 'hora', article: 'la', pos: 'noun', syl: '*ho*-ra',
+    en: ['hour', 'time'], de: ['Stunde', 'Uhrzeit'],
+    forms: ['horas'],
+    note: {
+      en: 'An hour, and the time on the clock. The h is silent.',
+      de: 'Eine Stunde, und die Uhrzeit. Das h ist stumm.',
+    },
+  },
+  {
+    id: 'que-hora-es', level: 4, es: '¿qué hora es?', pos: 'phrase',
+    en: ['what time is it?'], de: ['wie spät ist es?', 'wie viel Uhr ist es?'],
+    parts: [
+      { es: 'qué', en: 'what', de: 'was' },
+      { es: 'hora', en: 'hour', de: 'Stunde', form: { en: 'la hora', de: 'la hora' } },
+      { es: 'es', en: 'is', de: 'ist', form: { en: 'él/ella form of ser', de: 'él/ella-Form von ser' } },
+    ],
+    literal: { en: 'what hour is?', de: 'welche Stunde ist?' },
+    note: {
+      en: 'The usual way to ask for the time.',
+      de: 'Die übliche Frage nach der Uhrzeit.',
+    },
+  },
+  {
+    id: 'son-las', level: 4, es: 'son las …', pos: 'phrase',
+    en: ['it is … o\'clock'], de: ['es ist … Uhr'],
+    parts: [
+      { es: 'son', en: 'they are', de: 'sie sind', form: { en: 'ellos form of ser', de: 'ellos-Form von ser' } },
+      { es: 'las', en: 'the', de: 'die', form: { en: 'feminine plural of el, for las horas', de: 'weibliche Mehrzahl von el, für las horas' } },
+    ],
+    literal: { en: 'they-are the …', de: 'sie-sind die …' },
+    note: {
+      en: 'Says the time from two o\'clock on. The hours are counted as a plural: son las tres. For one o\'clock it is es la una.',
+      de: 'Nennt die Uhrzeit ab zwei Uhr. Die Stunden stehen in der Mehrzahl: son las tres. Für ein Uhr heißt es es la una.',
+    },
+  },
+  {
+    id: 'a-que-hora', level: 4, es: '¿a qué hora?', pos: 'phrase',
+    en: ['at what time?', 'what time?'], de: ['um wie viel Uhr?'],
+    parts: [
+      { es: 'a', en: 'at', de: 'um' },
+      { es: 'qué', en: 'what', de: 'welche' },
+      { es: 'hora', en: 'hour', de: 'Stunde' },
+    ],
+    literal: { en: 'at what hour?', de: 'um welche Stunde?' },
+    note: {
+      en: 'Asks when something happens. The small word a comes first.',
+      de: 'Fragt, wann etwas stattfindet. Das kleine Wort a steht am Anfang.',
+    },
+  },
+  {
+    id: 'a-las', level: 4, es: 'a las …', pos: 'phrase',
+    en: ['at … o\'clock'], de: ['um … Uhr'],
+    parts: [
+      { es: 'a', en: 'at', de: 'um' },
+      { es: 'las', en: 'the', de: 'die', form: { en: 'for las horas', de: 'für las horas' } },
+    ],
+    literal: { en: 'at the …', de: 'um die …' },
+    note: {
+      en: 'Says when something happens: a las ocho. For one o\'clock it is a la una.',
+      de: 'Sagt, wann etwas stattfindet: a las ocho. Für ein Uhr heißt es a la una.',
+    },
+  },
+  {
+    id: 'y-media', level: 4, es: 'y media', pos: 'phrase',
+    en: ['half past'], de: ['halb', 'und eine halbe'],
+    parts: [
+      { es: 'y', en: 'and', de: 'und' },
+      { es: 'media', en: 'half', de: 'halb', form: { en: 'feminine of medio, for la hora', de: 'weibliche Form von medio, für la hora' } },
+    ],
+    literal: { en: 'and half', de: 'und halb' },
+    note: {
+      en: 'Comes after the hour and adds half an hour: las ocho y media is half past eight. German counts towards the next hour, Spanish adds to the last one.',
+      de: 'Steht nach der Stunde und fügt eine halbe hinzu: las ocho y media ist halb neun. Das Deutsche zählt zur nächsten Stunde, das Spanische zur letzten dazu.',
+    },
+  },
+  {
+    id: 'clase', level: 4, es: 'clase', article: 'la', pos: 'noun', syl: '*cla*-se',
+    en: ['class', 'lesson'], de: ['Kurs', 'Unterricht', 'Stunde'],
+    forms: ['clases'],
+    note: {
+      en: 'A lesson or a course: la clase de salsa.',
+      de: 'Eine Unterrichtsstunde oder ein Kurs: la clase de salsa.',
+    },
+  },
+  {
+    id: 'empezar', level: 4, es: 'empezar', pos: 'verb', syl: 'em-pe-*zar*',
+    en: ['to start', 'to begin'], de: ['anfangen', 'beginnen'],
+    forms: ['empiezo', 'empiezas', 'empieza', 'empezamos', 'empiezan'],
+    note: {
+      en: 'The e of the stem becomes ie when it is stressed: empieza, it starts.',
+      de: 'Das e im Stamm wird zu ie, wenn es betont ist: empieza, es beginnt.',
+    },
+  },
+  {
+    id: 'cuando', level: 4, es: 'cuándo', pos: 'question', syl: '*cuán*-do',
+    en: ['when?'], de: ['wann?'],
+    note: {
+      en: 'Asks for a time or a day.',
+      de: 'Fragt nach einer Zeit oder einem Tag.',
+    },
+  },
+  {
+    id: 'ahora', level: 4, es: 'ahora', pos: 'adverb', syl: 'a-*ho*-ra',
+    en: ['now'], de: ['jetzt'],
+    note: {
+      en: 'This moment. The h is silent: a-o-ra.',
+      de: 'Dieser Moment. Das h ist stumm: a-o-ra.',
+    },
+  },
+  {
+    id: 'manana', level: 4, es: 'mañana', pos: 'adverb', syl: 'ma-*ña*-na',
+    en: ['tomorrow'], de: ['morgen'],
+    note: {
+      en: 'The day after today. With an article, la mañana, it means "the morning".',
+      de: 'Der Tag nach heute. Mit Artikel, la mañana, bedeutet es „der Morgen“.',
+    },
+  },
+  {
+    id: 'semana', level: 4, es: 'semana', article: 'la', pos: 'noun', syl: 'se-*ma*-na',
+    en: ['week'], de: ['Woche'],
+    forms: ['semanas'],
+    note: {
+      en: 'Seven days. Esta semana is "this week".',
+      de: 'Sieben Tage. Esta semana heißt „diese Woche“.',
+    },
+  },
+  {
+    id: 'lunes', level: 4, es: 'lunes', article: 'el', pos: 'noun', syl: '*lu*-nes',
+    en: ['Monday'], de: ['Montag'],
+    note: {
+      en: 'Days are written with a small letter. El lunes means "on Monday", los lunes "on Mondays".',
+      de: 'Tage schreibt man klein. El lunes heißt „am Montag“, los lunes „montags“.',
+    },
+  },
+  {
+    id: 'martes', level: 4, es: 'martes', article: 'el', pos: 'noun', syl: '*mar*-tes',
+    en: ['Tuesday'], de: ['Dienstag'],
+    note: {
+      en: 'Like lunes, it has the same form in the plural: los martes.',
+      de: 'Wie lunes bleibt es in der Mehrzahl gleich: los martes.',
+    },
+  },
+  {
+    id: 'miercoles', level: 4, es: 'miércoles', article: 'el', pos: 'noun', syl: '*miér*-co-les',
+    en: ['Wednesday'], de: ['Mittwoch'],
+    note: {
+      en: 'Stressed on the first syllable, shown by the accent.',
+      de: 'Auf der ersten Silbe betont, das zeigt der Akzent.',
+    },
+  },
+  {
+    id: 'jueves', level: 4, es: 'jueves', article: 'el', pos: 'noun', syl: '*jue*-ves',
+    en: ['Thursday'], de: ['Donnerstag'],
+    note: {
+      en: 'The j sounds like the ch in Scottish "loch".',
+      de: 'Das j klingt wie das ch in „Bach“.',
+    },
+  },
+  {
+    id: 'viernes', level: 4, es: 'viernes', article: 'el', pos: 'noun', syl: '*vier*-nes',
+    en: ['Friday'], de: ['Freitag'],
+    note: {
+      en: 'The v sounds like a b.',
+      de: 'Das v klingt wie ein b.',
+    },
+  },
+  {
+    id: 'sabado', level: 4, es: 'sábado', article: 'el', pos: 'noun', syl: '*sá*-ba-do',
+    en: ['Saturday'], de: ['Samstag'],
+    forms: ['sábados'],
+    note: {
+      en: 'The plural adds an s: los sábados.',
+      de: 'Die Mehrzahl bekommt ein s: los sábados.',
+    },
+  },
+  {
+    id: 'domingo', level: 4, es: 'domingo', article: 'el', pos: 'noun', syl: 'do-*min*-go',
+    en: ['Sunday'], de: ['Sonntag'],
+    forms: ['domingos'],
+    note: {
+      en: 'The last day of the week in the Spanish calendar, which starts on Monday.',
+      de: 'Der letzte Tag der Woche im spanischen Kalender, der am Montag beginnt.',
+    },
+  },
+
+  // ── Level 5: Family and friends ──────────────────────────────────────────────
+  {
+    id: 'familia', level: 5, es: 'familia', article: 'la', pos: 'noun', syl: 'fa-*mi*-lia',
+    en: ['family'], de: ['Familie'],
+    forms: ['familias'],
+    note: {
+      en: 'Singular in Spanish, as in German: mi familia es de España.',
+      de: 'Steht in der Einzahl, wie im Deutschen: mi familia es de España.',
+    },
+  },
+  {
+    id: 'madre', level: 5, es: 'madre', article: 'la', pos: 'noun', syl: '*ma*-dre',
+    en: ['mother'], de: ['Mutter'],
+    forms: ['madres'],
+    note: {
+      en: 'Mamá is the everyday word, like "mum".',
+      de: 'Mamá ist das Alltagswort, wie „Mama“.',
+    },
+  },
+  {
+    id: 'padre', level: 5, es: 'padre', article: 'el', pos: 'noun', syl: '*pa*-dre',
+    en: ['father'], de: ['Vater'],
+    forms: ['padres'],
+    note: {
+      en: 'The plural los padres means "the parents". Papá is the everyday word.',
+      de: 'Die Mehrzahl los padres heißt „die Eltern“. Papá ist das Alltagswort.',
+    },
+  },
+  {
+    id: 'hermano', level: 5, es: 'hermano', article: 'el', pos: 'noun', syl: 'her-*ma*-no',
+    en: ['brother / sister'], de: ['Bruder / Schwester'],
+    feminine: 'hermana', forms: ['hermanos', 'hermanas'],
+    note: {
+      en: 'El hermano is a brother, la hermana a sister. Los hermanos can mean brothers, or brothers and sisters together.',
+      de: 'El hermano ist ein Bruder, la hermana eine Schwester. Los hermanos kann Brüder oder Geschwister bedeuten.',
+    },
+  },
+  {
+    id: 'hijo', level: 5, es: 'hijo', article: 'el', pos: 'noun', syl: '*hi*-jo',
+    en: ['son / daughter'], de: ['Sohn / Tochter'],
+    feminine: 'hija', forms: ['hijos', 'hijas'],
+    note: {
+      en: 'El hijo is a son, la hija a daughter. Los hijos are the children of a family. The h is silent and the j sounds like the ch in "loch".',
+      de: 'El hijo ist ein Sohn, la hija eine Tochter. Los hijos sind die Kinder einer Familie. Das h ist stumm, das j klingt wie das ch in „Bach“.',
+    },
+  },
+  {
+    id: 'abuelo', level: 5, es: 'abuelo', article: 'el', pos: 'noun', syl: 'a-*bue*-lo',
+    en: ['grandfather / grandmother'], de: ['Großvater / Großmutter'],
+    feminine: 'abuela', forms: ['abuelos', 'abuelas'],
+    note: {
+      en: 'El abuelo is a grandfather, la abuela a grandmother. Los abuelos are the grandparents.',
+      de: 'El abuelo ist ein Großvater, la abuela eine Großmutter. Los abuelos sind die Großeltern.',
+    },
+  },
+  {
+    id: 'novio', level: 5, es: 'novio', article: 'el', pos: 'noun', syl: '*no*-vio',
+    en: ['boyfriend / girlfriend'], de: ['fester Freund / feste Freundin'],
+    hint: { en: 'in a relationship', de: 'in einer Beziehung' },
+    feminine: 'novia', forms: ['novios', 'novias'],
+    note: {
+      en: 'The person you are in a relationship with: el novio, la novia. A friend without romance is un amigo.',
+      de: 'Die Person, mit der man zusammen ist: el novio, la novia. Ein Freund ohne Romantik ist un amigo.',
+    },
+  },
+  {
+    id: 'pareja', level: 5, es: 'pareja', article: 'la', pos: 'noun', syl: 'pa-*re*-ja',
+    en: ['partner', 'couple'], de: ['Partner', 'Partnerin', 'Paar'],
+    forms: ['parejas'],
+    note: {
+      en: 'A partner in life or in dance, and also the couple. Always la pareja, for a man too.',
+      de: 'Ein Partner im Leben oder beim Tanzen, und auch das Paar. Immer la pareja, auch für einen Mann.',
+    },
+  },
+  {
+    id: 'hombre', level: 5, es: 'hombre', article: 'el', pos: 'noun', syl: '*hom*-bre',
+    en: ['man'], de: ['Mann'],
+    forms: ['hombres'],
+    note: {
+      en: 'An adult man. The h is silent.',
+      de: 'Ein erwachsener Mann. Das h ist stumm.',
+    },
+  },
+  {
+    id: 'mujer', level: 5, es: 'mujer', article: 'la', pos: 'noun', syl: 'mu-*jer*',
+    en: ['woman'], de: ['Frau'],
+    forms: ['mujeres'],
+    note: {
+      en: 'An adult woman. Stressed on the last syllable.',
+      de: 'Eine erwachsene Frau. Auf der letzten Silbe betont.',
+    },
+  },
+  {
+    id: 'chico', level: 5, es: 'chico', article: 'el', pos: 'noun', syl: '*chi*-co',
+    en: ['boy / girl', 'guy'], de: ['Junge / Mädchen', 'Typ'],
+    feminine: 'chica', forms: ['chicos', 'chicas'],
+    note: {
+      en: 'Casual word for a young person: el chico, la chica. Teachers often call the class chicos.',
+      de: 'Lockeres Wort für einen jungen Menschen: el chico, la chica. Lehrer sprechen die Gruppe oft mit chicos an.',
+    },
+  },
+  {
+    id: 'persona', level: 5, es: 'persona', article: 'la', pos: 'noun', syl: 'per-*so*-na',
+    en: ['person'], de: ['Person', 'Mensch'],
+    forms: ['personas'],
+    note: {
+      en: 'Always la persona, for a man too.',
+      de: 'Immer la persona, auch für einen Mann.',
+    },
+  },
+  {
+    id: 'profesor', level: 5, es: 'profesor', article: 'el', pos: 'noun', syl: 'pro-fe-*sor*',
+    en: ['teacher'], de: ['Lehrer', 'Lehrerin'],
+    feminine: 'profesora', forms: ['profesores', 'profesoras'],
+    note: {
+      en: 'El profesor, la profesora. Stressed on the last syllable. Short and casual: el profe, la profe.',
+      de: 'El profesor, la profesora. Auf der letzten Silbe betont. Kurz und locker: el profe, la profe.',
+    },
+  },
+  {
+    id: 'mi', level: 5, es: 'mi', pos: 'possessive', syl: '*mi*',
+    en: ['my'], de: ['mein', 'meine'],
+    forms: ['mis'],
+    note: {
+      en: 'Shows that something belongs to me. Before a plural noun it becomes mis: mis amigos.',
+      de: 'Zeigt, dass etwas mir gehört. Vor einem Nomen in der Mehrzahl wird es zu mis: mis amigos.',
+    },
+  },
+  {
+    id: 'tu-your', level: 5, es: 'tu', pos: 'possessive', syl: '*tu*',
+    en: ['your'], de: ['dein', 'deine'],
+    forms: ['tus'],
+    note: {
+      en: 'Belongs to the person you call tú. Without an accent, unlike tú, "you". Plural: tus.',
+      de: 'Gehört der Person, die man mit tú anspricht. Ohne Akzent, anders als tú, „du“. Mehrzahl: tus.',
+    },
+  },
+  {
+    id: 'su', level: 5, es: 'su', pos: 'possessive', syl: '*su*',
+    en: ['his', 'her', 'their'], de: ['sein', 'ihr'],
+    forms: ['sus'],
+    note: {
+      en: 'One word for his, her, its and their. Who is meant comes from the context. Plural: sus.',
+      de: 'Ein Wort für sein und ihr. Wer gemeint ist, ergibt sich aus dem Zusammenhang. Mehrzahl: sus.',
+    },
+  },
+  {
+    id: 'se-llama', level: 5, es: 'se llama …', pos: 'phrase',
+    en: ['his name is …', 'her name is …'], de: ['er heißt …', 'sie heißt …'],
+    parts: [
+      { es: 'se', en: 'himself, herself', de: 'sich', form: { en: 'goes with él and ella', de: 'gehört zu él und ella' } },
+      { es: 'llama', en: 'he or she calls', de: 'er oder sie nennt', form: { en: 'él/ella form of llamar', de: 'él/ella-Form von llamar' } },
+    ],
+    literal: { en: 'himself he-calls …', de: 'sich er-nennt …' },
+    note: {
+      en: 'The same pattern as me llamo, for another person.',
+      de: 'Dasselbe Muster wie me llamo, für eine andere Person.',
+    },
+  },
+  {
+    id: 'como-se-llama', level: 5, es: '¿cómo se llama?', pos: 'phrase',
+    en: ['what is his name?', 'what is her name?'], de: ['wie heißt er?', 'wie heißt sie?'],
+    parts: [
+      { es: 'cómo', en: 'how', de: 'wie' },
+      { es: 'se', en: 'himself, herself', de: 'sich' },
+      { es: 'llama', en: 'he or she calls', de: 'er oder sie nennt', form: { en: 'él/ella form of llamar', de: 'él/ella-Form von llamar' } },
+    ],
+    literal: { en: 'how himself he-calls?', de: 'wie sich er-nennt?' },
+    note: {
+      en: 'Asks for the name of another person. Add who you mean: ¿cómo se llama tu hermano?',
+      de: 'Fragt nach dem Namen einer anderen Person. Wen man meint, hängt man an: ¿cómo se llama tu hermano?',
+    },
+  },
+  {
+    id: 'este-es', level: 5, es: 'este es …', pos: 'phrase',
+    en: ['this is …'], de: ['das ist …'],
+    accept: ['esta es …'],
+    parts: [
+      { es: 'este', en: 'this', de: 'dieser', form: { en: 'esta for a woman', de: 'esta bei einer Frau' } },
+      { es: 'es', en: 'is', de: 'ist', form: { en: 'él/ella form of ser', de: 'él/ella-Form von ser' } },
+    ],
+    literal: { en: 'this is …', de: 'dieser ist …' },
+    note: {
+      en: 'How you introduce someone. For a woman it is esta es: esta es mi hermana.',
+      de: 'So stellt man jemanden vor. Bei einer Frau heißt es esta es: esta es mi hermana.',
+    },
+  },
+  {
+    id: 'tener', level: 5, es: 'tener', pos: 'verb', syl: 'te-*ner*',
+    en: ['to have'], de: ['haben'],
+    forms: ['tengo', 'tienes', 'tiene', 'tenemos', 'tienen'],
+    note: {
+      en: 'To have or own something. The yo form is irregular, tengo, and the e becomes ie in tienes, tiene, tienen.',
+      de: 'Etwas haben oder besitzen. Die yo-Form ist unregelmäßig, tengo, und das e wird zu ie in tienes, tiene, tienen.',
+    },
+  },
+  {
+    id: 'con', level: 5, es: 'con', pos: 'preposition', syl: '*con*',
+    en: ['with'], de: ['mit'],
+    note: {
+      en: 'Links people or things that belong together: bailo con mi pareja.',
+      de: 'Verbindet Personen oder Dinge, die zusammengehören: bailo con mi pareja.',
+    },
+  },
+  {
+    id: 'nosotros', level: 5, es: 'nosotros', pos: 'pronoun', syl: 'no-*so*-tros',
+    en: ['we'], de: ['wir'],
+    feminine: 'nosotras',
+    note: {
+      en: 'A group that includes the speaker. A group of women only says nosotras. Usually left out, because the verb shows it.',
+      de: 'Eine Gruppe mit der sprechenden Person. Eine Gruppe nur aus Frauen sagt nosotras. Meist weggelassen, weil das Verb es zeigt.',
+    },
+  },
+  {
+    id: 'ellos', level: 5, es: 'ellos', pos: 'pronoun', syl: '*e*-llos',
+    en: ['they'], de: ['sie'],
+    hint: { en: 'several people', de: 'mehrere Personen' },
+    feminine: 'ellas',
+    note: {
+      en: 'Several people. A group of women only is ellas. The ll sounds like the y in "yes".',
+      de: 'Mehrere Personen. Eine Gruppe nur aus Frauen ist ellas. Das ll klingt wie ein j.',
+    },
+  },
+  {
+    id: 'todos', level: 5, es: 'todos', pos: 'pronoun', syl: '*to*-dos',
+    en: ['everyone', 'everybody', 'all'], de: ['alle'],
+    feminine: 'todas', forms: ['todo', 'toda'],
+    note: {
+      en: 'All the people of a group. Todas for a group of women only.',
+      de: 'Alle Personen einer Gruppe. Todas bei einer Gruppe nur aus Frauen.',
+    },
+  },
+  {
+    id: 'simpatico', level: 5, es: 'simpático', pos: 'adjective', syl: 'sim-*pá*-ti-co',
+    en: ['nice', 'friendly', 'likeable'], de: ['nett', 'sympathisch'],
+    feminine: 'simpática', forms: ['simpáticos', 'simpáticas'],
+    note: {
+      en: 'Describes a pleasant person. Not the same as English "sympathetic".',
+      de: 'Beschreibt einen angenehmen Menschen.',
+    },
+  },
+  {
+    id: 'divertido', level: 5, es: 'divertido', pos: 'adjective', syl: 'di-ver-*ti*-do',
+    en: ['fun', 'funny', 'entertaining'], de: ['lustig', 'unterhaltsam'],
+    feminine: 'divertida', forms: ['divertidos', 'divertidas'],
+    note: {
+      en: 'For people and things that are fun: una clase divertida.',
+      de: 'Für Menschen und Dinge, die Spaß machen: una clase divertida.',
+    },
+  },
+  {
+    id: 'alto', level: 5, es: 'alto', pos: 'adjective', syl: '*al*-to',
+    en: ['tall', 'high'], de: ['groß', 'hoch'],
+    feminine: 'alta', forms: ['altos', 'altas'],
+    note: {
+      en: 'For a tall person. Also "high" and, for music, "loud".',
+      de: 'Für einen großen Menschen. Auch „hoch“ und, bei Musik, „laut“.',
+    },
+  },
+  {
+    id: 'guapo', level: 5, es: 'guapo', pos: 'adjective', syl: '*gua*-po',
+    en: ['good-looking', 'handsome'], de: ['gut aussehend', 'hübsch'],
+    feminine: 'guapa', forms: ['guapos', 'guapas'],
+    note: {
+      en: 'For an attractive person. The u glides into the a: "gwa-po".',
+      de: 'Für einen attraktiven Menschen. Das u gleitet ins a: „gwa-po“.',
+    },
+  },
+  {
+    id: 'joven', level: 5, es: 'joven', pos: 'adjective', syl: '*jo*-ven',
+    en: ['young'], de: ['jung'],
+    forms: ['jóvenes'],
+    note: {
+      en: 'The same form for men and women. Plural: jóvenes.',
+      de: 'Dieselbe Form für Männer und Frauen. Mehrzahl: jóvenes.',
+    },
+  },
+  {
+    id: 'nuevo', level: 5, es: 'nuevo', pos: 'adjective', syl: '*nue*-vo',
+    en: ['new'], de: ['neu'],
+    feminine: 'nueva', forms: ['nuevos', 'nuevas'],
+    note: {
+      en: 'Usually after the noun: un amigo nuevo.',
+      de: 'Steht meist hinter dem Nomen: un amigo nuevo.',
+    },
+  },
+
+  // ── Level 6: Work and free time ──────────────────────────────────────────────
+  {
+    id: 'trabajar', level: 6, es: 'trabajar', pos: 'verb', syl: 'tra-ba-*jar*',
+    en: ['to work'], de: ['arbeiten'],
+    forms: ['trabajo', 'trabajas', 'trabaja', 'trabajamos', 'trabajan'],
+    note: {
+      en: 'A regular verb on -ar, the largest group. The j sounds like the ch in "loch".',
+      de: 'Ein regelmäßiges Verb auf -ar, die größte Gruppe. Das j klingt wie das ch in „Bach“.',
+    },
+  },
+  {
+    id: 'trabajo', level: 6, es: 'trabajo', article: 'el', pos: 'noun', syl: 'tra-*ba*-jo',
+    en: ['job', 'work'], de: ['Arbeit', 'Job'],
+    forms: ['trabajos'],
+    note: {
+      en: 'The work you do and the place where you do it. It looks the same as "I work": trabajo.',
+      de: 'Die Arbeit, die man macht, und der Ort dafür. Sieht genauso aus wie „ich arbeite“: trabajo.',
+    },
+  },
+  {
+    id: 'en-que-trabajas', level: 6, es: '¿en qué trabajas?', pos: 'phrase',
+    en: ['what do you do for work?', 'what is your job?'], de: ['was machst du beruflich?', 'was arbeitest du?'],
+    parts: [
+      { es: 'en', en: 'in', de: 'in' },
+      { es: 'qué', en: 'what', de: 'was' },
+      { es: 'trabajas', en: 'you work', de: 'du arbeitest', form: { en: 'tú form of trabajar', de: 'tú-Form von trabajar' } },
+    ],
+    literal: { en: 'in what you-work?', de: 'in was du-arbeitest?' },
+    note: {
+      en: 'Asks for someone\'s job. The answer starts with soy and the job, or with trabajo en and the place.',
+      de: 'Fragt nach dem Beruf. Die Antwort beginnt mit soy und dem Beruf, oder mit trabajo en und dem Ort.',
+    },
+  },
+  {
+    id: 'oficina', level: 6, es: 'oficina', article: 'la', pos: 'noun', syl: 'o-fi-*ci*-na',
+    en: ['office'], de: ['Büro'],
+    forms: ['oficinas'],
+    note: {
+      en: 'Where many people work: trabajo en una oficina.',
+      de: 'Wo viele Menschen arbeiten: trabajo en una oficina.',
+    },
+  },
+  {
+    id: 'empresa', level: 6, es: 'empresa', article: 'la', pos: 'noun', syl: 'em-*pre*-sa',
+    en: ['company'], de: ['Firma', 'Unternehmen'],
+    forms: ['empresas'],
+    note: {
+      en: 'A business that employs people.',
+      de: 'Ein Betrieb, der Menschen beschäftigt.',
+    },
+  },
+  {
+    id: 'estudiar', level: 6, es: 'estudiar', pos: 'verb', syl: 'es-tu-*diar*',
+    en: ['to study'], de: ['studieren', 'lernen'],
+    forms: ['estudio', 'estudias', 'estudia', 'estudiamos', 'estudian'],
+    note: {
+      en: 'To study at a school or university, and to study for yourself: estudio español.',
+      de: 'An einer Schule oder Universität studieren, und für sich lernen: estudio español.',
+    },
+  },
+  {
+    id: 'estudiante', level: 6, es: 'estudiante', article: 'el', pos: 'noun', syl: 'es-tu-*dian*-te',
+    en: ['student'], de: ['Student', 'Studentin'],
+    feminine: 'estudiante', forms: ['estudiantes'],
+    note: {
+      en: 'The same word for men and women, only the article changes. A job comes without un or una: soy estudiante.',
+      de: 'Dasselbe Wort für Männer und Frauen, nur der Artikel wechselt. Ein Beruf steht ohne un oder una: soy estudiante.',
+    },
+  },
+  {
+    id: 'universidad', level: 6, es: 'universidad', article: 'la', pos: 'noun', syl: 'u-ni-ver-si-*dad*',
+    en: ['university'], de: ['Universität'],
+    forms: ['universidades'],
+    note: {
+      en: 'Words on -dad are feminine. Stressed on the last syllable.',
+      de: 'Wörter auf -dad sind weiblich. Auf der letzten Silbe betont.',
+    },
+  },
+  {
+    id: 'casa', level: 6, es: 'casa', article: 'la', pos: 'noun', syl: '*ca*-sa',
+    en: ['house', 'home'], de: ['Haus', 'Zuhause'],
+    forms: ['casas'],
+    note: {
+      en: 'A house, and home. En casa means "at home", without an article.',
+      de: 'Ein Haus, und das Zuhause. En casa heißt „zu Hause“, ohne Artikel.',
+    },
+  },
+  {
+    id: 'tiempo', level: 6, es: 'tiempo', article: 'el', pos: 'noun', syl: '*tiem*-po',
+    en: ['time'], de: ['Zeit'],
+    note: {
+      en: 'Time in general. The time on the clock is la hora.',
+      de: 'Zeit allgemein. Die Uhrzeit ist la hora.',
+    },
+  },
+  {
+    id: 'libre', level: 6, es: 'libre', pos: 'adjective', syl: '*li*-bre',
+    en: ['free'], de: ['frei'],
+    forms: ['libres'],
+    note: {
+      en: 'Not busy, not taken. The same form for masculine and feminine. El tiempo libre is "free time".',
+      de: 'Nicht beschäftigt, nicht besetzt. Dieselbe Form für männlich und weiblich. El tiempo libre ist „die Freizeit“.',
+    },
+  },
+  {
+    id: 'escuchar', level: 6, es: 'escuchar', pos: 'verb', syl: 'es-cu-*char*',
+    en: ['to listen to', 'to listen'], de: ['hören', 'zuhören'],
+    forms: ['escucho', 'escuchas', 'escucha', 'escuchamos', 'escuchan'],
+    note: {
+      en: 'To listen on purpose. No extra word is needed for "to": escucho música.',
+      de: 'Bewusst zuhören. Die Sache folgt direkt: escucho música.',
+    },
+  },
+  {
+    id: 'cantar', level: 6, es: 'cantar', pos: 'verb', syl: 'can-*tar*',
+    en: ['to sing'], de: ['singen'],
+    forms: ['canto', 'cantas', 'canta', 'cantamos', 'cantan'],
+    note: {
+      en: 'Related to la canción, the song.',
+      de: 'Verwandt mit la canción, das Lied.',
+    },
+  },
+  {
+    id: 'cocinar', level: 6, es: 'cocinar', pos: 'verb', syl: 'co-ci-*nar*',
+    en: ['to cook'], de: ['kochen'],
+    forms: ['cocino', 'cocinas', 'cocina', 'cocinamos', 'cocinan'],
+    note: {
+      en: 'The first c sounds like k, the second like s.',
+      de: 'Das erste c klingt wie k, das zweite wie s.',
+    },
+  },
+  {
+    id: 'viajar', level: 6, es: 'viajar', pos: 'verb', syl: 'via-*jar*',
+    en: ['to travel'], de: ['reisen'],
+    forms: ['viajo', 'viajas', 'viaja', 'viajamos', 'viajan'],
+    note: {
+      en: 'The v sounds like a b, the j like the ch in "loch".',
+      de: 'Das v klingt wie ein b, das j wie das ch in „Bach“.',
+    },
+  },
+  {
+    id: 'descansar', level: 6, es: 'descansar', pos: 'verb', syl: 'des-can-*sar*',
+    en: ['to rest', 'to relax'], de: ['sich ausruhen', 'ausruhen'],
+    forms: ['descanso', 'descansas', 'descansa', 'descansamos', 'descansan'],
+    note: {
+      en: 'To take a break or recover. Related to cansado, tired.',
+      de: 'Eine Pause machen oder sich erholen. Verwandt mit cansado, müde.',
+    },
+  },
+  {
+    id: 'practicar', level: 6, es: 'practicar', pos: 'verb', syl: 'prac-ti-*car*',
+    en: ['to practise', 'to practice'], de: ['üben'],
+    forms: ['practico', 'practicas', 'practica', 'practicamos', 'practican'],
+    note: {
+      en: 'To do something again and again to get better at it.',
+      de: 'Etwas immer wieder tun, um besser zu werden.',
+    },
+  },
+  {
+    id: 'tomar', level: 6, es: 'tomar', pos: 'verb', syl: 'to-*mar*',
+    en: ['to take', 'to have (a drink)'], de: ['nehmen', 'trinken'],
+    forms: ['tomo', 'tomas', 'toma', 'tomamos', 'toman'],
+    note: {
+      en: 'To take something, also classes: tomo clases de salsa. In Latin America it is also the usual word for having a drink.',
+      de: 'Etwas nehmen, auch Unterricht: tomo clases de salsa. In Lateinamerika auch das übliche Wort für „etwas trinken“.',
+    },
+  },
+  {
+    id: 'necesitar', level: 6, es: 'necesitar', pos: 'verb', syl: 'ne-ce-si-*tar*',
+    en: ['to need'], de: ['brauchen'],
+    forms: ['necesito', 'necesitas', 'necesita', 'necesitamos', 'necesitan'],
+    note: {
+      en: 'Followed by a noun or by a verb in its basic form: necesito descansar.',
+      de: 'Danach folgt ein Nomen oder ein Verb in der Grundform: necesito descansar.',
+    },
+  },
+  {
+    id: 'deporte', level: 6, es: 'deporte', article: 'el', pos: 'noun', syl: 'de-*por*-te',
+    en: ['sport'], de: ['Sport'],
+    forms: ['deportes'],
+    note: {
+      en: 'Sport in general, or one kind of sport.',
+      de: 'Sport allgemein, oder eine Sportart.',
+    },
+  },
+  {
+    id: 'idioma', level: 6, es: 'idioma', article: 'el', pos: 'noun', syl: 'i-*dio*-ma',
+    en: ['language'], de: ['Sprache'],
+    forms: ['idiomas'],
+    note: {
+      en: 'Masculine although it ends in a: el idioma.',
+      de: 'Männlich, obwohl es auf a endet: el idioma.',
+    },
+  },
+  {
+    id: 'ano', level: 6, es: 'año', article: 'el', pos: 'noun', syl: '*a*-ño',
+    en: ['year'], de: ['Jahr'],
+    forms: ['años'],
+    note: {
+      en: 'The ñ sounds like the ny in "canyon". Never write it with a plain n: that is a different word.',
+      de: 'Das ñ klingt wie nj. Nie mit einfachem n schreiben: Das ist ein anderes Wort.',
+    },
+  },
+  {
+    id: 'mes', level: 6, es: 'mes', article: 'el', pos: 'noun', syl: '*mes*',
+    en: ['month'], de: ['Monat'],
+    forms: ['meses'],
+    note: {
+      en: 'Plural: los meses.',
+      de: 'Mehrzahl: los meses.',
+    },
+  },
+  {
+    id: 'desde-hace', level: 6, es: 'desde hace …', pos: 'phrase',
+    en: ['for … (up to now)'], de: ['seit …'],
+    parts: [
+      { es: 'desde', en: 'since', de: 'seit' },
+      { es: 'hace', en: 'it makes', de: 'es macht', form: { en: 'él/ella form of hacer, to make', de: 'él/ella-Form von hacer, machen' } },
+    ],
+    literal: { en: 'since it-makes …', de: 'seit es-macht …' },
+    note: {
+      en: 'Says how long something has been going on, with the verb in the present: bailo desde hace dos años, I have been dancing for two years.',
+      de: 'Sagt, wie lange etwas schon andauert, mit dem Verb in der Gegenwart: bailo desde hace dos años, ich tanze seit zwei Jahren.',
+    },
+  },
+  {
+    id: 'cuanto-tiempo', level: 6, es: '¿cuánto tiempo?', pos: 'phrase',
+    en: ['how long?'], de: ['wie lange?'],
+    parts: [
+      { es: 'cuánto', en: 'how much', de: 'wie viel' },
+      { es: 'tiempo', en: 'time', de: 'Zeit' },
+    ],
+    literal: { en: 'how-much time?', de: 'wie-viel Zeit?' },
+    note: {
+      en: 'Asks for a length of time. With desde hace before it: ¿desde hace cuánto tiempo bailas?',
+      de: 'Fragt nach einer Dauer. Mit desde hace davor: ¿desde hace cuánto tiempo bailas?',
+    },
+  },
+  {
+    id: 'por-que', level: 6, es: '¿por qué?', pos: 'phrase',
+    en: ['why?'], de: ['warum?'],
+    parts: [
+      { es: 'por', en: 'for, because of', de: 'für, wegen' },
+      { es: 'qué', en: 'what', de: 'was' },
+    ],
+    literal: { en: 'for what?', de: 'für was?' },
+    note: {
+      en: 'Two words with an accent in the question, one word without in the answer: porque.',
+      de: 'Zwei Wörter mit Akzent in der Frage, ein Wort ohne in der Antwort: porque.',
+    },
+  },
+  {
+    id: 'porque', level: 6, es: 'porque', pos: 'conjunction', syl: '*por*-que',
+    en: ['because'], de: ['weil'],
+    note: {
+      en: 'Gives the reason. Stressed on the first syllable, unlike the question ¿por qué?',
+      de: 'Nennt den Grund. Auf der ersten Silbe betont, anders als die Frage ¿por qué?',
+    },
+  },
+  {
+    id: 'para', level: 6, es: 'para', pos: 'preposition', syl: '*pa*-ra',
+    en: ['for', 'in order to'], de: ['für', 'um zu'],
+    note: {
+      en: 'Names the goal or the person something is meant for. Before a verb in its basic form it means "in order to": para hablar.',
+      de: 'Nennt das Ziel oder die Person, für die etwas gedacht ist. Vor einem Verb in der Grundform heißt es „um zu“: para hablar.',
+    },
+  },
+  {
+    id: 'siempre', level: 6, es: 'siempre', pos: 'adverb', syl: '*siem*-pre',
+    en: ['always'], de: ['immer'],
+    note: {
+      en: 'Every time. Usually before the verb.',
+      de: 'Jedes Mal. Steht meist vor dem Verb.',
+    },
+  },
+  {
+    id: 'a-veces', level: 6, es: 'a veces', pos: 'phrase',
+    en: ['sometimes'], de: ['manchmal'],
+    parts: [
+      { es: 'a', en: 'at', de: 'zu' },
+      { es: 'veces', en: 'times', de: 'Male', form: { en: 'plural of la vez, one time', de: 'Mehrzahl von la vez, ein Mal' } },
+    ],
+    literal: { en: 'at times', de: 'zu Malen' },
+    note: {
+      en: 'Now and then.',
+      de: 'Ab und zu.',
+    },
+  },
+  {
+    id: 'nunca', level: 6, es: 'nunca', pos: 'adverb', syl: '*nun*-ca',
+    en: ['never'], de: ['nie', 'niemals'],
+    note: {
+      en: 'Before the verb it stands alone: nunca canto. After the verb, no comes first: no canto nunca.',
+      de: 'Vor dem Verb steht es allein: nunca canto. Nach dem Verb steht zuerst no: no canto nunca.',
+    },
+  },
+  {
+    id: 'fin-de-semana', level: 6, es: 'el fin de semana', pos: 'phrase',
+    en: ['the weekend', 'at the weekend'], de: ['das Wochenende', 'am Wochenende'],
+    parts: [
+      { es: 'el', en: 'the', de: 'das' },
+      { es: 'fin', en: 'end', de: 'Ende' },
+      { es: 'de', en: 'of', de: 'von' },
+      { es: 'semana', en: 'week', de: 'Woche' },
+    ],
+    literal: { en: 'the end of week', de: 'das Ende von Woche' },
+    note: {
+      en: 'Saturday and Sunday. With el it also means "at the weekend".',
+      de: 'Samstag und Sonntag. Mit el heißt es auch „am Wochenende“.',
+    },
+  },
+
+  // ── Level 7: My day ──────────────────────────────────────────────────────────
+  {
+    id: 'comer', level: 7, es: 'comer', pos: 'verb', syl: 'co-*mer*',
+    en: ['to eat'], de: ['essen'],
+    forms: ['como', 'comes', 'come', 'comemos', 'comen'],
+    note: {
+      en: 'A regular verb on -er. Also "to have lunch".',
+      de: 'Ein regelmäßiges Verb auf -er. Auch „zu Mittag essen“.',
+    },
+  },
+  {
+    id: 'beber', level: 7, es: 'beber', pos: 'verb', syl: 'be-*ber*',
+    en: ['to drink'], de: ['trinken'],
+    forms: ['bebo', 'bebes', 'bebe', 'bebemos', 'beben'],
+    note: {
+      en: 'Regular, on -er. In Latin America people often say tomar for having a drink.',
+      de: 'Regelmäßig, auf -er. In Lateinamerika sagt man für „etwas trinken“ oft tomar.',
+    },
+  },
+  {
+    id: 'aprender', level: 7, es: 'aprender', pos: 'verb', syl: 'a-pren-*der*',
+    en: ['to learn'], de: ['lernen'],
+    forms: ['aprendo', 'aprendes', 'aprende', 'aprendemos', 'aprenden'],
+    note: {
+      en: 'To get to know or be able to do something new. You know it from estoy aprendiendo español.',
+      de: 'Etwas Neues wissen oder können lernen. Bekannt aus estoy aprendiendo español.',
+    },
+  },
+  {
+    id: 'leer', level: 7, es: 'leer', pos: 'verb', syl: 'le-*er*',
+    en: ['to read'], de: ['lesen'],
+    forms: ['leo', 'lees', 'lee', 'leemos', 'leen'],
+    note: {
+      en: 'Both e are spoken: le-er.',
+      de: 'Beide e werden gesprochen: le-er.',
+    },
+  },
+  {
+    id: 'ver', level: 7, es: 'ver', pos: 'verb', syl: '*ver*',
+    en: ['to see', 'to watch'], de: ['sehen', 'schauen'],
+    forms: ['veo', 'ves', 've', 'vemos', 'ven'],
+    note: {
+      en: 'To see, and to watch a film or a show. The yo form keeps an e: veo.',
+      de: 'Sehen, und einen Film oder eine Show schauen. Die yo-Form behält ein e: veo.',
+    },
+  },
+  {
+    id: 'hacer', level: 7, es: 'hacer', pos: 'verb', syl: 'ha-*cer*',
+    en: ['to do', 'to make'], de: ['machen', 'tun'],
+    forms: ['hago', 'haces', 'hace', 'hacemos', 'hacen'],
+    note: {
+      en: 'One verb for doing and making. The yo form is irregular: hago. The h is silent.',
+      de: 'Ein Verb für machen und tun. Die yo-Form ist unregelmäßig: hago. Das h ist stumm.',
+    },
+  },
+  {
+    id: 'que-haces', level: 7, es: '¿qué haces?', pos: 'phrase',
+    en: ['what are you doing?', 'what do you do?'], de: ['was machst du?'],
+    parts: [
+      { es: 'qué', en: 'what', de: 'was' },
+      { es: 'haces', en: 'you do', de: 'du machst', form: { en: 'tú form of hacer', de: 'tú-Form von hacer' } },
+    ],
+    literal: { en: 'what you-do?', de: 'was du-machst?' },
+    note: {
+      en: 'Asks what someone is doing now, or does in general: ¿qué haces el fin de semana?',
+      de: 'Fragt, was jemand gerade oder allgemein macht: ¿qué haces el fin de semana?',
+    },
+  },
+  {
+    id: 'vivir', level: 7, es: 'vivir', pos: 'verb', syl: 'vi-*vir*',
+    en: ['to live'], de: ['wohnen', 'leben'],
+    forms: ['vivo', 'vives', 'vive', 'vivimos', 'viven'],
+    note: {
+      en: 'A regular verb on -ir. You know vivo en … already.',
+      de: 'Ein regelmäßiges Verb auf -ir. Vivo en … ist schon bekannt.',
+    },
+  },
+  {
+    id: 'escribir', level: 7, es: 'escribir', pos: 'verb', syl: 'es-cri-*bir*',
+    en: ['to write'], de: ['schreiben'],
+    forms: ['escribo', 'escribes', 'escribe', 'escribimos', 'escriben'],
+    note: {
+      en: 'Regular, on -ir.',
+      de: 'Regelmäßig, auf -ir.',
+    },
+  },
+  {
+    id: 'dormir', level: 7, es: 'dormir', pos: 'verb', syl: 'dor-*mir*',
+    en: ['to sleep'], de: ['schlafen'],
+    forms: ['duermo', 'duermes', 'duerme', 'dormimos', 'duermen'],
+    note: {
+      en: 'The o becomes ue when it is stressed: duermo, I sleep. Not in dormimos.',
+      de: 'Das o wird zu ue, wenn es betont ist: duermo, ich schlafe. Nicht in dormimos.',
+    },
+  },
+  {
+    id: 'llegar', level: 7, es: 'llegar', pos: 'verb', syl: 'lle-*gar*',
+    en: ['to arrive', 'to get (to a place)'], de: ['ankommen'],
+    forms: ['llego', 'llegas', 'llega', 'llegamos', 'llegan'],
+    note: {
+      en: 'To reach a place. The place follows after a: llego a casa.',
+      de: 'Einen Ort erreichen. Der Ort folgt nach a: llego a casa.',
+    },
+  },
+  {
+    id: 'desayunar', level: 7, es: 'desayunar', pos: 'verb', syl: 'de-sa-yu-*nar*',
+    en: ['to have breakfast'], de: ['frühstücken'],
+    forms: ['desayuno', 'desayunas', 'desayuna', 'desayunamos', 'desayunan'],
+    note: {
+      en: 'One verb where English needs three words. The y sounds like in "yes".',
+      de: 'Ein Verb, wie im Deutschen. Das y klingt wie ein j.',
+    },
+  },
+  {
+    id: 'cenar', level: 7, es: 'cenar', pos: 'verb', syl: 'ce-*nar*',
+    en: ['to have dinner'], de: ['zu Abend essen'],
+    forms: ['ceno', 'cenas', 'cena', 'cenamos', 'cenan'],
+    note: {
+      en: 'To eat the evening meal. The c sounds like s.',
+      de: 'Die Abendmahlzeit essen. Das c klingt wie s.',
+    },
+  },
+  {
+    id: 'me-levanto', level: 7, es: 'me levanto', pos: 'phrase',
+    en: ['I get up'], de: ['ich stehe auf'],
+    parts: [
+      { es: 'me', en: 'myself', de: 'mich' },
+      { es: 'levanto', en: 'I raise', de: 'ich hebe', form: { en: 'yo form of levantar', de: 'yo-Form von levantar' } },
+    ],
+    literal: { en: 'myself I-raise', de: 'mich ich-hebe' },
+    note: {
+      en: 'What you do in the morning. Spanish says "I raise myself", so me comes first.',
+      de: 'Was man morgens tut. Das Spanische sagt „ich erhebe mich“, deshalb steht me davor.',
+    },
+  },
+  {
+    id: 'a', level: 7, es: 'a', pos: 'preposition', syl: '*a*',
+    en: ['to', 'at'], de: ['zu', 'nach', 'um'],
+    forms: ['al'],
+    note: {
+      en: 'Names where a movement ends, llego a casa, and the time on the clock, a las ocho. A and el merge into al.',
+      de: 'Nennt das Ziel einer Bewegung, llego a casa, und die Uhrzeit, a las ocho. A und el verschmelzen zu al.',
+    },
+  },
+  {
+    id: 'por-la-manana', level: 7, es: 'por la mañana', pos: 'phrase',
+    en: ['in the morning'], de: ['morgens', 'am Morgen'],
+    parts: [
+      { es: 'por', en: 'during, through', de: 'während, durch' },
+      { es: 'la', en: 'the', de: 'den' },
+      { es: 'mañana', en: 'morning', de: 'Morgen', form: { en: 'la mañana', de: 'la mañana' } },
+    ],
+    literal: { en: 'during the morning', de: 'während dem Morgen' },
+    note: {
+      en: 'La mañana with an article is the morning. Without one, mañana is "tomorrow".',
+      de: 'La mañana mit Artikel ist der Morgen. Ohne Artikel heißt mañana „morgen“.',
+    },
+  },
+  {
+    id: 'por-la-tarde', level: 7, es: 'por la tarde', pos: 'phrase',
+    en: ['in the afternoon'], de: ['nachmittags', 'am Nachmittag'],
+    parts: [
+      { es: 'por', en: 'during, through', de: 'während, durch' },
+      { es: 'la', en: 'the', de: 'den' },
+      { es: 'tarde', en: 'afternoon', de: 'Nachmittag', form: { en: 'la tarde', de: 'la tarde' } },
+    ],
+    literal: { en: 'during the afternoon', de: 'während dem Nachmittag' },
+    note: {
+      en: 'La tarde runs from midday until it gets dark. You know it from buenas tardes.',
+      de: 'La tarde dauert vom Mittag bis es dunkel wird. Bekannt aus buenas tardes.',
+    },
+  },
+  {
+    id: 'por-la-noche', level: 7, es: 'por la noche', pos: 'phrase',
+    en: ['in the evening', 'at night'], de: ['abends', 'nachts', 'am Abend'],
+    parts: [
+      { es: 'por', en: 'during, through', de: 'während, durch' },
+      { es: 'la', en: 'the', de: 'die' },
+      { es: 'noche', en: 'night', de: 'Nacht', form: { en: 'la noche', de: 'la noche' } },
+    ],
+    literal: { en: 'during the night', de: 'während der Nacht' },
+    note: {
+      en: 'La noche covers the evening and the night.',
+      de: 'La noche umfasst den Abend und die Nacht.',
+    },
+  },
+  {
+    id: 'temprano', level: 7, es: 'temprano', pos: 'adverb', syl: 'tem-*pra*-no',
+    en: ['early'], de: ['früh'],
+    note: {
+      en: 'Before the usual time. The opposite is tarde.',
+      de: 'Vor der üblichen Zeit. Das Gegenteil ist tarde.',
+    },
+  },
+  {
+    id: 'tarde', level: 7, es: 'tarde', pos: 'adverb', syl: '*tar*-de',
+    en: ['late'], de: ['spät'],
+    note: {
+      en: 'After the usual time: llego tarde. With an article, la tarde, it is the afternoon.',
+      de: 'Nach der üblichen Zeit: llego tarde. Mit Artikel, la tarde, ist es der Nachmittag.',
+    },
+  },
+  {
+    id: 'despues', level: 7, es: 'después', pos: 'adverb', syl: 'des-*pués*',
+    en: ['afterwards', 'then', 'later'], de: ['danach', 'später'],
+    note: {
+      en: 'Says what comes next. Before a noun or verb it needs de: después de la clase.',
+      de: 'Sagt, was als Nächstes kommt. Vor einem Nomen oder Verb braucht es de: después de la clase.',
+    },
+  },
+  {
+    id: 'normalmente', level: 7, es: 'normalmente', pos: 'adverb', syl: 'nor-mal-*men*-te',
+    en: ['usually', 'normally'], de: ['normalerweise'],
+    note: {
+      en: 'Words on -mente work like English words on -ly.',
+      de: 'Wörter auf -mente entsprechen deutschen auf -weise.',
+    },
+  },
+  {
+    id: 'todos-los-dias', level: 7, es: 'todos los días', pos: 'phrase',
+    en: ['every day'], de: ['jeden Tag'],
+    parts: [
+      { es: 'todos', en: 'all', de: 'alle' },
+      { es: 'los', en: 'the', de: 'die', form: { en: 'plural of el', de: 'Mehrzahl von el' } },
+      { es: 'días', en: 'days', de: 'Tage', form: { en: 'plural of el día', de: 'Mehrzahl von el día' } },
+    ],
+    literal: { en: 'all the days', de: 'alle die Tage' },
+    note: {
+      en: 'Spanish says "all the days". Día is masculine although it ends in a.',
+      de: 'Das Spanische sagt „alle die Tage“. Día ist männlich, obwohl es auf a endet.',
+    },
+  },
+  {
+    id: 'vez', level: 7, es: 'vez', article: 'la', pos: 'noun', syl: '*vez*',
+    en: ['time (occasion)'], de: ['Mal'],
+    hint: { en: 'once, twice', de: 'einmal, zweimal' },
+    forms: ['veces'],
+    note: {
+      en: 'One occasion: una vez, once. The plural changes z to c: dos veces, twice. You know it from otra vez and a veces.',
+      de: 'Ein einzelnes Mal: una vez, einmal. In der Mehrzahl wird z zu c: dos veces, zweimal. Bekannt aus otra vez und a veces.',
+    },
+  },
+  {
+    id: 'a-la-semana', level: 7, es: 'a la semana', pos: 'phrase',
+    en: ['a week', 'per week'], de: ['pro Woche', 'in der Woche'],
+    parts: [
+      { es: 'a', en: 'to, per', de: 'zu, pro' },
+      { es: 'la', en: 'the', de: 'die' },
+      { es: 'semana', en: 'week', de: 'Woche' },
+    ],
+    literal: { en: 'to the week', de: 'zu der Woche' },
+    note: {
+      en: 'Comes after a number of times: dos veces a la semana, twice a week.',
+      de: 'Steht nach einer Anzahl: dos veces a la semana, zweimal pro Woche.',
+    },
+  },
+  {
+    id: 'tengo-hambre', level: 7, es: 'tengo hambre', pos: 'phrase',
+    en: ['I am hungry'], de: ['ich habe Hunger', 'ich bin hungrig'],
+    parts: [
+      { es: 'tengo', en: 'I have', de: 'ich habe', form: { en: 'yo form of tener', de: 'yo-Form von tener' } },
+      { es: 'hambre', en: 'hunger', de: 'Hunger' },
+    ],
+    literal: { en: 'I-have hunger', de: 'ich-habe Hunger' },
+    note: {
+      en: 'Spanish has hunger, like German, where English is hungry. That is why it uses tener, not estar.',
+      de: 'Das Spanische hat Hunger, wie das Deutsche. Deshalb steht tener und nicht estar.',
+    },
+  },
+  {
+    id: 'tengo-sueno', level: 7, es: 'tengo sueño', pos: 'phrase',
+    en: ['I am sleepy'], de: ['ich bin müde', 'ich bin schläfrig'],
+    parts: [
+      { es: 'tengo', en: 'I have', de: 'ich habe', form: { en: 'yo form of tener', de: 'yo-Form von tener' } },
+      { es: 'sueño', en: 'sleep, sleepiness', de: 'Schlaf, Müdigkeit' },
+    ],
+    literal: { en: 'I-have sleepiness', de: 'ich-habe Müdigkeit' },
+    note: {
+      en: 'Sleepy, ready for bed. Cansado is tired after an effort.',
+      de: 'Müde im Sinne von bettreif. Cansado ist erschöpft nach einer Anstrengung.',
+    },
+  },
+  {
+    id: 'comida', level: 7, es: 'comida', article: 'la', pos: 'noun', syl: 'co-*mi*-da',
+    en: ['food', 'meal', 'lunch'], de: ['Essen', 'Mahlzeit', 'Mittagessen'],
+    forms: ['comidas'],
+    note: {
+      en: 'Food in general, a meal, and in many countries the midday meal. From comer.',
+      de: 'Essen allgemein, eine Mahlzeit, und in vielen Ländern das Mittagessen. Von comer.',
+    },
+  },
+  {
+    id: 'cafe', level: 7, es: 'café', article: 'el', pos: 'noun', syl: 'ca-*fé*',
+    en: ['coffee'], de: ['Kaffee'],
+    forms: ['cafés'],
+    note: {
+      en: 'Stressed on the last syllable, shown by the accent. Also the place where you drink it.',
+      de: 'Auf der letzten Silbe betont, das zeigt der Akzent. Auch der Ort, an dem man ihn trinkt.',
+    },
+  },
+  {
+    id: 'agua', level: 7, es: 'agua', article: 'el', pos: 'noun', syl: '*a*-gua',
+    en: ['water'], de: ['Wasser'],
+    note: {
+      en: 'Feminine, but with el in the singular, because it starts with a stressed a: el agua, mucha agua.',
+      de: 'Weiblich, aber in der Einzahl mit el, weil es mit betontem a beginnt: el agua, mucha agua.',
+    },
+  },
+  {
+    id: 'pelicula', level: 7, es: 'película', article: 'la', pos: 'noun', syl: 'pe-*lí*-cu-la',
+    en: ['film', 'movie'], de: ['Film'],
+    forms: ['películas'],
+    note: {
+      en: 'Stressed on li, shown by the accent.',
+      de: 'Auf li betont, das zeigt der Akzent.',
+    },
+  },
+  {
+    id: 'libro', level: 7, es: 'libro', article: 'el', pos: 'noun', syl: '*li*-bro',
+    en: ['book'], de: ['Buch'],
+    forms: ['libros'],
+    note: {
+      en: 'Do not confuse it with libre, free.',
+      de: 'Nicht mit libre, frei, verwechseln.',
+    },
+  },
 ];

@@ -292,4 +292,420 @@ export const grammar = [
       } },
     ],
   },
+
+  // ── Level 4 ──────────────────────────────────────────────────────────────
+  {
+    id: 'numbers', level: 4, words: ['uno', 'dos', 'tres', 'diez', 'numero'],
+    title: { en: 'Numbers 1 to 12', de: 'Zahlen 1 bis 12' },
+    summary: { en: 'counting, and why uno changes', de: 'zählen, und warum sich uno verändert' },
+    blocks: [
+      { table: {
+        head: ['1–4', '5–8', '9–12'],
+        rows: [
+          ['uno', 'cinco', 'nueve'],
+          ['dos', 'seis', 'diez'],
+          ['tres', 'siete', 'once'],
+          ['cuatro', 'ocho', 'doce'],
+        ],
+      } },
+      { p: {
+        en: 'Only uno changes. Before a masculine noun it becomes un, before a feminine one una. That is the same word as "a": un amigo is "a friend" and "one friend". All other numbers stay as they are.',
+        de: 'Nur uno verändert sich. Vor einem männlichen Nomen wird es zu un, vor einem weiblichen zu una. Das ist dasselbe Wort wie „ein“: un amigo heißt „ein Freund“ und „genau ein Freund“. Alle anderen Zahlen bleiben gleich.',
+      } },
+      { p: {
+        en: 'In a dance class the music is counted in eights, often in two halves: uno, dos, tres … cinco, seis, siete. The four and the eight are a pause and are often left out.',
+        de: 'Im Tanzkurs wird die Musik in Achtern gezählt, oft in zwei Hälften: uno, dos, tres … cinco, seis, siete. Die Vier und die Acht sind Pausen und werden oft weggelassen.',
+      } },
+      { examples: [
+        { es: 'Uno, dos, tres.', en: 'One, two, three.', de: 'Eins, zwei, drei.' },
+        { es: 'Un amigo y una amiga.', en: 'One friend (a man) and one friend (a woman).', de: 'Ein Freund und eine Freundin.' },
+        { es: 'Dos canciones.', en: 'Two songs.', de: 'Zwei Lieder.' },
+      ] },
+    ],
+  },
+  {
+    id: 'time', level: 4, words: ['que-hora-es', 'son-las', 'a-que-hora', 'a-las', 'y-media', 'hora'],
+    title: { en: 'Telling the time', de: 'Die Uhrzeit' },
+    summary: { en: 'son las ocho, a las ocho, y media', de: 'son las ocho, a las ocho, y media' },
+    blocks: [
+      { p: {
+        en: 'The time is said with ser and the feminine article, because the word behind it is la hora, the hour. One o\'clock is a single hour, so it takes es la. Everything from two on is plural and takes son las.',
+        de: 'Die Uhrzeit bildet man mit ser und dem weiblichen Artikel, weil das Wort dahinter la hora ist, die Stunde. Ein Uhr ist eine einzelne Stunde, also es la. Alles ab zwei steht in der Mehrzahl, also son las.',
+      } },
+      { table: {
+        head: [{ en: 'Spanish', de: 'Spanisch' }, { en: 'meaning', de: 'Bedeutung' }],
+        rows: [
+          ['Es la una.', { en: 'It is one o\'clock.', de: 'Es ist ein Uhr.' }],
+          ['Son las ocho.', { en: 'It is eight o\'clock.', de: 'Es ist acht Uhr.' }],
+          ['Son las ocho y media.', { en: 'It is half past eight.', de: 'Es ist halb neun.' }],
+          ['a las ocho', { en: 'at eight', de: 'um acht' }],
+          ['a la una', { en: 'at one', de: 'um eins' }],
+          ['a las diez de la noche', { en: 'at ten at night', de: 'um zehn Uhr abends' }],
+        ],
+      } },
+      { p: {
+        en: 'Careful with half hours if you think in German: y media adds half an hour to the hour you say. Las ocho y media is 8:30, which German calls "halb neun".',
+        de: 'Vorsicht bei halben Stunden: y media fügt der genannten Stunde eine halbe hinzu. Las ocho y media ist 8:30, also „halb neun“.',
+      } },
+      { p: {
+        en: 'To say when something happens, a comes first: a las ocho. The question works the same way: ¿a qué hora?',
+        de: 'Um zu sagen, wann etwas stattfindet, steht a davor: a las ocho. Die Frage funktioniert genauso: ¿a qué hora?',
+      } },
+      { examples: [
+        { es: '¿Qué hora es?', en: 'What time is it?', de: 'Wie spät ist es?' },
+        { es: 'Son las siete y media.', en: 'It is half past seven.', de: 'Es ist halb acht.' },
+        { es: '¿A qué hora empieza la clase?', en: 'What time does the class start?', de: 'Um wie viel Uhr beginnt der Kurs?' },
+        { es: 'La clase empieza a las ocho.', en: 'The class starts at eight.', de: 'Der Kurs beginnt um acht.' },
+      ] },
+    ],
+  },
+  {
+    id: 'days', level: 4, words: ['lunes', 'sabado', 'domingo', 'semana', 'manana'],
+    title: { en: 'Days of the week', de: 'Wochentage' },
+    summary: { en: 'el lunes, los lunes, and no word for "on"', de: 'el lunes, los lunes, und kein Wort für „am“' },
+    blocks: [
+      { table: {
+        head: [{ en: 'day', de: 'Tag' }, { en: 'meaning', de: 'Bedeutung' }],
+        rows: [
+          ['lunes', { en: 'Monday', de: 'Montag' }],
+          ['martes', { en: 'Tuesday', de: 'Dienstag' }],
+          ['miércoles', { en: 'Wednesday', de: 'Mittwoch' }],
+          ['jueves', { en: 'Thursday', de: 'Donnerstag' }],
+          ['viernes', { en: 'Friday', de: 'Freitag' }],
+          ['sábado', { en: 'Saturday', de: 'Samstag' }],
+          ['domingo', { en: 'Sunday', de: 'Sonntag' }],
+        ],
+      } },
+      { p: {
+        en: 'Days are written with a small letter and are all masculine. There is no word for "on": the article does that job. El lunes is "on Monday", los lunes is "on Mondays", every week.',
+        de: 'Tage schreibt man klein, und alle sind männlich. Ein Wort für „am“ gibt es nicht: Das übernimmt der Artikel. El lunes heißt „am Montag“, los lunes „montags“, jede Woche.',
+      } },
+      { p: {
+        en: 'The five days that end in s do not change in the plural: el lunes, los lunes. Sábado and domingo add an s: los sábados. After hoy es and mañana es the day comes without an article.',
+        de: 'Die fünf Tage auf s bleiben in der Mehrzahl gleich: el lunes, los lunes. Sábado und domingo bekommen ein s: los sábados. Nach hoy es und mañana es steht der Tag ohne Artikel.',
+      } },
+      { examples: [
+        { es: 'Hoy es viernes.', en: 'Today is Friday.', de: 'Heute ist Freitag.' },
+        { es: 'La fiesta es el sábado.', en: 'The party is on Saturday.', de: 'Die Party ist am Samstag.' },
+        { es: 'Los domingos no bailo.', en: 'On Sundays I don\'t dance.', de: 'Sonntags tanze ich nicht.' },
+      ] },
+    ],
+  },
+  {
+    id: 'r-sounds', level: 4, words: ['tres', 'cuatro', 'hora', 'martes', 'regular'],
+    title: { en: 'The two r sounds', de: 'Die zwei r-Laute' },
+    summary: { en: 'a quick tap, and a roll', de: 'ein kurzer Schlag, und ein gerolltes r' },
+    blocks: [
+      { p: {
+        en: 'Spanish has two r sounds, and neither is the English or the German one. Both are made with the tip of the tongue behind the upper teeth.',
+        de: 'Das Spanische hat zwei r-Laute, und keiner ist das deutsche r im Rachen. Beide entstehen mit der Zungenspitze hinter den oberen Zähnen.',
+      } },
+      { table: {
+        head: [{ en: 'sound', de: 'Laut' }, { en: 'where', de: 'wo' }, { en: 'examples', de: 'Beispiele' }],
+        rows: [
+          [{ en: 'one quick tap', de: 'ein kurzer Schlag' }, { en: 'a single r inside or at the end of a word', de: 'einfaches r im Wort oder am Wortende' }, 'hora, tres, martes, hablar'],
+          [{ en: 'a roll of several taps', de: 'gerollt, mehrere Schläge' }, { en: 'rr, and a single r at the start of a word', de: 'rr, und einfaches r am Wortanfang' }, 'regular, repetir'],
+        ],
+      } },
+      { p: {
+        en: 'The tap is the sound in the middle of American English "water" or "ladder". If you can say those quickly, you can say hora. The roll takes practice and is not urgent: people understand you with a tap. Just never use the r from the throat.',
+        de: 'Der kurze Schlag ist der Laut in der Mitte von amerikanisch „water“ oder „ladder“. Das gerollte r braucht Übung und eilt nicht: Man versteht dich auch mit dem kurzen Schlag. Nur das r im Rachen solltest du vermeiden.',
+      } },
+      { examples: [
+        { es: 'Tres, cuatro.', en: 'Three, four.', de: 'Drei, vier.' },
+        { es: '¿Qué hora es?', en: 'What time is it?', de: 'Wie spät ist es?' },
+        { es: '¿Puedes repetir?', en: 'Can you repeat that?', de: 'Kannst du das wiederholen?' },
+      ] },
+    ],
+  },
+
+  // ── Level 5 ──────────────────────────────────────────────────────────────
+  {
+    id: 'possessives', level: 5, words: ['mi', 'tu-your', 'su'],
+    title: { en: 'My, your, his, her', de: 'Mein, dein, sein, ihr' },
+    summary: { en: 'mi, tu, su, and mis, tus, sus', de: 'mi, tu, su, und mis, tus, sus' },
+    blocks: [
+      { p: {
+        en: 'These words stand before the noun, without an article. They do not change for masculine and feminine. They only get an s when the noun is plural.',
+        de: 'Diese Wörter stehen vor dem Nomen, ohne Artikel. Sie ändern sich nicht nach männlich und weiblich. Sie bekommen nur ein s, wenn das Nomen in der Mehrzahl steht.',
+      } },
+      { table: {
+        head: [{ en: 'one', de: 'eines' }, { en: 'several', de: 'mehrere' }, { en: 'meaning', de: 'Bedeutung' }],
+        rows: [
+          ['mi hermano', 'mis hermanos', { en: 'my', de: 'mein' }],
+          ['tu hermano', 'tus hermanos', { en: 'your', de: 'dein' }],
+          ['su hermano', 'sus hermanos', { en: 'his, her, their', de: 'sein, ihr' }],
+        ],
+      } },
+      { p: {
+        en: 'Su covers his, her and their at once. The s of sus says that the thing owned is plural, not the owner: sus amigos can be "his friends", "her friends" or "their friends".',
+        de: 'Su deckt sein und ihr zugleich ab. Das s von sus sagt, dass das Besessene in der Mehrzahl steht, nicht der Besitzer: sus amigos kann „seine Freunde“ oder „ihre Freunde“ heißen.',
+      } },
+      { p: {
+        en: 'Tu without an accent is "your". Tú with an accent is "you". They sound the same.',
+        de: 'Tu ohne Akzent heißt „dein“. Tú mit Akzent heißt „du“. Beide klingen gleich.',
+      } },
+      { examples: [
+        { es: 'Esta es mi hermana.', en: 'This is my sister.', de: 'Das ist meine Schwester.' },
+        { es: '¿Cómo se llama tu hermano?', en: 'What is your brother\'s name?', de: 'Wie heißt dein Bruder?' },
+        { es: 'Sus padres son de Cuba.', en: 'His parents are from Cuba. / Her parents are from Cuba.', de: 'Seine Eltern sind aus Kuba. / Ihre Eltern sind aus Kuba.' },
+      ] },
+    ],
+  },
+  {
+    id: 'adjectives', level: 5, words: ['simpatico', 'alto', 'joven', 'nuevo', 'divertido'],
+    title: { en: 'Describing people', de: 'Personen beschreiben' },
+    summary: { en: 'alto, alta, altos, altas', de: 'alto, alta, altos, altas' },
+    blocks: [
+      { p: {
+        en: 'A describing word follows the person or thing it describes, in gender and in number. Words on -o have four forms.',
+        de: 'Ein beschreibendes Wort richtet sich nach der Person oder Sache, in Geschlecht und Zahl. Wörter auf -o haben vier Formen.',
+      } },
+      { table: {
+        head: ['', { en: 'one', de: 'eine Person' }, { en: 'several', de: 'mehrere' }],
+        rows: [
+          [{ en: 'masculine', de: 'männlich' }, 'alto', 'altos'],
+          [{ en: 'feminine', de: 'weiblich' }, 'alta', 'altas'],
+        ],
+      } },
+      { p: {
+        en: 'Words that end in e or in a consonant have one form for both genders: joven, genial, libre. In the plural they add s after a vowel and es after a consonant: jóvenes.',
+        de: 'Wörter auf e oder auf Konsonant haben eine Form für beide Geschlechter: joven, genial, libre. In der Mehrzahl bekommen sie s nach Vokal und es nach Konsonant: jóvenes.',
+      } },
+      { p: {
+        en: 'The describing word usually comes after the noun: un amigo nuevo. A mixed group takes the masculine plural: mis hermanos son altos.',
+        de: 'Das beschreibende Wort steht meist hinter dem Nomen: un amigo nuevo. Eine gemischte Gruppe bekommt die männliche Mehrzahl: mis hermanos son altos.',
+      } },
+      { examples: [
+        { es: 'Mi padre es muy alto.', en: 'My father is very tall.', de: 'Mein Vater ist sehr groß.' },
+        { es: 'Mi hermana es muy simpática.', en: 'My sister is very nice.', de: 'Meine Schwester ist sehr nett.' },
+        { es: 'Mis amigos son divertidos.', en: 'My friends are fun.', de: 'Meine Freunde sind lustig.' },
+        { es: 'Ana tiene un amigo nuevo.', en: 'Ana has a new friend.', de: 'Ana hat einen neuen Freund.' },
+      ] },
+    ],
+  },
+  {
+    id: 'tener', level: 5, words: ['tener'],
+    title: { en: 'The verb tener', de: 'Das Verb tener' },
+    summary: { en: 'to have: tengo, tienes, tiene', de: 'haben: tengo, tienes, tiene' },
+    blocks: [
+      { p: {
+        en: 'Tener means to have or to own. It is irregular in two ways: the yo form gets a g, and the e of the stem becomes ie wherever it is stressed.',
+        de: 'Tener heißt haben oder besitzen. Es ist auf zwei Arten unregelmäßig: Die yo-Form bekommt ein g, und das e im Stamm wird zu ie, wo es betont ist.',
+      } },
+      { table: {
+        head: [{ en: 'person', de: 'Person' }, { en: 'form', de: 'Form' }, { en: 'meaning', de: 'Bedeutung' }],
+        rows: [
+          ['yo', 'tengo', { en: 'I have', de: 'ich habe' }],
+          ['tú', 'tienes', { en: 'you have', de: 'du hast' }],
+          ['él, ella', 'tiene', { en: 'he, she has', de: 'er, sie hat' }],
+          ['nosotros', 'tenemos', { en: 'we have', de: 'wir haben' }],
+          ['ellos, ellas', 'tienen', { en: 'they have', de: 'sie haben' }],
+          ['ustedes', 'tienen', { en: 'you have (several people)', de: 'ihr habt' }],
+        ],
+      } },
+      { p: {
+        en: 'In a no sentence there is nothing like German "kein": no tengo hermanos is "I have no brothers or sisters". Later you will meet tener in phrases where English uses "to be", such as being hungry.',
+        de: 'Im verneinten Satz gibt es kein Wort wie „kein“: no tengo hermanos heißt „ich habe keine Geschwister“. Später begegnet dir tener in Wendungen wie „Hunger haben“.',
+      } },
+      { examples: [
+        { es: 'Tengo dos hermanos.', en: 'I have two brothers.', de: 'Ich habe zwei Brüder.' },
+        { es: '¿Tienes hermanos?', en: 'Do you have brothers and sisters?', de: 'Hast du Geschwister?' },
+        { es: 'No tengo novia.', en: 'I don\'t have a girlfriend.', de: 'Ich habe keine Freundin.' },
+      ] },
+    ],
+  },
+
+  // ── Level 6 ──────────────────────────────────────────────────────────────
+  {
+    id: 'ar-verbs', level: 6, words: ['trabajar', 'hablar', 'bailar', 'estudiar'],
+    title: { en: 'Verbs on -ar', de: 'Verben auf -ar' },
+    summary: { en: 'the present of the largest verb group', de: 'die Gegenwart der größten Verbgruppe' },
+    blocks: [
+      { p: {
+        en: 'The basic form of every Spanish verb ends in -ar, -er or -ir. Most end in -ar, and nearly all of those are regular. Take off -ar and add the ending for the person.',
+        de: 'Die Grundform jedes spanischen Verbs endet auf -ar, -er oder -ir. Die meisten enden auf -ar, und fast alle davon sind regelmäßig. Man nimmt -ar weg und hängt die Endung für die Person an.',
+      } },
+      { table: {
+        head: [{ en: 'person', de: 'Person' }, { en: 'ending', de: 'Endung' }, 'trabajar', { en: 'meaning', de: 'Bedeutung' }],
+        rows: [
+          ['yo', '-o', 'trabajo', { en: 'I work', de: 'ich arbeite' }],
+          ['tú', '-as', 'trabajas', { en: 'you work', de: 'du arbeitest' }],
+          ['él, ella', '-a', 'trabaja', { en: 'he, she works', de: 'er, sie arbeitet' }],
+          ['nosotros', '-amos', 'trabajamos', { en: 'we work', de: 'wir arbeiten' }],
+          ['ellos, ellas', '-an', 'trabajan', { en: 'they work', de: 'sie arbeiten' }],
+          ['ustedes', '-an', 'trabajan', { en: 'you work (several people)', de: 'ihr arbeitet' }],
+        ],
+      } },
+      { p: {
+        en: 'You have used these endings since level 2: hablo, hablas, bailo, bailas, bailamos. The same pattern now works for every regular -ar verb you meet.',
+        de: 'Diese Endungen benutzt du seit Level 2: hablo, hablas, bailo, bailas, bailamos. Dasselbe Muster gilt für jedes regelmäßige Verb auf -ar.',
+      } },
+      { p: {
+        en: 'One Spanish present covers two English forms: trabajo is "I work" and "I am working".',
+        de: 'Die spanische Gegenwart deckt zwei englische Formen ab: trabajo ist „I work“ und „I am working“.',
+      } },
+      { examples: [
+        { es: 'Trabajo en una oficina.', en: 'I work in an office.', de: 'Ich arbeite in einem Büro.' },
+        { es: '¿Trabajas o estudias?', en: 'Do you work or study?', de: 'Arbeitest du oder studierst du?' },
+        { es: 'Mis amigos hablan español.', en: 'My friends speak Spanish.', de: 'Meine Freunde sprechen Spanisch.' },
+        { es: 'Los domingos descansamos en casa.', en: 'On Sundays we rest at home.', de: 'Sonntags ruhen wir uns zu Hause aus.' },
+      ] },
+    ],
+  },
+  {
+    id: 'how-long', level: 6, words: ['desde-hace', 'cuanto-tiempo', 'ano', 'mes'],
+    title: { en: 'How long: desde hace', de: 'Wie lange: desde hace' },
+    summary: { en: 'something that started in the past and still goes on', de: 'etwas, das früher begann und noch andauert' },
+    blocks: [
+      { p: {
+        en: 'For something that started in the past and is still going on, Spanish uses the present with desde hace and the length of time. English needs a different tense here: "I have been dancing for two years". German works like Spanish: "ich tanze seit zwei Jahren".',
+        de: 'Für etwas, das in der Vergangenheit begann und noch andauert, nimmt das Spanische die Gegenwart mit desde hace und der Dauer. Das entspricht dem deutschen „ich tanze seit zwei Jahren“. Das Englische braucht hier eine andere Zeit.',
+      } },
+      { table: {
+        head: [{ en: 'Spanish', de: 'Spanisch' }, { en: 'meaning', de: 'Bedeutung' }],
+        rows: [
+          ['desde hace un mes', { en: 'for a month', de: 'seit einem Monat' }],
+          ['desde hace dos años', { en: 'for two years', de: 'seit zwei Jahren' }],
+          ['¿desde hace cuánto tiempo?', { en: 'for how long?', de: 'seit wann?' }],
+        ],
+      } },
+      { p: {
+        en: 'This is one of the first questions people ask at a social, so it is worth having your own answer ready.',
+        de: 'Das ist eine der ersten Fragen auf einer Tanzparty, es lohnt sich also, die eigene Antwort parat zu haben.',
+      } },
+      { examples: [
+        { es: '¿Desde hace cuánto tiempo bailas?', en: 'How long have you been dancing?', de: 'Seit wann tanzt du?' },
+        { es: 'Bailo salsa desde hace dos años.', en: 'I have been dancing salsa for two years.', de: 'Ich tanze seit zwei Jahren Salsa.' },
+        { es: 'Estudio español desde hace un mes.', en: 'I have been studying Spanish for a month.', de: 'Ich lerne seit einem Monat Spanisch.' },
+      ] },
+    ],
+  },
+  {
+    id: 'why-because', level: 6, words: ['por-que', 'porque', 'para'],
+    title: { en: 'Why, because, in order to', de: 'Warum, weil, um zu' },
+    summary: { en: '¿por qué?, porque, para', de: '¿por qué?, porque, para' },
+    blocks: [
+      { table: {
+        head: [{ en: 'Spanish', de: 'Spanisch' }, { en: 'meaning', de: 'Bedeutung' }, { en: 'note', de: 'Hinweis' }],
+        rows: [
+          ['¿por qué?', { en: 'why?', de: 'warum?' }, { en: 'two words, accent, stress on qué', de: 'zwei Wörter, Akzent, Betonung auf qué' }],
+          ['porque', { en: 'because', de: 'weil' }, { en: 'one word, no accent, stress on por', de: 'ein Wort, kein Akzent, Betonung auf por' }],
+          ['para', { en: 'in order to', de: 'um zu' }, { en: 'followed by the basic form of a verb', de: 'danach die Grundform eines Verbs' }],
+        ],
+      } },
+      { p: {
+        en: 'After porque comes a full sentence in the normal word order. German moves the verb to the end after "weil"; Spanish does not.',
+        de: 'Nach porque folgt ein ganzer Satz in normaler Wortstellung. Anders als nach „weil“ wandert das Verb nicht ans Ende.',
+      } },
+      { p: {
+        en: 'Para names a goal. With a verb it needs no extra word for "to": para hablar is "in order to speak".',
+        de: 'Para nennt ein Ziel. Mit einem Verb braucht es kein weiteres Wort für „zu“: para hablar heißt „um zu sprechen“.',
+      } },
+      { examples: [
+        { es: '¿Por qué estudias español?', en: 'Why are you studying Spanish?', de: 'Warum lernst du Spanisch?' },
+        { es: 'Porque mis amigos hablan español.', en: 'Because my friends speak Spanish.', de: 'Weil meine Freunde Spanisch sprechen.' },
+        { es: 'Estudio español para hablar con mis amigos.', en: 'I am studying Spanish to talk to my friends.', de: 'Ich lerne Spanisch, um mit meinen Freunden zu sprechen.' },
+      ] },
+    ],
+  },
+
+  // ── Level 7 ──────────────────────────────────────────────────────────────
+  {
+    id: 'er-ir-verbs', level: 7, words: ['comer', 'vivir', 'aprender', 'escribir', 'hacer', 'ver'],
+    title: { en: 'Verbs on -er and -ir', de: 'Verben auf -er und -ir' },
+    summary: { en: 'the other two verb groups', de: 'die beiden anderen Verbgruppen' },
+    blocks: [
+      { p: {
+        en: 'The two smaller groups share almost all their endings. Where -ar verbs have an a, these have an e. They differ from each other only in the nosotros form.',
+        de: 'Die beiden kleineren Gruppen teilen fast alle Endungen. Wo Verben auf -ar ein a haben, steht hier ein e. Untereinander unterscheiden sie sich nur in der nosotros-Form.',
+      } },
+      { table: {
+        head: [{ en: 'person', de: 'Person' }, 'comer', 'vivir', { en: 'compare: trabajar', de: 'zum Vergleich: trabajar' }],
+        rows: [
+          ['yo', 'como', 'vivo', 'trabajo'],
+          ['tú', 'comes', 'vives', 'trabajas'],
+          ['él, ella', 'come', 'vive', 'trabaja'],
+          ['nosotros', 'comemos', 'vivimos', 'trabajamos'],
+          ['ellos, ellas, ustedes', 'comen', 'viven', 'trabajan'],
+        ],
+      } },
+      { p: {
+        en: 'Two very common verbs are irregular only in the yo form: hacer gives hago, and ver gives veo. Their other forms follow the table: haces, hace; ves, ve.',
+        de: 'Zwei sehr häufige Verben sind nur in der yo-Form unregelmäßig: hacer ergibt hago, ver ergibt veo. Die übrigen Formen folgen der Tabelle: haces, hace; ves, ve.',
+      } },
+      { examples: [
+        { es: 'Como en casa.', en: 'I eat at home.', de: 'Ich esse zu Hause.' },
+        { es: '¿Dónde vives?', en: 'Where do you live?', de: 'Wo wohnst du?' },
+        { es: 'Vivimos en Alemania.', en: 'We live in Germany.', de: 'Wir wohnen in Deutschland.' },
+        { es: '¿Qué haces hoy?', en: 'What are you doing today?', de: 'Was machst du heute?' },
+      ] },
+    ],
+  },
+  {
+    id: 'stem-changes', level: 7, words: ['dormir', 'empezar', 'tener'],
+    title: { en: 'Verbs that change their vowel', de: 'Verben, die ihren Vokal ändern' },
+    summary: { en: 'empieza, tienes, duermo', de: 'empieza, tienes, duermo' },
+    blocks: [
+      { p: {
+        en: 'In some verbs the vowel of the stem changes when the stress falls on it: e becomes ie, and o becomes ue. The endings stay regular. In the nosotros form the stress is on the ending, so the vowel stays as it is.',
+        de: 'Bei manchen Verben ändert sich der Vokal im Stamm, wenn die Betonung auf ihn fällt: e wird zu ie, o wird zu ue. Die Endungen bleiben regelmäßig. In der nosotros-Form liegt die Betonung auf der Endung, der Vokal bleibt also.',
+      } },
+      { table: {
+        head: [{ en: 'person', de: 'Person' }, 'empezar (e → ie)', 'dormir (o → ue)'],
+        rows: [
+          ['yo', 'empiezo', 'duermo'],
+          ['tú', 'empiezas', 'duermes'],
+          ['él, ella', 'empieza', 'duerme'],
+          ['nosotros', 'empezamos', 'dormimos'],
+          ['ellos, ellas, ustedes', 'empiezan', 'duermen'],
+        ],
+      } },
+      { p: {
+        en: 'Tener follows the same idea: tienes, tiene, tienen, but tenemos. Which verbs change has to be learned with each verb. The dictionary shows the forms.',
+        de: 'Tener folgt derselben Idee: tienes, tiene, tienen, aber tenemos. Welche Verben sich ändern, lernt man mit dem jeweiligen Verb. Das Wörterbuch zeigt die Formen.',
+      } },
+      { examples: [
+        { es: 'La clase empieza a las ocho.', en: 'The class starts at eight.', de: 'Der Kurs beginnt um acht.' },
+        { es: 'Duermo ocho horas.', en: 'I sleep eight hours.', de: 'Ich schlafe acht Stunden.' },
+        { es: '¿Tienes clase hoy?', en: 'Do you have class today?', de: 'Hast du heute Kurs?' },
+      ] },
+    ],
+  },
+  {
+    id: 'how-often', level: 7, words: ['vez', 'a-la-semana', 'todos-los-dias', 'por-la-manana', 'siempre', 'a-veces', 'nunca', 'normalmente'],
+    title: { en: 'When and how often', de: 'Wann und wie oft' },
+    summary: { en: 'por la mañana, dos veces a la semana, siempre', de: 'por la mañana, dos veces a la semana, siempre' },
+    blocks: [
+      { table: {
+        head: [{ en: 'Spanish', de: 'Spanisch' }, { en: 'meaning', de: 'Bedeutung' }],
+        rows: [
+          ['por la mañana', { en: 'in the morning', de: 'morgens' }],
+          ['por la tarde', { en: 'in the afternoon', de: 'nachmittags' }],
+          ['por la noche', { en: 'in the evening, at night', de: 'abends, nachts' }],
+          ['siempre', { en: 'always', de: 'immer' }],
+          ['normalmente', { en: 'usually', de: 'normalerweise' }],
+          ['a veces', { en: 'sometimes', de: 'manchmal' }],
+          ['nunca', { en: 'never', de: 'nie' }],
+          ['todos los días', { en: 'every day', de: 'jeden Tag' }],
+          ['una vez a la semana', { en: 'once a week', de: 'einmal pro Woche' }],
+          ['dos veces a la semana', { en: 'twice a week', de: 'zweimal pro Woche' }],
+        ],
+      } },
+      { p: {
+        en: 'Por la mañana stands for the part of the day in general. With a time on the clock it is de la mañana: a las ocho de la mañana, at eight in the morning.',
+        de: 'Por la mañana steht für den Tagesabschnitt allgemein. Mit einer Uhrzeit heißt es de la mañana: a las ocho de la mañana, um acht Uhr morgens.',
+      } },
+      { p: {
+        en: 'These words can open the sentence or close it. Siempre and nunca usually stand right before the verb.',
+        de: 'Diese Angaben können am Satzanfang oder am Satzende stehen. Siempre und nunca stehen meist direkt vor dem Verb.',
+      } },
+      { examples: [
+        { es: 'Por la mañana trabajo.', en: 'In the morning I work.', de: 'Morgens arbeite ich.' },
+        { es: 'Bailo dos veces a la semana.', en: 'I dance twice a week.', de: 'Ich tanze zweimal pro Woche.' },
+        { es: 'Normalmente ceno a las ocho.', en: 'I usually have dinner at eight.', de: 'Normalerweise esse ich um acht zu Abend.' },
+        { es: 'Los lunes siempre tengo sueño.', en: 'On Mondays I am always sleepy.', de: 'Montags bin ich immer müde.' },
+      ] },
+    ],
+  },
 ];
