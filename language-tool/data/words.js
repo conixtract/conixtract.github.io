@@ -372,6 +372,7 @@ export const words = [
   {
     id: 'de', level: 2, es: 'de', pos: 'preposition', syl: '*de*',
     en: ['from', 'of'], de: ['von', 'aus'],
+    forms: ['del'],
     note: {
       en: 'Shows origin (soy de Alemania) and belonging (un amigo de Ana).',
       de: 'Zeigt Herkunft (soy de Alemania) und Zugehörigkeit (un amigo de Ana).',
@@ -2164,6 +2165,880 @@ export const words = [
     note: {
       en: 'Do not confuse it with libre, free.',
       de: 'Nicht mit libre, frei, verwechseln.',
+    },
+  },
+
+  // ── Level 8: Places and directions ───────────────────────────────────────────
+  {
+    id: 'donde-esta', level: 8, es: '¿dónde está …?', pos: 'phrase',
+    en: ['where is …?'], de: ['wo ist …?'],
+    parts: [
+      { es: 'dónde', en: 'where', de: 'wo' },
+      { es: 'está', en: 'is', de: 'ist', form: { en: 'él/ella form of estar', de: 'él/ella-Form von estar' } },
+    ],
+    literal: { en: 'where is …?', de: 'wo ist …?' },
+    note: {
+      en: 'Asks for the place of one thing or person. Location takes estar, not ser.',
+      de: 'Fragt nach dem Ort einer Sache oder Person. Für den Ort steht estar, nicht ser.',
+    },
+  },
+  {
+    id: 'hay', level: 8, es: 'hay', pos: 'verb', syl: '*hay*',
+    en: ['there is', 'there are'], de: ['es gibt'],
+    note: {
+      en: 'Says that something exists, one thing or many. It never changes. The h is silent, and it sounds like English "eye".',
+      de: 'Sagt, dass es etwas gibt, eines oder viele. Es verändert sich nie. Das h ist stumm, es klingt wie „ai“.',
+    },
+  },
+  {
+    id: 'como', level: 8, es: 'cómo', pos: 'question', syl: '*có*-mo',
+    en: ['how?'], de: ['wie?'],
+    note: {
+      en: 'Asks for the way or manner. You know it from ¿cómo te llamas? and ¿cómo estás? Without an accent, como means "I eat" or "like".',
+      de: 'Fragt nach der Art und Weise. Bekannt aus ¿cómo te llamas? und ¿cómo estás? Ohne Akzent heißt como „ich esse“ oder „wie“ im Vergleich.',
+    },
+  },
+  {
+    id: 'buscar', level: 8, es: 'buscar', pos: 'verb', syl: 'bus-*car*',
+    en: ['to look for'], de: ['suchen'],
+    forms: ['busco', 'buscas', 'busca', 'buscamos', 'buscan'],
+    note: {
+      en: 'The thing follows directly, without a word for "for": busco el baño.',
+      de: 'Die Sache folgt direkt: busco el baño.',
+    },
+  },
+  {
+    id: 'no-se', level: 8, es: 'no sé', pos: 'phrase',
+    en: ['I don\'t know'], de: ['ich weiß nicht', 'ich weiß es nicht'],
+    parts: [
+      { es: 'no', en: 'not', de: 'nicht' },
+      { es: 'sé', en: 'I know', de: 'ich weiß', form: { en: 'yo form of saber, to know', de: 'yo-Form von saber, wissen' } },
+    ],
+    literal: { en: 'not I-know', de: 'nicht ich-weiß' },
+    note: {
+      en: 'The accent tells sé, "I know", apart from se in se llama.',
+      de: 'Der Akzent unterscheidet sé, „ich weiß“, von se in se llama.',
+    },
+  },
+  {
+    id: 'calle', level: 8, es: 'calle', article: 'la', pos: 'noun', syl: '*ca*-lle',
+    en: ['street'], de: ['Straße'],
+    forms: ['calles'],
+    note: {
+      en: 'The ll sounds like the y in "yes".',
+      de: 'Das ll klingt wie ein j.',
+    },
+  },
+  {
+    id: 'ciudad', level: 8, es: 'ciudad', article: 'la', pos: 'noun', syl: 'ciu-*dad*',
+    en: ['city', 'town'], de: ['Stadt'],
+    forms: ['ciudades'],
+    note: {
+      en: 'Words on -dad are feminine. Stressed on the last syllable.',
+      de: 'Wörter auf -dad sind weiblich. Auf der letzten Silbe betont.',
+    },
+  },
+  {
+    id: 'centro', level: 8, es: 'centro', article: 'el', pos: 'noun', syl: '*cen*-tro',
+    en: ['centre', 'center', 'downtown'], de: ['Zentrum', 'Innenstadt'],
+    note: {
+      en: 'The middle of a town, where the shops and bars are.',
+      de: 'Die Mitte einer Stadt, wo die Läden und Bars sind.',
+    },
+  },
+  {
+    id: 'lugar', level: 8, es: 'lugar', article: 'el', pos: 'noun', syl: 'lu-*gar*',
+    en: ['place'], de: ['Ort', 'Platz'],
+    forms: ['lugares'],
+    note: {
+      en: 'Any place or spot. Stressed on the last syllable.',
+      de: 'Irgendein Ort oder eine Stelle. Auf der letzten Silbe betont.',
+    },
+  },
+  {
+    id: 'bar', level: 8, es: 'bar', article: 'el', pos: 'noun', syl: '*bar*',
+    en: ['bar'], de: ['Bar', 'Kneipe'],
+    forms: ['bares'],
+    note: {
+      en: 'Plural: los bares.',
+      de: 'Mehrzahl: los bares.',
+    },
+  },
+  {
+    id: 'restaurante', level: 8, es: 'restaurante', article: 'el', pos: 'noun', syl: 'res-tau-*ran*-te',
+    en: ['restaurant'], de: ['Restaurant'],
+    forms: ['restaurantes'],
+    note: {
+      en: 'The au is one syllable: res-tau-ran-te.',
+      de: 'Das au ist eine Silbe: res-tau-ran-te.',
+    },
+  },
+  {
+    id: 'tienda', level: 8, es: 'tienda', article: 'la', pos: 'noun', syl: '*tien*-da',
+    en: ['shop', 'store'], de: ['Laden', 'Geschäft'],
+    forms: ['tiendas'],
+    note: {
+      en: 'Any small shop.',
+      de: 'Irgendein kleiner Laden.',
+    },
+  },
+  {
+    id: 'bano', level: 8, es: 'baño', article: 'el', pos: 'noun', syl: '*ba*-ño',
+    en: ['bathroom', 'toilet'], de: ['Toilette', 'Bad'],
+    forms: ['baños'],
+    note: {
+      en: 'The usual word in Latin America when you ask for the toilet. In Spain you also hear el servicio and el aseo.',
+      de: 'Das übliche Wort in Lateinamerika, wenn man nach der Toilette fragt. In Spanien hört man auch el servicio und el aseo.',
+    },
+  },
+  {
+    id: 'estacion', level: 8, es: 'estación', article: 'la', pos: 'noun', syl: 'es-ta-*ción*',
+    en: ['station'], de: ['Bahnhof', 'Station'],
+    forms: ['estaciones'],
+    note: {
+      en: 'Words on -ción are feminine and lose the accent in the plural: estaciones.',
+      de: 'Wörter auf -ción sind weiblich und verlieren in der Mehrzahl den Akzent: estaciones.',
+    },
+  },
+  {
+    id: 'plaza', level: 8, es: 'plaza', article: 'la', pos: 'noun', syl: '*pla*-za',
+    en: ['square'], de: ['Platz'],
+    forms: ['plazas'],
+    note: {
+      en: 'An open square in a town. The z sounds like s.',
+      de: 'Ein offener Platz in einer Stadt. Das z klingt wie ein scharfes s.',
+    },
+  },
+  {
+    id: 'esquina', level: 8, es: 'esquina', article: 'la', pos: 'noun', syl: 'es-*qui*-na',
+    en: ['corner'], de: ['Ecke'],
+    forms: ['esquinas'],
+    note: {
+      en: 'The corner of a street: en la esquina.',
+      de: 'Die Straßenecke: en la esquina.',
+    },
+  },
+  {
+    id: 'minuto', level: 8, es: 'minuto', article: 'el', pos: 'noun', syl: 'mi-*nu*-to',
+    en: ['minute'], de: ['Minute'],
+    forms: ['minutos'],
+    note: {
+      en: 'With a it gives a distance: a cinco minutos, five minutes away.',
+      de: 'Mit a nennt es eine Entfernung: a cinco minutos, fünf Minuten entfernt.',
+    },
+  },
+  {
+    id: 'a-la-derecha', level: 8, es: 'a la derecha', pos: 'phrase',
+    en: ['on the right', 'to the right'], de: ['rechts', 'nach rechts'],
+    parts: [
+      { es: 'a', en: 'to, at', de: 'zu, an' },
+      { es: 'la', en: 'the', de: 'die' },
+      { es: 'derecha', en: 'right side', de: 'rechte Seite' },
+    ],
+    literal: { en: 'to the right', de: 'zu der Rechten' },
+    note: {
+      en: 'Where something is, and where to turn. Careful: derecho, with o, means "straight ahead".',
+      de: 'Wo etwas ist, und wohin man abbiegt. Achtung: derecho, mit o, heißt „geradeaus“.',
+    },
+  },
+  {
+    id: 'a-la-izquierda', level: 8, es: 'a la izquierda', pos: 'phrase',
+    en: ['on the left', 'to the left'], de: ['links', 'nach links'],
+    parts: [
+      { es: 'a', en: 'to, at', de: 'zu, an' },
+      { es: 'la', en: 'the', de: 'die' },
+      { es: 'izquierda', en: 'left side', de: 'linke Seite' },
+    ],
+    literal: { en: 'to the left', de: 'zu der Linken' },
+    note: {
+      en: 'The z sounds like s, and the qu like k.',
+      de: 'Das z klingt wie ein scharfes s, das qu wie k.',
+    },
+  },
+  {
+    id: 'derecho', level: 8, es: 'derecho', pos: 'adverb', syl: 'de-*re*-cho',
+    en: ['straight ahead', 'straight on'], de: ['geradeaus'],
+    note: {
+      en: 'The usual word in Latin America, often as todo derecho. Easy to confuse with a la derecha, on the right. In Spain people say todo recto.',
+      de: 'Das übliche Wort in Lateinamerika, oft als todo derecho. Leicht zu verwechseln mit a la derecha, rechts. In Spanien sagt man todo recto.',
+    },
+  },
+  {
+    id: 'cerca', level: 8, es: 'cerca', pos: 'adverb', syl: '*cer*-ca',
+    en: ['near', 'close'], de: ['nah', 'in der Nähe'],
+    note: {
+      en: 'Alone, or with de before a place: cerca de la plaza.',
+      de: 'Allein, oder mit de vor einem Ort: cerca de la plaza.',
+    },
+  },
+  {
+    id: 'lejos', level: 8, es: 'lejos', pos: 'adverb', syl: '*le*-jos',
+    en: ['far', 'far away'], de: ['weit', 'weit weg'],
+    note: {
+      en: 'Alone, or with de before a place: lejos de aquí. The j sounds like the ch in "loch".',
+      de: 'Allein, oder mit de vor einem Ort: lejos de aquí. Das j klingt wie das ch in „Bach“.',
+    },
+  },
+  {
+    id: 'al-lado', level: 8, es: 'al lado', pos: 'phrase',
+    en: ['next door', 'next to it'], de: ['nebenan', 'daneben'],
+    parts: [
+      { es: 'al', en: 'at the', de: 'an der', form: { en: 'a + el', de: 'a + el' } },
+      { es: 'lado', en: 'side', de: 'Seite' },
+    ],
+    literal: { en: 'at the side', de: 'an der Seite' },
+    note: {
+      en: 'With de before a place it means "next to": al lado de la tienda.',
+      de: 'Mit de vor einem Ort heißt es „neben“: al lado de la tienda.',
+    },
+  },
+  {
+    id: 'entre', level: 8, es: 'entre', pos: 'preposition', syl: '*en*-tre',
+    en: ['between'], de: ['zwischen'],
+    note: {
+      en: 'Between two places or people: entre el bar y la tienda.',
+      de: 'Zwischen zwei Orten oder Personen: entre el bar y la tienda.',
+    },
+  },
+  {
+    id: 'alli', level: 8, es: 'allí', pos: 'adverb', syl: 'a-*llí*',
+    en: ['there'], de: ['dort', 'da'],
+    note: {
+      en: 'A place away from the speaker. Aquí is here. In Latin America you also hear allá and ahí.',
+      de: 'Ein Ort entfernt vom Sprecher. Aquí ist hier. In Lateinamerika hört man auch allá und ahí.',
+    },
+  },
+  {
+    id: 'por-aqui', level: 8, es: 'por aquí', pos: 'phrase',
+    en: ['around here', 'this way'], de: ['hier in der Nähe', 'hier entlang'],
+    parts: [
+      { es: 'por', en: 'around, through', de: 'durch, um' },
+      { es: 'aquí', en: 'here', de: 'hier' },
+    ],
+    literal: { en: 'around here', de: 'um hier' },
+    note: {
+      en: 'Somewhere near here: ¿hay un bar por aquí?',
+      de: 'Irgendwo hier in der Nähe: ¿hay un bar por aquí?',
+    },
+  },
+  {
+    id: 'grande', level: 8, es: 'grande', pos: 'adjective', syl: '*gran*-de',
+    en: ['big', 'large'], de: ['groß'],
+    forms: ['grandes'],
+    note: {
+      en: 'The same form for masculine and feminine. For a tall person, use alto.',
+      de: 'Dieselbe Form für männlich und weiblich. Für einen großen Menschen sagt man alto.',
+    },
+  },
+  {
+    id: 'pequeno', level: 8, es: 'pequeño', pos: 'adjective', syl: 'pe-*que*-ño',
+    en: ['small', 'little'], de: ['klein'],
+    feminine: 'pequeña', forms: ['pequeños', 'pequeñas'],
+    note: {
+      en: 'The opposite of grande.',
+      de: 'Das Gegenteil von grande.',
+    },
+  },
+  {
+    id: 'abierto', level: 8, es: 'abierto', pos: 'adjective', syl: 'a-*bier*-to',
+    en: ['open'], de: ['geöffnet', 'offen'],
+    feminine: 'abierta', forms: ['abiertos', 'abiertas'],
+    note: {
+      en: 'A state, so it goes with estar: la tienda está abierta.',
+      de: 'Ein Zustand, deshalb mit estar: la tienda está abierta.',
+    },
+  },
+  {
+    id: 'cerrado', level: 8, es: 'cerrado', pos: 'adjective', syl: 'ce-*rra*-do',
+    en: ['closed'], de: ['geschlossen'],
+    feminine: 'cerrada', forms: ['cerrados', 'cerradas'],
+    note: {
+      en: 'A state, so it goes with estar. The rr is rolled.',
+      de: 'Ein Zustand, deshalb mit estar. Das rr wird gerollt.',
+    },
+  },
+
+  // ── Level 9: Body and instructions ───────────────────────────────────────────
+  {
+    id: 'cuerpo', level: 9, es: 'cuerpo', article: 'el', pos: 'noun', syl: '*cuer*-po',
+    en: ['body'], de: ['Körper'],
+    forms: ['cuerpos'],
+    note: {
+      en: 'The whole body.',
+      de: 'Der ganze Körper.',
+    },
+  },
+  {
+    id: 'cabeza', level: 9, es: 'cabeza', article: 'la', pos: 'noun', syl: 'ca-*be*-za',
+    en: ['head'], de: ['Kopf'],
+    forms: ['cabezas'],
+    note: {
+      en: 'The z sounds like s.',
+      de: 'Das z klingt wie ein scharfes s.',
+    },
+  },
+  {
+    id: 'mano', level: 9, es: 'mano', article: 'la', pos: 'noun', syl: '*ma*-no',
+    en: ['hand'], de: ['Hand'],
+    forms: ['manos'],
+    note: {
+      en: 'Feminine although it ends in o: la mano, las manos.',
+      de: 'Weiblich, obwohl es auf o endet: la mano, las manos.',
+    },
+  },
+  {
+    id: 'brazo', level: 9, es: 'brazo', article: 'el', pos: 'noun', syl: '*bra*-zo',
+    en: ['arm'], de: ['Arm'],
+    forms: ['brazos'],
+    note: {
+      en: 'From the shoulder to the hand.',
+      de: 'Von der Schulter bis zur Hand.',
+    },
+  },
+  {
+    id: 'hombro', level: 9, es: 'hombro', article: 'el', pos: 'noun', syl: '*hom*-bro',
+    en: ['shoulder'], de: ['Schulter'],
+    forms: ['hombros'],
+    note: {
+      en: 'The h is silent. Do not confuse it with el hombre, the man.',
+      de: 'Das h ist stumm. Nicht mit el hombre, der Mann, verwechseln.',
+    },
+  },
+  {
+    id: 'espalda', level: 9, es: 'espalda', article: 'la', pos: 'noun', syl: 'es-*pal*-da',
+    en: ['back'], de: ['Rücken'],
+    forms: ['espaldas'],
+    note: {
+      en: 'The back of the body.',
+      de: 'Die Rückseite des Körpers.',
+    },
+  },
+  {
+    id: 'pierna', level: 9, es: 'pierna', article: 'la', pos: 'noun', syl: '*pier*-na',
+    en: ['leg'], de: ['Bein'],
+    forms: ['piernas'],
+    note: {
+      en: 'From the hip to the foot.',
+      de: 'Von der Hüfte bis zum Fuß.',
+    },
+  },
+  {
+    id: 'pie', level: 9, es: 'pie', article: 'el', pos: 'noun', syl: '*pie*',
+    en: ['foot'], de: ['Fuß'],
+    forms: ['pies'],
+    note: {
+      en: 'One syllable. Plural: los pies.',
+      de: 'Eine Silbe. Mehrzahl: los pies.',
+    },
+  },
+  {
+    id: 'paso', level: 9, es: 'paso', article: 'el', pos: 'noun', syl: '*pa*-so',
+    en: ['step'], de: ['Schritt'],
+    forms: ['pasos'],
+    note: {
+      en: 'A step you take, in walking and in dancing.',
+      de: 'Ein Schritt, beim Gehen und beim Tanzen.',
+    },
+  },
+  {
+    id: 'mirar', level: 9, es: 'mirar', pos: 'verb', syl: 'mi-*rar*',
+    en: ['to look', 'to look at', 'to watch'], de: ['schauen', 'ansehen'],
+    forms: ['miro', 'miras', 'mira', 'miramos', 'miran'],
+    note: {
+      en: 'To look on purpose. As an instruction to one person: mira.',
+      de: 'Bewusst hinschauen. Als Aufforderung an eine Person: mira.',
+    },
+  },
+  {
+    id: 'esperar', level: 9, es: 'esperar', pos: 'verb', syl: 'es-pe-*rar*',
+    en: ['to wait'], de: ['warten'],
+    forms: ['espero', 'esperas', 'espera', 'esperamos', 'esperan'],
+    note: {
+      en: 'As an instruction to one person: espera. It also means "to hope".',
+      de: 'Als Aufforderung an eine Person: espera. Es bedeutet auch „hoffen“.',
+    },
+  },
+  {
+    id: 'cambiar', level: 9, es: 'cambiar', pos: 'verb', syl: 'cam-*biar*',
+    en: ['to change'], de: ['wechseln', 'ändern'],
+    forms: ['cambio', 'cambias', 'cambia', 'cambiamos', 'cambian'],
+    note: {
+      en: 'To change something. To switch to another one of the same kind it takes de: cambiar de pareja.',
+      de: 'Etwas ändern. Für den Wechsel zu einem anderen derselben Art steht de: cambiar de pareja.',
+    },
+  },
+  {
+    id: 'mover', level: 9, es: 'mover', pos: 'verb', syl: 'mo-*ver*',
+    en: ['to move'], de: ['bewegen'],
+    forms: ['muevo', 'mueves', 'mueve', 'movemos', 'mueven'],
+    note: {
+      en: 'The o becomes ue when it is stressed: muevo, mueve. Not in movemos.',
+      de: 'Das o wird zu ue, wenn es betont ist: muevo, mueve. Nicht in movemos.',
+    },
+  },
+  {
+    id: 'ven-aqui', level: 9, es: 'ven aquí', pos: 'phrase',
+    en: ['come here'], de: ['komm her'],
+    parts: [
+      { es: 'ven', en: 'come', de: 'komm', form: { en: 'instruction form of venir, to come', de: 'Aufforderungsform von venir, kommen' } },
+      { es: 'aquí', en: 'here', de: 'hier' },
+    ],
+    literal: { en: 'come here', de: 'komm hier' },
+    note: {
+      en: 'An instruction to one person. Ven is irregular and has to be learned as it is.',
+      de: 'Eine Aufforderung an eine Person. Ven ist unregelmäßig und wird als Ganzes gelernt.',
+    },
+  },
+  {
+    id: 'dame', level: 9, es: 'dame', pos: 'expression', syl: '*da*-me',
+    en: ['give me'], de: ['gib mir'],
+    note: {
+      en: 'Two words written as one: da, "give", and me, "to me". Followed by the thing: dame la mano.',
+      de: 'Zwei Wörter, zusammengeschrieben: da, „gib“, und me, „mir“. Danach folgt die Sache: dame la mano.',
+    },
+  },
+  {
+    id: 'me-duele', level: 9, es: 'me duele …', pos: 'phrase',
+    en: ['my … hurts'], de: ['mir tut … weh'],
+    forms: ['me duelen'],
+    parts: [
+      { es: 'me', en: 'to me', de: 'mir' },
+      { es: 'duele', en: 'it hurts', de: 'es tut weh', form: { en: 'él/ella form of doler', de: 'él/ella-Form von doler' } },
+    ],
+    literal: { en: 'to-me it-hurts …', de: 'mir es-tut-weh …' },
+    note: {
+      en: 'Works like me gusta: the body part is what hurts me. With several things it becomes me duelen: me duelen los pies.',
+      de: 'Funktioniert wie me gusta: Der Körperteil tut mir weh. Bei mehreren Dingen heißt es me duelen: me duelen los pies.',
+    },
+  },
+  {
+    id: 'cuidado', level: 9, es: 'cuidado', pos: 'expression', syl: 'cui-*da*-do',
+    en: ['careful!', 'watch out!'], de: ['Vorsicht!', 'Achtung!'],
+    note: {
+      en: 'A warning. With con it names the danger: cuidado con la cabeza.',
+      de: 'Eine Warnung. Mit con nennt es die Gefahr: cuidado con la cabeza.',
+    },
+  },
+  {
+    id: 'asi', level: 9, es: 'así', pos: 'adverb', syl: 'a-*sí*',
+    en: ['like this', 'like that'], de: ['so'],
+    note: {
+      en: 'Shows or confirms the way something is done: así, muy bien.',
+      de: 'Zeigt oder bestätigt, wie etwas gemacht wird: así, muy bien.',
+    },
+  },
+  {
+    id: 'arriba', level: 9, es: 'arriba', pos: 'adverb', syl: 'a-*rri*-ba',
+    en: ['up'], de: ['oben', 'nach oben'],
+    note: {
+      en: 'Up, and upwards. The rr is rolled.',
+      de: 'Oben, und nach oben. Das rr wird gerollt.',
+    },
+  },
+  {
+    id: 'abajo', level: 9, es: 'abajo', pos: 'adverb', syl: 'a-*ba*-jo',
+    en: ['down'], de: ['unten', 'nach unten'],
+    note: {
+      en: 'Down, and downwards.',
+      de: 'Unten, und nach unten.',
+    },
+  },
+  {
+    id: 'adelante', level: 9, es: 'adelante', pos: 'adverb', syl: 'a-de-*lan*-te',
+    en: ['forward'], de: ['nach vorne', 'vorwärts'],
+    note: {
+      en: 'Towards the front. Also said for "come in" and "go ahead".',
+      de: 'In Richtung vorne. Auch für „herein“ und „nur zu“.',
+    },
+  },
+  {
+    id: 'atras', level: 9, es: 'atrás', pos: 'adverb', syl: 'a-*trás*',
+    en: ['backwards', 'back'], de: ['nach hinten', 'zurück'],
+    note: {
+      en: 'Towards the back. Stressed on the last syllable.',
+      de: 'In Richtung hinten. Auf der letzten Silbe betont.',
+    },
+  },
+  {
+    id: 'derecho-right', level: 9, es: 'derecho', pos: 'adjective', syl: 'de-*re*-cho',
+    en: ['right'], de: ['rechter', 'rechte'],
+    hint: { en: 'side', de: 'Seite' },
+    feminine: 'derecha', forms: ['derechos', 'derechas'],
+    note: {
+      en: 'The right side of the body: el pie derecho, la mano derecha. As a word on its own, derecho means "straight ahead".',
+      de: 'Die rechte Körperseite: el pie derecho, la mano derecha. Allein stehend heißt derecho „geradeaus“.',
+    },
+  },
+  {
+    id: 'izquierdo', level: 9, es: 'izquierdo', pos: 'adjective', syl: 'iz-*quier*-do',
+    en: ['left'], de: ['linker', 'linke'],
+    feminine: 'izquierda', forms: ['izquierdos', 'izquierdas'],
+    note: {
+      en: 'The left side: el pie izquierdo, la mano izquierda.',
+      de: 'Die linke Seite: el pie izquierdo, la mano izquierda.',
+    },
+  },
+  {
+    id: 'mas', level: 9, es: 'más', pos: 'adverb', syl: '*más*',
+    en: ['more'], de: ['mehr'],
+    note: {
+      en: 'More of something, and before a describing word "-er": más lento, slower. You know it from más despacio.',
+      de: 'Mehr von etwas, und vor einem beschreibenden Wort die Steigerung: más lento, langsamer. Bekannt aus más despacio.',
+    },
+  },
+  {
+    id: 'menos', level: 9, es: 'menos', pos: 'adverb', syl: '*me*-nos',
+    en: ['less'], de: ['weniger'],
+    note: {
+      en: 'The opposite of más: menos rápido, less fast.',
+      de: 'Das Gegenteil von más: menos rápido, weniger schnell.',
+    },
+  },
+  {
+    id: 'lento', level: 9, es: 'lento', pos: 'adjective', syl: '*len*-to',
+    en: ['slow'], de: ['langsam'],
+    feminine: 'lenta', forms: ['lentos', 'lentas'],
+    note: {
+      en: 'Describes a thing or person. For how something is done, despacio is also common.',
+      de: 'Beschreibt eine Sache oder Person. Dafür, wie etwas getan wird, sagt man auch despacio.',
+    },
+  },
+  {
+    id: 'rapido', level: 9, es: 'rápido', pos: 'adjective', syl: '*rá*-pi-do',
+    en: ['fast', 'quick'], de: ['schnell'],
+    feminine: 'rápida', forms: ['rápidos', 'rápidas'],
+    note: {
+      en: 'Stressed on the first syllable, shown by the accent. Also used for "quickly".',
+      de: 'Auf der ersten Silbe betont, das zeigt der Akzent.',
+    },
+  },
+  {
+    id: 'facil', level: 9, es: 'fácil', pos: 'adjective', syl: '*fá*-cil',
+    en: ['easy'], de: ['einfach', 'leicht'],
+    forms: ['fáciles'],
+    note: {
+      en: 'The same form for masculine and feminine. Plural: fáciles.',
+      de: 'Dieselbe Form für männlich und weiblich. Mehrzahl: fáciles.',
+    },
+  },
+  {
+    id: 'dificil', level: 9, es: 'difícil', pos: 'adjective', syl: 'di-*fí*-cil',
+    en: ['difficult', 'hard'], de: ['schwierig', 'schwer'],
+    forms: ['difíciles'],
+    note: {
+      en: 'The opposite of fácil. Plural: difíciles.',
+      de: 'Das Gegenteil von fácil. Mehrzahl: difíciles.',
+    },
+  },
+  {
+    id: 'sin', level: 9, es: 'sin', pos: 'preposition', syl: '*sin*',
+    en: ['without'], de: ['ohne'],
+    note: {
+      en: 'The opposite of con. Before a verb it takes the basic form: sin mirar, without looking.',
+      de: 'Das Gegenteil von con. Vor einem Verb steht die Grundform: sin mirar, ohne zu schauen.',
+    },
+  },
+  {
+    id: 'primero', level: 9, es: 'primero', pos: 'adverb', syl: 'pri-*me*-ro',
+    en: ['first'], de: ['zuerst'],
+    note: {
+      en: 'Starts a sequence. Después continues it.',
+      de: 'Beginnt eine Reihenfolge. Después setzt sie fort.',
+    },
+  },
+
+  // ── Level 10: Eating and drinking ────────────────────────────────────────────
+  {
+    id: 'querer', level: 10, es: 'querer', pos: 'verb', syl: 'que-*rer*',
+    en: ['to want'], de: ['wollen', 'möchten'],
+    forms: ['quiero', 'quieres', 'quiere', 'queremos', 'quieren'],
+    note: {
+      en: 'The e becomes ie when it is stressed: quiero, quieres, quiere. Followed by a thing, or by a verb in its basic form: quiero bailar.',
+      de: 'Das e wird zu ie, wenn es betont ist: quiero, quieres, quiere. Danach folgt eine Sache oder ein Verb in der Grundform: quiero bailar.',
+    },
+  },
+  {
+    id: 'algo', level: 10, es: 'algo', pos: 'pronoun', syl: '*al*-go',
+    en: ['something', 'anything'], de: ['etwas'],
+    note: {
+      en: 'An unnamed thing: ¿quieres tomar algo?',
+      de: 'Eine nicht genannte Sache: ¿quieres tomar algo?',
+    },
+  },
+  {
+    id: 'nada', level: 10, es: 'nada', pos: 'pronoun', syl: '*na*-da',
+    en: ['nothing'], de: ['nichts'],
+    note: {
+      en: 'After the verb it needs no before it: no quiero nada. You know it from de nada.',
+      de: 'Nach dem Verb braucht es no davor: no quiero nada. Bekannt aus de nada.',
+    },
+  },
+  {
+    id: 'otro', level: 10, es: 'otro', pos: 'adjective', syl: '*o*-tro',
+    en: ['another', 'other'], de: ['noch ein', 'ein anderer'],
+    feminine: 'otra', forms: ['otros', 'otras'],
+    note: {
+      en: 'One more, or a different one. Never with un or una before it: otra cerveza. You know it from otra vez.',
+      de: 'Noch eins, oder ein anderes. Nie mit un oder una davor: otra cerveza. Bekannt aus otra vez.',
+    },
+  },
+  {
+    id: 'ustedes', level: 10, es: 'ustedes', pos: 'pronoun', syl: 'us-*te*-des',
+    en: ['you (several people)'], de: ['ihr'],
+    note: {
+      en: 'How you address two or more people in Latin America, friends included. It takes the same verb form as ellos. Spain uses vosotros for friends.',
+      de: 'So spricht man in Lateinamerika zwei oder mehr Personen an, auch Freunde. Es bekommt dieselbe Verbform wie ellos. Spanien nimmt für Freunde vosotros.',
+    },
+  },
+  {
+    id: 'para-mi', level: 10, es: 'para mí', pos: 'phrase',
+    en: ['for me'], de: ['für mich'],
+    parts: [
+      { es: 'para', en: 'for', de: 'für' },
+      { es: 'mí', en: 'me', de: 'mich', form: { en: 'the form of yo after a preposition', de: 'die Form von yo nach einer Präposition' } },
+    ],
+    literal: { en: 'for me', de: 'für mich' },
+    note: {
+      en: 'How you say what you would like when ordering: para mí, un café.',
+      de: 'So sagt man beim Bestellen, was man möchte: para mí, un café.',
+    },
+  },
+  {
+    id: 'cerveza', level: 10, es: 'cerveza', article: 'la', pos: 'noun', syl: 'cer-*ve*-za',
+    en: ['beer'], de: ['Bier'],
+    forms: ['cervezas'],
+    note: {
+      en: 'Both c and z sound like s.',
+      de: 'C und z klingen beide wie ein scharfes s.',
+    },
+  },
+  {
+    id: 'vino', level: 10, es: 'vino', article: 'el', pos: 'noun', syl: '*vi*-no',
+    en: ['wine'], de: ['Wein'],
+    forms: ['vinos'],
+    note: {
+      en: 'The v sounds like a b.',
+      de: 'Das v klingt wie ein b.',
+    },
+  },
+  {
+    id: 'jugo', level: 10, es: 'jugo', article: 'el', pos: 'noun', syl: '*ju*-go',
+    en: ['juice'], de: ['Saft'],
+    forms: ['jugos'],
+    note: {
+      en: 'The word in Latin America. In Spain it is el zumo.',
+      de: 'Das Wort in Lateinamerika. In Spanien heißt es el zumo.',
+    },
+  },
+  {
+    id: 'botella', level: 10, es: 'botella', article: 'la', pos: 'noun', syl: 'bo-*te*-lla',
+    en: ['bottle'], de: ['Flasche'],
+    forms: ['botellas'],
+    note: {
+      en: 'With de for what is in it: una botella de agua.',
+      de: 'Mit de für den Inhalt: una botella de agua.',
+    },
+  },
+  {
+    id: 'pan', level: 10, es: 'pan', article: 'el', pos: 'noun', syl: '*pan*',
+    en: ['bread'], de: ['Brot'],
+    note: {
+      en: 'Bread in general, without an article after quiero and hay.',
+      de: 'Brot allgemein, ohne Artikel nach quiero und hay.',
+    },
+  },
+  {
+    id: 'carne', level: 10, es: 'carne', article: 'la', pos: 'noun', syl: '*car*-ne',
+    en: ['meat'], de: ['Fleisch'],
+    note: {
+      en: 'Feminine: la carne.',
+      de: 'Weiblich: la carne.',
+    },
+  },
+  {
+    id: 'pollo', level: 10, es: 'pollo', article: 'el', pos: 'noun', syl: '*po*-llo',
+    en: ['chicken'], de: ['Hähnchen', 'Huhn'],
+    note: {
+      en: 'The ll sounds like the y in "yes".',
+      de: 'Das ll klingt wie ein j.',
+    },
+  },
+  {
+    id: 'arroz', level: 10, es: 'arroz', article: 'el', pos: 'noun', syl: 'a-*rroz*',
+    en: ['rice'], de: ['Reis'],
+    note: {
+      en: 'Stressed on the last syllable, with a rolled rr.',
+      de: 'Auf der letzten Silbe betont, mit gerolltem rr.',
+    },
+  },
+  {
+    id: 'ensalada', level: 10, es: 'ensalada', article: 'la', pos: 'noun', syl: 'en-sa-*la*-da',
+    en: ['salad'], de: ['Salat'],
+    forms: ['ensaladas'],
+    note: {
+      en: 'A dish of raw vegetables.',
+      de: 'Ein Gericht aus rohem Gemüse.',
+    },
+  },
+  {
+    id: 'mesa', level: 10, es: 'mesa', article: 'la', pos: 'noun', syl: '*me*-sa',
+    en: ['table'], de: ['Tisch'],
+    forms: ['mesas'],
+    note: {
+      en: 'With para for the number of people: una mesa para dos.',
+      de: 'Mit para für die Zahl der Personen: una mesa para dos.',
+    },
+  },
+  {
+    id: 'cuenta', level: 10, es: 'cuenta', article: 'la', pos: 'noun', syl: '*cuen*-ta',
+    en: ['bill', 'check'], de: ['Rechnung'],
+    forms: ['cuentas'],
+    note: {
+      en: 'What you ask for at the end: la cuenta, por favor.',
+      de: 'Worum man am Ende bittet: la cuenta, por favor.',
+    },
+  },
+  {
+    id: 'cuanto', level: 10, es: 'cuánto', pos: 'question', syl: '*cuán*-to',
+    en: ['how much?', 'how many?'], de: ['wie viel?', 'wie viele?'],
+    forms: ['cuánta', 'cuántos', 'cuántas'],
+    note: {
+      en: 'Before a noun it follows it: cuánta agua, cuántos años, cuántas cervezas. You know it from ¿cuánto tiempo?',
+      de: 'Vor einem Nomen richtet es sich danach: cuánta agua, cuántos años, cuántas cervezas. Bekannt aus ¿cuánto tiempo?',
+    },
+  },
+  {
+    id: 'costar', level: 10, es: 'costar', pos: 'verb', syl: 'cos-*tar*',
+    en: ['to cost'], de: ['kosten'],
+    forms: ['cuesta', 'cuestan'],
+    note: {
+      en: 'The o becomes ue when it is stressed: cuesta, it costs; cuestan, they cost.',
+      de: 'Das o wird zu ue, wenn es betont ist: cuesta, es kostet; cuestan, sie kosten.',
+    },
+  },
+  {
+    id: 'euro', level: 10, es: 'euro', article: 'el', pos: 'noun', syl: '*eu*-ro',
+    en: ['euro'], de: ['Euro'],
+    forms: ['euros'],
+    note: {
+      en: 'Three sounds in two syllables: eu-ro, with e and u glided together.',
+      de: 'Zwei Silben: eu-ro, wobei e und u ineinander gleiten, nicht wie deutsches „oi“.',
+    },
+  },
+  {
+    id: 'pagar', level: 10, es: 'pagar', pos: 'verb', syl: 'pa-*gar*',
+    en: ['to pay'], de: ['bezahlen', 'zahlen'],
+    forms: ['pago', 'pagas', 'paga', 'pagamos', 'pagan'],
+    note: {
+      en: 'The thing you pay for follows directly: pago la cuenta.',
+      de: 'Die Sache folgt direkt: pago la cuenta.',
+    },
+  },
+  {
+    id: 'invitar', level: 10, es: 'invitar', pos: 'verb', syl: 'in-vi-*tar*',
+    en: ['to invite', 'to treat'], de: ['einladen'],
+    forms: ['invito', 'invitas', 'invita', 'invitamos', 'invitan'],
+    note: {
+      en: 'To invite someone, and to pay for someone: hoy invito yo, today it is on me.',
+      de: 'Jemanden einladen, auch zum Essen oder Trinken: hoy invito yo, heute lade ich ein.',
+    },
+  },
+  {
+    id: 'caro', level: 10, es: 'caro', pos: 'adjective', syl: '*ca*-ro',
+    en: ['expensive'], de: ['teuer'],
+    feminine: 'cara', forms: ['caros', 'caras'],
+    note: {
+      en: 'With a single r. Carro, with rr, is a car.',
+      de: 'Mit einfachem r. Carro, mit rr, ist ein Auto.',
+    },
+  },
+  {
+    id: 'barato', level: 10, es: 'barato', pos: 'adjective', syl: 'ba-*ra*-to',
+    en: ['cheap'], de: ['billig', 'günstig'],
+    feminine: 'barata', forms: ['baratos', 'baratas'],
+    note: {
+      en: 'The opposite of caro.',
+      de: 'Das Gegenteil von caro.',
+    },
+  },
+  {
+    id: 'frio', level: 10, es: 'frío', pos: 'adjective', syl: '*frí*-o',
+    en: ['cold'], de: ['kalt'],
+    feminine: 'fría', forms: ['fríos', 'frías'],
+    note: {
+      en: 'For food and drink it goes with estar: la cerveza está fría.',
+      de: 'Bei Essen und Getränken steht es mit estar: la cerveza está fría.',
+    },
+  },
+  {
+    id: 'caliente', level: 10, es: 'caliente', pos: 'adjective', syl: 'ca-*lien*-te',
+    en: ['hot', 'warm'], de: ['heiß', 'warm'],
+    forms: ['calientes'],
+    note: {
+      en: 'The same form for masculine and feminine. For food and drink, not for the weather.',
+      de: 'Dieselbe Form für männlich und weiblich. Für Essen und Getränke, nicht für das Wetter.',
+    },
+  },
+  {
+    id: 'rico', level: 10, es: 'rico', pos: 'adjective', syl: '*ri*-co',
+    en: ['tasty', 'delicious'], de: ['lecker'],
+    feminine: 'rica', forms: ['ricos', 'ricas'],
+    note: {
+      en: 'For food and drink, with estar: está muy rico. With ser, about a person, it means "rich".',
+      de: 'Für Essen und Getränke, mit estar: está muy rico. Mit ser, über eine Person, heißt es „reich“.',
+    },
+  },
+  {
+    id: 'tengo-sed', level: 10, es: 'tengo sed', pos: 'phrase',
+    en: ['I am thirsty'], de: ['ich habe Durst', 'ich bin durstig'],
+    parts: [
+      { es: 'tengo', en: 'I have', de: 'ich habe', form: { en: 'yo form of tener', de: 'yo-Form von tener' } },
+      { es: 'sed', en: 'thirst', de: 'Durst' },
+    ],
+    literal: { en: 'I-have thirst', de: 'ich-habe Durst' },
+    note: {
+      en: 'Like tengo hambre: Spanish has thirst.',
+      de: 'Wie tengo hambre: Das Spanische hat Durst.',
+    },
+  },
+  {
+    id: 'salud', level: 10, es: 'salud', pos: 'expression', syl: 'sa-*lud*',
+    en: ['cheers!'], de: ['Prost!', 'zum Wohl!'],
+    note: {
+      en: 'Said when raising a glass. The word means "health", la salud.',
+      de: 'Sagt man beim Anstoßen. Das Wort bedeutet „Gesundheit“, la salud.',
+    },
+  },
+  {
+    id: 'quince', level: 10, es: 'quince', pos: 'number', syl: '*quin*-ce',
+    en: ['fifteen'], de: ['fünfzehn'],
+    note: {
+      en: 'The qu sounds like k, the c like s.',
+      de: 'Das qu klingt wie k, das c wie ein scharfes s.',
+    },
+  },
+  {
+    id: 'veinte', level: 10, es: 'veinte', pos: 'number', syl: '*vein*-te',
+    en: ['twenty'], de: ['zwanzig'],
+    note: {
+      en: 'Two syllables: vein-te. The v sounds like a b.',
+      de: 'Zwei Silben: vein-te. Das v klingt wie ein b.',
+    },
+  },
+  {
+    id: 'cincuenta', level: 10, es: 'cincuenta', pos: 'number', syl: 'cin-*cuen*-ta',
+    en: ['fifty'], de: ['fünfzig'],
+    note: {
+      en: 'From cinco, five. The tens end in -enta.',
+      de: 'Von cinco, fünf. Die Zehner enden auf -enta.',
+    },
+  },
+  {
+    id: 'cien', level: 10, es: 'cien', pos: 'number', syl: '*cien*',
+    en: ['a hundred', 'one hundred'], de: ['hundert'],
+    note: {
+      en: 'Without un before it: cien euros.',
+      de: 'Ohne un davor: cien euros.',
     },
   },
 ];

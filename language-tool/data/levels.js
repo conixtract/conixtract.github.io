@@ -45,4 +45,19 @@ export const levels = [
     summary: 'Describe a normal day and week: what you do, when, and how often.',
     mission: 'Tell someone on which days you have class and how often you dance.',
   },
+  {
+    id: 8, key: 'places-directions', title: 'Places and directions', word: 'calle',
+    summary: 'Ask the way, say where things are, and say what there is in a place.',
+    mission: 'Ask someone where something is, for example: ¿Dónde está el baño?',
+  },
+  {
+    id: 9, key: 'body-instructions', title: 'Body and instructions', word: 'mano',
+    summary: 'Name parts of the body and follow simple instructions: look, wait, slower, again.',
+    mission: 'In your next class, listen for three instructions in Spanish and follow them without the translation.',
+  },
+  {
+    id: 10, key: 'eating-drinking', title: 'Eating and drinking', word: 'salud',
+    summary: 'Order, offer someone a drink, ask for the price and pay.',
+    mission: 'Offer someone a drink in Spanish: ¿Quieres tomar algo?',
+  },
 ];

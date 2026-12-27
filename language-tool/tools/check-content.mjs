@@ -58,9 +58,14 @@ const checkVocabulary = (text, where, report) => {
   const missing = vocabularyOf(text).filter((p) => !p.candidates.length).map((p) => p.text);
   if (missing.length) report.push(`${where}: not in words.js: ${missing.join(', ')}`);
 };
+const shownAs = new Map();
 for (const s of sentences) {
   if (!s.en?.length || !s.de?.length) errors.push(`sentence "${s.id}": needs English and German translations`);
   checkVocabulary(s.es, `sentence "${s.id}"`, errors);
+  // The first English translation is the task the learner sees, so it must lead to one sentence only.
+  const twin = shownAs.get(s.en?.[0]);
+  if (twin) errors.push(`sentence "${s.id}" and "${twin.id}" are both shown as "${s.en[0]}"`);
+  shownAs.set(s.en?.[0], s);
 }
 
 for (const g of grammar) {

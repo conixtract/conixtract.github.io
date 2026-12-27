@@ -708,4 +708,359 @@ export const grammar = [
       ] },
     ],
   },
+
+  // ── Level 8 ──────────────────────────────────────────────────────────────
+  {
+    id: 'hay-estar', level: 8, words: ['hay', 'donde-esta', 'estar'],
+    title: { en: 'Hay and está', de: 'Hay und está' },
+    summary: { en: 'what exists, and where a known thing is', de: 'was es gibt, und wo eine bekannte Sache ist' },
+    blocks: [
+      { p: {
+        en: 'Hay says that something exists: "there is" and "there are". It is the same word for one thing and for many. After it comes un, una, a number or mucho, never el or la.',
+        de: 'Hay sagt, dass es etwas gibt. Es ist dasselbe Wort für eine Sache und für viele. Danach steht un, una, eine Zahl oder mucho, nie el oder la.',
+      } },
+      { p: {
+        en: 'Está says where a thing is that both speakers already know about. It comes with el, la or a name.',
+        de: 'Está sagt, wo eine Sache ist, die beide Sprecher schon kennen. Es steht mit el, la oder einem Namen.',
+      } },
+      { table: {
+        head: ['hay', 'está'],
+        rows: [
+          ['Hay un bar en la esquina.', 'El bar está en la esquina.'],
+          ['¿Hay un baño aquí?', '¿Dónde está el baño?'],
+          ['Hay dos restaurantes.', 'Los restaurantes están cerca.'],
+        ],
+      } },
+      { p: {
+        en: 'One exception to remember: where an event takes place is said with ser, not estar. La fiesta es en un bar: the party is (takes place) in a bar.',
+        de: 'Eine Ausnahme zum Merken: Wo ein Ereignis stattfindet, sagt man mit ser, nicht mit estar. La fiesta es en un bar: Die Party ist (findet statt) in einer Bar.',
+      } },
+      { examples: [
+        { es: '¿Hay un bar por aquí?', en: 'Is there a bar around here?', de: 'Gibt es hier in der Nähe eine Bar?' },
+        { es: 'Sí, hay un bar en la esquina.', en: 'Yes, there is a bar on the corner.', de: 'Ja, an der Ecke gibt es eine Bar.' },
+        { es: '¿Dónde está el baño?', en: 'Where is the bathroom?', de: 'Wo ist die Toilette?' },
+        { es: 'Hoy no hay clase.', en: 'There is no class today.', de: 'Heute gibt es keinen Kurs.' },
+      ] },
+    ],
+  },
+  {
+    id: 'al-del', level: 8, words: ['a', 'de', 'al-lado'],
+    title: { en: 'Al and del', de: 'Al und del' },
+    summary: { en: 'a + el and de + el merge', de: 'a + el und de + el verschmelzen' },
+    blocks: [
+      { p: {
+        en: 'When a or de meets the article el, the two words merge into one. This always happens, in speech and in writing. With la, los and las nothing merges.',
+        de: 'Wenn a oder de auf den Artikel el trifft, verschmelzen die beiden Wörter zu einem. Das geschieht immer, beim Sprechen und beim Schreiben. Mit la, los und las verschmilzt nichts. Das Deutsche kennt das von „zum“ und „vom“.',
+      } },
+      { table: {
+        head: [{ en: 'words', de: 'Wörter' }, { en: 'become', de: 'werden zu' }, { en: 'example', de: 'Beispiel' }],
+        rows: [
+          ['a + el', 'al', 'Llego al centro.'],
+          ['de + el', 'del', 'al lado del bar'],
+          ['a + la', 'a la', 'Llego a la estación.'],
+          ['de + la', 'de la', 'cerca de la plaza'],
+        ],
+      } },
+      { p: {
+        en: 'Él with an accent, "he", never merges: es de él, it is his.',
+        de: 'Él mit Akzent, „er“, verschmilzt nie: es de él, es gehört ihm.',
+      } },
+      { examples: [
+        { es: '¿Cómo llego al centro?', en: 'How do I get to the centre?', de: 'Wie komme ich ins Zentrum?' },
+        { es: 'La clase es allí, al lado del bar.', en: 'The class is there, next to the bar.', de: 'Der Kurs ist dort, neben der Bar.' },
+        { es: 'Mi casa está cerca de la plaza.', en: 'My house is near the square.', de: 'Mein Haus ist in der Nähe vom Platz.' },
+      ] },
+    ],
+  },
+  {
+    id: 'directions', level: 8, words: ['a-la-derecha', 'a-la-izquierda', 'derecho', 'cerca', 'lejos', 'al-lado', 'entre', 'alli', 'por-aqui'],
+    title: { en: 'Where things are', de: 'Wo etwas ist' },
+    summary: { en: 'left, right, straight ahead, near, far, next to', de: 'links, rechts, geradeaus, nah, weit, neben' },
+    blocks: [
+      { table: {
+        head: [{ en: 'Spanish', de: 'Spanisch' }, { en: 'meaning', de: 'Bedeutung' }],
+        rows: [
+          ['a la derecha', { en: 'on the right, to the right', de: 'rechts, nach rechts' }],
+          ['a la izquierda', { en: 'on the left, to the left', de: 'links, nach links' }],
+          ['(todo) derecho', { en: 'straight ahead', de: 'geradeaus' }],
+          ['aquí', { en: 'here', de: 'hier' }],
+          ['allí', { en: 'there', de: 'dort' }],
+          ['cerca (de)', { en: 'near', de: 'in der Nähe (von)' }],
+          ['lejos (de)', { en: 'far (from)', de: 'weit (von)' }],
+          ['al lado (de)', { en: 'next to', de: 'neben' }],
+          ['entre … y …', { en: 'between … and …', de: 'zwischen … und …' }],
+          ['en la esquina', { en: 'on the corner', de: 'an der Ecke' }],
+          ['a cinco minutos', { en: 'five minutes away', de: 'fünf Minuten entfernt' }],
+        ],
+      } },
+      { p: {
+        en: 'Derecha and derecho differ by one letter. A la derecha is "to the right". Derecho, with o and without a la, is "straight ahead". Listen for the last vowel.',
+        de: 'Derecha und derecho unterscheiden sich in einem Buchstaben. A la derecha heißt „nach rechts“. Derecho, mit o und ohne a la, heißt „geradeaus“. Achte auf den letzten Vokal.',
+      } },
+      { p: {
+        en: 'Cerca, lejos and al lado stand alone, or take de before the place they refer to: está cerca, está cerca de la plaza.',
+        de: 'Cerca, lejos und al lado stehen allein, oder mit de vor dem Ort, auf den sie sich beziehen: está cerca, está cerca de la plaza.',
+      } },
+      { examples: [
+        { es: 'El baño está a la derecha.', en: 'The bathroom is on the right.', de: 'Die Toilette ist rechts.' },
+        { es: 'Todo derecho y después a la izquierda.', en: 'Straight ahead and then to the left.', de: 'Geradeaus und dann nach links.' },
+        { es: 'La tienda está entre el bar y el restaurante.', en: 'The shop is between the bar and the restaurant.', de: 'Der Laden ist zwischen der Bar und dem Restaurant.' },
+        { es: 'Está lejos de aquí.', en: 'It is far from here.', de: 'Es ist weit von hier.' },
+      ] },
+    ],
+  },
+
+  // ── Level 9 ──────────────────────────────────────────────────────────────
+  {
+    id: 'instructions', level: 9, words: ['mirar', 'esperar', 'escuchar', 'mover', 'ven-aqui', 'dame'],
+    title: { en: 'Instructions', de: 'Aufforderungen' },
+    summary: { en: 'mira, espera, escucha: telling one person what to do', de: 'mira, espera, escucha: einer Person sagen, was sie tun soll' },
+    blocks: [
+      { p: {
+        en: 'To tell one person you call tú to do something, use the same form as for él and ella, without a pronoun. Baila means "he dances", and said to someone it means "dance!".',
+        de: 'Um eine Person, die man mit tú anspricht, zu etwas aufzufordern, nimmt man dieselbe Form wie für él und ella, ohne Pronomen. Baila heißt „er tanzt“, und zu jemandem gesagt heißt es „tanz!“.',
+      } },
+      { table: {
+        head: [{ en: 'verb', de: 'Verb' }, { en: 'to one person', de: 'an eine Person' }, { en: 'to a group', de: 'an eine Gruppe' }, { en: 'meaning', de: 'Bedeutung' }],
+        rows: [
+          ['mirar', 'mira', 'miren', { en: 'look', de: 'schau, schaut' }],
+          ['escuchar', 'escucha', 'escuchen', { en: 'listen', de: 'hör zu, hört zu' }],
+          ['esperar', 'espera', 'esperen', { en: 'wait', de: 'warte, wartet' }],
+          ['mover', 'mueve', 'muevan', { en: 'move', de: 'beweg, bewegt' }],
+          ['empezar', 'empieza', 'empiecen', { en: 'start', de: 'fang an, fangt an' }],
+        ],
+      } },
+      { p: {
+        en: 'A teacher speaks to the whole class, so in class you will mostly hear the group forms. You only need to recognise them for now: the vowel of the ending flips, from a to e and from e to a.',
+        de: 'Eine Lehrerin spricht zur ganzen Gruppe, im Kurs hörst du also meist die Gruppenformen. Vorerst musst du sie nur erkennen: Der Vokal der Endung kippt, von a zu e und von e zu a.',
+      } },
+      { p: {
+        en: 'A few common instructions are irregular and are learned as they are: ven, "come", and da, "give". Me is attached to the end: dame, "give me".',
+        de: 'Einige häufige Aufforderungen sind unregelmäßig und werden als Ganzes gelernt: ven, „komm“, und da, „gib“. Me wird hinten angehängt: dame, „gib mir“.',
+      } },
+      { examples: [
+        { es: 'Mira mis pies.', en: 'Look at my feet.', de: 'Schau auf meine Füße.' },
+        { es: 'Escucha la música.', en: 'Listen to the music.', de: 'Hör auf die Musik.' },
+        { es: 'Espera, por favor.', en: 'Wait, please.', de: 'Warte, bitte.' },
+        { es: 'Dame la mano.', en: 'Give me your hand.', de: 'Gib mir die Hand.' },
+      ] },
+    ],
+  },
+  {
+    id: 'plural', level: 9, words: ['mano', 'pie', 'lugar', 'vez'],
+    title: { en: 'More than one', de: 'Die Mehrzahl' },
+    summary: { en: 'manos, lugares, veces', de: 'manos, lugares, veces' },
+    blocks: [
+      { table: {
+        head: [{ en: 'the word ends in', de: 'das Wort endet auf' }, { en: 'add', de: 'Endung' }, { en: 'one', de: 'eines' }, { en: 'several', de: 'mehrere' }],
+        rows: [
+          [{ en: 'a vowel', de: 'Vokal' }, '-s', 'la mano', 'las manos'],
+          [{ en: 'a consonant', de: 'Konsonant' }, '-es', 'el lugar', 'los lugares'],
+          ['-z', '-ces', 'la vez', 'las veces'],
+          ['-ción', '-ciones', 'la canción', 'las canciones'],
+        ],
+      } },
+      { p: {
+        en: 'The article and every describing word go into the plural as well: el pie derecho becomes los pies derechos.',
+        de: 'Der Artikel und jedes beschreibende Wort gehen mit in die Mehrzahl: el pie derecho wird zu los pies derechos.',
+      } },
+      { p: {
+        en: 'With parts of the body Spanish uses el and la where English uses "my" and "your": dame la mano, give me your hand. Whose hand it is follows from the sentence.',
+        de: 'Bei Körperteilen nimmt das Spanische el und la, wo das Englische „my“ und „your“ sagt: dame la mano, gib mir die Hand. Das Deutsche macht es genauso.',
+      } },
+      { examples: [
+        { es: 'Mueve los brazos.', en: 'Move your arms.', de: 'Beweg die Arme.' },
+        { es: 'Dos pasos a la derecha.', en: 'Two steps to the right.', de: 'Zwei Schritte nach rechts.' },
+        { es: 'Tengo los pies cansados.', en: 'My feet are tired.', de: 'Meine Füße sind müde.' },
+      ] },
+    ],
+  },
+  {
+    id: 'doler', level: 9, words: ['me-duele', 'me-gusta'],
+    title: { en: 'Saying what hurts', de: 'Sagen, was wehtut' },
+    summary: { en: 'me duele, me duelen', de: 'me duele, me duelen' },
+    blocks: [
+      { p: {
+        en: 'Me duele works exactly like me gusta: the body part is the one doing something, and me says who feels it. German builds it the same way: "mir tut der Rücken weh".',
+        de: 'Me duele funktioniert genau wie me gusta: Der Körperteil tut etwas, und me sagt, wer es spürt. Das Deutsche baut es genauso: „mir tut der Rücken weh“.',
+      } },
+      { table: {
+        head: [{ en: 'what hurts', de: 'was wehtut' }, { en: 'form', de: 'Form' }, { en: 'example', de: 'Beispiel' }],
+        rows: [
+          [{ en: 'one thing', de: 'eine Sache' }, 'me duele', 'Me duele la espalda.'],
+          [{ en: 'several things', de: 'mehrere Sachen' }, 'me duelen', 'Me duelen los pies.'],
+        ],
+      } },
+      { p: {
+        en: 'The body part takes el or la, not mi. The same holds for me gusta with several things: me gustan estas canciones.',
+        de: 'Der Körperteil bekommt el oder la, nicht mi. Dasselbe gilt für me gusta bei mehreren Dingen: me gustan estas canciones.',
+      } },
+      { examples: [
+        { es: 'Me duele la cabeza.', en: 'My head hurts.', de: 'Mir tut der Kopf weh.' },
+        { es: 'Me duelen los pies.', en: 'My feet hurt.', de: 'Mir tun die Füße weh.' },
+        { es: 'Hoy me duelen las piernas.', en: 'My legs hurt today.', de: 'Heute tun mir die Beine weh.' },
+      ] },
+    ],
+  },
+  {
+    id: 'more-less', level: 9, words: ['mas', 'menos', 'lento', 'rapido', 'mas-despacio'],
+    title: { en: 'More and less', de: 'Mehr und weniger' },
+    summary: { en: 'más lento, menos rápido', de: 'más lento, menos rápido' },
+    blocks: [
+      { p: {
+        en: 'Spanish has no ending like English "-er". Más goes before the describing word instead: más lento, slower; más fácil, easier. Menos does the opposite.',
+        de: 'Das Spanische hat keine Endung wie das deutsche „-er“. Stattdessen steht más vor dem beschreibenden Wort: más lento, langsamer; más fácil, einfacher. Menos bewirkt das Gegenteil.',
+      } },
+      { table: {
+        head: [{ en: 'Spanish', de: 'Spanisch' }, { en: 'meaning', de: 'Bedeutung' }],
+        rows: [
+          ['más lento', { en: 'slower', de: 'langsamer' }],
+          ['más rápido', { en: 'faster', de: 'schneller' }],
+          ['más arriba', { en: 'higher, further up', de: 'höher, weiter oben' }],
+          ['menos rápido', { en: 'less fast', de: 'weniger schnell' }],
+          ['más música', { en: 'more music', de: 'mehr Musik' }],
+        ],
+      } },
+      { p: {
+        en: 'Two common words do not use más: "better" is mejor and "worse" is peor. They come in a later level.',
+        de: 'Zwei häufige Wörter kommen ohne más aus: „besser“ heißt mejor und „schlechter“ peor. Sie folgen in einem späteren Level.',
+      } },
+      { examples: [
+        { es: 'Más lento, por favor.', en: 'Slower, please.', de: 'Langsamer, bitte.' },
+        { es: 'Ahora más rápido.', en: 'Now faster.', de: 'Jetzt schneller.' },
+        { es: 'El brazo más arriba.', en: 'Your arm higher.', de: 'Den Arm höher.' },
+      ] },
+    ],
+  },
+
+  // ── Level 10 ─────────────────────────────────────────────────────────────
+  {
+    id: 'querer', level: 10, words: ['querer', 'para-mi'],
+    title: { en: 'The verb querer', de: 'Das Verb querer' },
+    summary: { en: 'to want: quiero, quieres, quiere', de: 'wollen: quiero, quieres, quiere' },
+    blocks: [
+      { p: {
+        en: 'Querer is how you say what you want and how you offer something. Its e becomes ie wherever it is stressed, like empezar and tener.',
+        de: 'Mit querer sagt man, was man möchte, und bietet etwas an. Das e wird zu ie, wo es betont ist, wie bei empezar und tener.',
+      } },
+      { table: {
+        head: [{ en: 'person', de: 'Person' }, { en: 'form', de: 'Form' }, { en: 'meaning', de: 'Bedeutung' }],
+        rows: [
+          ['yo', 'quiero', { en: 'I want', de: 'ich will, ich möchte' }],
+          ['tú', 'quieres', { en: 'you want', de: 'du willst' }],
+          ['él, ella', 'quiere', { en: 'he, she wants', de: 'er, sie will' }],
+          ['nosotros', 'queremos', { en: 'we want', de: 'wir wollen' }],
+          ['ellos, ellas, ustedes', 'quieren', { en: 'they want, you (group) want', de: 'sie wollen, ihr wollt' }],
+        ],
+      } },
+      { p: {
+        en: 'After it comes a thing, or a verb in its basic form: quiero un café, quiero bailar. Quiero is direct but not rude when ordering, as long as por favor follows. Para mí, "for me", is an equally common way to order.',
+        de: 'Danach folgt eine Sache oder ein Verb in der Grundform: quiero un café, quiero bailar. Quiero ist beim Bestellen direkt, aber nicht unhöflich, solange por favor folgt. Para mí, „für mich“, ist ebenso üblich.',
+      } },
+      { examples: [
+        { es: '¿Quieres tomar algo?', en: 'Do you want something to drink?', de: 'Möchtest du etwas trinken?' },
+        { es: 'Quiero un café, por favor.', en: 'I would like a coffee, please.', de: 'Ich möchte einen Kaffee, bitte.' },
+        { es: 'Para mí, un jugo.', en: 'For me, a juice.', de: 'Für mich einen Saft.' },
+        { es: '¿Quieres bailar?', en: 'Do you want to dance?', de: 'Möchtest du tanzen?' },
+      ] },
+    ],
+  },
+  {
+    id: 'ustedes', level: 10, words: ['ustedes', 'tu'],
+    title: { en: 'Talking to a group: ustedes', de: 'Eine Gruppe ansprechen: ustedes' },
+    summary: { en: 'you, when it is more than one person', de: 'ihr, wenn es mehr als eine Person ist' },
+    blocks: [
+      { p: {
+        en: 'English has one "you". Spanish asks how many people you are talking to. In Latin America, two or more people are ustedes, whether they are friends or strangers. The verb takes the same form as for ellos.',
+        de: 'Das Spanische unterscheidet wie das Deutsche, wie viele Personen man anspricht. In Lateinamerika sind zwei oder mehr Personen ustedes, egal ob Freunde oder Fremde. Das Verb bekommt dieselbe Form wie bei ellos.',
+      } },
+      { table: {
+        head: [{ en: 'talking to', de: 'man spricht zu' }, { en: 'pronoun', de: 'Pronomen' }, { en: 'example', de: 'Beispiel' }],
+        rows: [
+          [{ en: 'one friend', de: 'einem Freund' }, 'tú', '¿Qué quieres?'],
+          [{ en: 'a group', de: 'einer Gruppe' }, 'ustedes', '¿Qué quieren?'],
+          [{ en: 'one person, formal', de: 'einer Person, förmlich' }, 'usted', '¿Qué quiere?'],
+        ],
+      } },
+      { p: {
+        en: 'Usted is the polite form for one person, for example an older stranger. It takes the él and ella form. Among dancers and friends, tú is normal. You need to recognise usted, because waiters and shop staff may use it with you.',
+        de: 'Usted ist die Höflichkeitsform für eine Person, etwa eine ältere fremde Person, wie das deutsche „Sie“. Es bekommt die Form von él und ella. Unter Tänzern und Freunden ist tú normal. Erkennen solltest du usted, weil Kellner und Verkäufer es dir gegenüber benutzen können.',
+      } },
+      { p: {
+        en: 'Spain has one more form for a group of friends, vosotros, with its own endings: ¿qué queréis? You only need to recognise it.',
+        de: 'Spanien hat eine weitere Form für eine Gruppe von Freunden, vosotros, mit eigenen Endungen: ¿qué queréis? Du musst sie nur erkennen.',
+      } },
+      { examples: [
+        { es: '¿Qué quieren tomar?', en: 'What would you all like to drink?', de: 'Was möchtet ihr trinken?' },
+        { es: '¿Ustedes son de aquí?', en: 'Are you all from here?', de: 'Seid ihr von hier?' },
+        { es: '¿Ustedes bailan salsa?', en: 'Do you all dance salsa?', de: 'Tanzt ihr Salsa?' },
+      ] },
+    ],
+  },
+  {
+    id: 'numbers-100', level: 10, words: ['quince', 'veinte', 'cincuenta', 'cien', 'cuanto', 'costar'],
+    title: { en: 'Numbers to 100 and prices', de: 'Zahlen bis 100 und Preise' },
+    summary: { en: 'how the numbers are built, and asking what something costs', de: 'wie die Zahlen gebaut sind, und nach dem Preis fragen' },
+    blocks: [
+      { table: {
+        head: ['13–19', { en: 'tens', de: 'Zehner' }, { en: 'in between', de: 'dazwischen' }],
+        rows: [
+          ['trece (13)', 'veinte (20)', 'veintiuno (21)'],
+          ['catorce (14)', 'treinta (30)', 'veintidós (22)'],
+          ['quince (15)', 'cuarenta (40)', 'treinta y uno (31)'],
+          ['dieciséis (16)', 'cincuenta (50)', 'treinta y cinco (35)'],
+          ['diecisiete (17)', 'sesenta (60)', 'cuarenta y dos (42)'],
+          ['dieciocho (18)', 'setenta (70)', 'cincuenta y ocho (58)'],
+          ['diecinueve (19)', 'ochenta (80)', 'noventa y nueve (99)'],
+          ['', 'noventa (90)', 'cien (100)'],
+        ],
+      } },
+      { p: {
+        en: 'The pattern: 16 to 19 are "ten and six" written as one word, dieciséis. 21 to 29 are one word too, veintiuno. From 31 on it is three words with y: treinta y uno. The tens come first, as in English and unlike German.',
+        de: 'Das Muster: 16 bis 19 sind „zehn und sechs“ in einem Wort, dieciséis. 21 bis 29 sind ebenfalls ein Wort, veintiuno. Ab 31 sind es drei Wörter mit y: treinta y uno. Die Zehner stehen zuerst, anders als im Deutschen.',
+      } },
+      { p: {
+        en: 'Only four of these numbers are vocabulary in this level. The table is for looking up the rest when you need them.',
+        de: 'Nur vier dieser Zahlen sind in diesem Level Vokabeln. Die Tabelle ist zum Nachschlagen der übrigen.',
+      } },
+      { p: {
+        en: 'For a price, ask ¿cuánto cuesta? for one thing and ¿cuánto cuestan? for several. The answer uses cuesta or cuestan, or just son with the amount.',
+        de: 'Nach dem Preis fragt man mit ¿cuánto cuesta? bei einer Sache und ¿cuánto cuestan? bei mehreren. Die Antwort nimmt cuesta oder cuestan, oder einfach son mit dem Betrag.',
+      } },
+      { examples: [
+        { es: '¿Cuánto cuesta la cerveza?', en: 'How much is the beer?', de: 'Wie viel kostet das Bier?' },
+        { es: 'Cuesta cinco euros.', en: 'It costs five euros.', de: 'Es kostet fünf Euro.' },
+        { es: 'Son veinte euros.', en: 'That is twenty euros.', de: 'Das macht zwanzig Euro.' },
+        { es: 'La clase cuesta quince euros.', en: 'The class costs fifteen euros.', de: 'Der Kurs kostet fünfzehn Euro.' },
+      ] },
+    ],
+  },
+  {
+    id: 'algo-nada', level: 10, words: ['algo', 'nada', 'nunca', 'no'],
+    title: { en: 'Something and nothing', de: 'Etwas und nichts' },
+    summary: { en: 'algo, nada, and the double no', de: 'algo, nada, und das doppelte no' },
+    blocks: [
+      { p: {
+        en: 'Algo is "something". Nada is "nothing". When nada comes after the verb, no has to stand before the verb as well. Two negatives are correct in Spanish and do not cancel each other.',
+        de: 'Algo heißt „etwas“. Nada heißt „nichts“. Wenn nada nach dem Verb steht, muss zusätzlich no vor dem Verb stehen. Zwei Verneinungen sind im Spanischen richtig und heben sich nicht auf.',
+      } },
+      { table: {
+        head: [{ en: 'Spanish', de: 'Spanisch' }, { en: 'word for word', de: 'Wort für Wort' }, { en: 'meaning', de: 'Bedeutung' }],
+        rows: [
+          ['Quiero algo.', { en: 'I-want something', de: 'ich-will etwas' }, { en: 'I want something.', de: 'Ich möchte etwas.' }],
+          ['No quiero nada.', { en: 'not I-want nothing', de: 'nicht ich-will nichts' }, { en: 'I don\'t want anything.', de: 'Ich möchte nichts.' }],
+          ['No canto nunca.', { en: 'not I-sing never', de: 'nicht ich-singe nie' }, { en: 'I never sing.', de: 'Ich singe nie.' }],
+        ],
+      } },
+      { p: {
+        en: 'As a short answer, nada stands alone: nada, gracias.',
+        de: 'Als kurze Antwort steht nada allein: nada, gracias.',
+      } },
+      { examples: [
+        { es: '¿Quieres tomar algo?', en: 'Do you want something to drink?', de: 'Möchtest du etwas trinken?' },
+        { es: 'No quiero nada, gracias.', en: 'I don\'t want anything, thank you.', de: 'Ich möchte nichts, danke.' },
+        { es: 'Nada, gracias.', en: 'Nothing, thank you.', de: 'Nichts, danke.' },
+      ] },
+    ],
+  },
 ];

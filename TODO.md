@@ -8,10 +8,11 @@ checked off once they are merged to `main`. Newest finished items first.
 ### To decide or design together
 - [ ] Tune the numbers of the progress rules after using them (3 days, 80 and 60 percent,
       review gaps, 5 new items, session size)
-- [ ] Review the level plan for levels 8 to 17 in `CURRICULUM.md`
+- [ ] Review the level plan for levels 11 to 17 in `CURRICULUM.md`
 - [ ] Collect the phrases really used in class and at socials for the dance level (level 15)
 
 ### To build
+- [ ] A link to the dictionary entry in every "Correct" / "Not correct" box
 - [ ] Sentences like "Mi amigo es Carlos" once "mi" is taught (level 5 in the plan)
 - [ ] Focused practice, further task types: there and back, rebuild it, words in use, mixed
       grammar, journal, say it, my mistakes
@@ -24,9 +25,9 @@ checked off once they are merged to `main`. Newest finished items first.
       of a syllable), which is what much of the salsa community speaks
 
 ### Content
-- [ ] Write levels 8 to 17 (plan in `CURRICULUM.md`), each with a text for focused practice.
-      Stage C is next: places and directions, body and instructions, eating and drinking
-- [ ] Have the Spanish and German of levels 1 to 7 checked by a native speaker or teacher
+- [ ] Write levels 11 to 17 (plan in `CURRICULUM.md`), each with a text for focused practice.
+      Stage D is next: when and where, and want, can, must
+- [ ] Have the Spanish and German of levels 1 to 10 checked by a native speaker or teacher
 
 ## Done
 
@@ -36,6 +37,8 @@ checked off once they are merged to `main`. Newest finished items first.
 - [x] Levels 1 to 3: a word is learned after two different days
 - [x] The learning day changes at 4 in the morning, so a night lies between two recalls that count
 - [x] The home page shows which level is open early and how many of its words are met
+- [x] Stage C written: levels 8 to 10 (places and directions, body and instructions, eating
+      and drinking) with 95 words and phrases, 115 sentences, 11 grammar topics and 3 texts
 - [x] A failed level check cannot be retaken on the same day
 - [x] Debug box removed from the home page
 - [x] Multiple choice in vocabulary practice, daily exercises and the level check: the
