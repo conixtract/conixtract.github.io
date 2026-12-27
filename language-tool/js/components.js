@@ -1,9 +1,10 @@
 /* Pieces used by several views. */
 import { h, svg, icon, choiceGroup } from './dom.js';
 import { speak } from './speech.js';
-import { translationOf, formsOf } from './practice.js';
+import { translationOf, formsOf, spanishOf } from './practice.js';
 import { ipaOf } from './phonetics.js';
-import { settings, setSetting } from './progress.js';
+import { settings, setSetting, isKnown } from './progress.js';
+import { vocabularyOf } from './content.js';
 
 /* Text in one of the languages, marked up so it is pronounced and hyphenated correctly. */
 export const es = (text, props) => h('span', { lang: 'es', class: 'es', ...props }, text);
@@ -137,3 +138,17 @@ export function thinkFirst(buttons, focusAfter) {
     }, 'Show answers'));
   return box;
 }
+
+/* Links to the dictionary for a feedback box: the entry of a word, or the entries of
+   the words in a sentence ({ es }). Only words the learner has met are linked. */
+export function dictionaryLinks(item) {
+  const isWord = 'pos' in item;
+  const entries = isWord ? [item] : vocabularyOf(item.es).map((part) => part.candidates.find(isKnown));
+  const met = [...new Set(entries)].filter((word) => word && isKnown(word));
+  if (!met.length) return null;
+  return h('div', { class: 'dictionary-links' },
+    h('span', { class: 'muted' }, 'Dictionary'),
+    h('ul', { class: 'link-list' }, met.map((word) =>
+      h('li', null, h('a', { href: `#/dictionary/${word.id}` }, es(isWord ? spanishOf(word) : word.es.replace(' …', '')))))));
+}
+

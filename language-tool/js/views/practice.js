@@ -3,7 +3,7 @@ import {
   h, icon, fill, choiceGroup,
 } from '../dom.js';
 import {
-  es, speakButton, translationPair, ipaLine, germanControl, progressBar, toast, plural, thinkFirst,
+  es, speakButton, translationPair, ipaLine, germanControl, progressBar, toast, plural, thinkFirst, dictionaryLinks,
 } from '../components.js';
 import {
   knownWords, knownSentences, settings, setSetting, recordOf, gradeItem, recordSentence,
@@ -184,6 +184,7 @@ export function practiceView({ setInSession }) {
           // The choices already show the solution; repeat it only where it can be listened to.
           (answer === 'type' || toSpanish) && solution,
           toSpanish && ipaLine(item),
+          dictionaryLinks(item),
           h('div', { class: 'button-row' }, next, accept),
         ].filter(Boolean));
         next.focus({ preventScroll: true });

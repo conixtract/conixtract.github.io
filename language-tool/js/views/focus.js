@@ -226,6 +226,7 @@ export function focusView({ setInSession }, startId) {
             h('p', { class: 'solution' }, es(line.es), speakButton(line.es)), ipaLine(line),
             h('p', { class: 'muted' }, meaning(line)),
           ],
+          about: line,
           onNext: () => {
             index += 1;
             if (index < text.lines.length) return ask();
@@ -340,6 +341,7 @@ export function focusView({ setInSession }, startId) {
             h('p', { class: 'solution' }, es(item.to[0]), speakButton(item.to[0])), ipaLine({ es: item.to[0] }),
             item.to.length > 1 && h('p', { class: 'muted' }, 'Also right: ', es(item.to.slice(1).join(' · '))),
           ],
+          about: { es: item.to[0] },
           allowOverride: value !== null,
           onNext: ({ correct }) => {
             if (!correct) missed.push({ es: item.to[0], en: item.task.en, de: item.task.de });

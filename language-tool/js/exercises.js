@@ -4,7 +4,7 @@
    ctx: { speaking, listening, german: { isShown, toggle }, done(result) } */
 import { h, icon, fill } from './dom.js';
 import {
-  es, speakButton, translationPair, wordByWord, ipaLine, toast, plural, thinkFirst,
+  es, speakButton, translationPair, wordByWord, ipaLine, toast, plural, thinkFirst, dictionaryLinks,
 } from './components.js';
 import { speak } from './speech.js';
 import {
@@ -33,15 +33,16 @@ function verdictLine(correct) {
   return h('p', { class: 'verdict' }, icon(correct ? 'check' : 'cross'), correct ? 'Correct' : 'Not correct');
 }
 
-/* Fills the feedback box. result.correct may still change through "Count as correct". */
-export function showFeedback(box, result, { body = [], allowOverride = false, onNext }) {
+/* Fills the feedback box. result.correct may still change through "Count as correct".
+   about: the word or sentence ({ es }) the task was about, linked to the dictionary. */
+export function showFeedback(box, result, { body = [], about, allowOverride = false, onNext }) {
   const draw = () => {
     box.className = `feedback ${result.correct ? 'feedback-right' : 'feedback-wrong'}`;
     const next = nextButton('Next', () => onNext(result));
     const override = allowOverride && !result.correct && h('button', {
       type: 'button', class: 'button', onclick: () => { result.correct = true; draw(); },
     }, 'Count as correct');
-    fill(box, verdictLine(result.correct), ...body.filter(Boolean), h('div', { class: 'button-row' }, next, override));
+    fill(box, verdictLine(result.correct), ...body.filter(Boolean), about && dictionaryLinks(about), h('div', { class: 'button-row' }, next, override));
     next.focus({ preventScroll: true });
     box.scrollIntoView({ block: 'nearest' });
   };
@@ -116,6 +117,7 @@ function spokenAnswer(ctx, task, prompt, item) {
     const yes = nextButton('I said it right', () => ctx.done({ correct: true }));
     fill(area,
       solutionOf(item),
+      dictionaryLinks(item),
       h('div', { class: 'button-row' }, yes,
         h('button', { type: 'button', class: 'button', onclick: () => ctx.done({ correct: false }) }, 'Not yet')));
     yes.focus({ preventScroll: true });
@@ -133,6 +135,7 @@ function recall({ item }, ctx) {
   const finish = ({ correct, note }, typed) => showFeedback(box, { correct }, {
     // After a miss, show how the phrase is built: understanding it helps more than repeating it.
     body: [note && h('p', null, hintFor[note]), solutionOf(item), !correct && wordByWord(item)],
+    about: item,
     allowOverride: Boolean(typed),
     onNext: ctx.done,
   });
@@ -164,7 +167,7 @@ function meaning({ target, options, audio }, ctx) {
         if (options[k] === target) mark('choice-right', 'check', '(correct answer)');
         else if (options[k] === option) mark('choice-wrong', 'cross', '(your answer, not correct)');
       });
-      showFeedback(box, { correct: option === target }, { body: [solutionOf(target)], onNext: ctx.done });
+      showFeedback(box, { correct: option === target }, { body: [solutionOf(target)], about: target, onNext: ctx.done });
     },
   }, translationPair(option)));
   const exercise = h('div', { class: 'exercise' },
@@ -193,6 +196,7 @@ function dictation({ target, form: oneForm }, ctx) {
         solutionOf(heard),
         h('p', { class: 'muted' }, translationPair(target)),
       ],
+      about: target,
       onNext: ctx.done,
     });
   };
@@ -237,7 +241,7 @@ function build({ sentence, extra }, ctx) {
     controls.remove();
     const built = [...answer.children].map((tile) => tile.textContent).join(' ');
     showFeedback(box, { correct: checked && isSameSentence(built, sentence.es) }, {
-      body: [solutionOf(sentence)], onNext: ctx.done,
+      body: [solutionOf(sentence)], about: sentence, onNext: ctx.done,
     });
   }
 

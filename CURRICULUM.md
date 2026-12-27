@@ -561,6 +561,8 @@ and 2.
 - **2026-12-26, dance level:** one dedicated dance level among the later levels, in place of
   an optional pack of dance words. It is short on vocabulary and consists mostly of
   phrases and sentences that actually get used. Requested by the learner.
+- **2026-12-27, dictionary links:** every box that says "Correct" or "Not correct" links
+  to the dictionary (learner's wish). For a sentence, each of its words is linked.
 - **2026-12-27, multiple choice:** in vocabulary practice, the daily exercises and the
   level check, the answers are hidden until the learner asks for them. The quick round
   is unchanged, because it is about speed. Reason given by the learner: time to think before the offered

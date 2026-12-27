@@ -405,6 +405,9 @@ a.entry[aria-current] { background: var(--selected); box-shadow: inset 4px 0 0 v
 .link-list { display: flex; flex-wrap: wrap; gap: 4px 20px; }
 .link-list a { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; }
 .link-list .es { font-size: 1.1875rem; }
+.dictionary-links { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 16px; }
+.dictionary-links .link-list { gap: 0 16px; margin: 0; padding: 0; list-style: none; }
+.dictionary-links .link-list .es { font-size: 1.0625rem; }
 .topic-language { justify-self: start; }
 
 .table-scroll { overflow-x: auto; }
