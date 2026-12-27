@@ -91,7 +91,7 @@ progress including the level check and stepping back, and a mission per level.
 - The debug box on the home page can skip a day, learn the current level and make half
   of the previous level fade.
 
-**Not built yet:** dialogues, islands, a note field for the missions, the personal word
+**Not built yet:** islands, a note field for the missions, the personal word
 list, Latin American listening, and levels 4 to 17.
 
 ## Method
@@ -175,11 +175,43 @@ while testing. They are constants in `language-tool/js/schedule.js`.
   - A manual "step back a level" in the settings, for when the learner feels shaky.
   - The dictionary keeps every word that was already introduced, also after a step back.
 
-## Focused work: concept
+## Focused practice
 
 For when there is more time and quiet: longer tasks that need concentration, on paper or
-on the screen. **Concept under discussion. Nothing is built or decided.** The reasons are
-in findings 16 to 27.
+on the screen. The reasons are in findings 16 to 27.
+
+**State on 2026-12-27:** the concept is decided and a first version is built: the six
+steps below for the texts of levels 1 to 3. The further task types are not built.
+
+### Decisions
+
+- **First version:** steps 1 to 6 for levels 1 to 3 (learner agreed).
+- **Typing is the normal case, paper is offered for every task.** A page on paper is
+  checked by Claude: after the task the site hands over a ready prompt, to be pasted into
+  a new chat together with a photo of the page. The prompt explains the course, the level,
+  the task, the solution and how to answer, so nothing has to be explained by hand.
+- **Free writing is corrected the same way**, typed or on paper. The site adds an example,
+  a checklist and a list of words it does not know.
+- **Focused practice does not count for moving up a level.**
+- **Name and place:** "Focused practice", third on the home page, between vocabulary
+  practice and the dictionary.
+- **Bar at the bottom of the phone:** Home, the kind of exercise used last, Dictionary,
+  Grammar. The kind of exercise is changed on the home page. Dictionary and grammar are
+  needed during an exercise, so an exercise in progress is kept when the learner looks
+  something up and comes back.
+
+### How the first version works
+
+- A text opens once every word in it has been met, like a sentence.
+- Level 1 has steps 1 to 4, level 2 adds "Change it", level 3 adds "Your version".
+- "Change it" works sentence by sentence, each with one instruction.
+- Typed dictation, gaps and changes are checked by the site. A typed translation is
+  compared with the original: missing words are underlined, and a different wording can
+  be counted as correct by hand or sent to Claude.
+- What is done is shown per text. Texts written by the learner are saved and part of
+  the backup.
+- The prompt for Claude is built in `language-tool/js/focus.js`. It lists the words the
+  learner knows, so that corrections stay within reach.
 
 ### What the research suggests
 
@@ -201,7 +233,7 @@ in findings 16 to 27.
   judge their own work too kindly. Comparing with a model text helps to notice
   differences (finding 23).
 
-### Proposal: one text per level, worked through in several ways
+### The idea: one text per level, worked through in several ways
 
 Each level gets one short dialogue or text from its situation, for example two people
 meeting at a party. A focus session works through that one text. Doing several tasks on
@@ -269,15 +301,13 @@ Further task types, mixed in over time:
 - Content per level: one text with translation, a handful of changes, one writing prompt
   with a model and a checklist. Dialogues were planned as a content type anyway.
 
-### Open questions about focused work
+### Not built yet
 
-- [ ] Which tasks belong in the first version? Proposal: steps 1 to 6 for levels 1 to 3.
-- [ ] Paper or typed as the normal case?
-- [ ] Should focused work count for moving up a level?
-- [ ] Is a model text with a checklist enough for free writing, knowing that the site
-      cannot really correct it?
-- [ ] What is it called, and where does it go in the menu? The bar at the bottom of the
-      phone has five entries already.
+- The further task types above: there and back, rebuild it, words in use, mixed grammar,
+  journal, say it, my mistakes.
+- A choice of how long to work. For now the learner picks single steps.
+- Sending the photo along from the site. For now the prompt is copied, opened in Claude
+  through a link, or shared, and the photo is attached there.
 
 ## Level plan, second draft
 
@@ -401,9 +431,12 @@ recognising it, without changing what the learner speaks.
 - **2026-12-26, dance level:** one dedicated dance level among the later levels, in place of
   an optional pack of dance words. It is short on vocabulary and consists mostly of
   phrases and sentences that actually get used. Requested by the learner.
-- **2026-12-27, focused work:** a new kind of exercise for longer, concentrated work,
-  including tasks on paper, is wanted. Ideas are collected and the concept is fleshed out
-  before anything is built (learner). See "Focused work: concept".
+- **2026-12-27, focused practice:** a new kind of exercise for longer, concentrated work,
+  including tasks on paper. The concept was worked out first, then decided by the learner
+  and built in a first version. The decisions are listed under "Focused practice".
+- **2026-12-27, navigation on the phone:** the bar shows Home, the exercise used last,
+  Dictionary and Grammar, and a running exercise survives a look into the dictionary or
+  the grammar (learner).
 - **2026-12-26, saved progress is permanent:** progress must survive every change to the
   curriculum. The save refers to words by id and to levels by a lasting key, and older
   formats are migrated. Reason: the learner does not want to start from scratch each time

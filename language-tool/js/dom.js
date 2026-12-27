@@ -38,6 +38,8 @@ const ICONS = {
   back: 'M14.5 5.5 8 12l6.5 6.5',
   check: 'M5 12.5l4.5 4.5L19 7.5',
   cross: 'M6.5 6.5l11 11M17.5 6.5l-11 11',
+  focus: 'M4 20h4L19 9l-4-4L4 16zM13 7l4 4',
+  copy: 'M9 9h10v11H9zM5 15V4h10',
   lock: 'M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3',
 };
 export const icon = (name) =>

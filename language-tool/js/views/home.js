@@ -6,6 +6,9 @@ import {
   skippedDays, debug,
 } from '../progress.js';
 import { outlook } from '../session.js';
+import {
+  textsToShow, isTextOpen, wordsToMeet, stepsOf, stepsDone,
+} from '../focus.js';
 import { inDays, levelNotice, levelProgressBlock } from './daily.js';
 
 function sectionLink({ href, iconName, title, status }) {
@@ -24,6 +27,14 @@ function dailyStatus() {
   const parts = [o.reviews && plural(o.reviews, 'review'), o.fresh && plural(o.fresh, 'new item')].filter(Boolean);
   if (parts.length) return parts.join(' and ');
   return o.nextReview ? `Nothing due. Next review ${inDays(o.nextReview)}.` : 'Nothing due';
+}
+
+function focusStatus() {
+  const shown = textsToShow();
+  const open = shown.filter(isTextOpen);
+  if (!open.length) return shown.length ? `Opens after ${plural(wordsToMeet(shown[0]).length, 'more word')}` : 'No texts yet';
+  const latest = open.at(-1);
+  return `${latest.title}: ${stepsDone(latest)} of ${stepsOf(latest).length} steps done`;
 }
 
 /* Tools to test the level system without waiting for days. */
@@ -81,6 +92,7 @@ export function homeView({ refresh }) {
           href: '#/practice', iconName: 'practice', title: 'Vocabulary practice',
           status: known ? `${known} words and phrases, ${plural(knownSentences().length, 'sentence')}` : 'Nothing to practise yet',
         }),
+        sectionLink({ href: '#/focus', iconName: 'focus', title: 'Focused practice', status: focusStatus() }),
         sectionLink({
           href: '#/dictionary', iconName: 'dictionary', title: 'Dictionary',
           status: known ? `${known} words and phrases` : 'Fills up as you learn',

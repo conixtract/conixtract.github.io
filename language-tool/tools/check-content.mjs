@@ -1,6 +1,8 @@
 /* Checks the content in ../data. Run from anywhere:
      node language-tool/tools/check-content.mjs */
-import { levels, words, sentences, grammar, getWord, vocabularyOf, sentenceUsesOnly } from '../js/content.js';
+import {
+  levels, words, sentences, grammar, texts, getWord, vocabularyOf, sentenceUsesOnly,
+} from '../js/content.js';
 import { tokenize } from '../js/text.js';
 
 const errors = [];
@@ -72,11 +74,41 @@ for (const g of grammar) {
   }
 }
 
+// Texts for focused practice: every word must be taught by the level of the text.
+const textIds = new Set();
+for (const t of texts) {
+  const where = `text "${t.id}"`;
+  if (!t.id || textIds.has(t.id)) errors.push(`${where}: missing or duplicate id`);
+  textIds.add(t.id);
+  if (!LEVEL_IDS.has(t.level)) errors.push(`${where}: unknown level ${t.level}`);
+  if (!t.title || !t.intro?.en || !t.intro?.de) errors.push(`${where}: needs a title and an intro`);
+  const withinLevel = (spanish, what) => {
+    const late = vocabularyOf(spanish).filter((p) => !p.candidates.some((w) => w.level <= t.level)).map((p) => p.text);
+    if (late.length) errors.push(`${where}, ${what}: not taught by level ${t.level}: ${late.join(', ')}`);
+  };
+  t.lines.forEach((line, i) => {
+    const what = `line ${i + 1}`;
+    if (!line.who || !line.es || !line.en || !line.de) errors.push(`${where}, ${what}: needs who, es, en and de`);
+    if (!line.gap || line.es.split(line.gap).length !== 2) errors.push(`${where}, ${what}: the gap "${line.gap}" must occur exactly once in the line`);
+    withinLevel(line.es, what);
+  });
+  (t.changes ?? []).forEach((change, i) => {
+    const what = `change ${i + 1}`;
+    if (!change.task?.en || !change.task?.de || !change.from || !change.to?.length) errors.push(`${where}, ${what}: needs task, from and to`);
+    [change.from, ...(change.to ?? [])].forEach((s) => withinLevel(s, what));
+  });
+  if (t.writing) {
+    const w = t.writing;
+    if (!w.prompt?.en || !w.points?.length || !w.model || !w.checklist?.length) errors.push(`${where}: writing needs prompt, points, model and checklist`);
+    withinLevel(w.model ?? '', 'writing model');
+  }
+}
+
 for (const { id, title } of levels) {
   const known = (w) => w.level <= id;
   const count = (list, test) => list.filter(test).length;
   console.log(`Level ${id} ${title}: ${count(words, known)} words, `
-    + `${count(sentences, (s) => sentenceUsesOnly(s, known))} sentences, ${count(grammar, known)} grammar topics in total`);
+    + `${count(sentences, (s) => sentenceUsesOnly(s, known))} sentences, ${count(grammar, known)} grammar topics, ${count(texts, known)} texts in total`);
 }
 warnings.forEach((w) => console.warn(`warning  ${w}`));
 errors.forEach((e) => console.error(`error    ${e}`));

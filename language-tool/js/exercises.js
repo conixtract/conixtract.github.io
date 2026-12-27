@@ -14,7 +14,7 @@ import { normalizeAnswer, stripAccents } from './text.js';
 
 const SPECIAL_LETTERS = ['á', 'é', 'í', 'ó', 'ú', 'ü', 'ñ'];
 
-function say(text) {
+export function say(text) {
   const problem = speak(text);
   if (problem) toast(problem);
 }
@@ -22,7 +22,7 @@ function say(text) {
 const taskRow = (ctx, text) => h('div', { class: 'task-row' }, h('p', { class: 'task' }, text), ctx.german.toggle());
 
 /* The button that ends an exercise. It takes the focus, so Enter moves on. */
-function nextButton(label, onclick) {
+export function nextButton(label, onclick) {
   return h('button', {
     type: 'button', class: 'button button-primary', 'data-next': true, onclick,
     onkeydown: (e) => { if (e.repeat) e.preventDefault(); }, // a held Enter key must not skip the feedback
@@ -34,7 +34,7 @@ function verdictLine(correct) {
 }
 
 /* Fills the feedback box. result.correct may still change through "Count as correct". */
-function showFeedback(box, result, { body = [], allowOverride = false, onNext }) {
+export function showFeedback(box, result, { body = [], allowOverride = false, onNext }) {
   const draw = () => {
     box.className = `feedback ${result.correct ? 'feedback-right' : 'feedback-wrong'}`;
     const next = nextButton('Next', () => onNext(result));
@@ -54,7 +54,7 @@ const solutionOf = (item) => h('div', { class: 'solution-block' },
   ipaLine(item));
 
 /* A text field with the Spanish letters, a Check button and "Show answer". */
-function typedForm({ spanish, onAnswer, onGiveUp }) {
+export function typedForm({ spanish, onAnswer, onGiveUp }) {
   const input = h('input', {
     type: 'text', class: 'field answer-input', lang: spanish ? 'es' : null, 'aria-label': 'Your answer', 'data-autofocus': true,
     autocomplete: 'off', autocorrect: 'off', autocapitalize: 'none', spellcheck: 'false', enterkeyhint: 'done',
@@ -88,7 +88,7 @@ function typedForm({ spanish, onAnswer, onGiveUp }) {
   return { form, input };
 }
 
-const hintFor = {
+export const hintFor = {
   accent: 'Watch the accents. This is the exact spelling:',
   article: 'Learn the noun with its article:',
 };

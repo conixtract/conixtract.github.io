@@ -127,7 +127,7 @@ main {
     inset: auto 0 0;
     z-index: 10;
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(4, 1fr);
     padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
     background: var(--surface);
     border-top: 1px solid var(--border);
@@ -145,8 +145,8 @@ main {
     line-height: 1.1;
   }
   .site-nav a[aria-current] { color: var(--accent); border-top-color: var(--accent); font-weight: 700; }
-  .in-session { --tabbar: 0px; }
-  .in-session .site-nav { display: none; }
+  /* One exercise only: the kind used last. The others are reached from the home page. */
+  .site-nav a.nav-exercise:not(.current-exercise) { display: none; }
 }
 @media (min-width: 760px) {
   :root { --gutter: 32px; }
@@ -296,6 +296,55 @@ main {
 .word-list .es { font-size: 1.3125rem; font-weight: 700; }
 .topic-list { border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); overflow: hidden; }
 .topic-list li + li { border-top: 1px solid var(--border); }
+
+/* ── Focused practice ────────────────────────────────────────────────────── */
+.focus section, .focus .work, .focus .summary { display: grid; gap: 12px; }
+.focus .summary:empty { display: none; }
+button.back { border: 0; background: none; padding: 0 8px 0 0; color: var(--accent); }
+.step-list { border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); overflow: hidden; }
+.step-list li + li { border-top: 1px solid var(--border); }
+.step { display: flex; align-items: center; gap: 16px; width: 100%; min-height: 64px; padding: 10px 16px; border: 0; background: none; text-align: left; line-height: 1.3; }
+.step:hover { background: var(--hover); }
+.step:focus-visible { outline-offset: -4px; }
+.step-number { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border: 1px solid var(--control-border); border-radius: 50%; color: var(--accent); font-weight: 700; }
+.step-number .icon { width: 20px; height: 20px; stroke-width: 2.5; }
+.step-text { display: grid; }
+.step-title { font-weight: 700; }
+.dialogue { display: grid; gap: 14px; }
+.dialogue > li { display: grid; gap: 2px; min-width: 0; }
+.who { color: var(--text-muted); font-size: 0.875rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+.line { font-size: 1.25rem; line-height: 1.4; }
+.line.es, .line .es { font-size: 1.3125rem; }
+.dialogue:not(.show-meaning) .line-meaning { display: none; }
+.dialogue.hide-text .line-text { visibility: hidden; }
+.dialogue.translate > li { gap: 6px; }
+.gap { display: inline-block; width: auto; min-height: 40px; padding: 2px 8px; margin: 2px 2px; font: inherit; }
+.blank { letter-spacing: 0.1em; }
+.gap-result { display: inline-flex; align-items: center; gap: 6px; }
+.gap-result s { color: var(--text-muted); }
+.mark { display: inline-flex; vertical-align: middle; margin-left: 4px; }
+.mark .icon { width: 20px; height: 20px; stroke-width: 2.5; }
+.mark-right { color: var(--correct); }
+.mark-wrong { color: var(--wrong); }
+.checked { display: grid; gap: 4px; justify-items: start; font-size: 1.25rem; }
+.model { color: var(--text-muted); font-family: var(--serif); }
+.model u { text-decoration-thickness: 2px; text-underline-offset: 0.2em; color: var(--text); }
+.button-small { min-height: 44px; padding: 6px 14px; font-size: 1rem; }
+.task-change { font-size: 1.25rem; }
+.focus .prompt { margin-top: 0; }
+.points, .numbered { display: grid; gap: 8px; padding-left: 1.4em; }
+.points { list-style: disc; }
+.numbered { list-style: decimal; }
+textarea.field { display: block; min-height: 9em; resize: vertical; line-height: 1.5; }
+.own-text { font-family: var(--serif); font-size: 1.3125rem; line-height: 1.5; white-space: pre-wrap; }
+.prompt-text { font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace; font-size: 0.875rem; white-space: pre-wrap; }
+.checklist { display: grid; }
+.checklist .check { align-items: flex-start; padding: 8px 0; }
+.checklist .check input { margin-top: 3px; flex: none; }
+details > summary { min-height: 44px; display: flex; align-items: center; color: var(--accent); font-weight: 700; cursor: pointer; }
+details[open] > summary { margin-bottom: 8px; }
+.focus .letters { display: flex; flex-wrap: wrap; }
+.focus .letter { width: 44px; }
 
 /* ── Dictionary and grammar ──────────────────────────────────────────────── */
 .lookup-list { display: grid; gap: 16px; align-content: start; }

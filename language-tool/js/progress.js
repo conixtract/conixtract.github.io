@@ -29,7 +29,11 @@ export const LAST_LEVEL = levels.length;
    items      word id → record, see schedule.js
    sentences  sentence id → { seen, right }
    missions   level key → true
-   settings, skippedDays */
+   work       focused practice: text id → { steps: { step id → { day, mode, right?,
+              total? } }, writing }
+   settings, skippedDays
+
+   A new field that has a default when it is missing needs no new format. */
 
 const DEFAULT_SETTINGS = {
   content: 'words',     // vocabulary practice: words | sentences
@@ -38,6 +42,8 @@ const DEFAULT_SETTINGS = {
   german: 'hide',       // hide | show: German next to the English
   speak: 'off',         // off | on: the learner can speak aloud right now
   listen: 'on',         // on | off: the learner can listen right now
+  exercise: 'daily',    // daily | practice | focus: the kind of exercise used last
+  focusMode: 'type',    // type | paper: how focused practice is answered
 };
 const ALLOWED = {
   content: ['words', 'sentences'],
@@ -46,6 +52,8 @@ const ALLOWED = {
   german: ['hide', 'show'],
   speak: ['off', 'on'],
   listen: ['on', 'off'],
+  exercise: ['daily', 'practice', 'focus'],
+  focusMode: ['type', 'paper'],
 };
 const wordsOfLevel = (level) => words.filter((w) => w.level === level);
 const levelByKey = new Map(levels.map((l) => [l.key, l]));
@@ -91,6 +99,7 @@ export function restore(raw, renamed = renamedIds) {
     items: {},
     sentences: {},
     missions: {},
+    work: {},
   };
   if (typeof save.focus?.key === 'string') state.focus = { key: save.focus.key, manual: save.focus.manual === true };
   for (const key of Object.keys(ALLOWED)) {
@@ -110,6 +119,9 @@ export function restore(raw, renamed = renamedIds) {
   }
   for (const [id, r] of Object.entries(isObject(save.sentences) ? save.sentences : {})) {
     if (isObject(r)) state.sentences[id] = { ...r, seen: count(r.seen), right: count(r.right) };
+  }
+  for (const [id, r] of Object.entries(isObject(save.work) ? save.work : {})) {
+    if (isObject(r)) state.work[id] = { ...r, steps: isObject(r.steps) ? r.steps : {}, writing: typeof r.writing === 'string' ? r.writing : '' };
   }
   for (const [key, done] of Object.entries(isObject(save.missions) ? save.missions : {})) {
     if (done === true) state.missions[key] = true;
@@ -261,6 +273,22 @@ export const isMissionDone = (level) => state.missions[levels[level - 1].key] ==
 export function setMissionDone(level, done) {
   const { key } = levels[level - 1];
   if (done) state.missions[key] = true; else delete state.missions[key];
+  save();
+}
+
+// ── Focused practice ───────────────────────────────────────────────────────
+const NO_WORK = { steps: {}, writing: '' };
+export const workOn = (textId) => state.work[textId] ?? NO_WORK;
+
+/* result: { mode: 'type' | 'paper', right?, total? } */
+export function recordStep(textId, step, result) {
+  const work = state.work[textId] ?? { steps: {}, writing: '' };
+  work.steps[step] = { ...result, day: today() };
+  state.work[textId] = work;
+  save();
+}
+export function saveWriting(textId, text) {
+  state.work[textId] = { ...(state.work[textId] ?? { steps: {} }), writing: text };
   save();
 }
 

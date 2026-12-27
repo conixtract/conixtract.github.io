@@ -26,6 +26,22 @@ export function canListen() {
   return voices.length === 0 || voices.some((v) => langOf(v).startsWith('es'));
 }
 
+/* Speaks several texts one after the other. Returns an error message or null. */
+export function speakAll(texts) {
+  const problem = speak(texts[0]);
+  if (problem) return problem;
+  const voice = findVoice();
+  for (const text of texts.slice(1)) {
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = voice ? voice.lang.replace('_', '-') : 'es-MX';
+    if (voice) utterance.voice = voice;
+    utterance.rate = 0.85;
+    synth.speak(utterance); // queued behind the ones before
+  }
+  return null;
+}
+export const stopSpeaking = () => synth?.cancel();
+
 /* Speaks the text. Returns an error message, or null if it was started. */
 export function speak(text) {
   if (!synth) return 'This browser has no speech output.';

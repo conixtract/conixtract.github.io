@@ -6,9 +6,6 @@ checked off once they are merged to `main`. Newest finished items first.
 ## Open
 
 ### To decide or design together
-- [ ] Focused work (longer tasks, also on paper): decide the concept in `CURRICULUM.md`,
-      then build it. Ideas from the user: gap-fills, paragraph translation in a context,
-      longer dictation, creative writing, grammar exercises
 - [ ] Tune the numbers of the progress rules after using them (3 days, 80 and 60 percent,
       review gaps, 5 new items, session size)
 - [ ] Review the level plan for levels 4 to 17 in `CURRICULUM.md`
@@ -17,7 +14,10 @@ checked off once they are merged to `main`. Newest finished items first.
 
 ### To build
 - [ ] Sentences like "Mi amigo es Carlos" once "mi" is taught (level 5 in the plan)
-- [ ] Dialogues as a content type, for listening and reading
+- [ ] Focused practice, further task types: there and back, rebuild it, words in use, mixed
+      grammar, journal, say it, my mistakes
+- [ ] Focused practice: take the photo on the site and hand it to Claude together with the prompt
+- [ ] Focused practice: a choice of how long to work
 - [ ] Islands: the learner's own short texts, with audio and a timer
 - [ ] A note field for the missions: what I wanted to say and could not
 - [ ] A personal word list that joins the reviews
@@ -25,12 +25,19 @@ checked off once they are merged to `main`. Newest finished items first.
       of a syllable), which is what much of the salsa community speaks
 
 ### Content
-- [ ] Write levels 4 to 17 (plan in `CURRICULUM.md`)
+- [ ] Write levels 4 to 17 (plan in `CURRICULUM.md`), each with a text for focused practice
 
 ## Done
 
-### Focused work
+### Focused practice
 - [x] Research and a first concept for longer, focused tasks (in `CURRICULUM.md`)
+- [x] First version: one text per level for levels 1 to 3, worked through in six steps
+      (listen and read, dictation, fill the gaps, translate it, change it, your version)
+- [x] Every task by typing or on paper
+- [x] A ready prompt for Claude to check a page on paper or a free text, with copy, link and share
+- [x] Focused practice is third on the home page and does not count for moving up
+- [x] Phone bar: Home, the exercise used last, Dictionary, Grammar
+- [x] An exercise in progress is kept when looking something up in the dictionary or grammar
 
 ### Language tool: masculine and feminine forms
 - [x] Words with two forms show both together: el amigo / la amiga

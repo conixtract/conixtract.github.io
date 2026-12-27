@@ -29,6 +29,7 @@ const expected = {
   'format-2-stepped-back.json': { level: 1, stepBack: { from: 2, manual: false }, unlocked: [1, 2], mission: 1, settings: { german: 'show', speak: 'on' } },
   'format-2-finished.json': { level: 3, finished: true, unlocked: [1, 2, 3] },
   'format-3-level-2.json': { level: 2, stepBack: null, unlocked: [1, 2], mission: 1 },
+  'format-3-focused-practice.json': { level: 2, stepBack: null, unlocked: [1, 2], settings: { exercise: 'focus', focusMode: 'paper' } },
 };
 for (const name of fs.readdirSync(dir).filter((f) => f.endsWith('.json'))) {
   check(name, () => {
@@ -50,6 +51,7 @@ for (const name of fs.readdirSync(dir).filter((f) => f.endsWith('.json'))) {
       for (const [id, record] of Object.entries(original.items)) assert.deepEqual(current().items[id], record, `record of ${id}`);
       assert.deepEqual(current().sentences, original.sentences, 'sentences');
       assert.equal(current().skippedDays, original.skippedDays);
+      assert.deepEqual(current().work, original.work ?? {}, 'focused practice');
     }
     // loading is stable: a second round changes nothing
     const once = current();
@@ -96,6 +98,14 @@ check('levels were added after the course was finished', () => {
   const save = base(); save.passed = levels.slice(0, -1).map((l) => l.key); save.items = learned(words, today); // as if the last level were new
   use(save);
   assert(!P.isCourseFinished()); assert.equal(P.currentLevel(), levels.length);
+});
+check('a text of focused practice was removed, or the save is older than focused practice', () => {
+  const save = base(); save.work = { 'a-text-that-is-gone': { steps: { gaps: { day: 5, mode: 'type', right: 3, total: 4 } }, writing: 'Hola.' }, broken: 7 };
+  use(save);
+  assert.deepEqual(current().work['a-text-that-is-gone'].steps.gaps, { day: 5, mode: 'type', right: 3, total: 4 }); assert.equal(current().work.broken, undefined);
+  use(base()); assert.deepEqual(current().work, {}); assert.deepEqual(P.workOn('t-at-the-party'), { steps: {}, writing: '' });
+  P.recordStep('t-at-the-party', 'listen', { mode: 'type' }); P.saveWriting('t-small-talk', 'Hola.');
+  assert.equal(current().work['t-at-the-party'].steps.listen.mode, 'type'); assert.equal(current().work['t-small-talk'].writing, 'Hola.'); assert.deepEqual(current().work['t-small-talk'].steps, {});
 });
 check('a word was renamed', () => {
   const state = P.restore({ format: P.FORMAT, items: { 'old-id': { days: 3, learned: true, due: 7 }, 'other-old': { days: 1 }, hola: { days: 2 } } }, { 'old-id': 'gracias', 'other-old': 'hola' });

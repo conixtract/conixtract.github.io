@@ -33,6 +33,13 @@ Static GitHub Pages site, no build step and no server. See `README.md` for the s
   `renamedIds` in `data/words.js`). When the save format changes, add a migration and a
   save file as described at the top of `language-tool/js/progress.js`, and run
   `node language-tool/tools/check-saves.mjs` before merging anything that touches progress.
+- **Navigation:** on phones the bottom bar shows Home, the kind of exercise used last,
+  Dictionary and Grammar. The user looks things up during an exercise, so a running
+  exercise must survive leaving its page and coming back (see `app.js`), and the bar must
+  stay visible during exercises.
+- **Focused practice:** texts are in `data/texts.js` and may only use words up to their
+  level. Paper answers and free writing are checked by Claude through a prompt built in
+  `js/focus.js`; keep that prompt complete enough that a new chat needs no explanation.
 - **Phonetic spelling** comes from `language-tool/js/phonetics.js`, not from the data. A word
   needs its own `ipa` only if the rules get it wrong.
 - **Masculine and feminine:** a word with both forms gets `feminine` in `data/words.js`. Both

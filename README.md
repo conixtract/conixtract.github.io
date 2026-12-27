@@ -13,6 +13,9 @@ Live at **https://conixtract.github.io**.
 | `/impressum.html`, `/privacy.html` | same files + `cv/` | legal pages of the CV site |
 | `/language-tool/` | `language-tool/` | personal tool for learning Spanish |
 
+Inside the language tool: daily exercises, vocabulary practice, focused practice (longer
+tasks, also on paper), a dictionary and a grammar lookup.
+
 ## Stack
 
 Static files only — no build step, no bundler.
@@ -47,11 +50,13 @@ language-tool/            the language tool, served at /language-tool/
   index.html              entry point
   app.js                  page frame and routing (#/dictionary/casa etc.)
   style.css               styles
-  data/                   all learning content: levels, words and phrases, sentences, grammar
+  data/                   all learning content: levels, words and phrases, sentences, grammar,
+                          and the texts for focused practice
   js/schedule.js          the rules for progress: review gaps, learned, moving up, stepping back
   js/progress.js          the learner's saved state
   js/session.js           what a session and a level check contain
   js/exercises.js         the exercise screens
+  js/focus.js             focused practice: its steps, checking, and the prompt for Claude
   js/phonetics.js         phonetic spelling (IPA), worked out from the Spanish spelling
   js/                     further logic (content, practice, speech) and shared UI
   js/views/               one file per page
