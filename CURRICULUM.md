@@ -608,7 +608,13 @@ Cambridge gives guided learning hours for English, counted from zero and meant a
 guideline: about 180 to 200 for A2, 350 to 400 for B1, 500 to 600 for B2, 700 to 800 for
 C1 and 1,000 to 1,200 for C2. A1 is quoted at 90 to 100 hours in secondary sources. Guided
 hours are lessons plus set tasks. At 5 hours a week, a year gives about 260 hours:
-beyond A2, on the way to B1. Research on
+beyond A2, on the way to B1.
+For Spanish itself the closest data are the course lengths of Instituto Cervantes
+centres, which differ from centre to centre: 60 class hours for A1, 90 to 120 for A2,
+120 to 150 for B1 and 150 to 180 for B2. Added up from zero that is about 150 to 180
+hours for A2, 270 to 330 for B1 and 420 to 510 for B2, somewhat below the English
+figures. These are class hours without homework, for learners of any first language.
+Only the FSI figure is specific to English speakers, and it aims much higher. Research on
 third languages shows that learners draw on the languages they already know. Which one
 dominates is debated, and I found no study of German, then English, then Spanish.
 My own assessment, not from a source: English supplies thousands of related words
@@ -616,6 +622,9 @@ My own assessment, not from a source: English supplies thousands of related word
 and Sie, which Spanish also has (tú, usted).
 Sources: [FSI, archived](https://webarchive.library.unt.edu/web/20210105072258/https://www.state.gov/foreign-language-training),
 [Cambridge, guided learning hours](https://support.cambridgeenglish.org/hc/en-gb/articles/202838506-Guided-learning-hours),
+[Cervantes Leeds](https://leeds.cervantes.es/es/cursos_espanol/estudiantes_espanol/cursos_generales.htm),
+[Cervantes New York](https://nyork.cervantes.es/es/clases_de_espanol/estudiantes_espanol/clases_generales_espanol/cursos_generales_espanol.htm),
+[Cervantes Rabat](https://rabat.cervantes.es/es/cursos_espanol/estudiantes_espanol/cursos_generales_espanol.htm),
 [CEFR global scale](https://www.coe.int/en/web/common-european-framework-reference-languages/table-1-cefr-3.3-common-reference-levels-global-scale),
 [third language transfer](https://pmc.ncbi.nlm.nih.gov/articles/PMC8443555),
 [German and Spanish as third languages](https://hrcak.srce.hr/file/379591)
