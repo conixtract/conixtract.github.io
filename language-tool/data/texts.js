@@ -62,6 +62,7 @@ export const texts = [
       { task: { en: 'Lucía says it about herself.', de: 'Lucía sagt es über sich selbst.' }, from: 'Es alemán.', to: ['Soy alemana.', 'Yo soy alemana.'] },
       { task: { en: 'Say it about him (él).', de: 'Sag es über ihn (él).' }, from: 'Hablo un poco de español.', to: ['Él habla un poco de español.', 'Habla un poco de español.'] },
       { task: { en: 'Make it negative.', de: 'Verneine den Satz.' }, from: 'Soy de aquí.', to: ['No soy de aquí.', 'Yo no soy de aquí.'] },
+      { task: { en: 'Ask the question that this answers.', de: 'Stell die Frage, auf die das antwortet.' }, from: 'Soy de Alemania.', to: ['¿De dónde eres?', '¿De dónde eres tú?'] },
     ],
   },
   {
@@ -89,6 +90,7 @@ export const texts = [
       { task: { en: 'Say it about the day (el día).', de: 'Sag es über den Tag (el día).' }, from: 'La fiesta es muy bonita.', to: ['El día es muy bonito.'] },
       { task: { en: 'Say it about her (ella).', de: 'Sag es über sie (ella).' }, from: 'Estoy muy contento.', to: ['Ella está muy contenta.', 'Está muy contenta.'] },
       { task: { en: 'Make it stronger: you love it.', de: 'Verstärke es: Du liebst es.' }, from: 'Me gusta bailar.', to: ['Me encanta bailar.'] },
+      { task: { en: 'Ask the question that this answers.', de: 'Stell die Frage, auf die das antwortet.' }, from: 'Estoy bien, gracias.', to: ['¿Cómo estás?', '¿Qué tal?'] },
     ],
     writing: {
       prompt: {
@@ -137,6 +139,7 @@ export const texts = [
       { task: { en: 'Say it about every Monday.', de: 'Sag es über jeden Montag.' }, from: 'El lunes bailo salsa.', to: ['Los lunes bailo salsa.'] },
       { task: { en: 'Ask when it is.', de: 'Frag, wann sie ist.' }, from: 'La fiesta es el sábado.', to: ['¿Cuándo es la fiesta?'] },
       { task: { en: 'Say what day it is tomorrow.', de: 'Sag, welcher Tag morgen ist.' }, from: 'Hoy es martes.', to: ['Mañana es miércoles.'] },
+      { task: { en: 'Ask the question that this answers.', de: 'Stell die Frage, auf die das antwortet.' }, from: 'La clase empieza a las ocho.', to: ['¿A qué hora empieza la clase?', '¿Cuándo empieza la clase?'] },
     ],
     writing: {
       prompt: {
@@ -187,6 +190,7 @@ export const texts = [
       { task: { en: 'Ask a friend the same thing.', de: 'Frag einen Freund dasselbe.' }, from: 'Tengo una hermana.', to: ['¿Tienes una hermana?', '¿Tienes hermanas?'] },
       { task: { en: 'Say it about her (ella).', de: 'Sag es über sie (ella).' }, from: 'Tengo un hijo.', to: ['Ella tiene un hijo.', 'Tiene un hijo.'] },
       { task: { en: 'She is your teacher, not mine (tú).', de: 'Sie ist deine Lehrerin, nicht meine (tú).' }, from: 'Es mi profesora.', to: ['Es tu profesora.'] },
+      { task: { en: 'Ask the question that this answers.', de: 'Stell die Frage, auf die das antwortet.' }, from: 'Se llama Lucía.', to: ['¿Cómo se llama?', '¿Cómo se llama ella?', '¿Cómo se llama tu hermana?'] },
     ],
     writing: {
       prompt: {
@@ -237,6 +241,7 @@ export const texts = [
       { task: { en: 'Say that you never do it.', de: 'Sag, dass du es nie tust.' }, from: 'Siempre canto en casa.', to: ['Nunca canto en casa.', 'No canto nunca en casa.'] },
       { task: { en: 'Add that you have done it for two years.', de: 'Ergänze, dass du es seit zwei Jahren tust.' }, from: 'Bailo salsa.', to: ['Bailo salsa desde hace dos años.', 'Desde hace dos años bailo salsa.'] },
       { task: { en: 'Say it about them (ellos).', de: 'Sag es über sie (ellos).' }, from: 'Hablo dos idiomas.', to: ['Ellos hablan dos idiomas.', 'Hablan dos idiomas.', 'Ellas hablan dos idiomas.'] },
+      { task: { en: 'Ask the question that this answers.', de: 'Stell die Frage, auf die das antwortet.' }, from: 'Trabajo en una oficina.', to: ['¿Dónde trabajas?', '¿En qué trabajas?'] },
     ],
     writing: {
       prompt: {
@@ -287,6 +292,7 @@ export const texts = [
       { task: { en: 'Say it for the evening.', de: 'Sag es für den Abend.' }, from: 'Por la mañana leo un libro.', to: ['Por la noche leo un libro.'] },
       { task: { en: 'Add that you do it twice a week.', de: 'Ergänze, dass du es zweimal pro Woche tust.' }, from: 'Hago deporte.', to: ['Hago deporte dos veces a la semana.', 'Dos veces a la semana hago deporte.'] },
       { task: { en: 'Say it about him (él).', de: 'Sag es über ihn (él).' }, from: 'Hago deporte todos los días.', to: ['Él hace deporte todos los días.', 'Hace deporte todos los días.'] },
+      { task: { en: 'Ask the question that this answers.', de: 'Stell die Frage, auf die das antwortet.' }, from: 'Ceno a las nueve.', to: ['¿A qué hora cenas?', '¿Cuándo cenas?'] },
     ],
     writing: {
       prompt: {
@@ -338,6 +344,7 @@ export const texts = [
       { task: { en: 'Say it about the shop (la tienda).', de: 'Sag es über den Laden (la tienda).' }, from: 'El bar está cerrado.', to: ['La tienda está cerrada.'] },
       { task: { en: 'Say it with the centre (el centro).', de: 'Sag es mit dem Zentrum (el centro).' }, from: '¿Cómo llego a la estación?', to: ['¿Cómo llego al centro?'] },
       { task: { en: 'Say that there are two.', de: 'Sag, dass es zwei gibt.' }, from: 'Hay un baño.', to: ['Hay dos baños.'] },
+      { task: { en: 'Ask the question that this answers.', de: 'Stell die Frage, auf die das antwortet.' }, from: 'El baño está a la derecha.', to: ['¿Dónde está el baño?'] },
     ],
     writing: {
       prompt: {
@@ -438,6 +445,7 @@ export const texts = [
       { task: { en: 'Say it about the beers (las cervezas).', de: 'Sag es über die Biere (las cervezas).' }, from: 'El vino es caro.', to: ['Las cervezas son caras.'] },
       { task: { en: 'Say the opposite.', de: 'Sag das Gegenteil.' }, from: 'El café está caliente.', to: ['El café está frío.'] },
       { task: { en: 'Say it for the two of you (nosotros).', de: 'Sag es für euch beide (nosotros).' }, from: 'Quiero una mesa para dos.', to: ['Queremos una mesa para dos.', 'Nosotros queremos una mesa para dos.', 'Nosotras queremos una mesa para dos.'] },
+      { task: { en: 'Ask the question that this answers.', de: 'Stell die Frage, auf die das antwortet.' }, from: 'El pollo cuesta quince euros.', to: ['¿Cuánto cuesta el pollo?', '¿Cuánto es el pollo?'] },
     ],
     writing: {
       prompt: {

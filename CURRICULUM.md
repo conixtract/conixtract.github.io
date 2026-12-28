@@ -44,7 +44,7 @@ ideas and decisions from the chat are collected here. Tasks that follow from the
 - The device voice is the only audio the site has: one synthetic voice, no real speakers.
 - Saved for each word and phrase: when it was met, its place on the review ladder, the next
   review day, on how many days it was recalled, and whether it is learned.
-- Content so far: levels 1 to 10 with 309 words and phrases, 340 sentences, 36 grammar
+- Content so far: levels 1 to 10 with 310 words and phrases, 386 sentences, 37 grammar
   topics and 10 texts for focused practice.
 
 ## Built so far
@@ -331,8 +331,10 @@ while writing stage C:
   turns are left for the dance level.
 - **Level 10** has four numbers as vocabulary (15, 20, 50, 100). All numbers to 100 are
   a table in the grammar. usted is explained for recognising it, ustedes is vocabulary.
-- **más, cómo and cuánto** are now words of their own (levels 9, 8 and 10). Before, they
-  only existed inside phrases.
+- **más, cómo and cuánto** are words of their own. Before, they only existed inside
+  phrases. Since 2026-12-28 the question words sit where they first appear: qué and cómo
+  in level 1, dónde and quién in 2, ¿por qué? and porque in 3, cuándo in 4, cuál in 5,
+  cuánto in 6.
 - English prompts for sentences to a group say "you all", so that they differ from the
   sentence to one person. The content check now refuses two sentences with the same prompt.
 
@@ -561,6 +563,12 @@ and 2.
 - **2026-12-26, dance level:** one dedicated dance level among the later levels, in place of
   an optional pack of dance words. It is short on vocabulary and consists mostly of
   phrases and sentences that actually get used. Requested by the learner.
+- **2026-12-28, question words:** the learner noticed that the many early questions get
+  learned as whole sentences. The question words are now vocabulary from the level in
+  which they first appear, a grammar topic at level 1 lists all eight, phrases that
+  contain one link to it, and new sentences and a new task in focused practice ("Ask the
+  question that this answers") reuse them in new combinations. Principle for further
+  levels: a word that carries a phrase is taught as a word before or with that phrase.
 - **2026-12-28, levels in vocabulary practice:** the learner can leave levels out of
   vocabulary practice. A sentence belongs to the level of its latest word. The daily
   exercises are not affected: their reviews follow the schedule.

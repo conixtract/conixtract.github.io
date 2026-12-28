@@ -61,7 +61,10 @@ function wordDetail(id) {
     ? `Learned. Next review ${record.due > today() ? inDays(record.due - today()) : 'is due'}.`
     : `Learning: recalled on ${record.days} of ${daysToLearn(word.level)} days.`;
   const examples = knownSentences().filter((s) => sentenceContains(s, word)).slice(0, 3);
-  const topics = grammar.filter((g) => isTopicUnlocked(g) && (g.words?.includes(word.id) || (g.pos === word.pos && word.forms)));
+  const hasPartFrom = (g) => g.inPhrases && word.parts?.length > 1
+    && word.parts.some((part) => g.words.some((other) => getWord(other).es === part.es));
+  const topics = grammar.filter((g) => isTopicUnlocked(g) && (g.words?.includes(word.id)
+    || (g.pos === word.pos && (word.forms || g.pos !== 'verb')) || hasPartFrom(g)));
 
   return {
     title: spanishOf(word),

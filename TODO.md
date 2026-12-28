@@ -6,6 +6,9 @@ checked off once they are merged to `main`. Newest finished items first.
 ## Open
 
 ### To decide or design together
+- [ ] Phrases that are only two known words (¿dónde está …?, ¿qué haces?): keep them as
+      vocabulary of their own, or leave them to the sentences now that the question words
+      are taught as words?
 - [ ] Tune the numbers of the progress rules after using them (3 days, 80 and 60 percent,
       review gaps, 5 new items, session size)
 - [ ] Review the level plan for levels 11 to 17 in `CURRICULUM.md`
@@ -36,6 +39,10 @@ checked off once they are merged to `main`. Newest finished items first.
 - [x] Levels 1 to 3: a word is learned after two different days
 - [x] The learning day changes at 4 in the morning, so a night lies between two recalls that count
 - [x] The home page shows which level is open early and how many of its words are met
+- [x] Question words: a grammar topic at level 1, the words moved to where they first
+      appear (qué, cómo: level 1; why and because: 3; cuánto: 6; new: cuál in 5), 46 new
+      sentences that reuse them, and the task "Ask the question that this answers" in the
+      texts of focused practice
 - [x] Vocabulary practice: levels can be switched on and off (saved with the progress)
 - [x] Grammar topic "Leaving out yo and tú" (level 1). Phrases whose verb stands without
       its pronoun explain it and link there; every verb links there and shows its forms

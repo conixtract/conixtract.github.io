@@ -82,6 +82,14 @@ export const words = [
     },
   },
   {
+    id: 'que', level: 1, es: 'qué', pos: 'question', syl: '*qué*',
+    en: ['what?'], de: ['was?'],
+    note: {
+      en: 'Asks for a thing: ¿qué es?, what is it? Before a noun it means "which": ¿qué día?, which day? In exclamations it means "how": ¡qué bien! The u after q is silent.',
+      de: 'Fragt nach einer Sache: ¿qué es?, was ist das? Vor einem Nomen heißt es „welcher“: ¿qué día?, welcher Tag? In Ausrufen heißt es „wie“: ¡qué bien! Das u nach q ist stumm.',
+    },
+  },
+  {
     id: 'que-tal', level: 1, es: '¿qué tal?', pos: 'phrase',
     en: ['how\'s it going?', 'how are you?', 'how are things?'], de: ['wie geht\'s?'],
     parts: [
@@ -161,6 +169,14 @@ export const words = [
     note: {
       en: 'How you give your name. The ll sounds like the y in "yes".',
       de: 'So nennt man seinen Namen. Das ll klingt wie ein j.',
+    },
+  },
+  {
+    id: 'como', level: 1, es: 'cómo', pos: 'question', syl: '*có*-mo',
+    en: ['how?'], de: ['wie?'],
+    note: {
+      en: 'Asks for the way something is or is done. On its own, ¿cómo? means "pardon?". Without an accent, como is a different word: "like", or "I eat".',
+      de: 'Fragt nach der Art und Weise. Allein heißt ¿cómo? „wie bitte?“. Ohne Akzent ist como ein anderes Wort: „wie“ im Vergleich, oder „ich esse“.',
     },
   },
   {
@@ -598,16 +614,17 @@ export const words = [
     id: 'donde', level: 2, es: 'dónde', pos: 'question', syl: '*dón*-de',
     en: ['where?'], de: ['wo?'],
     note: {
-      en: 'Question words carry an accent mark in writing.',
-      de: 'Fragewörter tragen in der Schrift einen Akzent.',
+      en: 'Asks for a place. A small word like de goes in front of it: ¿de dónde?, from where?',
+      de: 'Fragt nach einem Ort. Ein kleines Wort wie de steht davor: ¿de dónde?, woher?',
     },
   },
   {
     id: 'quien', level: 2, es: 'quién', pos: 'question', syl: '*quién*',
     en: ['who?'], de: ['wer?'],
+    forms: ['quiénes'],
     note: {
-      en: 'Asks for a person: ¿Quién es? The u after q is silent.',
-      de: 'Fragt nach einer Person: ¿Quién es? Das u nach q ist stumm.',
+      en: 'Asks for a person: ¿quién es? For several people it is quiénes. With con in front: ¿con quién?, with whom? The u after q is silent.',
+      de: 'Fragt nach einer Person: ¿quién es? Bei mehreren Personen heißt es quiénes. Mit con davor: ¿con quién?, mit wem? Das u nach q ist stumm.',
     },
   },
   {
@@ -912,14 +929,6 @@ export const words = [
     },
   },
   {
-    id: 'que', level: 3, es: 'qué', pos: 'question', syl: '*qué*',
-    en: ['what?'], de: ['was?'],
-    note: {
-      en: 'Asks for a thing: ¿Qué es? The u after q is silent.',
-      de: 'Fragt nach einer Sache: ¿Qué es? Das u nach q ist stumm.',
-    },
-  },
-  {
     id: 'verdad', level: 3, es: '¿verdad?', pos: 'expression', syl: 'ver-*dad*',
     en: ['right?', 'isn\'t it?'], de: ['nicht wahr?', 'oder?'],
     note: {
@@ -951,6 +960,27 @@ export const words = [
     note: {
       en: 'Offers a choice: ¿salsa o bachata?',
       de: 'Stellt zur Wahl: ¿salsa o bachata?',
+    },
+  },
+  {
+    id: 'por-que', level: 3, es: '¿por qué?', pos: 'phrase',
+    en: ['why?'], de: ['warum?'],
+    parts: [
+      { es: 'por', en: 'for, because of', de: 'für, wegen' },
+      { es: 'qué', en: 'what', de: 'was' },
+    ],
+    literal: { en: 'for what?', de: 'für was?' },
+    note: {
+      en: 'Two words with an accent in the question, one word without in the answer: porque.',
+      de: 'Zwei Wörter mit Akzent in der Frage, ein Wort ohne in der Antwort: porque.',
+    },
+  },
+  {
+    id: 'porque', level: 3, es: 'porque', pos: 'conjunction', syl: '*por*-que',
+    en: ['because'], de: ['weil'],
+    note: {
+      en: 'Gives the reason. Stressed on the first syllable, unlike the question ¿por qué?',
+      de: 'Nennt den Grund. Auf der ersten Silbe betont, anders als die Frage ¿por qué?',
     },
   },
 
@@ -1420,6 +1450,15 @@ export const words = [
     },
   },
   {
+    id: 'cual', level: 5, es: 'cuál', pos: 'question', syl: '*cuál*',
+    en: ['which?', 'which one?'], de: ['welcher?', 'welche?', 'welches?'],
+    forms: ['cuáles'],
+    note: {
+      en: 'Picks one out of several: ¿cuál es tu hermano?, which one is your brother? Before es it often stands where English says "what": ¿cuál es tu número?, what is your number? Plural: cuáles.',
+      de: 'Wählt eines aus mehreren aus: ¿cuál es tu hermano?, welcher ist dein Bruder? Vor es steht es oft, wo das Deutsche „wie“ oder „was“ sagt: ¿cuál es tu número?, wie ist deine Nummer? Mehrzahl: cuáles.',
+    },
+  },
+  {
     id: 'este-es', level: 5, es: 'este es …', pos: 'phrase',
     en: ['this is …'], de: ['das ist …'],
     accept: ['esta es …'],
@@ -1759,6 +1798,15 @@ export const words = [
     },
   },
   {
+    id: 'cuanto', level: 6, es: 'cuánto', pos: 'question', syl: '*cuán*-to',
+    en: ['how much?', 'how many?'], de: ['wie viel?', 'wie viele?'],
+    forms: ['cuánta', 'cuántos', 'cuántas'],
+    note: {
+      en: 'Asks for an amount or a number. Before a noun it follows it: cuánto tiempo, cuánta agua, cuántos años, cuántas horas.',
+      de: 'Fragt nach einer Menge oder Zahl. Vor einem Nomen richtet es sich danach: cuánto tiempo, cuánta agua, cuántos años, cuántas horas.',
+    },
+  },
+  {
     id: 'cuanto-tiempo', level: 6, es: '¿cuánto tiempo?', pos: 'phrase',
     en: ['how long?'], de: ['wie lange?'],
     parts: [
@@ -1769,27 +1817,6 @@ export const words = [
     note: {
       en: 'Asks for a length of time. With desde hace before it: ¿desde hace cuánto tiempo bailas?',
       de: 'Fragt nach einer Dauer. Mit desde hace davor: ¿desde hace cuánto tiempo bailas?',
-    },
-  },
-  {
-    id: 'por-que', level: 6, es: '¿por qué?', pos: 'phrase',
-    en: ['why?'], de: ['warum?'],
-    parts: [
-      { es: 'por', en: 'for, because of', de: 'für, wegen' },
-      { es: 'qué', en: 'what', de: 'was' },
-    ],
-    literal: { en: 'for what?', de: 'für was?' },
-    note: {
-      en: 'Two words with an accent in the question, one word without in the answer: porque.',
-      de: 'Zwei Wörter mit Akzent in der Frage, ein Wort ohne in der Antwort: porque.',
-    },
-  },
-  {
-    id: 'porque', level: 6, es: 'porque', pos: 'conjunction', syl: '*por*-que',
-    en: ['because'], de: ['weil'],
-    note: {
-      en: 'Gives the reason. Stressed on the first syllable, unlike the question ¿por qué?',
-      de: 'Nennt den Grund. Auf der ersten Silbe betont, anders als die Frage ¿por qué?',
     },
   },
   {
@@ -2192,14 +2219,6 @@ export const words = [
     note: {
       en: 'Says that something exists, one thing or many. It never changes. The h is silent, and it sounds like English "eye".',
       de: 'Sagt, dass es etwas gibt, eines oder viele. Es verändert sich nie. Das h ist stumm, es klingt wie „ai“.',
-    },
-  },
-  {
-    id: 'como', level: 8, es: 'cómo', pos: 'question', syl: '*có*-mo',
-    en: ['how?'], de: ['wie?'],
-    note: {
-      en: 'Asks for the way or manner. You know it from ¿cómo te llamas? and ¿cómo estás? Without an accent, como means "I eat" or "like".',
-      de: 'Fragt nach der Art und Weise. Bekannt aus ¿cómo te llamas? und ¿cómo estás? Ohne Akzent heißt como „ich esse“ oder „wie“ im Vergleich.',
     },
   },
   {
@@ -2900,15 +2919,6 @@ export const words = [
     note: {
       en: 'What you ask for at the end: la cuenta, por favor.',
       de: 'Worum man am Ende bittet: la cuenta, por favor.',
-    },
-  },
-  {
-    id: 'cuanto', level: 10, es: 'cuánto', pos: 'question', syl: '*cuán*-to',
-    en: ['how much?', 'how many?'], de: ['wie viel?', 'wie viele?'],
-    forms: ['cuánta', 'cuántos', 'cuántas'],
-    note: {
-      en: 'Before a noun it follows it: cuánta agua, cuántos años, cuántas cervezas. You know it from ¿cuánto tiempo?',
-      de: 'Vor einem Nomen richtet es sich danach: cuánta agua, cuántos años, cuántas cervezas. Bekannt aus ¿cuánto tiempo?',
     },
   },
   {

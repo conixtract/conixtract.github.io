@@ -11,7 +11,9 @@
                  string, or { en, de } for a cell in the explanation language
                { examples: [{ es, en, de }] }
    pos       optional word class, such as 'verb': every word of that class links to the
-             topic, without being listed on the topic's page */
+             topic, without being listed on the topic's page
+   inPhrases optional, true: a phrase that contains one of the topic's words links to
+             the topic as well */
 export const grammar = [
   // ── Level 1 ──────────────────────────────────────────────────────────────
   {
@@ -133,6 +135,64 @@ export const grammar = [
         { es: '¿Cómo te llamas?', en: 'What\'s your name?', de: 'Wie heißt du?' },
         { es: '¿Bailamos?', en: 'Shall we dance?', de: 'Wollen wir tanzen?' },
         { es: 'Yo me llamo Pablo. ¿Y tú?', en: 'My name is Pablo. And you?', de: 'Ich heiße Pablo. Und du?' },
+      ] },
+    ],
+  },
+  {
+    id: 'question-words', level: 1, words: ['que', 'como', 'donde', 'quien', 'cuando', 'por-que', 'cual', 'cuanto'], pos: 'question', inPhrases: true,
+    title: { en: 'Question words', de: 'Fragewörter' },
+    summary: { en: 'what, how, where, who, when, why, which, how much', de: 'was, wie, wo, wer, wann, warum, welcher, wie viel' },
+    blocks: [
+      { p: {
+        en: 'Most questions you learn early are built from one of eight question words plus words you already know. Once you know the question word, you can take the question apart and build new ones yourself.',
+        de: 'Die meisten Fragen, die du früh lernst, bestehen aus einem von acht Fragewörtern und Wörtern, die du schon kennst. Wenn du das Fragewort kennst, kannst du die Frage zerlegen und selbst neue bilden.',
+      } },
+      { table: {
+        head: [{ en: 'word', de: 'Wort' }, { en: 'asks for', de: 'fragt nach' }, { en: 'example', de: 'Beispiel' }, { en: 'meaning', de: 'Bedeutung' }],
+        rows: [
+          ['qué', { en: 'a thing: what', de: 'einer Sache: was' }, '¿Qué significa?', { en: 'What does it mean?', de: 'Was bedeutet das?' }],
+          ['cómo', { en: 'the way: how', de: 'der Art: wie' }, '¿Cómo te llamas?', { en: 'How do you call yourself?', de: 'Wie heißt du?' }],
+          ['dónde', { en: 'a place: where', de: 'einem Ort: wo' }, '¿Dónde es la fiesta?', { en: 'Where is the party?', de: 'Wo ist die Party?' }],
+          ['quién', { en: 'a person: who', de: 'einer Person: wer' }, '¿Quién es ella?', { en: 'Who is she?', de: 'Wer ist sie?' }],
+          ['cuándo', { en: 'a time: when', de: 'einer Zeit: wann' }, '¿Cuándo es la fiesta?', { en: 'When is the party?', de: 'Wann ist die Party?' }],
+          ['por qué', { en: 'a reason: why', de: 'einem Grund: warum' }, '¿Por qué no bailas?', { en: 'Why don\'t you dance?', de: 'Warum tanzt du nicht?' }],
+          ['cuál', { en: 'a choice: which one', de: 'einer Auswahl: welcher' }, '¿Cuál es tu número?', { en: 'What is your number?', de: 'Wie ist deine Nummer?' }],
+          ['cuánto', { en: 'an amount: how much', de: 'einer Menge: wie viel' }, '¿Cuánto cuesta?', { en: 'How much does it cost?', de: 'Wie viel kostet es?' }],
+        ],
+      } },
+      { p: {
+        en: 'You meet these words level by level: qué and cómo first, then dónde and quién, por qué, cuándo, cuál and cuánto. The table is here from the start so that you can look them up.',
+        de: 'Diese Wörter begegnen dir Level für Level: zuerst qué und cómo, dann dónde und quién, por qué, cuándo, cuál und cuánto. Die Tabelle steht von Anfang an hier, damit du nachschlagen kannst.',
+      } },
+      { p: {
+        en: 'Every question word carries an accent. The same word without an accent is not a question: que is "that", como is "like", cuando is "when" inside a statement, and porque, written as one word, is "because".',
+        de: 'Jedes Fragewort trägt einen Akzent. Dasselbe Wort ohne Akzent ist keine Frage: que heißt „dass“, como „wie“ im Vergleich, cuando „wenn“ oder „als“, und porque, in einem Wort, heißt „weil“.',
+      } },
+      { p: {
+        en: 'A small word such as de, a, en or con goes in front of the question word, never at the end of the sentence. English says "where are you from?", Spanish says "from where are you?".',
+        de: 'Ein kleines Wort wie de, a, en oder con steht vor dem Fragewort, wie im Deutschen: „mit wem“, „um wie viel Uhr“.',
+      } },
+      { table: {
+        head: [{ en: 'Spanish', de: 'Spanisch' }, { en: 'word for word', de: 'Wort für Wort' }, { en: 'meaning', de: 'Bedeutung' }],
+        rows: [
+          ['¿De dónde eres?', { en: 'from where you-are?', de: 'von wo du-bist?' }, { en: 'Where are you from?', de: 'Woher kommst du?' }],
+          ['¿A qué hora?', { en: 'at what hour?', de: 'um welche Stunde?' }, { en: 'At what time?', de: 'Um wie viel Uhr?' }],
+          ['¿Con quién bailas?', { en: 'with whom you-dance?', de: 'mit wem du-tanzt?' }, { en: 'Who are you dancing with?', de: 'Mit wem tanzt du?' }],
+          ['¿En qué trabajas?', { en: 'in what you-work?', de: 'in was du-arbeitest?' }, { en: 'What do you do for work?', de: 'Was machst du beruflich?' }],
+        ],
+      } },
+      { p: {
+        en: 'Three of them change their form. Quién becomes quiénes for several people. Cuál becomes cuáles. Cuánto follows the noun after it: cuánto tiempo, cuánta agua, cuántos años, cuántas horas.',
+        de: 'Drei von ihnen verändern ihre Form. Quién wird bei mehreren Personen zu quiénes. Cuál wird zu cuáles. Cuánto richtet sich nach dem Nomen dahinter: cuánto tiempo, cuánta agua, cuántos años, cuántas horas.',
+      } },
+      { p: {
+        en: 'Qué has two more uses. Before a noun it means "which": ¿qué día?, which day? In an exclamation it means "how": ¡qué bien!, how nice!',
+        de: 'Qué hat zwei weitere Verwendungen. Vor einem Nomen heißt es „welcher“: ¿qué día?, welcher Tag? In einem Ausruf heißt es „wie“: ¡qué bien!, wie schön!',
+      } },
+      { examples: [
+        { es: 'Hola, ¿qué tal?', en: 'Hello, how\'s it going?', de: 'Hallo, wie geht\'s?' },
+        { es: 'Perdón, ¿cómo te llamas?', en: 'Sorry, what\'s your name?', de: 'Entschuldigung, wie heißt du?' },
+        { es: 'Perdón, ¿cómo?', en: 'Sorry, pardon?', de: 'Entschuldigung, wie bitte?' },
       ] },
     ],
   },
