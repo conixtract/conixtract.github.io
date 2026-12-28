@@ -92,6 +92,7 @@ export function typedForm({ spanish, onAnswer, onGiveUp }) {
 export const hintFor = {
   accent: 'Watch the accents. This is the exact spelling:',
   article: 'Learn the noun with its article:',
+  pronoun: 'Right with and without the pronoun. This is the version here:',
 };
 
 // ── New item ───────────────────────────────────────────────────────────────

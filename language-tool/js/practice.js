@@ -1,5 +1,5 @@
 /* Practice logic: picking items, building choices, checking answers. No DOM. */
-import { withArticle, keepsCapital } from './content.js';
+import { withArticle, keepsCapital, words } from './content.js';
 import { normalizeAnswer, stripAccents, foldGerman } from './text.js';
 
 export const SESSION_LENGTH = 10;
@@ -71,8 +71,44 @@ export function buildChoices(item, pool, direction) {
   return shuffle([item, ...wrong]);
 }
 
+/* Spanish leaves the subject pronoun out or keeps it: "me llamo Ana" and "yo me llamo Ana"
+   are both right. To compare two answers, the pronoun is taken out of both. */
+const PERSONS = [['yo'], ['tú'], ['él', 'ella', 'usted'], ['nosotros', 'nosotras'], ['ellos', 'ellas', 'ustedes']];
+const SUBJECTS = new Set(PERSONS.flat());
+const SPEAKERS = new Set(['yo', 'tú', 'nosotros', 'nosotras']); // their verb form cannot mean anyone else
+const BEFORE_VERB = new Set(['no', 'me', 'te', 'se', 'nos', 'lo', 'la', 'ya', 'también', 'tampoco', 'siempre', 'nunca', 'todavía']);
+/* Verb form → the pronouns that can be its subject. From the verbs (five forms in the
+   order of PERSONS, or two for él and ellos) and from the verb forms inside phrases. */
+const SUBJECTS_OF = new Map();
+const allow = (form, pronouns) => SUBJECTS_OF.set(form, [...(SUBJECTS_OF.get(form) ?? []), ...pronouns]);
+for (const word of words) {
+  const forms = word.pos === 'verb' ? word.forms ?? [] : [];
+  forms.forEach((form, i) => allow(form, PERSONS[forms.length === 2 ? [2, 4][i] : i] ?? []));
+  for (const part of word.parts ?? []) {
+    const said = /^(yo|tú|él\/ella|nosotros|ellos) form/.exec(part.form?.en ?? '')?.[1];
+    if (said) allow(part.es, PERSONS.find((group) => group.includes(said.split('/')[0])));
+  }
+}
+const fits = (pronoun, form) => SUBJECTS_OF.get(form)?.includes(pronoun) ?? false;
+
+/* The text without subject pronouns that could be left out: one that stands before
+   its verb, or yo, tú or nosotros right after it ("hoy invito yo"). A pronoun that
+   stands alone ("¿y tú?"), follows a preposition ("con ella") or does not match the
+   verb ("yo vamos") stays. */
+export function withoutSubject(text) {
+  const tokens = normalizeAnswer(text).split(' ');
+  return tokens.filter((token, i) => {
+    if (!SUBJECTS.has(token)) return true;
+    let next = i + 1;
+    while (next < tokens.length && next - i <= 3 && BEFORE_VERB.has(tokens[next])) next += 1;
+    if (fits(token, tokens[next])) return false;
+    return !(SPEAKERS.has(token) && fits(token, tokens[i - 1]));
+  }).join(' ');
+}
+
 /* Checks a typed answer. langs: the languages in which a translation is accepted.
-   note: 'accent' (accents differ) or 'article' (noun without its article). */
+   note: 'accent' (accents differ), 'article' (noun without its article) or 'pronoun'
+   (right, with a subject pronoun more or less than the answer shown). */
 export function checkTyped(item, direction, input, langs = ['en']) {
   const given = normalizeAnswer(input);
   return direction === 'to-es' ? checkSpanish(item, given) : checkTranslation(item, given, langs);
@@ -92,6 +128,9 @@ function checkSpanish(item, given) {
   }
   for (const { text } of accepted) {
     if (stripAccents(normalizeAnswer(text)) === stripAccents(given)) return { correct: true, note: 'accent' };
+  }
+  for (const { text } of accepted) {
+    if (stripAccents(withoutSubject(text)) === stripAccents(withoutSubject(given))) return { correct: true, note: 'pronoun' };
   }
   return { correct: false, note: null };
 }

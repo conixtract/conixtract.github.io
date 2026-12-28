@@ -577,6 +577,11 @@ and 2.
 - **2026-12-26, dance level:** one dedicated dance level among the later levels, in place of
   an optional pack of dance words. It is short on vocabulary and consists mostly of
   phrases and sentences that actually get used. Requested by the learner.
+- **2026-12-28, optional pronoun in answers:** the learner got "me llamo …" marked wrong
+  where the site expected "yo me llamo …". A typed translation is now right with or
+  without the subject pronoun, as long as the pronoun fits the verb form. The feedback
+  says so and shows the site's version. Dictation and gaps stay exact, and a pronoun that
+  carries the meaning (¿y tú?, yo tampoco, con ella) is still required.
 - **2026-12-28, short phrases stay:** phrases made of two known words (¿dónde está …?,
   ¿qué haces?) remain vocabulary of their own (learner's decision), next to the words
   they are made of.

@@ -36,6 +36,8 @@ checked off once they are merged to `main`. Newest finished items first.
 - [x] Levels 1 to 3: a word is learned after two different days
 - [x] The learning day changes at 4 in the morning, so a night lies between two recalls that count
 - [x] The home page shows which level is open early and how many of its words are met
+- [x] Typed Spanish answers are right with or without the subject pronoun ("me llamo" and
+      "yo me llamo"), as long as the pronoun matches the verb. Not in dictation and gaps
 - [x] Stage D written: levels 11 and 12 (when and where; want, can, must) with 59 words and
       phrases, 94 sentences, 7 grammar topics and 2 texts
 - [x] Short phrases made of known words stay vocabulary of their own (decided)

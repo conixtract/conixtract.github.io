@@ -3,7 +3,7 @@
 import { texts, vocabularyOf, levels } from './content.js';
 import { isKnown, knownWords, workOn } from './progress.js';
 import { normalizeAnswer, stripAccents, tokenize } from './text.js';
-import { spanishOf } from './practice.js';
+import { spanishOf, withoutSubject } from './practice.js';
 
 export const STEPS = [
   { id: 'listen', title: 'Listen and read', about: 'Hear the text while you read it, then without reading.' },
@@ -48,10 +48,17 @@ export function textsToShow() {
 
 // ── Checking ───────────────────────────────────────────────────────────────
 /* 'right', 'accents' (right apart from accent marks) or 'wrong' */
-export function compare(given, wanted) {
+/* 'right', 'accents' (right apart from accents) or 'wrong'.
+   exact: for dictation and gaps, where the answer is what was heard or what is missing.
+   Otherwise a subject pronoun more or less is right as well ("yo me llamo", "me llamo"). */
+export function compare(given, wanted, { exact = false } = {}) {
   const [a, b] = [normalizeAnswer(given), normalizeAnswer(wanted)];
   if (a === b) return 'right';
-  return stripAccents(a) === stripAccents(b) ? 'accents' : 'wrong';
+  if (stripAccents(a) === stripAccents(b)) return 'accents';
+  if (exact) return 'wrong';
+  const [c, d] = [withoutSubject(given), withoutSubject(wanted)];
+  if (c === d) return 'right';
+  return stripAccents(c) === stripAccents(d) ? 'accents' : 'wrong';
 }
 /* The best result among several right answers. */
 export function compareAny(given, wanted) {

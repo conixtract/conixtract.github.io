@@ -218,7 +218,7 @@ export function focusView({ setInSession }, startId) {
       say(line.es);
       const box = h('div', { class: 'feedback', role: 'status' });
       const answered = (value) => {
-        const outcome = value === null ? 'wrong' : compare(value, line.es);
+        const outcome = value === null ? 'wrong' : compare(value, line.es, { exact: true });
         if (outcome === 'wrong') missed.push(line);
         showFeedback(box, { correct: outcome !== 'wrong' }, {
           body: [
@@ -254,7 +254,7 @@ export function focusView({ setInSession }, startId) {
       let right = 0;
       const missed = [];
       text.lines.forEach((line, i) => {
-        const ok = compare(fields[i].value, line.gap) !== 'wrong';
+        const ok = compare(fields[i].value, line.gap, { exact: true }) !== 'wrong';
         if (ok) right += 1; else missed.push(line);
         const given = fields[i].value.trim();
         fields[i].replaceWith(h('span', { class: 'gap-result' },
