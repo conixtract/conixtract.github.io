@@ -142,6 +142,14 @@ check('levels switched off in vocabulary practice are kept, and old saves have a
   P.setPracticeLevel(1, true); assert(P.isPracticeLevelOn(1)); assert.deepEqual(current().practiceOff, ['a-level-that-is-gone']);
   use(JSON.stringify({ ...current(), practiceOff: 'nonsense' })); assert.deepEqual(current().practiceOff, []);
 });
+check('meeting the next level early can be switched off, and is on in old saves', () => {
+  const save = base(); save.passed = []; save.items = learned(ofLevel(1), today); use(save);
+  assert.equal(P.settings().early, 'on'); assert.equal(P.earlyLevel(), 2); assert(P.newItems().every((w) => w.level === 2)); assert(P.newItems().length > 0); assert(!P.isEarlyPaused());
+  P.setSetting('early', 'off'); assert.deepEqual(P.newItems(), []); assert(P.isEarlyPaused()); assert.equal(P.earlyLevel(), 2, 'the level stays open to read');
+  use(JSON.stringify(current())); assert.equal(P.settings().early, 'off', 'the choice is saved'); assert.deepEqual(P.newItems(), []);
+  assert.equal(P.moveUp(), 2); assert(P.newItems().every((w) => w.level === 2) && P.newItems().length > 0, 'the current level is never switched off'); assert(!P.isEarlyPaused());
+  use(JSON.stringify({ ...current(), settings: { ...current().settings, early: 'nonsense' } })); assert.equal(P.settings().early, 'on');
+});
 check('a word was renamed', () => {
   const state = P.restore({ format: P.FORMAT, items: { 'old-id': { days: 3, learned: true, due: 7 }, 'other-old': { days: 1 }, hola: { days: 2 } } }, { 'old-id': 'gracias', 'other-old': 'hola' });
   assert.equal(state.items.gracias.days, 3); assert(state.items.gracias.learned); assert.equal(state.items['old-id'], undefined);

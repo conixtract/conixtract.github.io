@@ -173,7 +173,8 @@ while testing. They are constants in `language-tool/js/schedule.js`.
   of the next level stay available.
 - **Meeting the next level early:** once every word of the current level has been met,
   the words of the next level are offered, one level ahead at most. No new words while
-  60 are still being learned.
+  60 are still being learned. The learner can switch this off on the start page of the
+  daily exercises, to stay with what is not solid yet (asked for on 2026-12-28).
 - **Stepping back:** if the learned share of an earlier level falls below 60 percent, the
   site steps back to that level. New material pauses, and sessions concentrate on what
   slipped. Nothing is lost: items already met in the higher level keep their state and

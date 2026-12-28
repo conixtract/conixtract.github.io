@@ -75,9 +75,11 @@ export function dailyView({ setInSession }) {
   const levelTitle = (id) => `Level ${id}: ${levels[id - 1].title}`;
 
   // ── Start ────────────────────────────────────────────────────────────────
-  function showStart() {
+  /* refocus: a selector for the control that keeps the focus when the page is drawn again. */
+  function showStart({ refocus = null } = {}) {
     setInSession(false);
     const o = outlook();
+    const early = earlyLevel();
     const parts = [o.reviews && plural(o.reviews, 'review'), o.fresh && plural(o.fresh, 'new item')].filter(Boolean);
     const plan = [];
     if (o.known === 0) plan.push(`Your first session introduces ${plural(o.fresh, 'new item')}.`);
@@ -88,13 +90,21 @@ export function dailyView({ setInSession }) {
       plan.push('You can still do a round of listening and building.');
     }
     if (o.waiting > 0 && o.fresh === 0 && !o.stepBack) plan.push('New items come back once fewer reviews are due.');
+    if (o.earlyPaused && !o.full) plan.push(`New words from level ${early} are switched off.`);
     if (o.full) plan.push(`No new items for now: ${MAX_LEARNING} are still settling. They become learned over the next days.`);
 
     const startSession = () => run(planSession(), 'session');
     show(
       h('h1', { tabindex: '-1' }, 'Daily exercises'),
       levelNotice(),
-      h('section', null, h('h2', null, levelTitle(currentLevel())), levelProgressBlock(), earlyLevelNote()),
+      h('section', null, h('h2', null, levelTitle(currentLevel())), levelProgressBlock(), earlyLevelNote(),
+        // The learner decides before each session whether the next level's words come in already.
+        early && h('label', { class: 'check' },
+          h('input', {
+            type: 'checkbox', 'data-early': '', checked: settings().early !== 'off',
+            onchange: (e) => { setSetting('early', e.target.checked ? 'on' : 'off'); showStart({ refocus: '[data-early]' }); },
+          }),
+          `Meet new words from level ${early}`)),
       h('p', null, plan.join(' ')),
       h('fieldset', { class: 'switches' },
         h('legend', null, 'Right now'),
@@ -110,7 +120,7 @@ export function dailyView({ setInSession }) {
         h('button', { type: 'button', class: 'button button-primary button-wide', onclick: () => run(planCheck(), 'check') }, 'Take the level check')),
       isCourseFinished() && h('p', { class: 'notice' }, 'You have completed every level that exists so far. More will follow.'),
       h('button', { type: 'button', class: o.canCheck ? 'button button-wide' : 'button button-primary button-wide', onclick: startSession },
-        'Start session'));
+        'Start session'));    if (refocus) node.querySelector(refocus)?.focus({ preventScroll: true });
   }
 
   // ── Session and level check ──────────────────────────────────────────────
@@ -143,7 +153,7 @@ export function dailyView({ setInSession }) {
       const exercise = EXERCISES[step.type](step, { ...mode, german, done });
       show(
         h('div', { class: 'session-bar' },
-          h('button', { type: 'button', class: 'button button-quiet', onclick: showStart }, 'Stop'),
+          h('button', { type: 'button', class: 'button button-quiet', onclick: () => showStart() }, 'Stop'),
           progressBar(index, steps.length, 'Progress'),
           h('span', { class: 'muted' }, step.phase)),
         exercise);
@@ -244,7 +254,7 @@ export function dailyView({ setInSession }) {
       !passed && h('p', null, 'Practise a little more. You can take the check again tomorrow.'),
       !passed && missedList([...stats.missed]),
       h('div', { class: 'button-row' },
-        h('button', { type: 'button', class: 'button button-primary', onclick: showStart }, passed ? 'Continue' : 'Back')));
+        h('button', { type: 'button', class: 'button button-primary', onclick: () => showStart() }, passed ? 'Continue' : 'Back')));
     node.querySelector('h1').focus({ preventScroll: true });
     if (passed && next) toast(`${levelTitle(next)} is open.`);
   }

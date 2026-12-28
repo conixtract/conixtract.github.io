@@ -47,6 +47,7 @@ const DEFAULT_SETTINGS = {
   listen: 'on',         // on | off: the learner can listen right now
   exercise: 'daily',    // daily | practice | focus: the kind of exercise used last
   focusMode: 'type',    // type | paper: how focused practice is answered
+  early: 'on',          // on | off: meet the words of the next level before the current one is passed
 };
 const ALLOWED = {
   content: ['words', 'sentences'],
@@ -57,6 +58,7 @@ const ALLOWED = {
   listen: ['on', 'off'],
   exercise: ['daily', 'practice', 'focus'],
   focusMode: ['type', 'paper'],
+  early: ['on', 'off'],
 };
 const wordsOfLevel = (level) => words.filter((w) => w.level === level);
 const levelByKey = new Map(levels.map((l) => [l.key, l]));
@@ -230,9 +232,13 @@ export function earlyLevel() {
 export function newItems() {
   const room = MAX_LEARNING - learningCount();
   if (room <= 0) return [];
-  const early = earlyLevel();
+  const early = state.settings.early === 'off' ? null : earlyLevel();
   return unmet((w) => w.level <= (early ?? currentLevel())).slice(0, room);
 }
+/* True when the next level is open early, still has words to meet, and the learner
+   has switched them off. */
+export const isEarlyPaused = () => state.settings.early === 'off' && earlyLevel() !== null
+  && unmet((w) => w.level === earlyLevel()).length > 0;
 
 /* Day of the next review that is not due yet, or null. */
 export function nextReviewInDays() {

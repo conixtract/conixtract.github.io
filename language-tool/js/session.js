@@ -3,7 +3,7 @@
 import { words, contentOfLevel } from './content.js';
 import {
   dueItems, newItems, knownWords, knownSentences, recordOf, stepBackInfo, currentLevel, isLearningFull,
-  today, canTakeCheck, isCheckLocked, nextReviewInDays, isKnown,
+  today, canTakeCheck, isCheckLocked, isEarlyPaused, nextReviewInDays, isKnown,
 } from './progress.js';
 import {
   shuffle, tilesOf, translationOf, formsOf,
@@ -46,6 +46,7 @@ export function outlook() {
     fresh: freshItems(due).length,
     waiting: newItems().length,
     full: isLearningFull(),
+    earlyPaused: isEarlyPaused(),
     known: knownWords().length,
     canCheck: canTakeCheck(),
     checkLocked: isCheckLocked(),
