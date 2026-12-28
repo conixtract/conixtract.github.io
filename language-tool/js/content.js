@@ -49,7 +49,12 @@ export function vocabularyOf(text) {
   return parts;
 }
 
-const sentenceVocabulary = new Map(sentences.map((s) => [s.id, vocabularyOf(s.es)]));
+/* The vocabulary of each sentence. Items a sentence "needs" count like a word in it:
+   they are what the sentence is built on, although its words do not spell them. */
+const sentenceVocabulary = new Map(sentences.map((s) => [s.id, [
+  ...vocabularyOf(s.es),
+  ...(s.needs ?? []).map((id) => ({ text: id, candidates: [getWord(id)].filter(Boolean) })),
+]]));
 
 /* True if every word of the sentence satisfies isKnown. */
 export const sentenceUsesOnly = (sentence, isKnown) =>

@@ -60,4 +60,14 @@ export const levels = [
     summary: 'Order, offer someone a drink, ask for the price and pay.',
     mission: 'Offer someone a drink in Spanish: ¿Quieres tomar algo?',
   },
+  {
+    id: 11, key: 'when-where', title: 'When and where', word: 'vamos',
+    summary: 'Say where you are going, and arrange a time and a place to meet.',
+    mission: 'Arrange with someone in Spanish when and where you meet for the next party: Nos vemos a las …',
+  },
+  {
+    id: 12, key: 'want-can-must', title: 'Want, can, must', word: 'puedo',
+    summary: 'Invite someone, say yes or no, and say what you want, can, have to and are going to do.',
+    mission: 'Invite someone to a class, a workshop or a party in Spanish: ¿Quieres venir?',
+  },
 ];

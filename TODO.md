@@ -6,12 +6,9 @@ checked off once they are merged to `main`. Newest finished items first.
 ## Open
 
 ### To decide or design together
-- [ ] Phrases that are only two known words (¿dónde está …?, ¿qué haces?): keep them as
-      vocabulary of their own, or leave them to the sentences now that the question words
-      are taught as words?
 - [ ] Tune the numbers of the progress rules after using them (3 days, 80 and 60 percent,
       review gaps, 5 new items, session size)
-- [ ] Review the level plan for levels 11 to 17 in `CURRICULUM.md`
+- [ ] Review the level plan for levels 13 to 17 in `CURRICULUM.md`
 - [ ] Collect the phrases really used in class and at socials for the dance level (level 15)
 
 ### To build
@@ -27,9 +24,9 @@ checked off once they are merged to `main`. Newest finished items first.
       of a syllable), which is what much of the salsa community speaks
 
 ### Content
-- [ ] Write levels 11 to 17 (plan in `CURRICULUM.md`), each with a text for focused practice.
-      Stage D is next: when and where, and want, can, must
-- [ ] Have the Spanish and German of levels 1 to 10 checked by a native speaker or teacher
+- [ ] Write levels 13 to 17 (plan in `CURRICULUM.md`), each with a text for focused practice.
+      Stage E is next: today and yesterday, and have you ever?
+- [ ] Have the Spanish and German of levels 1 to 12 checked by a native speaker or teacher
 
 ## Done
 
@@ -39,6 +36,9 @@ checked off once they are merged to `main`. Newest finished items first.
 - [x] Levels 1 to 3: a word is learned after two different days
 - [x] The learning day changes at 4 in the morning, so a night lies between two recalls that count
 - [x] The home page shows which level is open early and how many of its words are met
+- [x] Stage D written: levels 11 and 12 (when and where; want, can, must) with 59 words and
+      phrases, 94 sentences, 7 grammar topics and 2 texts
+- [x] Short phrases made of known words stay vocabulary of their own (decided)
 - [x] Question words: a grammar topic at level 1, the words moved to where they first
       appear (qué, cómo: level 1; why and because: 3; cuánto: 6; new: cuál in 5), 46 new
       sentences that reuse them, and the task "Ask the question that this answers" in the

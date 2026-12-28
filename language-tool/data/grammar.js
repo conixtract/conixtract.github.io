@@ -139,7 +139,7 @@ export const grammar = [
     ],
   },
   {
-    id: 'question-words', level: 1, words: ['que', 'como', 'donde', 'quien', 'cuando', 'por-que', 'cual', 'cuanto'], pos: 'question', inPhrases: true,
+    id: 'question-words', level: 1, words: ['que', 'como', 'donde', 'quien', 'cuando', 'por-que', 'cual', 'cuanto', 'adonde'], pos: 'question', inPhrases: true,
     title: { en: 'Question words', de: 'Fragewörter' },
     summary: { en: 'what, how, where, who, when, why, which, how much', de: 'was, wie, wo, wer, wann, warum, welcher, wie viel' },
     blocks: [
@@ -169,8 +169,8 @@ export const grammar = [
         de: 'Jedes Fragewort trägt einen Akzent. Dasselbe Wort ohne Akzent ist keine Frage: que heißt „dass“, como „wie“ im Vergleich, cuando „wenn“ oder „als“, und porque, in einem Wort, heißt „weil“.',
       } },
       { p: {
-        en: 'A small word such as de, a, en or con goes in front of the question word, never at the end of the sentence. English says "where are you from?", Spanish says "from where are you?".',
-        de: 'Ein kleines Wort wie de, a, en oder con steht vor dem Fragewort, wie im Deutschen: „mit wem“, „um wie viel Uhr“.',
+        en: 'A small word such as de, a, en or con goes in front of the question word, never at the end of the sentence. English says "where are you from?", Spanish says "from where are you?". A and dónde are usually written as one word: ¿adónde vas?, where are you going?',
+        de: 'Ein kleines Wort wie de, a, en oder con steht vor dem Fragewort, wie im Deutschen: „mit wem“, „um wie viel Uhr“. A und dónde schreibt man meist in einem Wort: ¿adónde vas?, wohin gehst du?',
       } },
       { table: {
         head: [{ en: 'Spanish', de: 'Spanisch' }, { en: 'word for word', de: 'Wort für Wort' }, { en: 'meaning', de: 'Bedeutung' }],
@@ -1165,6 +1165,265 @@ export const grammar = [
         { es: '¿Quieres tomar algo?', en: 'Do you want something to drink?', de: 'Möchtest du etwas trinken?' },
         { es: 'No quiero nada, gracias.', en: 'I don\'t want anything, thank you.', de: 'Ich möchte nichts, danke.' },
         { es: 'Nada, gracias.', en: 'Nothing, thank you.', de: 'Nichts, danke.' },
+      ] },
+    ],
+  },
+
+  // ── Level 11 ─────────────────────────────────────────────────────────────
+  {
+    id: 'ir', level: 11, words: ['ir', 'adonde', 'a', 'tren', 'carro'],
+    title: { en: 'The verb ir', de: 'Das Verb ir' },
+    summary: { en: 'to go: voy, vas, va, vamos, van', de: 'gehen: voy, vas, va, vamos, van' },
+    blocks: [
+      { p: {
+        en: 'Ir is one of the most used verbs and irregular in every form. None of its forms looks like ir.',
+        de: 'Ir ist eines der meistgebrauchten Verben und in jeder Form unregelmäßig. Keine Form sieht aus wie ir.',
+      } },
+      { table: {
+        head: [{ en: 'person', de: 'Person' }, { en: 'form', de: 'Form' }, { en: 'meaning', de: 'Bedeutung' }],
+        rows: [
+          ['yo', 'voy', { en: 'I go', de: 'ich gehe' }],
+          ['tú', 'vas', { en: 'you go', de: 'du gehst' }],
+          ['él, ella', 'va', { en: 'he, she goes', de: 'er, sie geht' }],
+          ['nosotros', 'vamos', { en: 'we go', de: 'wir gehen' }],
+          ['ellos, ellas, ustedes', 'van', { en: 'they go, you all go', de: 'sie gehen, ihr geht' }],
+        ],
+      } },
+      { p: {
+        en: 'The place you go to follows after a. With el it merges into al: voy al cine, voy a la fiesta. "Home" is a casa, without an article.',
+        de: 'Das Ziel folgt nach a. Mit el verschmilzt es zu al: voy al cine, voy a la fiesta. „Nach Hause“ heißt a casa, ohne Artikel.',
+      } },
+      { p: {
+        en: 'How you travel takes en: en tren, en carro, en autobús. Only walking is different: a pie.',
+        de: 'Das Verkehrsmittel steht mit en: en tren, en carro, en autobús. Nur zu Fuß ist anders: a pie.',
+      } },
+      { p: {
+        en: 'Vamos has a second use: said to others it means "let\'s go", and before a place "let\'s go to": ¡vamos!, vamos al bar.',
+        de: 'Vamos hat eine zweite Verwendung: Zu anderen gesagt heißt es „los geht\'s“, und vor einem Ort „gehen wir zu“: ¡vamos!, vamos al bar.',
+      } },
+      { examples: [
+        { es: '¿Adónde vas?', en: 'Where are you going?', de: 'Wohin gehst du?' },
+        { es: 'Voy a la fiesta.', en: 'I am going to the party.', de: 'Ich gehe zur Party.' },
+        { es: 'Vamos al cine.', en: 'We are going to the cinema.', de: 'Wir gehen ins Kino.' },
+        { es: 'Voy en tren.', en: 'I am going by train.', de: 'Ich fahre mit dem Zug.' },
+      ] },
+    ],
+  },
+  {
+    id: 'me-te', level: 11, words: ['me', 'te', 'llamar', 'nos-vemos', 'me-llamo', 'me-gusta'],
+    title: { en: 'Me and te', de: 'Me und te' },
+    summary: { en: 'the person something is done to: te llamo', de: 'die Person, der etwas geschieht: te llamo' },
+    blocks: [
+      { p: {
+        en: 'Me and te name the person something is done to or for. Unlike in English, they stand before the verb.',
+        de: 'Me und te nennen die Person, der oder für die etwas getan wird. Anders als im Deutschen stehen sie vor dem Verb.',
+      } },
+      { table: {
+        head: [{ en: 'Spanish', de: 'Spanisch' }, { en: 'word for word', de: 'Wort für Wort' }, { en: 'meaning', de: 'Bedeutung' }],
+        rows: [
+          ['Te llamo.', { en: 'you I-call', de: 'dich ich-rufe-an' }, { en: 'I will call you.', de: 'Ich rufe dich an.' }],
+          ['¿Me llamas?', { en: 'me you-call?', de: 'mich du-rufst-an?' }, { en: 'Will you call me?', de: 'Rufst du mich an?' }],
+          ['Te escribo.', { en: 'to-you I-write', de: 'dir ich-schreibe' }, { en: 'I will write to you.', de: 'Ich schreibe dir.' }],
+          ['Nos vemos.', { en: 'each-other we-see', de: 'uns wir-sehen' }, { en: 'See you.', de: 'Wir sehen uns.' }],
+        ],
+      } },
+      { p: {
+        en: 'This explains phrases you have used since level 1. Me llamo is "myself I-call". Me gusta is "to-me it-pleases". Me duele is "to-me it-hurts". The verb ending still shows who acts, and me or te shows who is affected.',
+        de: 'Das erklärt Wendungen, die du seit Level 1 benutzt. Me llamo ist „mich ich-nenne“. Me gusta ist „mir es-gefällt“. Me duele ist „mir es-tut-weh“. Die Verbendung zeigt weiterhin, wer handelt, und me oder te zeigt, wen es betrifft.',
+      } },
+      { p: {
+        en: 'English tells "me" from "to me". Spanish uses the same word for both: me llamas, you call me; me escribes, you write to me. The present here often means the near future: te llamo mañana, I will call you tomorrow.',
+        de: 'Das Deutsche unterscheidet „mich“ und „mir“. Das Spanische nimmt für beides dasselbe Wort: me llamas, du rufst mich an; me escribes, du schreibst mir. Die Gegenwart meint hier oft die nahe Zukunft, wie im Deutschen: te llamo mañana, ich rufe dich morgen an.',
+      } },
+      { examples: [
+        { es: 'Te llamo mañana.', en: 'I will call you tomorrow.', de: 'Ich rufe dich morgen an.' },
+        { es: '¿Me llamas luego?', en: 'Will you call me later?', de: 'Rufst du mich später an?' },
+        { es: 'Te escribo luego.', en: 'I will write to you later.', de: 'Ich schreibe dir später.' },
+        { es: 'Nos vemos a las ocho.', en: 'See you at eight.', de: 'Wir sehen uns um acht.' },
+      ] },
+    ],
+  },
+  {
+    id: 'arranging-time', level: 11, words: ['hasta', 'desde', 'antes', 'despues', 'luego', 'ya', 'todavia', 'proximo', 'pronto'],
+    title: { en: 'Arranging a time', de: 'Eine Zeit ausmachen' },
+    summary: { en: 'next Saturday, from eight to ten, already, not yet', de: 'nächsten Samstag, von acht bis zehn, schon, noch nicht' },
+    blocks: [
+      { table: {
+        head: [{ en: 'Spanish', de: 'Spanisch' }, { en: 'meaning', de: 'Bedeutung' }],
+        rows: [
+          ['el sábado', { en: 'on Saturday', de: 'am Samstag' }],
+          ['el próximo sábado', { en: 'next Saturday', de: 'nächsten Samstag' }],
+          ['la próxima semana', { en: 'next week', de: 'nächste Woche' }],
+          ['esta noche', { en: 'tonight', de: 'heute Abend' }],
+          ['desde las ocho hasta las diez', { en: 'from eight to ten', de: 'von acht bis zehn' }],
+          ['antes de la fiesta', { en: 'before the party', de: 'vor der Party' }],
+          ['después de la clase', { en: 'after the class', de: 'nach dem Kurs' }],
+          ['luego', { en: 'later, then', de: 'später, dann' }],
+          ['pronto', { en: 'soon', de: 'bald' }],
+        ],
+      } },
+      { p: {
+        en: 'Antes and después stand alone, or take de before a noun or a verb in its basic form: antes de salir, before going out.',
+        de: 'Antes und después stehen allein, oder mit de vor einem Nomen oder einem Verb in der Grundform: antes de salir, vor dem Ausgehen.',
+      } },
+      { p: {
+        en: 'Ya and todavía are a pair. Ya says that something is the case by now: ya tengo la entrada, I already have the ticket. Todavía says that the earlier state goes on: todavía no, not yet; todavía estoy aquí, I am still here.',
+        de: 'Ya und todavía sind ein Paar. Ya sagt, dass etwas inzwischen der Fall ist: ya tengo la entrada, ich habe die Karte schon. Todavía sagt, dass der frühere Zustand andauert: todavía no, noch nicht; todavía estoy aquí, ich bin noch hier.',
+      } },
+      { examples: [
+        { es: 'El próximo sábado hay un taller de salsa.', en: 'Next Saturday there is a salsa workshop.', de: 'Nächsten Samstag gibt es einen Salsa-Workshop.' },
+        { es: 'El taller es desde las diez hasta las doce.', en: 'The workshop is from ten to twelve.', de: 'Der Workshop ist von zehn bis zwölf.' },
+        { es: '¿Ya tienes la entrada?', en: 'Do you have the ticket yet?', de: 'Hast du die Karte schon?' },
+        { es: 'Todavía no.', en: 'Not yet.', de: 'Noch nicht.' },
+      ] },
+    ],
+  },
+
+  // ── Level 12 ─────────────────────────────────────────────────────────────
+  {
+    id: 'two-verbs', level: 12, words: ['poder', 'querer', 'saber', 'necesitar', 'tener-que', 'me-gustaria', 'tengo-ganas-de'],
+    title: { en: 'Two verbs in a row', de: 'Zwei Verben hintereinander' },
+    summary: { en: 'quiero bailar, puedo venir, tengo que trabajar', de: 'quiero bailar, puedo venir, tengo que trabajar' },
+    blocks: [
+      { p: {
+        en: 'To say that you want to, can or have to do something, only the first verb changes with the person. The second stays in its basic form. English and German work the same way.',
+        de: 'Um zu sagen, dass man etwas tun will, kann oder muss, richtet sich nur das erste Verb nach der Person. Das zweite bleibt in der Grundform, wie im Deutschen. Es wandert aber nicht ans Satzende.',
+      } },
+      { table: {
+        head: [{ en: 'first verb', de: 'erstes Verb' }, { en: 'meaning', de: 'Bedeutung' }, { en: 'example', de: 'Beispiel' }],
+        rows: [
+          ['quiero', { en: 'I want to', de: 'ich will' }, 'Quiero bailar.'],
+          ['puedo', { en: 'I can', de: 'ich kann' }, 'Puedo venir.'],
+          ['sé', { en: 'I know how to', de: 'ich kann (habe es gelernt)' }, 'Sé bailar salsa.'],
+          ['necesito', { en: 'I need to', de: 'ich muss, ich brauche' }, 'Necesito descansar.'],
+          ['tengo que', { en: 'I have to', de: 'ich muss' }, 'Tengo que trabajar.'],
+          ['me gustaría', { en: 'I would like to', de: 'ich würde gern' }, 'Me gustaría ir.'],
+          ['tengo ganas de', { en: 'I feel like', de: 'ich habe Lust zu' }, 'Tengo ganas de salir.'],
+        ],
+      } },
+      { p: {
+        en: 'English "can" covers two Spanish verbs. Poder is being able to at this moment: no puedo bailar hoy, I can\'t dance today. Saber is having learned how: no sé bailar, I don\'t know how to dance.',
+        de: 'Das deutsche „können“ deckt zwei spanische Verben ab. Poder heißt, im Moment dazu in der Lage sein: no puedo bailar hoy, ich kann heute nicht tanzen. Saber heißt, es gelernt haben: no sé bailar, ich kann nicht tanzen.',
+      } },
+      { p: {
+        en: 'No goes before the first verb. Me and te also go before the first verb: ¿me puedes ayudar?',
+        de: 'No steht vor dem ersten Verb. Auch me und te stehen vor dem ersten Verb: ¿me puedes ayudar?',
+      } },
+      { examples: [
+        { es: '¿Quieres venir a la fiesta?', en: 'Do you want to come to the party?', de: 'Möchtest du zur Party kommen?' },
+        { es: 'No puedo, lo siento.', en: 'I can\'t, sorry.', de: 'Ich kann nicht, tut mir leid.' },
+        { es: 'Tengo que trabajar.', en: 'I have to work.', de: 'Ich muss arbeiten.' },
+        { es: '¿Sabes bailar bachata?', en: 'Do you know how to dance bachata?', de: 'Kannst du Bachata tanzen?' },
+      ] },
+    ],
+  },
+  {
+    id: 'going-to', level: 12, words: ['ir-a', 'ir'],
+    title: { en: 'Going to: ir a', de: 'Vorhaben: ir a' },
+    summary: { en: 'what you are going to do: voy a descansar', de: 'was man vorhat: voy a descansar' },
+    blocks: [
+      { p: {
+        en: 'For plans and for what is about to happen, Spanish uses a form of ir, then a, then the verb in its basic form. It is built exactly like English "going to".',
+        de: 'Für Vorhaben und für das, was gleich geschieht, nimmt das Spanische eine Form von ir, dann a, dann das Verb in der Grundform. Es ist gebaut wie das englische „going to“.',
+      } },
+      { table: {
+        head: [{ en: 'form of ir', de: 'Form von ir' }, 'a', { en: 'basic form', de: 'Grundform' }, { en: 'meaning', de: 'Bedeutung' }],
+        rows: [
+          ['voy', 'a', 'descansar', { en: 'I am going to rest', de: 'ich werde mich ausruhen' }],
+          ['vas', 'a', 'venir', { en: 'you are going to come', de: 'du wirst kommen' }],
+          ['va', 'a', 'ser', { en: 'it is going to be', de: 'es wird sein' }],
+          ['vamos', 'a', 'bailar', { en: 'we are going to dance', de: 'wir werden tanzen' }],
+          ['van', 'a', 'llegar', { en: 'they are going to arrive', de: 'sie werden ankommen' }],
+        ],
+      } },
+      { p: {
+        en: 'This is the future you will hear and use most. Spanish also has a future tense with endings of its own, but in conversation ir a does the job.',
+        de: 'Das ist die Zukunftsform, die du am meisten hörst und brauchst. Das Spanische hat auch ein Futur mit eigenen Endungen, aber im Gespräch übernimmt ir a diese Aufgabe.',
+      } },
+      { p: {
+        en: 'After a comes a verb here, not a place. Voy a la fiesta is "I am going to the party". Voy a bailar is "I am going to dance". Vamos a with a verb can also mean "let\'s": vamos a tomar algo, let\'s have a drink.',
+        de: 'Nach a folgt hier ein Verb, kein Ort. Voy a la fiesta heißt „ich gehe zur Party“. Voy a bailar heißt „ich werde tanzen“. Vamos a mit einem Verb kann auch „lass uns“ heißen: vamos a tomar algo, lass uns etwas trinken.',
+      } },
+      { examples: [
+        { es: 'Voy a descansar.', en: 'I am going to rest.', de: 'Ich werde mich ausruhen.' },
+        { es: '¿Qué vas a hacer mañana?', en: 'What are you going to do tomorrow?', de: 'Was machst du morgen?' },
+        { es: 'Vamos a tomar algo.', en: 'We are going to have a drink.', de: 'Wir gehen etwas trinken.' },
+        { es: 'Mañana voy a comprar las entradas.', en: 'Tomorrow I am going to buy the tickets.', de: 'Morgen werde ich die Karten kaufen.' },
+      ] },
+    ],
+  },
+  {
+    id: 'poder-venir', level: 12, words: ['poder', 'venir', 'volver', 'saber'],
+    title: { en: 'Poder, venir and saber', de: 'Poder, venir und saber' },
+    summary: { en: 'puedo, vengo, sé', de: 'puedo, vengo, sé' },
+    blocks: [
+      { table: {
+        head: [{ en: 'person', de: 'Person' }, 'poder', 'venir', 'saber'],
+        rows: [
+          ['yo', 'puedo', 'vengo', 'sé'],
+          ['tú', 'puedes', 'vienes', 'sabes'],
+          ['él, ella', 'puede', 'viene', 'sabe'],
+          ['nosotros', 'podemos', 'venimos', 'sabemos'],
+          ['ellos, ellas, ustedes', 'pueden', 'vienen', 'saben'],
+        ],
+      } },
+      { p: {
+        en: 'Poder changes o to ue where the stress falls on it, like dormir and volver: puedo, but podemos.',
+        de: 'Poder ändert o zu ue, wo die Betonung darauf fällt, wie dormir und volver: puedo, aber podemos.',
+      } },
+      { p: {
+        en: 'Venir behaves like tener: a g in the yo form, vengo, and e to ie in vienes, viene, vienen.',
+        de: 'Venir verhält sich wie tener: ein g in der yo-Form, vengo, und e zu ie in vienes, viene, vienen.',
+      } },
+      { p: {
+        en: 'Saber is regular except for the yo form, sé. Its accent tells it apart from se in se llama.',
+        de: 'Saber ist regelmäßig bis auf die yo-Form, sé. Der Akzent unterscheidet sie von se in se llama.',
+      } },
+      { p: {
+        en: 'Ir and venir depend on where the speaker is. Ir moves away from the speaker, venir towards the speaker. English says "I am coming" on the way to someone. Spanish says voy, or ya voy.',
+        de: 'Ir und venir hängen davon ab, wo der Sprecher ist. Ir führt vom Sprecher weg, venir zum Sprecher hin. Das Deutsche sagt „ich komme“ auf dem Weg zu jemandem. Das Spanische sagt voy, oder ya voy.',
+      } },
+      { examples: [
+        { es: '¿Puedes venir el sábado?', en: 'Can you come on Saturday?', de: 'Kannst du am Samstag kommen?' },
+        { es: 'Vengo con mi hermana.', en: 'I am coming with my sister.', de: 'Ich komme mit meiner Schwester.' },
+        { es: '¿Vienes con nosotros?', en: 'Are you coming with us?', de: 'Kommst du mit uns?' },
+        { es: 'No sé bailar, pero quiero aprender.', en: 'I don\'t know how to dance, but I want to learn.', de: 'Ich kann nicht tanzen, aber ich möchte es lernen.' },
+      ] },
+    ],
+  },
+  {
+    id: 'yes-no-maybe', level: 12, words: ['claro-que-si', 'de-acuerdo', 'que-pena', 'quizas', 'mejor', 'tampoco', 'lo-siento', 'te-gustaria'],
+    title: { en: 'Inviting, accepting, declining', de: 'Einladen, zusagen, absagen' },
+    summary: { en: 'what to say when you invite someone or get invited', de: 'was man sagt, wenn man einlädt oder eingeladen wird' },
+    blocks: [
+      { table: {
+        head: [{ en: 'to do this', de: 'Absicht' }, { en: 'say', de: 'sagen' }, { en: 'meaning', de: 'Bedeutung' }],
+        rows: [
+          [{ en: 'invite', de: 'einladen' }, '¿Quieres venir?', { en: 'Do you want to come?', de: 'Möchtest du kommen?' }],
+          [{ en: 'invite, softer', de: 'einladen, sanfter' }, '¿Te gustaría venir?', { en: 'Would you like to come?', de: 'Würdest du gern kommen?' }],
+          [{ en: 'accept', de: 'zusagen' }, 'Claro que sí.', { en: 'Of course.', de: 'Aber sicher.' }],
+          [{ en: 'accept', de: 'zusagen' }, 'De acuerdo.', { en: 'All right.', de: 'Einverstanden.' }],
+          [{ en: 'accept', de: 'zusagen' }, 'Me gustaría.', { en: 'I would like to.', de: 'Ich würde gern.' }],
+          [{ en: 'decline', de: 'absagen' }, 'No puedo, lo siento.', { en: 'I can\'t, sorry.', de: 'Ich kann nicht, tut mir leid.' }],
+          [{ en: 'give the reason', de: 'begründen' }, 'Tengo que trabajar.', { en: 'I have to work.', de: 'Ich muss arbeiten.' }],
+          [{ en: 'leave it open', de: 'offen lassen' }, 'Quizás otro día.', { en: 'Maybe another day.', de: 'Vielleicht ein andermal.' }],
+          [{ en: 'suggest something else', de: 'etwas anderes vorschlagen' }, 'Mejor mañana.', { en: 'Better tomorrow.', de: 'Lieber morgen.' }],
+          [{ en: 'react to a no', de: 'auf ein Nein reagieren' }, '¡Qué pena!', { en: 'What a pity!', de: 'Wie schade!' }],
+        ],
+      } },
+      { p: {
+        en: 'A plain no can sound hard. A reason or another day after it is the usual, friendly way: no puedo, tengo que trabajar. ¿Mejor el domingo?',
+        de: 'Ein bloßes Nein kann hart klingen. Ein Grund oder ein anderer Tag danach ist die übliche, freundliche Art: no puedo, tengo que trabajar. ¿Mejor el domingo?',
+      } },
+      { p: {
+        en: 'También agrees with a yes, tampoco agrees with a no: yo también, me too; yo tampoco, me neither.',
+        de: 'También stimmt einem Ja zu, tampoco einem Nein: yo también, ich auch; yo tampoco, ich auch nicht.',
+      } },
+      { examples: [
+        { es: '¿Te gustaría venir con nosotros?', en: 'Would you like to come with us?', de: 'Würdest du gern mit uns kommen?' },
+        { es: 'No puedo, lo siento.', en: 'I can\'t, sorry.', de: 'Ich kann nicht, tut mir leid.' },
+        { es: 'Quizás otro día.', en: 'Maybe another day.', de: 'Vielleicht ein andermal.' },
+        { es: 'Yo tampoco.', en: 'Me neither.', de: 'Ich auch nicht.' },
       ] },
     ],
   },

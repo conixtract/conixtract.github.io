@@ -3055,4 +3055,563 @@ export const words = [
       de: 'Ohne un davor: cien euros.',
     },
   },
+
+  // ── Level 11: When and where ─────────────────────────────────────────────────
+  {
+    id: 'ir', level: 11, es: 'ir', pos: 'verb', syl: '*ir*',
+    en: ['to go'], de: ['gehen', 'fahren'],
+    forms: ['voy', 'vas', 'va', 'vamos', 'van'],
+    note: {
+      en: 'Irregular in every form: voy, vas, va, vamos, van. The place follows after a: voy a casa. Vamos also means "let\'s go".',
+      de: 'In jeder Form unregelmäßig: voy, vas, va, vamos, van. Der Ort folgt nach a: voy a casa. Vamos heißt auch „los geht\'s“.',
+    },
+  },
+  {
+    id: 'adonde', level: 11, es: 'adónde', pos: 'question', syl: 'a-*dón*-de',
+    en: ['where to?'], de: ['wohin?'],
+    accept: ['a dónde'],
+    note: {
+      en: 'Asks for a destination. It is a and dónde written as one word, and a dónde in two words is just as right.',
+      de: 'Fragt nach einem Ziel. Es ist a und dónde in einem Wort, und a dónde in zwei Wörtern ist genauso richtig.',
+    },
+  },
+  {
+    id: 'salir', level: 11, es: 'salir', pos: 'verb', syl: 'sa-*lir*',
+    en: ['to go out', 'to leave'], de: ['ausgehen', 'weggehen'],
+    forms: ['salgo', 'sales', 'sale', 'salimos', 'salen'],
+    note: {
+      en: 'To go out in the evening, and to leave a place: salgo del trabajo. The yo form is irregular: salgo.',
+      de: 'Abends ausgehen, und einen Ort verlassen: salgo del trabajo. Die yo-Form ist unregelmäßig: salgo.',
+    },
+  },
+  {
+    id: 'volver', level: 11, es: 'volver', pos: 'verb', syl: 'vol-*ver*',
+    en: ['to return', 'to come back', 'to go back'], de: ['zurückkommen', 'zurückkehren'],
+    forms: ['vuelvo', 'vuelves', 'vuelve', 'volvemos', 'vuelven'],
+    note: {
+      en: 'The o becomes ue when it is stressed: vuelvo. Both v sound like b.',
+      de: 'Das o wird zu ue, wenn es betont ist: vuelvo. Beide v klingen wie b.',
+    },
+  },
+  {
+    id: 'llamar', level: 11, es: 'llamar', pos: 'verb', syl: 'lla-*mar*',
+    en: ['to call'], de: ['anrufen', 'rufen', 'nennen'],
+    forms: ['llamo', 'llamas', 'llama', 'llamamos', 'llaman'],
+    note: {
+      en: 'To phone someone, and to call out. Me llamo is this verb: "I call myself".',
+      de: 'Jemanden anrufen, und rufen. Me llamo ist dieses Verb: „ich nenne mich“.',
+    },
+  },
+  {
+    id: 'me', level: 11, es: 'me', pos: 'pronoun', syl: '*me*',
+    en: ['me, to me'], de: ['mich, mir'],
+    note: {
+      en: 'Stands before the verb: ¿me llamas?, will you call me? You know it from me llamo and me gusta.',
+      de: 'Steht vor dem Verb: ¿me llamas?, rufst du mich an? Bekannt aus me llamo und me gusta.',
+    },
+  },
+  {
+    id: 'te', level: 11, es: 'te', pos: 'pronoun', syl: '*te*',
+    en: ['you, to you'], de: ['dich, dir'],
+    note: {
+      en: 'The person something is done to or for, when that is the one you call tú. It stands before the verb: te llamo, I will call you.',
+      de: 'Die Person, der oder für die etwas getan wird, wenn man sie mit tú anspricht. Es steht vor dem Verb: te llamo, ich rufe dich an.',
+    },
+  },
+  {
+    id: 'nos-vemos', level: 11, es: 'nos vemos', pos: 'phrase',
+    en: ['see you', 'we will meet'], de: ['wir sehen uns', 'bis dann'],
+    parts: [
+      { es: 'nos', en: 'each other, us', de: 'uns' },
+      { es: 'vemos', en: 'we see', de: 'wir sehen', person: 'nosotros', form: { en: 'nosotros form of ver', de: 'nosotros-Form von ver' } },
+    ],
+    literal: { en: 'each-other we-see', de: 'uns wir-sehen' },
+    note: {
+      en: 'Fixes a meeting, nos vemos a las ocho, and on its own says goodbye.',
+      de: 'Legt ein Treffen fest, nos vemos a las ocho, und verabschiedet allein stehend.',
+    },
+  },
+  {
+    id: 'de-acuerdo', level: 11, es: 'de acuerdo', pos: 'phrase',
+    en: ['agreed', 'all right', 'OK'], de: ['einverstanden', 'in Ordnung'],
+    parts: [
+      { es: 'de', en: 'of', de: 'von' },
+      { es: 'acuerdo', en: 'agreement', de: 'Einigung', form: { en: 'el acuerdo', de: 'el acuerdo' } },
+    ],
+    literal: { en: 'of agreement', de: 'von Einigung' },
+    note: {
+      en: 'Says yes to a suggestion. Understood everywhere.',
+      de: 'Stimmt einem Vorschlag zu. Wird überall verstanden.',
+    },
+  },
+  {
+    id: 'perfecto', level: 11, es: 'perfecto', pos: 'adjective', syl: 'per-*fec*-to',
+    en: ['perfect'], de: ['perfekt'],
+    feminine: 'perfecta', forms: ['perfectos', 'perfectas'],
+    note: {
+      en: 'Also said on its own to agree: ¡perfecto!',
+      de: 'Auch allein als Zustimmung: ¡perfecto!',
+    },
+  },
+  {
+    id: 'entonces', level: 11, es: 'entonces', pos: 'adverb', syl: 'en-*ton*-ces',
+    en: ['then', 'so'], de: ['dann', 'also'],
+    note: {
+      en: 'Draws a conclusion or sums up: entonces, ¿a las ocho?',
+      de: 'Zieht einen Schluss oder fasst zusammen: entonces, ¿a las ocho?',
+    },
+  },
+  {
+    id: 'hasta', level: 11, es: 'hasta', pos: 'preposition', syl: '*has*-ta',
+    en: ['until', 'up to'], de: ['bis'],
+    note: {
+      en: 'Marks the end of a time or a way: hasta las diez. You know it from hasta luego.',
+      de: 'Nennt das Ende einer Zeit oder Strecke: hasta las diez. Bekannt aus hasta luego.',
+    },
+  },
+  {
+    id: 'desde', level: 11, es: 'desde', pos: 'preposition', syl: '*des*-de',
+    en: ['since', 'from'], de: ['seit', 'ab', 'von'],
+    hint: { en: 'a starting point', de: 'ein Anfangspunkt' },
+    note: {
+      en: 'Marks the start of a time or a way: desde las ocho hasta las diez. You know it from desde hace.',
+      de: 'Nennt den Anfang einer Zeit oder Strecke: desde las ocho hasta las diez. Bekannt aus desde hace.',
+    },
+  },
+  {
+    id: 'antes', level: 11, es: 'antes', pos: 'adverb', syl: '*an*-tes',
+    en: ['before', 'earlier'], de: ['vorher', 'davor'],
+    note: {
+      en: 'The opposite of después. Before a noun or verb it needs de: antes de la fiesta.',
+      de: 'Das Gegenteil von después. Vor einem Nomen oder Verb braucht es de: antes de la fiesta.',
+    },
+  },
+  {
+    id: 'luego', level: 11, es: 'luego', pos: 'adverb', syl: '*lue*-go',
+    en: ['later', 'then'], de: ['später', 'dann'],
+    note: {
+      en: 'A little later, or the next step in a sequence. You know it from hasta luego.',
+      de: 'Etwas später, oder der nächste Schritt in einer Reihenfolge. Bekannt aus hasta luego.',
+    },
+  },
+  {
+    id: 'pronto', level: 11, es: 'pronto', pos: 'adverb', syl: '*pron*-to',
+    en: ['soon'], de: ['bald'],
+    note: {
+      en: 'In a short time: llego pronto. Hasta pronto is "see you soon".',
+      de: 'In kurzer Zeit: llego pronto. Hasta pronto heißt „bis bald“.',
+    },
+  },
+  {
+    id: 'ya', level: 11, es: 'ya', pos: 'adverb', syl: '*ya*',
+    en: ['already', 'now'], de: ['schon', 'jetzt'],
+    note: {
+      en: 'Something has happened or is so by now: ya tengo la entrada. Ya voy means "I am coming".',
+      de: 'Etwas ist inzwischen geschehen oder der Fall: ya tengo la entrada. Ya voy heißt „ich komme schon“.',
+    },
+  },
+  {
+    id: 'todavia', level: 11, es: 'todavía', pos: 'adverb', syl: 'to-da-*ví*-a',
+    en: ['still', 'yet'], de: ['noch'],
+    note: {
+      en: 'Something goes on, or has not happened so far: todavía no, not yet.',
+      de: 'Etwas dauert an, oder ist bisher nicht geschehen: todavía no, noch nicht.',
+    },
+  },
+  {
+    id: 'proximo', level: 11, es: 'próximo', pos: 'adjective', syl: '*pró*-xi-mo',
+    en: ['next'], de: ['nächster', 'nächste'],
+    feminine: 'próxima', forms: ['próximos', 'próximas'],
+    note: {
+      en: 'The one that comes next. It stands before the noun: el próximo sábado, la próxima semana.',
+      de: 'Der oder die Nächste. Es steht vor dem Nomen: el próximo sábado, la próxima semana.',
+    },
+  },
+  {
+    id: 'juntos', level: 11, es: 'juntos', pos: 'adjective', syl: '*jun*-tos',
+    en: ['together'], de: ['zusammen', 'gemeinsam'],
+    feminine: 'juntas',
+    note: {
+      en: 'Always plural. Juntas for a group of women only.',
+      de: 'Immer in der Mehrzahl. Juntas bei einer Gruppe nur aus Frauen.',
+    },
+  },
+  {
+    id: 'plan', level: 11, es: 'plan', article: 'el', pos: 'noun', syl: '*plan*',
+    en: ['plan'], de: ['Plan'],
+    forms: ['planes'],
+    note: {
+      en: 'Often in the plural: ¿tienes planes?',
+      de: 'Oft in der Mehrzahl: ¿tienes planes?',
+    },
+  },
+  {
+    id: 'cumpleanos', level: 11, es: 'cumpleaños', article: 'el', pos: 'noun', syl: 'cum-ple-*a*-ños',
+    en: ['birthday'], de: ['Geburtstag'],
+    note: {
+      en: 'From cumplir, to complete, and años, years. It ends in s in the singular too: el cumpleaños.',
+      de: 'Von cumplir, vollenden, und años, Jahre. Es endet auch in der Einzahl auf s: el cumpleaños.',
+    },
+  },
+  {
+    id: 'concierto', level: 11, es: 'concierto', article: 'el', pos: 'noun', syl: 'con-*cier*-to',
+    en: ['concert'], de: ['Konzert'],
+    forms: ['conciertos'],
+    note: {
+      en: 'The first c sounds like k, the second like s.',
+      de: 'Das erste c klingt wie k, das zweite wie ein scharfes s.',
+    },
+  },
+  {
+    id: 'cine', level: 11, es: 'cine', article: 'el', pos: 'noun', syl: '*ci*-ne',
+    en: ['cinema', 'movie theater', 'the movies'], de: ['Kino'],
+    forms: ['cines'],
+    note: {
+      en: 'The place where films are shown: vamos al cine.',
+      de: 'Der Ort, an dem Filme laufen: vamos al cine.',
+    },
+  },
+  {
+    id: 'taller', level: 11, es: 'taller', article: 'el', pos: 'noun', syl: 'ta-*ller*',
+    en: ['workshop'], de: ['Workshop', 'Werkstatt'],
+    forms: ['talleres'],
+    note: {
+      en: 'A class on one topic, such as a dance workshop at a festival. Stressed on the last syllable.',
+      de: 'Ein Kurs zu einem Thema, etwa ein Tanzworkshop auf einem Festival. Auf der letzten Silbe betont.',
+    },
+  },
+  {
+    id: 'festival', level: 11, es: 'festival', article: 'el', pos: 'noun', syl: 'fes-ti-*val*',
+    en: ['festival'], de: ['Festival'],
+    forms: ['festivales'],
+    note: {
+      en: 'Stressed on the last syllable. Plural: los festivales.',
+      de: 'Auf der letzten Silbe betont. Mehrzahl: los festivales.',
+    },
+  },
+  {
+    id: 'entrada', level: 11, es: 'entrada', article: 'la', pos: 'noun', syl: 'en-*tra*-da',
+    en: ['ticket', 'entrance'], de: ['Eintrittskarte', 'Eingang'],
+    forms: ['entradas'],
+    note: {
+      en: 'The ticket for an event, and the way in.',
+      de: 'Die Karte für eine Veranstaltung, und der Eingang.',
+    },
+  },
+  {
+    id: 'tren', level: 11, es: 'tren', article: 'el', pos: 'noun', syl: '*tren*',
+    en: ['train'], de: ['Zug'],
+    forms: ['trenes'],
+    note: {
+      en: 'How you travel takes en: voy en tren.',
+      de: 'Das Verkehrsmittel steht mit en: voy en tren.',
+    },
+  },
+  {
+    id: 'carro', level: 11, es: 'carro', article: 'el', pos: 'noun', syl: '*ca*-rro',
+    en: ['car'], de: ['Auto'],
+    forms: ['carros'],
+    note: {
+      en: 'The usual word in much of Latin America. You also hear auto, and in Spain coche. With rr: caro, with one r, means "expensive".',
+      de: 'Das übliche Wort in weiten Teilen Lateinamerikas. Man hört auch auto, in Spanien coche. Mit rr: caro, mit einem r, heißt „teuer“.',
+    },
+  },
+  {
+    id: 'autobus', level: 11, es: 'autobús', article: 'el', pos: 'noun', syl: 'au-to-*bús*',
+    en: ['bus'], de: ['Bus'],
+    forms: ['autobuses'],
+    note: {
+      en: 'Understood everywhere. Many countries have a local word of their own. Plural without accent: autobuses.',
+      de: 'Wird überall verstanden. Viele Länder haben ein eigenes Wort dafür. Mehrzahl ohne Akzent: autobuses.',
+    },
+  },
+
+  // ── Level 12: Want, can, must ────────────────────────────────────────────────
+  {
+    id: 'poder', level: 12, es: 'poder', pos: 'verb', syl: 'po-*der*',
+    en: ['can', 'to be able to'], de: ['können'],
+    forms: ['puedo', 'puedes', 'puede', 'podemos', 'pueden'],
+    note: {
+      en: 'The o becomes ue when it is stressed: puedo, puedes. Followed by a verb in its basic form: puedo venir. You know it from ¿puedes repetir?',
+      de: 'Das o wird zu ue, wenn es betont ist: puedo, puedes. Danach folgt ein Verb in der Grundform: puedo venir. Bekannt aus ¿puedes repetir?',
+    },
+  },
+  {
+    id: 'venir', level: 12, es: 'venir', pos: 'verb', syl: 've-*nir*',
+    en: ['to come'], de: ['kommen'],
+    forms: ['vengo', 'vienes', 'viene', 'venimos', 'vienen'],
+    note: {
+      en: 'The yo form is vengo, and the e becomes ie in vienes, viene, vienen. As an instruction: ven.',
+      de: 'Die yo-Form ist vengo, und das e wird zu ie in vienes, viene, vienen. Als Aufforderung: ven.',
+    },
+  },
+  {
+    id: 'saber', level: 12, es: 'saber', pos: 'verb', syl: 'sa-*ber*',
+    en: ['to know', 'to know how to'], de: ['wissen', 'können'],
+    forms: ['sé', 'sabes', 'sabe', 'sabemos', 'saben'],
+    note: {
+      en: 'To know a fact, and with a verb in its basic form to know how to do something: sé bailar. The yo form is sé.',
+      de: 'Eine Tatsache wissen, und mit einem Verb in der Grundform etwas können: sé bailar. Die yo-Form ist sé.',
+    },
+  },
+  {
+    id: 'creer', level: 12, es: 'creer', pos: 'verb', syl: 'cre-*er*',
+    en: ['to think', 'to believe'], de: ['glauben', 'denken'],
+    forms: ['creo', 'crees', 'cree', 'creemos', 'creen'],
+    note: {
+      en: 'Gives an opinion, usually with que: creo que sí, I think so.',
+      de: 'Drückt eine Meinung aus, meist mit que: creo que sí, ich glaube schon.',
+    },
+  },
+  {
+    id: 'ayudar', level: 12, es: 'ayudar', pos: 'verb', syl: 'a-yu-*dar*',
+    en: ['to help'], de: ['helfen'],
+    forms: ['ayudo', 'ayudas', 'ayuda', 'ayudamos', 'ayudan'],
+    note: {
+      en: 'The y sounds like in "yes". The person comes before the verb: ¿me ayudas?',
+      de: 'Das y klingt wie ein j. Die Person steht vor dem Verb: ¿me ayudas?',
+    },
+  },
+  {
+    id: 'ensenar', level: 12, es: 'enseñar', pos: 'verb', syl: 'en-se-*ñar*',
+    en: ['to teach', 'to show'], de: ['beibringen', 'zeigen'],
+    forms: ['enseño', 'enseñas', 'enseña', 'enseñamos', 'enseñan'],
+    note: {
+      en: 'To teach someone something, and to show it: ¿me enseñas este paso?',
+      de: 'Jemandem etwas beibringen, und es zeigen: ¿me enseñas este paso?',
+    },
+  },
+  {
+    id: 'comprar', level: 12, es: 'comprar', pos: 'verb', syl: 'com-*prar*',
+    en: ['to buy'], de: ['kaufen'],
+    forms: ['compro', 'compras', 'compra', 'compramos', 'compran'],
+    note: {
+      en: 'Regular, on -ar.',
+      de: 'Regelmäßig, auf -ar.',
+    },
+  },
+  {
+    id: 'terminar', level: 12, es: 'terminar', pos: 'verb', syl: 'ter-mi-*nar*',
+    en: ['to finish', 'to end'], de: ['aufhören', 'beenden', 'enden'],
+    forms: ['termino', 'terminas', 'termina', 'terminamos', 'terminan'],
+    note: {
+      en: 'The opposite of empezar: la clase termina a las diez.',
+      de: 'Das Gegenteil von empezar: la clase termina a las diez.',
+    },
+  },
+  {
+    id: 'que-that', level: 12, es: 'que', pos: 'conjunction', syl: '*que*',
+    en: ['that'], de: ['dass'],
+    note: {
+      en: 'Links two parts of a sentence: creo que sí. English often drops "that", Spanish never drops que. Without an accent, unlike the question word qué.',
+      de: 'Verbindet zwei Satzteile: creo que sí. Ohne Akzent, anders als das Fragewort qué.',
+    },
+  },
+  {
+    id: 'tener-que', level: 12, es: 'tener que …', pos: 'phrase',
+    en: ['to have to …', 'must …'], de: ['müssen …'],
+    parts: [
+      { es: 'tener', en: 'to have', de: 'haben' },
+      { es: 'que', en: 'that', de: 'dass' },
+    ],
+    literal: { en: 'to-have that …', de: 'haben dass …' },
+    note: {
+      en: 'Says what is necessary. Tener changes with the person, que stays, and the next verb is in its basic form: tengo que trabajar.',
+      de: 'Sagt, was nötig ist. Tener richtet sich nach der Person, que bleibt, und das nächste Verb steht in der Grundform: tengo que trabajar.',
+    },
+  },
+  {
+    id: 'ir-a', level: 12, es: 'ir a …', pos: 'phrase',
+    en: ['to be going to …'], de: ['werden …', 'vorhaben zu …'],
+    parts: [
+      { es: 'ir', en: 'to go', de: 'gehen' },
+      { es: 'a', en: 'to', de: 'zu' },
+    ],
+    literal: { en: 'to-go to …', de: 'gehen zu …' },
+    note: {
+      en: 'Says what is going to happen. Ir changes with the person, and the next verb is in its basic form: voy a descansar, I am going to rest.',
+      de: 'Sagt, was geschehen wird. Ir richtet sich nach der Person, und das nächste Verb steht in der Grundform: voy a descansar, ich werde mich ausruhen.',
+    },
+  },
+  {
+    id: 'me-gustaria', level: 12, es: 'me gustaría …', pos: 'phrase',
+    en: ['I would like to …', 'I would like …'], de: ['ich würde gern …', 'ich möchte …'],
+    parts: [
+      { es: 'me', en: 'to me', de: 'mir' },
+      { es: 'gustaría', en: 'would please', de: 'würde gefallen', form: { en: 'from gustar, to please', de: 'von gustar, gefallen' } },
+    ],
+    literal: { en: 'to-me would-please …', de: 'mir würde-gefallen …' },
+    note: {
+      en: 'A softer way to say quiero. It is me gusta moved into "would": it would please me.',
+      de: 'Eine sanftere Art, quiero zu sagen. Es ist me gusta in der Möglichkeitsform: es würde mir gefallen.',
+    },
+  },
+  {
+    id: 'te-gustaria', level: 12, es: '¿te gustaría …?', pos: 'phrase',
+    en: ['would you like to …?', 'would you like …?'], de: ['würdest du gern …?', 'möchtest du …?'],
+    parts: [
+      { es: 'te', en: 'to you', de: 'dir' },
+      { es: 'gustaría', en: 'would please', de: 'würde gefallen', form: { en: 'from gustar, to please', de: 'von gustar, gefallen' } },
+    ],
+    literal: { en: 'to-you would-please …?', de: 'dir würde-gefallen …?' },
+    note: {
+      en: 'A polite way to invite someone: ¿te gustaría venir?',
+      de: 'Eine höfliche Art, jemanden einzuladen: ¿te gustaría venir?',
+    },
+  },
+  {
+    id: 'tengo-ganas-de', level: 12, es: 'tengo ganas de …', pos: 'phrase',
+    en: ['I feel like …'], de: ['ich habe Lust auf …', 'ich habe Lust zu …'],
+    parts: [
+      { es: 'tengo', en: 'I have', de: 'ich habe', person: 'yo', form: { en: 'yo form of tener', de: 'yo-Form von tener' } },
+      { es: 'ganas', en: 'desire, appetite', de: 'Lust', form: { en: 'las ganas', de: 'las ganas' } },
+      { es: 'de', en: 'of', de: 'von' },
+    ],
+    literal: { en: 'I-have desire of …', de: 'ich-habe Lust von …' },
+    note: {
+      en: 'Says what you are in the mood for. With no before it: no tengo ganas de salir.',
+      de: 'Sagt, worauf man Lust hat. Mit no davor: no tengo ganas de salir.',
+    },
+  },
+  {
+    id: 'claro-que-si', level: 12, es: 'claro que sí', pos: 'phrase',
+    en: ['yes, of course', 'of course'], de: ['aber sicher', 'na klar'],
+    parts: [
+      { es: 'claro', en: 'clear', de: 'klar' },
+      { es: 'que', en: 'that', de: 'dass' },
+      { es: 'sí', en: 'yes', de: 'ja' },
+    ],
+    literal: { en: 'clear that yes', de: 'klar dass ja' },
+    note: {
+      en: 'A warm yes to an invitation or a request.',
+      de: 'Ein herzliches Ja auf eine Einladung oder Bitte.',
+    },
+  },
+  {
+    id: 'que-pena', level: 12, es: '¡qué pena!', pos: 'phrase',
+    en: ['what a pity!', 'what a shame!'], de: ['wie schade!'],
+    parts: [
+      { es: 'qué', en: 'what a, how', de: 'was für, wie', form: { en: 'in exclamations', de: 'in Ausrufen' } },
+      { es: 'pena', en: 'pity, sorrow', de: 'Kummer, Bedauern', form: { en: 'la pena', de: 'la pena' } },
+    ],
+    literal: { en: 'what pity!', de: 'was-für Bedauern!' },
+    note: {
+      en: 'What you say when someone cannot come.',
+      de: 'Was man sagt, wenn jemand nicht kommen kann.',
+    },
+  },
+  {
+    id: 'si-if', level: 12, es: 'si', pos: 'conjunction', syl: '*si*',
+    en: ['if'], de: ['wenn', 'falls'],
+    note: {
+      en: 'Names a condition: si quieres, if you want. Without an accent, unlike sí, "yes".',
+      de: 'Nennt eine Bedingung: si quieres, wenn du willst. Ohne Akzent, anders als sí, „ja“.',
+    },
+  },
+  {
+    id: 'por', level: 12, es: 'por', pos: 'preposition', syl: '*por*',
+    en: ['because of', 'for', 'through'], de: ['wegen', 'für', 'durch'],
+    note: {
+      en: 'Names the reason or the way: gracias por venir, thank you for coming. You know it from por favor, por qué and por la mañana. For a goal or a receiver Spanish uses para.',
+      de: 'Nennt den Grund oder den Weg: gracias por venir, danke fürs Kommen. Bekannt aus por favor, por qué und por la mañana. Für ein Ziel oder einen Empfänger steht para.',
+    },
+  },
+  {
+    id: 'tampoco', level: 12, es: 'tampoco', pos: 'adverb', syl: 'tam-*po*-co',
+    en: ['neither', 'not either'], de: ['auch nicht'],
+    note: {
+      en: 'The no-version of también: yo tampoco, me neither.',
+      de: 'Die verneinte Form von también: yo tampoco, ich auch nicht.',
+    },
+  },
+  {
+    id: 'quizas', level: 12, es: 'quizás', pos: 'adverb', syl: 'qui-*zás*',
+    en: ['maybe', 'perhaps'], de: ['vielleicht'],
+    accept: ['quizá'],
+    note: {
+      en: 'Leaves a question open: quizás otro día. Also written quizá.',
+      de: 'Lässt eine Frage offen: quizás otro día. Auch quizá geschrieben.',
+    },
+  },
+  {
+    id: 'mejor', level: 12, es: 'mejor', pos: 'adjective', syl: 'me-*jor*',
+    en: ['better'], de: ['besser'],
+    forms: ['mejores'],
+    note: {
+      en: 'The "more" form of bueno and bien, without más. Also a suggestion: mejor mañana, better tomorrow.',
+      de: 'Die Steigerung von bueno und bien, ohne más. Auch als Vorschlag: mejor mañana, lieber morgen.',
+    },
+  },
+  {
+    id: 'demasiado', level: 12, es: 'demasiado', pos: 'adverb', syl: 'de-ma-*sia*-do',
+    en: ['too', 'too much'], de: ['zu', 'zu viel'],
+    forms: ['demasiada', 'demasiados', 'demasiadas'],
+    note: {
+      en: 'More than is good: es demasiado tarde, it is too late.',
+      de: 'Mehr, als gut ist: es demasiado tarde, es ist zu spät.',
+    },
+  },
+  {
+    id: 'solo', level: 12, es: 'solo', pos: 'adjective', syl: '*so*-lo',
+    en: ['alone', 'only'], de: ['allein', 'nur'],
+    feminine: 'sola', forms: ['solos', 'solas'],
+    note: {
+      en: 'Alone: voy solo, voy sola. Before a number or a verb it means "only" and does not change: solo tengo diez euros.',
+      de: 'Allein: voy solo, voy sola. Vor einer Zahl oder einem Verb heißt es „nur“ und bleibt unverändert: solo tengo diez euros.',
+    },
+  },
+  {
+    id: 'ocupado', level: 12, es: 'ocupado', pos: 'adjective', syl: 'o-cu-*pa*-do',
+    en: ['busy'], de: ['beschäftigt'],
+    feminine: 'ocupada', forms: ['ocupados', 'ocupadas'],
+    note: {
+      en: 'A state, so it goes with estar: estoy ocupada.',
+      de: 'Ein Zustand, deshalb mit estar: estoy ocupada.',
+    },
+  },
+  {
+    id: 'enfermo', level: 12, es: 'enfermo', pos: 'adjective', syl: 'en-*fer*-mo',
+    en: ['ill', 'sick'], de: ['krank'],
+    feminine: 'enferma', forms: ['enfermos', 'enfermas'],
+    note: {
+      en: 'A state, so it goes with estar: estoy enfermo.',
+      de: 'Ein Zustand, deshalb mit estar: estoy enfermo.',
+    },
+  },
+  {
+    id: 'seguro', level: 12, es: 'seguro', pos: 'adjective', syl: 'se-*gu*-ro',
+    en: ['sure', 'certain'], de: ['sicher'],
+    feminine: 'segura', forms: ['seguros', 'seguras'],
+    note: {
+      en: 'With estar: no estoy segura. As a question on its own: ¿seguro?, are you sure?',
+      de: 'Mit estar: no estoy segura. Als Frage allein: ¿seguro?, sicher?',
+    },
+  },
+  {
+    id: 'idea', level: 12, es: 'idea', article: 'la', pos: 'noun', syl: 'i-*de*-a',
+    en: ['idea'], de: ['Idee'],
+    forms: ['ideas'],
+    note: {
+      en: 'Three syllables: i-de-a. Buena idea is "good idea".',
+      de: 'Drei Silben: i-de-a. Buena idea heißt „gute Idee“.',
+    },
+  },
+  {
+    id: 'problema', level: 12, es: 'problema', article: 'el', pos: 'noun', syl: 'pro-*ble*-ma',
+    en: ['problem'], de: ['Problem'],
+    forms: ['problemas'],
+    note: {
+      en: 'Masculine although it ends in a: el problema. No hay problema is "no problem".',
+      de: 'Männlich, obwohl es auf a endet: el problema. No hay problema heißt „kein Problem“.',
+    },
+  },
+  {
+    id: 'invitacion', level: 12, es: 'invitación', article: 'la', pos: 'noun', syl: 'in-vi-ta-*ción*',
+    en: ['invitation'], de: ['Einladung'],
+    forms: ['invitaciones'],
+    note: {
+      en: 'From invitar. Words on -ción are feminine.',
+      de: 'Von invitar. Wörter auf -ción sind weiblich.',
+    },
+  },
 ];

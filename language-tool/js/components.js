@@ -4,7 +4,7 @@ import { speak } from './speech.js';
 import { translationOf, formsOf, spanishOf } from './practice.js';
 import { ipaOf } from './phonetics.js';
 import { settings, setSetting, isKnown } from './progress.js';
-import { vocabularyOf, getTopic } from './content.js';
+import { vocabularyOf, getTopic, getWord } from './content.js';
 
 /* Text in one of the languages, marked up so it is pronounced and hyphenated correctly. */
 export const es = (text, props) => h('span', { lang: 'es', class: 'es', ...props }, text);
@@ -158,7 +158,8 @@ export function thinkFirst(buttons, focusAfter) {
    the words in a sentence ({ es }). Only words the learner has met are linked. */
 export function dictionaryLinks(item) {
   const isWord = 'pos' in item;
-  const entries = isWord ? [item] : vocabularyOf(item.es).map((part) => part.candidates.find(isKnown));
+  const entries = isWord ? [item]
+    : [...vocabularyOf(item.es).map((part) => part.candidates.find(isKnown)), ...(item.needs ?? []).map(getWord)];
   const met = [...new Set(entries)].filter((word) => word && isKnown(word));
   if (!met.length) return null;
   return h('div', { class: 'dictionary-links' },
