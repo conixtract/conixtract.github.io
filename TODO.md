@@ -36,6 +36,8 @@ checked off once they are merged to `main`. Newest finished items first.
 - [x] Levels 1 to 3: a word is learned after two different days
 - [x] The learning day changes at 4 in the morning, so a night lies between two recalls that count
 - [x] The home page shows which level is open early and how many of its words are met
+- [x] Vocabulary practice: what was missed comes back in the next round, a round does not
+      repeat the round before, and sentences are weighted by their right answers in a row
 - [x] Daily exercises: a switch for meeting the next level's words early (on by default)
 - [x] Session summary: lists of the words recalled correctly, the words to repeat and the
       new words, each linked to the dictionary

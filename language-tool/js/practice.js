@@ -22,6 +22,20 @@ export function pickItems(items, streakOf, count = SESSION_LENGTH) {
     .map((entry) => entry.item);
 }
 
+/* A round of vocabulary practice:
+   - items that were missed come back first, at most half the round, so it stays mixed
+   - then items that were not asked in the last round, weaker ones more likely
+   - items from the last round only fill up when there is nothing else. */
+export function pickRound(pool, { streakOf, isMissed, wasJustAsked }, count = SESSION_LENGTH) {
+  const allMissed = shuffle(pool.filter(isMissed));
+  const missed = allMissed.slice(0, Math.ceil(count / 2));
+  const others = pool.filter((item) => !allMissed.includes(item)); // the missed ones beyond the limit wait a round
+  const chosen = [...missed, ...pickItems(others.filter((item) => !wasJustAsked(item)), streakOf, count - missed.length)];
+  if (chosen.length < count) chosen.push(...pickItems(others.filter(wasJustAsked), streakOf, count - chosen.length));
+  if (chosen.length < count) chosen.push(...allMissed.slice(missed.length, missed.length + count - chosen.length));
+  return shuffle(chosen);
+}
+
 const isWord = (item) => 'pos' in item;
 
 /* What the learner reads for an item: Spanish side and translation side. */

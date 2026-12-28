@@ -150,6 +150,17 @@ check('meeting the next level early can be switched off, and is on in old saves'
   assert.equal(P.moveUp(), 2); assert(P.newItems().every((w) => w.level === 2) && P.newItems().length > 0, 'the current level is never switched off'); assert(!P.isEarlyPaused());
   use(JSON.stringify({ ...current(), settings: { ...current().settings, early: 'nonsense' } })); assert.equal(P.settings().early, 'on');
 });
+check('vocabulary practice keeps its notes, and old saves start without any', () => {
+  use(base()); const [w] = ofLevel(1); const s = P.knownSentences()[0];
+  assert.deepEqual(current().practiceRounds, { words: 0, sentences: 0 }); assert(!P.isMissedInPractice(w)); assert(!P.wasAskedLastRound(w, 'words')); assert.equal(P.sentenceStreak(s), 0);
+  const before = { ...current().items[w.id] };
+  P.startPracticeRound('words'); P.notePractice(w, false, 'words'); assert(P.isMissedInPractice(w)); assert(P.wasAskedLastRound(w, 'words'));
+  assert.deepEqual(current().items[w.id], { ...before, asked: 1, again: true }, 'the schedule of the word is untouched');
+  P.startPracticeRound('sentences'); P.recordSentence(s, true); P.notePractice(s, true, 'sentences'); P.recordSentence(s, true); assert.equal(P.sentenceStreak(s), 2); P.recordSentence(s, false); assert.equal(P.sentenceStreak(s), 0);
+  use(JSON.stringify(current())); assert(P.isMissedInPractice(w), 'kept'); assert.deepEqual(current().practiceRounds, { words: 1, sentences: 1 }); assert.deepEqual(current().sentences[s.id], { seen: 3, right: 2, streak: 0, asked: 1 });
+  P.startPracticeRound('words'); assert(!P.wasAskedLastRound(w, 'words')); P.notePractice(w, true, 'words'); assert(!P.isMissedInPractice(w)); assert(!('again' in current().items[w.id]));
+  use(JSON.stringify({ ...current(), practiceRounds: 'nonsense', sentences: { [s.id]: { seen: 4, right: 4 } } })); assert.deepEqual(current().practiceRounds, { words: 0, sentences: 0 }); assert.equal(P.sentenceStreak(s), 3, 'a sentence from before the streak was counted starts from its totals');
+});
 check('a word was renamed', () => {
   const state = P.restore({ format: P.FORMAT, items: { 'old-id': { days: 3, learned: true, due: 7 }, 'other-old': { days: 1 }, hola: { days: 2 } } }, { 'old-id': 'gracias', 'other-old': 'hola' });
   assert.equal(state.items.gracias.days, 3); assert(state.items.gracias.learned); assert.equal(state.items['old-id'], undefined);

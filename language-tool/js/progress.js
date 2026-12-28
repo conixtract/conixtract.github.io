@@ -33,6 +33,10 @@ export const LAST_LEVEL = levels.length;
               total? } }, writing }
    settings, skippedDays
    practiceOff keys of the levels that are switched off in vocabulary practice
+   practiceRounds { words, sentences }: how many rounds of vocabulary practice were started.
+              Its notes sit on the records of words and sentences: again (missed, comes
+              back in the next round), asked (the round it was last asked in), and for
+              sentences streak (right answers in a row).
    checkFailed null, or { key, day }: the level check that was last failed, and on which
               day. It cannot be taken again on that day.
 
@@ -101,6 +105,7 @@ export function restore(raw, renamed = renamedIds) {
     focus: null,
     practiceOff: [...new Set((Array.isArray(save.practiceOff) ? save.practiceOff : []).filter((k) => typeof k === 'string'))],
     checkFailed: null,
+    practiceRounds: { words: count(save.practiceRounds?.words), sentences: count(save.practiceRounds?.sentences) },
     skippedDays: count(save.skippedDays),
     settings: { ...(isObject(save.settings) ? save.settings : {}) },
     items: {},
@@ -202,11 +207,42 @@ export function gradeItem(word, correct) {
   return { ...result, levelChange };
 }
 
+/* Right answers in a row for a sentence. A sentence practised before this was counted
+   starts from what its totals suggest. */
+export function sentenceStreak(sentence) {
+  const r = state.sentences[sentence.id];
+  if (!r) return 0;
+  return Number.isInteger(r.streak) ? r.streak : (r.seen > 0 && r.right === r.seen ? Math.min(r.right, 3) : 0);
+}
 export function recordSentence(sentence, correct) {
   const r = state.sentences[sentence.id] ?? { seen: 0, right: 0 };
-  state.sentences[sentence.id] = { seen: r.seen + 1, right: r.right + (correct ? 1 : 0) };
+  state.sentences[sentence.id] = {
+    ...r, seen: r.seen + 1, right: r.right + (correct ? 1 : 0), streak: correct ? sentenceStreak(sentence) + 1 : 0,
+  };
   save();
 }
+
+// ── Vocabulary practice: what was missed, and what was asked last ───────────
+const practiceRecordOf = (item) => ('pos' in item ? state.items[item.id] : state.sentences[item.id]);
+/* The number of the last round of this kind ('words' or 'sentences'). */
+export const practiceRound = (content) => state.practiceRounds[content];
+export function startPracticeRound(content) {
+  state.practiceRounds[content] += 1;
+  save();
+}
+/* Notes an answer in vocabulary practice. Does not touch the review schedule. */
+export function notePractice(item, correct, content) {
+  if (!('pos' in item)) state.sentences[item.id] ??= { seen: 0, right: 0 };
+  const record = practiceRecordOf(item);
+  if (!record) return;
+  record.asked = practiceRound(content);
+  if (correct) delete record.again; else record.again = true;
+  save();
+}
+/* Missed in vocabulary practice and not answered right since. */
+export const isMissedInPractice = (item) => practiceRecordOf(item)?.again === true;
+/* Asked in the last round of this kind. */
+export const wasAskedLastRound = (item, content) => practiceRound(content) > 0 && practiceRecordOf(item)?.asked === practiceRound(content);
 
 /* Items whose review is due and that were not yet graded today. */
 export const dueItems = () => knownWords().filter((w) => {

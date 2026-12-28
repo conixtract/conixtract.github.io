@@ -578,6 +578,15 @@ and 2.
 - **2026-12-26, dance level:** one dedicated dance level among the later levels, in place of
   an optional pack of dance words. It is short on vocabulary and consists mostly of
   phrases and sentences that actually get used. Requested by the learner.
+- **2026-12-28, how vocabulary practice picks its ten items** (asked for by the learner,
+  who uses sentence practice most):
+  1. Items missed in vocabulary practice come back in the next round, at most five of
+     them, until they are answered right.
+  2. Items from the round before stay out, unless nothing else is left.
+  3. The rest is drawn at random, weaker items more likely: a word by its place on the
+     review ladder, a sentence by its right answers in a row (new: sentences had no
+     weighting before).
+  These notes are saved with the progress and do not touch the review schedule.
 - **2026-12-28, optional pronoun in answers:** the learner got "me llamo …" marked wrong
   where the site expected "yo me llamo …". A typed translation is now right with or
   without the subject pronoun, as long as the pronoun fits the verb form. The feedback

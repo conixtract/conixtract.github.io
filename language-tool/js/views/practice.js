@@ -7,11 +7,11 @@ import {
 } from '../components.js';
 import {
   knownWords, knownSentences, settings, setSetting, recordOf, gradeItem, recordSentence,
-  isPracticeLevelOn, setPracticeLevel,
+  isPracticeLevelOn, setPracticeLevel, sentenceStreak, startPracticeRound, notePractice, isMissedInPractice, wasAskedLastRound,
 } from '../progress.js';
 import { levels, levelOfSentence } from '../content.js';
 import {
-  SESSION_LENGTH, pickItems, buildChoices, checkTyped, spanishOf, spokenOf,
+  SESSION_LENGTH, pickRound, buildChoices, checkTyped, spanishOf, spokenOf,
 } from '../practice.js';
 
 const SPECIAL_LETTERS = ['á', 'é', 'í', 'ó', 'ú', 'ü', 'ñ'];
@@ -77,13 +77,18 @@ export function practiceView({ setInSession }) {
         group('direction', 'Translate', [['to-es', 'Into Spanish'], ['from-es', 'Into English']]),
         germanToggle(),
         h('button', { type: 'submit', class: 'button button-primary button-wide' }, 'Start practice'),
-        h('p', { class: 'muted' }, `Up to ${SESSION_LENGTH} questions, all from what you have met so far${on.length < met.length ? ' in the chosen levels' : ''}. Words you type in Spanish count towards your progress.`)));
+        h('p', { class: 'muted' }, `Up to ${SESSION_LENGTH} questions, all from what you have met so far${on.length < met.length ? ' in the chosen levels' : ''}. What you missed comes back in the next round. Words you type in Spanish count towards your progress.`)));
     if (refocus !== null) node.querySelector(`[data-levels="${refocus}"]`)?.focus({ preventScroll: true });
   }
 
   function pickFresh() {
     const { content } = settings();
-    return pickItems(poolOf(content), (item) => (content === 'words' ? recordOf(item.id).step : 0));
+    return pickRound(poolOf(content), {
+      // Weaker items are more likely: a word by its place on the review ladder, a sentence by its right answers in a row.
+      streakOf: (item) => (content === 'words' ? recordOf(item.id).step : Math.min(sentenceStreak(item), 6)),
+      isMissed: isMissedInPractice,
+      wasJustAsked: (item) => wasAskedLastRound(item, content),
+    });
   }
 
   // ── Questions ────────────────────────────────────────────────────────────
@@ -97,6 +102,7 @@ export function practiceView({ setInSession }) {
     const { content, answer, direction } = settings();
     const results = [];
     setInSession(true);
+    startPracticeRound(content);
     ask();
 
     function ask() {
@@ -209,6 +215,7 @@ export function practiceView({ setInSession }) {
             // Saved when moving on, because "Count as correct" can still change the result.
             if (content === 'sentences') recordSentence(item, result.correct);
             else if (answer === 'type' && toSpanish) gradeItem(item, result.correct);
+            notePractice(item, result.correct, content); // a miss comes back in the next round
             if (results.length < items.length) ask(); else showResult();
           },
         }, results.length < items.length ? 'Next' : 'See result');
@@ -237,7 +244,8 @@ export function practiceView({ setInSession }) {
           h('h2', null, 'To repeat'),
           h('ul', { class: 'missed' }, missed.map((item) => h('li', null,
             speakButton(spokenOf(item)),
-            h('div', null, h('p', null, es(spanishOf(item))), h('p', { class: 'muted' }, translationPair(item))))))),
+            h('div', null, h('p', null, es(spanishOf(item))), h('p', { class: 'muted' }, translationPair(item)))))),
+          h('p', { class: 'muted' }, missed.length === 1 ? 'It comes back in your next round.' : 'They come back in your next rounds.')),
         h('div', { class: 'button-row' },
           missed.length > 0 && h('button', { type: 'button', class: 'button button-primary', onclick: () => start(missed) },
             `Repeat ${plural(missed.length, 'mistake')}`),
