@@ -1,6 +1,6 @@
 /* Daily exercises: start screen → session → summary, and the level check.
    A session does not belong to a calendar day. Do as many as you like. */
-import { h, fill } from '../dom.js';
+import { h, fill, icon } from '../dom.js';
 import {
   es, speakButton, translationPair, germanControl, checkbox, progressBar, toast, plural,
 } from '../components.js';
@@ -49,11 +49,21 @@ export function levelProgressBlock(level = currentLevel()) {
     h('p', { class: 'muted' }, `${p.learned} of ${p.total} learned`, p.met < p.total && `, ${p.total - p.met} still new`));
 }
 
-const missedList = (items) => items.length > 0 && h('section', null,
-  h('h2', null, 'To repeat'),
+const missedList = (items, onOpen) => items.length > 0 && h('section', null,
+  h('h2', { class: 'result-head result-wrong' }, icon('cross'), `To repeat (${items.length})`),
   h('ul', { class: 'missed' }, items.map((item) => h('li', null,
     speakButton(spokenOf(item)),
-    h('div', null, h('p', null, es(spanishOf(item))), h('p', { class: 'muted' }, translationPair(item)))))));
+    h('div', null,
+      h('p', null, h('a', { href: `#/dictionary/${item.id}`, onclick: onOpen }, es(spanishOf(item)))),
+      h('p', { class: 'muted' }, translationPair(item)))))));
+
+/* A compact list of items, each linked to its dictionary entry.
+   onOpen: called when a link is followed. */
+const itemList = (title, items, mark, onOpen) => items.length > 0 && h('section', null,
+  h('h2', { class: mark ? 'result-head result-right' : 'result-head' }, mark && icon(mark), `${title} (${items.length})`),
+  h('ul', { class: 'item-list' }, items.map((item) => h('li', null,
+    h('a', { href: `#/dictionary/${item.id}`, onclick: onOpen }, es(spanishOf(item))),
+    h('span', { class: 'muted' }, translationPair(item))))));
 
 export function dailyView({ setInSession }) {
   const node = h('div', { class: 'page-narrow practice session' });
@@ -111,7 +121,10 @@ export function dailyView({ setInSession }) {
     };
     const used = new Set();
     const repeats = new Map();
-    const stats = { reviewed: 0, right: 0, fresh: 0, learned: 0, tasks: 0, tasksRight: 0, missed: new Set(), change: null };
+    const stats = {
+      reviewed: 0, right: 0, fresh: 0, learned: 0, tasks: 0, tasksRight: 0, change: null,
+      missed: new Set(), recalled: new Set(), met: [], // the items behind the numbers, for the summary
+    };
     let index = 0;
     setInSession(true);
     advance();
@@ -143,6 +156,7 @@ export function dailyView({ setInSession }) {
       if (step.type === 'present') {
         introduce(step.item);
         stats.fresh += 1;
+        stats.met.push(step.item);
       } else if (step.type === 'recall') {
         tally();
         if (step.graded) {
@@ -154,7 +168,9 @@ export function dailyView({ setInSession }) {
             if (graded.levelChange) stats.change = graded.levelChange;
           }
         }
+        if (correct && !stats.missed.has(step.item)) stats.recalled.add(step.item); // right at the first attempt
         if (!correct) {
+          stats.recalled.delete(step.item);
           stats.missed.add(step.item);
           const count = repeats.get(step.item.id) ?? 0;
           if (kind === 'session' && count < REPEATS_OF_A_MISS) { // ask again a little later
@@ -180,6 +196,8 @@ export function dailyView({ setInSession }) {
   }
 
   function showSummary(stats) {
+    // Looking a word up from the lists must not lose this page, so it is kept like a running session.
+    const keepForLookup = () => setInSession(true);
     const o = outlook();
     const more = o.reviews > 0 || o.fresh > 0;
     const facts = [
@@ -198,13 +216,16 @@ export function dailyView({ setInSession }) {
       facts.length > 0 && h('ul', { class: 'facts' }, facts.map((fact) => h('li', null, fact))),
       changeNotice(stats.change),
       h('section', null, h('h2', null, levelTitle(currentLevel())), levelProgressBlock()),
-      missedList([...stats.missed]),
       waiting.length > 0 && h('p', null, waiting.join(' ')),
       h('div', { class: 'button-row' },
         o.canCheck && h('button', { type: 'button', class: 'button button-primary', onclick: () => run(planCheck(), 'check') }, 'Take the level check'),
         h('button', { type: 'button', class: !o.canCheck && more ? 'button button-primary' : 'button', onclick: () => run(planSession(), 'session') },
           more ? 'Another session' : 'Extra practice'),
-        h('a', { href: '#/', class: !o.canCheck && !more ? 'button button-primary' : 'button' }, 'Back to home')));
+        h('a', { href: '#/', class: !o.canCheck && !more ? 'button button-primary' : 'button', onclick: () => setInSession(false) }, 'Back to home')),
+      // What the numbers above are made of. Below the buttons, so that the next session stays one tap away.
+      missedList([...stats.missed], keepForLookup),
+      itemList('Recalled correctly', [...stats.recalled], 'check', keepForLookup),
+      itemList('New in this session', stats.met, null, keepForLookup));
     node.querySelector('h1').focus({ preventScroll: true });
   }
 

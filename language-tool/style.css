@@ -507,8 +507,19 @@ td .es { font-size: 1.1875rem; font-weight: 700; }
 .exercise > .prompt + .ipa, .practice > .prompt + .ipa { margin-top: -14px; }
 .feedback .solution + .ipa { margin-top: -8px; }
 .solution .es { font-size: 1.625rem; font-weight: 700; margin-right: 6px; }
+.result-head { display: flex; align-items: center; gap: 8px; }
+.result-head .icon { stroke-width: 2.5; }
+.result-right .icon { color: var(--correct); }
+.result-wrong .icon { color: var(--wrong); }
+.item-list { display: grid; margin-top: 4px; }
+.item-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; border-bottom: 1px solid var(--border); line-height: 1.35; }
+.item-list li:last-child { border-bottom: 0; }
+.item-list a, .missed a { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; }
+.item-list li > .muted { padding-block: 4px; }
+.item-list .es { font-size: 1.1875rem; font-weight: 700; }
+.item-list .translation-pair { gap: 0; }
 .missed { display: grid; gap: 14px; margin-top: 12px; }
-.missed li { display: flex; gap: 8px; margin-left: -10px; line-height: 1.35; }
+.missed li { display: flex; align-items: center; gap: 8px; margin-left: -10px; line-height: 1.35; }
 .missed .es { font-size: 1.3125rem; font-weight: 700; }
 .missed .translation-pair { gap: 0; }
 @media (min-width: 560px) { .choices { grid-template-columns: 1fr 1fr; } }
