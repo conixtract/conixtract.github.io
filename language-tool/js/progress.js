@@ -32,6 +32,7 @@ export const LAST_LEVEL = levels.length;
    work       focused practice: text id → { steps: { step id → { day, mode, right?,
               total? } }, writing }
    settings, skippedDays
+   practiceOff keys of the levels that are switched off in vocabulary practice
    checkFailed null, or { key, day }: the level check that was last failed, and on which
               day. It cannot be taken again on that day.
 
@@ -96,6 +97,7 @@ export function restore(raw, renamed = renamedIds) {
     format: Math.max(FORMAT, Number.isInteger(save.format) ? save.format : 0),
     passed: [...new Set((Array.isArray(save.passed) ? save.passed : []).filter((k) => typeof k === 'string'))],
     focus: null,
+    practiceOff: [...new Set((Array.isArray(save.practiceOff) ? save.practiceOff : []).filter((k) => typeof k === 'string'))],
     checkFailed: null,
     skippedDays: count(save.skippedDays),
     settings: { ...(isObject(save.settings) ? save.settings : {}) },
@@ -341,6 +343,16 @@ export function saveWriting(textId, text) {
 }
 
 // ── Settings ───────────────────────────────────────────────────────────────
+/* Vocabulary practice can leave levels out. Stored by key, as the levels that are off,
+   so that a new level starts switched on. */
+export const isPracticeLevelOn = (level) => !state.practiceOff.includes(levels[level - 1]?.key);
+export function setPracticeLevel(level, on) {
+  const key = levels[level - 1].key;
+  state.practiceOff = state.practiceOff.filter((k) => k !== key);
+  if (!on) state.practiceOff.push(key);
+  save();
+}
+
 export const settings = () => state.settings;
 export function setSetting(key, value) {
   state.settings[key] = value;

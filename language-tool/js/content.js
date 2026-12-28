@@ -65,5 +65,10 @@ export function contentOfLevel(id) {
   };
 }
 
+/* The level at which a sentence becomes possible: the latest of its words. */
+const sentenceLevels = new Map(sentences.map((s) => [s.id,
+  Math.max(...sentenceVocabulary.get(s.id).map((part) => Math.min(...part.candidates.map((w) => w.level))))]));
+export const levelOfSentence = (sentence) => sentenceLevels.get(sentence.id);
+
 export const sentenceContains = (sentence, word) =>
   sentenceVocabulary.get(sentence.id).some((part) => part.candidates.includes(word));

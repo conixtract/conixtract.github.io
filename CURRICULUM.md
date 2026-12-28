@@ -561,6 +561,9 @@ and 2.
 - **2026-12-26, dance level:** one dedicated dance level among the later levels, in place of
   an optional pack of dance words. It is short on vocabulary and consists mostly of
   phrases and sentences that actually get used. Requested by the learner.
+- **2026-12-28, levels in vocabulary practice:** the learner can leave levels out of
+  vocabulary practice. A sentence belongs to the level of its latest word. The daily
+  exercises are not affected: their reviews follow the schedule.
 - **2026-12-27, the missing pronoun:** the learner asked why ¿hablas inglés? has no tú.
   A grammar topic at level 1 explains it. The 19 phrases whose verb stands without yo, tú
   or nosotros say so in their word-by-word part and link to the topic, and every verb

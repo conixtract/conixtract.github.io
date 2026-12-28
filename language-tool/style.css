@@ -426,6 +426,10 @@ td .es { font-size: 1.1875rem; font-weight: 700; }
 .practice:not(.show-german) :is(.prompt, .choice) .lang-tag { display: none; }
 .translation-pair .german { color: var(--text-muted); font-weight: 400; }
 .setup { display: grid; gap: 24px; }
+.level-choice .button-row { margin-bottom: 8px; }
+.level-choice .button { min-height: 44px; padding-block: 8px; }
+.level-checks { display: grid; }
+@media (min-width: 560px) { .level-checks { grid-template-columns: 1fr 1fr; column-gap: 24px; } }
 .session-bar { display: flex; align-items: center; gap: 12px; }
 .bar { display: block; width: 100%; min-width: 0; height: 10px; border: 0; border-radius: 5px; background: var(--border); overflow: hidden; -webkit-appearance: none; appearance: none; }
 .bar::-webkit-progress-bar { background: var(--border); }

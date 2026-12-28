@@ -7,13 +7,20 @@ import {
 } from '../components.js';
 import {
   knownWords, knownSentences, settings, setSetting, recordOf, gradeItem, recordSentence,
+  isPracticeLevelOn, setPracticeLevel,
 } from '../progress.js';
+import { levels, levelOfSentence } from '../content.js';
 import {
   SESSION_LENGTH, pickItems, buildChoices, checkTyped, spanishOf, spokenOf,
 } from '../practice.js';
 
 const SPECIAL_LETTERS = ['á', 'é', 'í', 'ó', 'ú', 'ü', 'ñ'];
-const poolOf = (content) => (content === 'words' ? knownWords() : knownSentences());
+/* Everything the learner has met, for the wrong answers of multiple choice. */
+const allOf = (content) => (content === 'words' ? knownWords() : knownSentences());
+/* What can be asked: the same, without the levels that are switched off. */
+const poolOf = (content) => (content === 'words'
+  ? knownWords().filter((w) => isPracticeLevelOn(w.level))
+  : knownSentences().filter((s) => isPracticeLevelOn(levelOfSentence(s))));
 
 export function practiceView({ setInSession }) {
   const node = h('div', { class: 'page-narrow practice' });
@@ -25,7 +32,8 @@ export function practiceView({ setInSession }) {
   const { isShown: germanShown, toggle: germanToggle } = germanControl(node);
 
   // ── Setup ────────────────────────────────────────────────────────────────
-  function showSetup() {
+  /* refocus: the level whose checkbox keeps the focus when the page is drawn again. */
+  function showSetup({ levelsOpen = false, refocus = null } = {}) {
     setInSession(false);
     if (knownWords().length === 0) {
       return show(
@@ -37,18 +45,40 @@ export function practiceView({ setInSession }) {
     const group = (key, legend, options) => choiceGroup({
       legend, options, value: chosen[key], onchange: (value) => setSetting(key, value),
     });
+    // The levels the learner has words from. Each can be left out of the practice.
+    const met = levels.filter((level) => knownWords().some((w) => w.level === level.id));
+    const on = met.filter((level) => isPracticeLevelOn(level.id));
+    const setLevels = (list, value, focus) => {
+      list.forEach((level) => setPracticeLevel(level.id, value));
+      showSetup({ levelsOpen: true, refocus: focus }); // the counts above change with the choice
+    };
+    const levelChoice = met.length > 1 && h('details', { class: 'level-choice', open: levelsOpen },
+      h('summary', null, on.length === met.length ? 'Levels: all' : `Levels: ${on.length} of ${met.length}`),
+      h('div', { class: 'button-row' },
+        h('button', { type: 'button', class: 'button', 'data-levels': 'all', onclick: () => setLevels(met, true, 'all') }, 'All'),
+        h('button', { type: 'button', class: 'button', 'data-levels': 'none', onclick: () => setLevels(met, false, 'none') }, 'None')),
+      h('div', { class: 'level-checks' }, met.map((level) => h('label', { class: 'check' },
+        h('input', {
+          type: 'checkbox', 'data-levels': level.id, checked: isPracticeLevelOn(level.id),
+          onchange: (e) => setLevels([level], e.target.checked, level.id),
+        }),
+        `${level.id}. ${level.title}`))));
+    const words = poolOf('words').length;
+    const sentences = poolOf('sentences').length;
     show(
       h('h1', { tabindex: '-1' }, 'Vocabulary practice'),
       h('form', { class: 'setup', onsubmit: (e) => { e.preventDefault(); start(pickFresh()); } },
         group('content', 'Practise', [
-          ['words', `Words and phrases (${knownWords().length})`],
-          ['sentences', `Whole sentences (${knownSentences().length})`],
+          ['words', `Words and phrases (${words})`],
+          ['sentences', `Whole sentences (${sentences})`],
         ]),
+        levelChoice,
         group('answer', 'Answer by', [['type', 'Typing'], ['choice', 'Multiple choice']]),
         group('direction', 'Translate', [['to-es', 'Into Spanish'], ['from-es', 'Into English']]),
         germanToggle(),
         h('button', { type: 'submit', class: 'button button-primary button-wide' }, 'Start practice'),
-        h('p', { class: 'muted' }, `Up to ${SESSION_LENGTH} questions, all from what you have met so far. Words you type in Spanish count towards your progress.`)));
+        h('p', { class: 'muted' }, `Up to ${SESSION_LENGTH} questions, all from what you have met so far${on.length < met.length ? ' in the chosen levels' : ''}. Words you type in Spanish count towards your progress.`)));
+    if (refocus !== null) node.querySelector(`[data-levels="${refocus}"]`)?.focus({ preventScroll: true });
   }
 
   function pickFresh() {
@@ -58,7 +88,11 @@ export function practiceView({ setInSession }) {
 
   // ── Questions ────────────────────────────────────────────────────────────
   function start(items) {
-    if (!items.length) return toast('No sentences yet. They appear as you learn more words.');
+    if (!items.length) {
+      const { content } = settings();
+      if (!allOf(content).length) return toast('No sentences yet. They appear as you learn more words.');
+      return toast(content === 'words' ? 'Nothing to practise: choose at least one level.' : 'No sentences in the chosen levels.');
+    }
     // The settings of this session, independent of later changes.
     const { content, answer, direction } = settings();
     const results = [];
@@ -73,7 +107,7 @@ export function practiceView({ setInSession }) {
 
       show(
         h('div', { class: 'session-bar' },
-          h('button', { type: 'button', class: 'button button-quiet', onclick: showSetup }, 'Stop'),
+          h('button', { type: 'button', class: 'button button-quiet', onclick: () => showSetup() }, 'Stop'),
           progressBar(results.length, items.length, 'Progress'),
           h('span', { class: 'muted' }, `${results.length + 1} of ${items.length}`)),
         h('div', { class: 'task-row' },
@@ -124,7 +158,7 @@ export function practiceView({ setInSession }) {
       }
 
       function askChoice() {
-        const options = buildChoices(item, poolOf(content), direction);
+        const options = buildChoices(item, allOf(content), direction);
         const buttons = options.map((option, i) => h('button', {
           type: 'button', class: 'choice',
           onclick: () => {
@@ -207,7 +241,7 @@ export function practiceView({ setInSession }) {
           missed.length > 0 && h('button', { type: 'button', class: 'button button-primary', onclick: () => start(missed) },
             `Repeat ${plural(missed.length, 'mistake')}`),
           h('button', { type: 'button', class: missed.length ? 'button' : 'button button-primary', onclick: () => start(pickFresh()) }, 'New round'),
-          h('button', { type: 'button', class: 'button', onclick: showSetup }, 'Change settings')));
+          h('button', { type: 'button', class: 'button', onclick: () => showSetup() }, 'Change settings')));
       node.querySelector('h1').focus({ preventScroll: true });
     }
   }

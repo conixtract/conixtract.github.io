@@ -134,6 +134,14 @@ check('a failed level check locks the check for that day only, and old saves hav
   use(JSON.stringify({ ...current(), checkFailed: 'nonsense' })); assert.equal(current().checkFailed, null);
   use(JSON.stringify({ ...current(), checkFailed: { key: 'a-level-that-is-gone', day: P.today() } })); assert(!P.isCheckLocked(), 'a lock for another level does not count');
 });
+check('levels switched off in vocabulary practice are kept, and old saves have all levels on', () => {
+  use(base()); assert.deepEqual(current().practiceOff, []); assert(P.isPracticeLevelOn(1) && P.isPracticeLevelOn(2));
+  P.setPracticeLevel(1, false); P.setPracticeLevel(1, false); assert.deepEqual(current().practiceOff, ['hello']); assert(!P.isPracticeLevelOn(1));
+  use(JSON.stringify({ ...current(), practiceOff: ['hello', 'a-level-that-is-gone', 7, 'hello'] }));
+  assert.deepEqual(current().practiceOff, ['hello', 'a-level-that-is-gone'], 'a level that is gone is kept in case it returns'); assert(!P.isPracticeLevelOn(1)); assert(P.isPracticeLevelOn(2));
+  P.setPracticeLevel(1, true); assert(P.isPracticeLevelOn(1)); assert.deepEqual(current().practiceOff, ['a-level-that-is-gone']);
+  use(JSON.stringify({ ...current(), practiceOff: 'nonsense' })); assert.deepEqual(current().practiceOff, []);
+});
 check('a word was renamed', () => {
   const state = P.restore({ format: P.FORMAT, items: { 'old-id': { days: 3, learned: true, due: 7 }, 'other-old': { days: 1 }, hola: { days: 2 } } }, { 'old-id': 'gracias', 'other-old': 'hola' });
   assert.equal(state.items.gracias.days, 3); assert(state.items.gracias.learned); assert.equal(state.items['old-id'], undefined);
