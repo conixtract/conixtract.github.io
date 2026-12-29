@@ -578,6 +578,13 @@ and 2.
 - **2026-12-26, dance level:** one dedicated dance level among the later levels, in place of
   an optional pack of dance words. It is short on vocabulary and consists mostly of
   phrases and sentences that actually get used. Requested by the learner.
+- **2026-12-29, speaking and listening in vocabulary practice** (learner's wish): the two
+  switches of the daily exercises are on the setup page as well, and are the same
+  switches. With "I can listen", three of ten questions are listening tasks (hear it and
+  choose the meaning; one of them is a dictation). With "I can speak aloud", three are
+  said aloud and rated by the learner. The rest follows "Answer by" and "Translate".
+  A word said aloud counts towards progress like a typed one, as in the daily exercises.
+  The numbers are `MIXED_IN` in `js/views/practice.js`.
 - **2026-12-28, how vocabulary practice picks its ten items** (asked for by the learner,
   who uses sentence practice most):
   1. Items missed in vocabulary practice come back in the next round, at most five of

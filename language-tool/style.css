@@ -440,6 +440,7 @@ td .es { font-size: 1.1875rem; font-weight: 700; }
 .notice { padding: 14px 16px; border: 1px solid var(--control-border); border-radius: var(--radius); background: var(--surface); }
 .switches { display: grid; gap: 0 24px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); }
 .switches legend { margin-bottom: 4px; font-weight: 700; }
+.setup .mix-note { margin-top: -12px; }
 .session section, .exercise { display: grid; gap: 12px; }
 .session > *, .exercise > * { min-width: 0; }
 .exercise { gap: 20px; }

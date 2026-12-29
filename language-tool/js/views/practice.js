@@ -3,7 +3,7 @@ import {
   h, icon, fill, choiceGroup,
 } from '../dom.js';
 import {
-  es, speakButton, translationPair, ipaLine, germanControl, progressBar, toast, plural, thinkFirst, dictionaryLinks,
+  es, speakButton, translationPair, ipaLine, germanControl, progressBar, toast, plural, thinkFirst, dictionaryLinks, checkbox,
 } from '../components.js';
 import {
   knownWords, knownSentences, settings, setSetting, recordOf, gradeItem, recordSentence,
@@ -11,10 +11,34 @@ import {
 } from '../progress.js';
 import { levels, levelOfSentence } from '../content.js';
 import {
-  SESSION_LENGTH, pickRound, buildChoices, checkTyped, spanishOf, spokenOf,
+  SESSION_LENGTH, pickRound, buildChoices, checkTyped, spanishOf, spokenOf, formsOf, shuffle,
 } from '../practice.js';
+import { EXERCISES } from '../exercises.js';
+import { canListen } from '../speech.js';
+import { tokenize } from '../text.js';
 
 const SPECIAL_LETTERS = ['á', 'é', 'í', 'ó', 'ú', 'ü', 'ñ'];
+/* With "I can listen" or "I can speak aloud" switched on, this many of ten questions
+   become listening tasks, and this many are answered aloud. */
+const MIXED_IN = 3;
+const DICTATION_WORDS = 5; // a dictation is not longer than this
+const listeningOn = () => settings().listen === 'on' && canListen();
+const speakingOn = () => settings().speak === 'on';
+
+/* What kind of question each item of a round becomes: 'normal' (as chosen on the setup
+   page), 'listen' (hear it, choose what it means), 'dictation' (hear it, type it) or
+   'speak' (say it aloud, then compare). */
+function kindsOf(items) {
+  const share = (on) => (on ? Math.round((items.length * MIXED_IN) / SESSION_LENGTH) : 0);
+  const kinds = items.map(() => 'normal');
+  const free = shuffle(items.map((_, i) => i));
+  for (const i of free.splice(0, share(listeningOn()))) kinds[i] = 'listen';
+  for (const i of free.splice(0, share(speakingOn()))) kinds[i] = 'speak';
+  // As in the daily exercises, one listening task is a dictation, if one of them is short enough.
+  const short = kinds.findIndex((kind, i) => kind === 'listen' && tokenize(items[i].es).length <= DICTATION_WORDS);
+  if (short >= 0) kinds[short] = 'dictation';
+  return kinds;
+}
 /* Everything the learner has met, for the wrong answers of multiple choice. */
 const allOf = (content) => (content === 'words' ? knownWords() : knownSentences());
 /* What can be asked: the same, without the levels that are switched off. */
@@ -65,6 +89,18 @@ export function practiceView({ setInSession }) {
         `${level.id}. ${level.title}`))));
     const words = poolOf('words').length;
     const sentences = poolOf('sentences').length;
+    // Says what the two switches add to a round. Rewritten when one of them changes.
+    const mix = h('p', { class: 'muted mix-note' });
+    const describeMix = () => {
+      const parts = [
+        listeningOn() && `${MIXED_IN} are listening tasks`,
+        speakingOn() && `${MIXED_IN} are answered aloud`,
+      ].filter(Boolean);
+      const noVoice = settings().listen === 'on' && !canListen() && 'This browser cannot read Spanish aloud, so there are no listening tasks.';
+      mix.textContent = [parts.length > 0 && `Of ${SESSION_LENGTH} questions, ${parts.join(' and ')}.`, noVoice].filter(Boolean).join(' ');
+      mix.hidden = !mix.textContent;
+    };
+    describeMix();
     show(
       h('h1', { tabindex: '-1' }, 'Vocabulary practice'),
       h('form', { class: 'setup', onsubmit: (e) => { e.preventDefault(); start(pickFresh()); } },
@@ -75,9 +111,14 @@ export function practiceView({ setInSession }) {
         levelChoice,
         group('answer', 'Answer by', [['type', 'Typing'], ['choice', 'Multiple choice']]),
         group('direction', 'Translate', [['to-es', 'Into Spanish'], ['from-es', 'Into English']]),
-        germanToggle(),
+        h('fieldset', { class: 'switches' },
+          h('legend', null, 'Right now'),
+          checkbox('I can speak aloud', speakingOn(), (on) => { setSetting('speak', on ? 'on' : 'off'); describeMix(); }),
+          checkbox('I can listen', settings().listen === 'on', (on) => { setSetting('listen', on ? 'on' : 'off'); describeMix(); }),
+          germanToggle()),
+        mix,
         h('button', { type: 'submit', class: 'button button-primary button-wide' }, 'Start practice'),
-        h('p', { class: 'muted' }, `Up to ${SESSION_LENGTH} questions, all from what you have met so far${on.length < met.length ? ' in the chosen levels' : ''}. What you missed comes back in the next round. Words you type in Spanish count towards your progress.`)));
+        h('p', { class: 'muted' }, `Up to ${SESSION_LENGTH} questions, all from what you have met so far${on.length < met.length ? ' in the chosen levels' : ''}. What you missed comes back in the next round. Words you type or say in Spanish count towards your progress.`)));
     if (refocus !== null) node.querySelector(`[data-levels="${refocus}"]`)?.focus({ preventScroll: true });
   }
 
@@ -101,21 +142,51 @@ export function practiceView({ setInSession }) {
     // The settings of this session, independent of later changes.
     const { content, answer, direction } = settings();
     const results = [];
+    const kinds = kindsOf(items);
     setInSession(true);
     startPracticeRound(content);
     ask();
 
+    function bar() {
+      return h('div', { class: 'session-bar' },
+        h('button', { type: 'button', class: 'button button-quiet', onclick: () => showSetup() }, 'Stop'),
+        progressBar(results.length, items.length, 'Progress'),
+        h('span', { class: 'muted' }, `${results.length + 1} of ${items.length}`));
+    }
+
+    /* A listening or speaking task, with the exercises of the daily sessions. */
+    function askMixedIn(item, kind) {
+      const ctx = {
+        german: { toggle: germanToggle },
+        speaking: true,
+        listening: listeningOn(),
+        done: ({ correct = false }) => {
+          results.push({ item, correct });
+          if (content === 'sentences') recordSentence(item, correct);
+          else if (kind === 'speak') gradeItem(item, correct); // said aloud counts like typed, as in the daily exercises
+          notePractice(item, correct, content);
+          if (results.length < items.length) ask(); else showResult();
+        },
+      };
+      const oneForm = () => { const forms = formsOf(item); return forms.length > 1 ? forms[Math.floor(Math.random() * forms.length)] : null; };
+      const exercise = {
+        speak: () => (content === 'words' ? EXERCISES.recall({ item }, ctx) : EXERCISES.say({ sentence: item }, ctx)),
+        dictation: () => EXERCISES.dictation({ target: item, form: oneForm() }, ctx),
+        listen: () => EXERCISES.meaning({ target: item, options: buildChoices(item, allOf(content), 'from-es'), audio: true }, ctx),
+      }[kind]();
+      show(bar(), exercise);
+      (node.querySelector('[data-autofocus]') ?? node.querySelector('[data-next]') ?? node.querySelector('h1'))?.focus({ preventScroll: true });
+    }
+
     function ask() {
       const item = items[results.length];
+      if (kinds[results.length] !== 'normal') return askMixedIn(item, kinds[results.length]);
       const toSpanish = direction === 'to-es';
       const answerArea = h('div', { class: 'answer-area' });
       const feedback = h('div', { class: 'feedback', role: 'status' });
 
       show(
-        h('div', { class: 'session-bar' },
-          h('button', { type: 'button', class: 'button button-quiet', onclick: () => showSetup() }, 'Stop'),
-          progressBar(results.length, items.length, 'Progress'),
-          h('span', { class: 'muted' }, `${results.length + 1} of ${items.length}`)),
+        bar(),
         h('div', { class: 'task-row' },
           h('p', { class: 'task' }, toSpanish
             ? 'Translate into Spanish'
