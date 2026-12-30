@@ -417,6 +417,11 @@ th:last-child, td:last-child { padding-right: 0; }
 thead th { color: var(--text-muted); border-bottom-color: var(--control-border); }
 tbody th { color: var(--text-muted); }
 td .es { font-size: 1.1875rem; font-weight: 700; }
+@media (max-width: 380px) { /* wide tables fit without scrolling sideways */
+  th, td { padding-right: 8px; font-size: 0.9375rem; }
+  th .es { font-size: 1rem; }
+  td .es { font-size: 1.0625rem; }
+}
 
 /* ── Practice ────────────────────────────────────────────────────────────── */
 .check { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; }

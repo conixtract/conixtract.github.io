@@ -44,12 +44,12 @@ ideas and decisions from the chat are collected here. Tasks that follow from the
 - The device voice is the only audio the site has: one synthetic voice, no real speakers.
 - Saved for each word and phrase: when it was met, its place on the review ladder, the next
   review day, on how many days it was recalled, and whether it is learned.
-- Content so far: levels 1 to 12 with 369 words and phrases, 480 sentences, 44 grammar
-  topics and 12 texts for focused practice.
+- Content so far: levels 1 to 14 with 432 words and phrases, 577 sentences, 54 grammar
+  topics and 14 texts for focused practice.
 
 ## Built so far
 
-State of 2026-12-27. Levels 1 to 12 are written, and the session system below is live.
+State of 2026-12-27. Levels 1 to 14 are written, and the session system below is live.
 
 **Works as described under "Method":** sessions without a calendar, reviews first, the two
 switches, the exercise types review, new, listen, build and fluency, the rules for
@@ -191,7 +191,7 @@ For when there is more time and quiet: longer tasks that need concentration, on 
 on the screen. The reasons are in findings 16 to 27.
 
 **State on 2026-12-27:** the concept is decided and a first version is built: the six
-steps below, with one text for each of levels 1 to 12. The further task types are not built.
+steps below, with one text for each of levels 1 to 14. The further task types are not built.
 
 ### Decisions
 
@@ -321,8 +321,28 @@ Further task types, mixed in over time:
 
 ## Level plan, second draft
 
-Levels 1 to 12 are written. The others are still a plan. What changed against the plan
-while writing stage D:
+Levels 1 to 14 are written. The others are still a plan. What changed against the plan
+while writing stage E:
+- **Forms of the past are items of their own** where they carry a pattern or are irregular
+  and frequent: trabajé, trabajaste, trabajó and comí, comiste, comió as the two models,
+  then fui, fuiste, fue, estuve, estuvo, hice, hiciste, tuve, vi, hubo. The learner recalls
+  them like words. All other forms follow from the models and are not items.
+- **js/verbs.js** works out the past and the participle of every verb. A sentence with
+  bailé opens once bailar and trabajé have been met. Verb entries in the dictionary show
+  the simple past from level 13 on and the participle from level 14 on.
+- **haber** has its own entry next to he, has and ha, set apart from tener. The participles
+  bailado and comido are the models, estado, visto and hecho are items because they are
+  frequent.
+- **The small a before people** (vi a Carlos) got a grammar topic, because the past brings
+  the first sentences that need it.
+- **fue and estuvo** are both right for "it was great", and both are accepted.
+- Following the plan, today's finished events take the simple past (hoy trabajé mucho), as
+  is usual in Latin America. A topic explains the difference from Spain.
+- Sentences whose word order is free accept the other order (`accept` in
+  `data/sentences.js`): Ayer trabajé mucho, Trabajé mucho ayer. Older sentences do not
+  have this yet.
+
+What changed while writing stage D:
 - **me and te** are vocabulary in level 11, with a grammar topic of their own. They
   explain me llamo, me gusta and nos vemos after the fact, and "te llamo" is needed for
   arranging things.
@@ -515,7 +535,8 @@ count per day, and the learning day changes at 4 in the morning.
 **Idea 6, more levels.** Stage B of the level plan is written: levels 4 to 7 (numbers and
 time, family and friends, work and free time, my day), each with about 30 words and
 phrases, sentences, grammar topics and a text for focused practice. Stage C (levels 8
-to 10) followed on the same day. Stage D (levels 11 and 12) followed on 2026-12-28. Stage E (levels 13 and 14, the past) is next.
+to 10) followed on the same day. Stage D (levels 11 and 12) followed on 2026-12-28. Stage E (levels 13 and 14, the
+past) followed on 2026-12-30. The dance level 15 is next.
 
 **What the mix gives.** With ideas 1 and 2, a learner with a lot of time can meet two
 levels on the first day and, from the second day on, pass about one level a day. The
@@ -586,6 +607,9 @@ and 2.
   A word said aloud counts towards progress like a typed one, as in the daily exercises.
   The share is `MIXED_IN` in `js/views/practice.js`: three in ten, whatever the length
   of the round.
+- **2026-12-30, accents that change the word:** a missing accent is still counted as
+  right, but if it makes another word the learner knows (trabajo for trabajó, tu for tú),
+  the feedback says so. Own judgment, can be made stricter.
 - **2026-12-30, length of a round:** the learner chooses 5 to 50 questions with a slider,
   in steps of five. Ten is the start value.
 - **2026-12-28, how vocabulary practice picks its ten items** (asked for by the learner,

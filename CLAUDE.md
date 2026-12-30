@@ -41,6 +41,11 @@ Static GitHub Pages site, no build step and no server. See `README.md` for the s
 - **Focused practice:** texts are in `data/texts.js` and may only use words up to their
   level. Paper answers and free writing are checked by Claude through a prompt built in
   `js/focus.js`; keep that prompt complete enough that a new chat needs no explanation.
+- **The past:** `language-tool/js/verbs.js` works out the simple past and the participle of a
+  verb. Only irregular ones are in `data/words.js` (`past`, `participle`). An item that is
+  itself one form of a verb (fui, visto) has `formOf`. Sentences may use any form, and open
+  once the item that teaches its pattern is met. Exception: vino is taken for wine, and
+  pasado for "last", so do not use them as forms of venir and pasar.
 - **Phonetic spelling** comes from `language-tool/js/phonetics.js`, not from the data. A word
   needs its own `ipa` only if the rules get it wrong.
 - **Masculine and feminine:** a word with both forms gets `feminine` in `data/words.js`. Both

@@ -159,7 +159,7 @@ export function thinkFirst(buttons, focusAfter) {
 export function dictionaryLinks(item) {
   const isWord = 'pos' in item;
   const entries = isWord ? [item]
-    : [...vocabularyOf(item.es).map((part) => part.candidates.find(isKnown)), ...(item.needs ?? []).map(getWord)];
+    : [...vocabularyOf(item.es).filter((part) => !part.implied).map((part) => part.candidates.find(isKnown)), ...(item.needs ?? []).map(getWord)];
   const met = [...new Set(entries)].filter((word) => word && isKnown(word));
   if (!met.length) return null;
   return h('div', { class: 'dictionary-links' },

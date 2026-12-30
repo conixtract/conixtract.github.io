@@ -1,5 +1,7 @@
 /* Practice logic: picking items, building choices, checking answers. No DOM. */
-import { withArticle, keepsCapital, words } from './content.js';
+import { withArticle, keepsCapital, words, isWordOf } from './content.js';
+import { isKnown } from './progress.js';
+import { pastOf } from './verbs.js';
 import { normalizeAnswer, stripAccents, foldGerman } from './text.js';
 
 export const SESSION_LENGTH = 10; // questions in a round, unless the learner chose another number
@@ -57,7 +59,9 @@ export function tilesOf(text) {
     .filter(Boolean)
     .map((word, i) => (i === 0 && !keepsCapital(word) ? word.toLowerCase() : word));
 }
-export const isSameSentence = (a, b) => normalizeAnswer(a) === normalizeAnswer(b);
+const isSameSentence = (a, b) => normalizeAnswer(a) === normalizeAnswer(b);
+/* A sentence built from tiles is right in any order the sentence accepts. */
+export const isBuiltRight = (built, sentence) => [sentence.es, ...(sentence.accept ?? [])].some((text) => isSameSentence(built, text));
 export function translationOf(item) {
   // Questions and exclamations read badly with commas between them.
   const separator = (list) => (list.some((t) => /[?!]$/.test(t)) ? ' / ' : ', ');
@@ -96,8 +100,9 @@ const BEFORE_VERB = new Set(['no', 'me', 'te', 'se', 'nos', 'lo', 'la', 'ya', 't
 const SUBJECTS_OF = new Map();
 const allow = (form, pronouns) => SUBJECTS_OF.set(form, [...(SUBJECTS_OF.get(form) ?? []), ...pronouns]);
 for (const word of words) {
-  const forms = word.pos === 'verb' ? word.forms ?? [] : [];
-  forms.forEach((form, i) => allow(form, PERSONS[forms.length === 2 ? [2, 4][i] : i] ?? []));
+  for (const forms of word.pos === 'verb' ? [word.forms ?? [], pastOf(word)] : []) {
+    forms.forEach((form, i) => allow(form, PERSONS[forms.length === 2 ? [2, 4][i] : i] ?? []));
+  }
   for (const part of word.parts ?? []) {
     const said = /^(yo|tú|él\/ella|nosotros|ellos) form/.exec(part.form?.en ?? '')?.[1];
     if (said) allow(part.es, PERSONS.find((group) => group.includes(said.split('/')[0])));
@@ -120,9 +125,17 @@ export function withoutSubject(text) {
   }).join(' ');
 }
 
+/* For two answers that differ only in accents: 'accentWord' if that made another word of
+   it that the learner knows (trabajo, I work, for trabajó, he worked), else 'accent'. */
+export function accentNote(given, wanted) {
+  const right = wanted.split(' ');
+  return given.split(' ').some((token, i) => token !== right[i] && isWordOf(token, isKnown)) ? 'accentWord' : 'accent';
+}
+
 /* Checks a typed answer. langs: the languages in which a translation is accepted.
-   note: 'accent' (accents differ), 'article' (noun without its article) or 'pronoun'
-   (right, with a subject pronoun more or less than the answer shown). */
+   note: 'accent' (accents differ), 'accentWord' (they differ, and what was typed is
+   another word), 'article' (noun without its article) or 'pronoun' (right, with a
+   subject pronoun more or less than the answer shown). */
 export function checkTyped(item, direction, input, langs = ['en']) {
   const given = normalizeAnswer(input);
   return direction === 'to-es' ? checkSpanish(item, given) : checkTranslation(item, given, langs);
@@ -141,7 +154,7 @@ function checkSpanish(item, given) {
     if (normalizeAnswer(text) === given) return { correct: true, note };
   }
   for (const { text } of accepted) {
-    if (stripAccents(normalizeAnswer(text)) === stripAccents(given)) return { correct: true, note: 'accent' };
+    if (stripAccents(normalizeAnswer(text)) === stripAccents(given)) return { correct: true, note: accentNote(given, normalizeAnswer(text)) };
   }
   for (const { text } of accepted) {
     if (stripAccents(withoutSubject(text)) === stripAccents(withoutSubject(given))) return { correct: true, note: 'pronoun' };

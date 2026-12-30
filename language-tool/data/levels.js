@@ -70,4 +70,14 @@ export const levels = [
     summary: 'Invite someone, say yes or no, and say what you want, can, have to and are going to do.',
     mission: 'Invite someone to a class, a workshop or a party in Spanish: ¿Quieres venir?',
   },
+  {
+    id: 13, key: 'today-yesterday', title: 'Today and yesterday', word: 'ayer',
+    summary: 'Say what you did, where you went and how it was.',
+    mission: 'Tell someone how the last party or class was: Estuvo …',
+  },
+  {
+    id: 14, key: 'have-you-ever', title: 'Have you ever?', word: 'mundo',
+    summary: 'Talk about places you have been to, and things you have done or never done.',
+    mission: 'Ask someone where they have danced: ¿Has bailado en otros países?',
+  },
 ];

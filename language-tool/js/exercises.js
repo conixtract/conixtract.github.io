@@ -8,7 +8,7 @@ import {
 } from './components.js';
 import { speak } from './speech.js';
 import {
-  checkTyped, spanishOf, spokenOf, tilesOf, isSameSentence, shuffle,
+  checkTyped, spanishOf, spokenOf, tilesOf, isBuiltRight, accentNote, shuffle,
 } from './practice.js';
 import { normalizeAnswer, stripAccents } from './text.js';
 
@@ -91,6 +91,7 @@ export function typedForm({ spanish, onAnswer, onGiveUp }) {
 
 export const hintFor = {
   accent: 'Watch the accents. This is the exact spelling:',
+  accentWord: 'Careful: without the right accent this is another word you know. This is the exact spelling:',
   article: 'Learn the noun with its article:',
   pronoun: 'Right with and without the pronoun. This is the version here:',
 };
@@ -193,7 +194,7 @@ function dictation({ target, form: oneForm }, ctx) {
     const correct = stripAccents(given) === stripAccents(wanted);
     showFeedback(box, { correct }, {
       body: [
-        correct && given !== wanted && h('p', null, hintFor.accent),
+        correct && given !== wanted && h('p', null, hintFor[accentNote(given, wanted)]),
         solutionOf(heard),
         h('p', { class: 'muted' }, translationPair(target)),
       ],
@@ -241,7 +242,7 @@ function build({ sentence, extra }, ctx) {
     tiles.forEach((tile) => { tile.disabled = true; });
     controls.remove();
     const built = [...answer.children].map((tile) => tile.textContent).join(' ');
-    showFeedback(box, { correct: checked && isSameSentence(built, sentence.es) }, {
+    showFeedback(box, { correct: checked && isBuiltRight(built, sentence) }, {
       body: [solutionOf(sentence)], about: sentence, onNext: ctx.done,
     });
   }

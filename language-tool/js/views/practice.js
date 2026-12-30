@@ -13,7 +13,7 @@ import { levels, levelOfSentence } from '../content.js';
 import {
   pickRound, buildChoices, checkTyped, spanishOf, spokenOf, formsOf, shuffle,
 } from '../practice.js';
-import { EXERCISES } from '../exercises.js';
+import { EXERCISES, hintFor } from '../exercises.js';
 import { canListen } from '../speech.js';
 import { tokenize } from '../text.js';
 
@@ -285,11 +285,6 @@ export function practiceView({ setInSession }) {
         };
         setVerdict();
 
-        const hints = {
-          accent: 'Watch the accents. This is the exact spelling:',
-          article: 'Learn the noun with its article:',
-          pronoun: 'Right with and without the pronoun. This is the version here:',
-        };
         const solution = h('p', { class: 'solution' },
           toSpanish ? [es(spanishOf(item)), speakButton(spokenOf(item))] : translationPair(item));
         // Several wordings can be right, and the lists of accepted answers are never complete.
@@ -311,7 +306,7 @@ export function practiceView({ setInSession }) {
 
         feedback.append(...[
           verdict,
-          note && h('p', null, hints[note]),
+          note && h('p', null, hintFor[note]),
           // The choices already show the solution; repeat it only where it can be listened to.
           (answer === 'type' || toSpanish) && solution,
           toSpanish && ipaLine(item),

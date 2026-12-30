@@ -1427,4 +1427,359 @@ export const grammar = [
       ] },
     ],
   },
+
+  // ── Level 13 ─────────────────────────────────────────────────────────────
+  {
+    id: 'past-regular', level: 13, pos: 'verb',
+    words: ['trabaje', 'trabajaste', 'trabajo-past', 'comi', 'comiste', 'comio'],
+    title: { en: 'The simple past: regular verbs', de: 'Die einfache Vergangenheit: regelmäßige Verben' },
+    summary: { en: 'trabajé, comí, viví: what you did', de: 'trabajé, comí, viví: was man gemacht hat' },
+    blocks: [
+      { p: {
+        en: 'The simple past tells what happened and is over: yesterday, last week, also earlier today. Take off -ar, -er or -ir and add the ending. Verbs on -er and -ir share theirs.',
+        de: 'Die einfache Vergangenheit sagt, was geschehen und vorbei ist: gestern, letzte Woche, auch heute früh. Im Deutschen nimmt man dafür beim Sprechen „ich habe gearbeitet“. Man nimmt -ar, -er oder -ir weg und hängt die Endung an. Verben auf -er und -ir haben dieselben.',
+      } },
+      { table: {
+        head: [{ en: 'person', de: 'Person' }, 'trabajar', 'comer', 'vivir'],
+        rows: [
+          ['yo', 'trabajé', 'comí', 'viví'],
+          ['tú', 'trabajaste', 'comiste', 'viviste'],
+          ['él, ella', 'trabajó', 'comió', 'vivió'],
+          ['nosotros', 'trabajamos', 'comimos', 'vivimos'],
+          ['ellos, ustedes', 'trabajaron', 'comieron', 'vivieron'],
+        ],
+      } },
+      { p: {
+        en: 'Questions and negations need no helping word. There is no "did": ¿trabajaste?, did you work?; no trabajé, I didn\'t work.',
+        de: 'Fragen und Verneinungen brauchen kein Hilfsverb: ¿trabajaste?, hast du gearbeitet?; no trabajé, ich habe nicht gearbeitet.',
+      } },
+      { p: {
+        en: 'For -ar and -ir verbs, the nosotros form is the same as in the present: bailamos is "we dance" and "we danced". A word such as ayer makes it clear.',
+        de: 'Bei Verben auf -ar und -ir ist die nosotros-Form dieselbe wie in der Gegenwart: bailamos heißt „wir tanzen“ und „wir haben getanzt“. Ein Wort wie ayer macht es klar.',
+      } },
+      { p: {
+        en: 'A few yo forms change their spelling so that the sound stays the same: buscar, busqué; llegar, llegué; empezar, empecé. Verbs such as perder and volver, which change their vowel in the present, do not change it here: pierdo, but perdí.',
+        de: 'Einige yo-Formen ändern ihre Schreibung, damit der Klang gleich bleibt: buscar, busqué; llegar, llegué; empezar, empecé. Verben wie perder und volver, die in der Gegenwart ihren Vokal ändern, tun das hier nicht: pierdo, aber perdí.',
+      } },
+      { examples: [
+        { es: 'Ayer trabajé mucho.', en: 'I worked a lot yesterday.', de: 'Gestern habe ich viel gearbeitet.' },
+        { es: '¿Qué comiste?', en: 'What did you eat?', de: 'Was hast du gegessen?' },
+        { es: 'Mi hermana trabajó en México.', en: 'My sister worked in Mexico.', de: 'Meine Schwester hat in Mexiko gearbeitet.' },
+        { es: 'Perdí el tren.', en: 'I missed the train.', de: 'Ich habe den Zug verpasst.' },
+      ] },
+    ],
+  },
+  {
+    id: 'past-irregular', level: 13,
+    words: ['fui', 'fuiste', 'fue', 'estuve', 'estuvo', 'hice', 'hiciste', 'tuve', 'vi', 'hubo', 'ir', 'ser', 'estar', 'hacer', 'tener', 'ver', 'hay', 'poder', 'querer', 'venir', 'saber'],
+    title: { en: 'The simple past: irregular verbs', de: 'Die einfache Vergangenheit: unregelmäßige Verben' },
+    summary: { en: 'fui, estuve, hice, tuve', de: 'fui, estuve, hice, tuve' },
+    blocks: [
+      { p: {
+        en: 'The verbs you need most are irregular. The good news: ir and ser share one past, and the others follow one pattern.',
+        de: 'Die wichtigsten Verben sind unregelmäßig. Die gute Nachricht: Ir und ser haben dieselbe Vergangenheit, und die übrigen folgen einem Muster.',
+      } },
+      { table: {
+        head: [{ en: 'person', de: 'Person' }, 'ir, ser', 'estar', 'hacer'],
+        rows: [
+          ['yo', 'fui', 'estuve', 'hice'],
+          ['tú', 'fuiste', 'estuviste', 'hiciste'],
+          ['él, ella', 'fue', 'estuvo', 'hizo'],
+          ['nosotros', 'fuimos', 'estuvimos', 'hicimos'],
+          ['ellos, ustedes', 'fueron', 'estuvieron', 'hicieron'],
+        ],
+      } },
+      { p: {
+        en: 'The pattern: a new stem (estuv-, hic-, tuv-) and the endings -e, -iste, -o, -imos, -ieron. None of these forms has an accent. The stress is on the stem in the yo and él forms: hice, hizo.',
+        de: 'Das Muster: ein neuer Stamm (estuv-, hic-, tuv-) und die Endungen -e, -iste, -o, -imos, -ieron. Keine dieser Formen hat einen Akzent. Die Betonung liegt in der yo- und der él-Form auf dem Stamm: hice, hizo.',
+      } },
+      { table: {
+        head: [{ en: 'verb', de: 'Verb' }, 'yo', 'tú', 'él, ella'],
+        rows: [
+          ['tener', 'tuve', 'tuviste', 'tuvo'],
+          ['ver', 'vi', 'viste', 'vio'],
+          ['poder', 'pude', 'pudiste', 'pudo'],
+          ['querer', 'quise', 'quisiste', 'quiso'],
+          ['venir', 'vine', 'viniste', 'vino'],
+          ['saber', 'supe', 'supiste', 'supo'],
+          ['hay', '', '', 'hubo'],
+        ],
+      } },
+      { p: {
+        en: 'Fui means "I went" or "I was". What follows decides: fui a la playa, I went to the beach. Tuve que is "I had to": tuve que trabajar.',
+        de: 'Fui heißt „ich bin gegangen“ oder „ich war“. Was folgt, entscheidet: fui a la playa, ich bin zum Strand gegangen. Tuve que heißt „ich musste“: tuve que trabajar.',
+      } },
+      { examples: [
+        { es: 'Ayer fui al cine.', en: 'I went to the cinema yesterday.', de: 'Gestern bin ich ins Kino gegangen.' },
+        { es: '¿Qué hiciste ayer?', en: 'What did you do yesterday?', de: 'Was hast du gestern gemacht?' },
+        { es: 'No tuve tiempo.', en: 'I didn\'t have time.', de: 'Ich hatte keine Zeit.' },
+        { es: 'Hubo mucha gente.', en: 'There were a lot of people.', de: 'Es waren viele Leute da.' },
+      ] },
+    ],
+  },
+  {
+    id: 'accent-past', level: 13, words: ['trabaje', 'trabajo-past', 'trabajar', 'comi', 'comio'],
+    title: { en: 'One accent, another meaning', de: 'Ein Akzent, eine andere Bedeutung' },
+    summary: { en: 'trabajo and trabajó sound different', de: 'trabajo und trabajó klingen verschieden' },
+    blocks: [
+      { p: {
+        en: 'In the regular past the stress jumps to the last syllable of the yo and the él form. The accent mark shows it, and it can be the only difference between two sentences. Say the pairs aloud and make the stressed syllable longer and louder.',
+        de: 'In der regelmäßigen Vergangenheit springt die Betonung in der yo- und der él-Form auf die letzte Silbe. Der Akzent zeigt das, und er kann der einzige Unterschied zwischen zwei Sätzen sein. Sprich die Paare laut und mach die betonte Silbe länger und lauter.',
+      } },
+      { table: {
+        head: [{ en: 'now', de: 'jetzt' }, { en: 'meaning', de: 'Bedeutung' }, { en: 'then', de: 'damals' }, { en: 'meaning', de: 'Bedeutung' }],
+        rows: [
+          ['trabajo', { en: 'I work', de: 'ich arbeite' }, 'trabajó', { en: 'he, she worked', de: 'er, sie hat gearbeitet' }],
+          ['hablo', { en: 'I speak', de: 'ich spreche' }, 'habló', { en: 'he, she spoke', de: 'er, sie hat gesprochen' }],
+          ['llego', { en: 'I arrive', de: 'ich komme an' }, 'llegó', { en: 'he, she arrived', de: 'er, sie ist angekommen' }],
+        ],
+      } },
+      { p: {
+        en: 'If you type trabajo where trabajó is meant, the site counts it as right but tells you that it is another word. In a message to a friend the accent decides who worked, and when.',
+        de: 'Wenn du trabajo tippst, wo trabajó gemeint ist, zählt die Seite das als richtig, sagt dir aber, dass es ein anderes Wort ist. In einer Nachricht an einen Freund entscheidet der Akzent, wer gearbeitet hat und wann.',
+      } },
+      { p: {
+        en: 'Forms of one syllable need no accent: fui, fue, vi, vio. The irregular ones are not stressed at the end, so they have none either: hice, hizo, tuvo.',
+        de: 'Formen mit einer Silbe brauchen keinen Akzent: fui, fue, vi, vio. Die unregelmäßigen sind nicht am Ende betont und haben deshalb auch keinen: hice, hizo, tuvo.',
+      } },
+      { examples: [
+        { es: 'Trabajo mucho.', en: 'I work a lot.', de: 'Ich arbeite viel.' },
+        { es: 'Trabajó mucho.', en: 'He worked a lot. / She worked a lot.', de: 'Er hat viel gearbeitet. / Sie hat viel gearbeitet.' },
+      ] },
+    ],
+  },
+  {
+    id: 'how-was-it', level: 13, words: ['fue', 'estuvo', 'me-gusto', 'te-gusto', 'como-te-fue', 'increible', 'aburrido', 'genial'],
+    title: { en: 'Saying how it was', de: 'Sagen, wie es war' },
+    summary: { en: 'estuvo genial, fue increíble, me gustó', de: 'estuvo genial, fue increíble, me gustó' },
+    blocks: [
+      { p: {
+        en: 'English and German have one word for "it was". Spanish has two, from ser and from estar. For an evening, a concert or a class both are common, and you will be understood with either.',
+        de: 'Das Deutsche hat ein Wort für „es war“. Das Spanische hat zwei, von ser und von estar. Für einen Abend, ein Konzert oder einen Kurs sind beide üblich, und man versteht dich mit beiden.',
+      } },
+      { table: {
+        head: [{ en: 'Spanish', de: 'Spanisch' }, { en: 'meaning', de: 'Bedeutung' }, { en: 'use', de: 'Gebrauch' }],
+        rows: [
+          ['estuvo genial', { en: 'it was great', de: 'es war toll' }, { en: 'how it turned out, how you felt about it', de: 'wie es gelaufen ist, wie man es fand' }],
+          ['fue genial', { en: 'it was great', de: 'es war toll' }, { en: 'the same, as a judgement on the whole', de: 'dasselbe, als Urteil über das Ganze' }],
+          ['fue una buena idea', { en: 'it was a good idea', de: 'es war eine gute Idee' }, { en: 'only fue: it says what it was', de: 'nur fue: sagt, was es war' }],
+          ['estuve en casa', { en: 'I was at home', de: 'ich war zu Hause' }, { en: 'only estar: where someone was', de: 'nur estar: wo jemand war' }],
+          ['estuve enfermo', { en: 'I was ill', de: 'ich war krank' }, { en: 'only estar: the state someone was in', de: 'nur estar: in welchem Zustand jemand war' }],
+        ],
+      } },
+      { p: {
+        en: 'Me gustó is me gusta in the past: it pleased me. For several things it is me gustaron. ¿Cómo te fue? asks how something went for someone, and the answer is me fue bien or me fue mal.',
+        de: 'Me gustó ist me gusta in der Vergangenheit: es hat mir gefallen. Bei mehreren Dingen heißt es me gustaron. ¿Cómo te fue? fragt, wie etwas für jemanden gelaufen ist, und die Antwort ist me fue bien oder me fue mal.',
+      } },
+      { examples: [
+        { es: 'La fiesta estuvo genial.', en: 'The party was great.', de: 'Die Party war toll.' },
+        { es: 'Fue una buena idea.', en: 'It was a good idea.', de: 'Es war eine gute Idee.' },
+        { es: 'Me gustó mucho la música.', en: 'I liked the music a lot.', de: 'Die Musik hat mir sehr gefallen.' },
+        { es: '¿Cómo te fue en el viaje?', en: 'How did your trip go?', de: 'Wie war deine Reise?' },
+      ] },
+    ],
+  },
+  {
+    id: 'when-past', level: 13, words: ['ayer', 'anoche', 'pasado', 'hace-ago', 'desde-hace', 'proximo'],
+    title: { en: 'Yesterday, last week, two days ago', de: 'Gestern, letzte Woche, vor zwei Tagen' },
+    summary: { en: 'ayer, la semana pasada, hace dos días', de: 'ayer, la semana pasada, hace dos días' },
+    blocks: [
+      { table: {
+        head: [{ en: 'Spanish', de: 'Spanisch' }, { en: 'meaning', de: 'Bedeutung' }],
+        rows: [
+          ['ayer', { en: 'yesterday', de: 'gestern' }],
+          ['ayer por la tarde', { en: 'yesterday afternoon', de: 'gestern Nachmittag' }],
+          ['anoche', { en: 'last night', de: 'gestern Abend, letzte Nacht' }],
+          ['el sábado pasado', { en: 'last Saturday', de: 'letzten Samstag' }],
+          ['la semana pasada', { en: 'last week', de: 'letzte Woche' }],
+          ['el año pasado', { en: 'last year', de: 'letztes Jahr' }],
+          ['hace dos días', { en: 'two days ago', de: 'vor zwei Tagen' }],
+          ['hace un año', { en: 'a year ago', de: 'vor einem Jahr' }],
+        ],
+      } },
+      { p: {
+        en: 'Pasado stands after the noun and follows it: el año pasado, la semana pasada. Próximo, "next", stands before it: la próxima semana.',
+        de: 'Pasado steht hinter dem Nomen und richtet sich danach: el año pasado, la semana pasada. Próximo, „nächster“, steht davor: la próxima semana.',
+      } },
+      { p: {
+        en: 'Do not mix up hace and desde hace. Hace with the past is a point in time: empecé hace un año, I started a year ago. Desde hace with the present is a length of time that still goes on: bailo desde hace un año, I have been dancing for a year.',
+        de: 'Verwechsle hace und desde hace nicht. Hace mit der Vergangenheit ist ein Zeitpunkt, „vor“: empecé hace un año, ich habe vor einem Jahr angefangen. Desde hace mit der Gegenwart ist eine Dauer, „seit“: bailo desde hace un año, ich tanze seit einem Jahr.',
+      } },
+      { examples: [
+        { es: 'Llegué hace dos días.', en: 'I arrived two days ago.', de: 'Ich bin vor zwei Tagen angekommen.' },
+        { es: 'Estuve enferma la semana pasada.', en: 'I was ill last week.', de: 'Ich war letzte Woche krank.' },
+        { es: '¿Con quién bailaste anoche?', en: 'Who did you dance with last night?', de: 'Mit wem hast du gestern Abend getanzt?' },
+      ] },
+    ],
+  },
+  {
+    id: 'personal-a', level: 13, words: ['a', 'conocer', 'ver', 'buscar', 'llamar', 'esperar', 'gente'],
+    title: { en: 'The small a before people', de: 'Das kleine a vor Personen' },
+    summary: { en: 'vi a Carlos, but vi una película', de: 'vi a Carlos, aber vi una película' },
+    blocks: [
+      { p: {
+        en: 'When someone does something to a person, an a stands before that person. It has no translation. Before things there is none.',
+        de: 'Wenn jemand etwas mit einer Person tut, steht ein a vor dieser Person. Es wird nicht übersetzt. Vor Sachen steht keines.',
+      } },
+      { table: {
+        head: [{ en: 'a person', de: 'eine Person' }, { en: 'a thing', de: 'eine Sache' }],
+        rows: [
+          ['Vi a Carlos.', 'Vi una película.'],
+          ['Conocí a mucha gente.', 'Conozco la ciudad.'],
+          ['Busco a mi hermana.', 'Busco el baño.'],
+          ['Llamo a Ana.', ''],
+        ],
+      } },
+      { p: {
+        en: 'It is not the a of "to": vi a Carlos is "I saw Carlos". With el it merges into al as usual: vi al profesor. After tener there is usually no a: tengo dos hermanos. Me and te need none either: te vi, I saw you.',
+        de: 'Es ist nicht das a für „nach“ oder „zu“: vi a Carlos heißt „ich habe Carlos gesehen“. Mit el verschmilzt es wie immer zu al: vi al profesor. Nach tener steht meist kein a: tengo dos hermanos. Auch me und te brauchen keines: te vi, ich habe dich gesehen.',
+      } },
+      { examples: [
+        { es: 'Ayer vi a Carlos en el centro.', en: 'I saw Carlos in the centre yesterday.', de: 'Gestern habe ich Carlos im Zentrum gesehen.' },
+        { es: 'Conocí a mucha gente.', en: 'I met a lot of people.', de: 'Ich habe viele Leute kennengelernt.' },
+        { es: '¿Viste a mi hermano?', en: 'Did you see my brother?', de: 'Hast du meinen Bruder gesehen?' },
+      ] },
+    ],
+  },
+
+  // ── Level 14 ─────────────────────────────────────────────────────────────
+  {
+    id: 'perfect', level: 14, pos: 'verb',
+    words: ['haber', 'he', 'has', 'ha', 'bailado', 'comido', 'estado', 'has-estado', 'alguna-vez', 'nunca-he'],
+    title: { en: 'Have you ever …? The perfect', de: 'Hast du schon einmal …? Das Perfekt' },
+    summary: { en: 'he bailado, ¿has estado en …?', de: 'he bailado, ¿has estado en …?' },
+    blocks: [
+      { p: {
+        en: 'To talk about what you have done in your life so far, use a form of haber and the participle: he bailado, I have danced. It is built like English "have danced".',
+        de: 'Um darüber zu reden, was man bisher im Leben getan hat, nimmt man eine Form von haber und das Partizip: he bailado, ich habe getanzt. Es ist gebaut wie im Deutschen, aber immer mit haber, nie mit „sein“: he estado, ich bin gewesen.',
+      } },
+      { table: {
+        head: [{ en: 'person', de: 'Person' }, 'haber', { en: 'participle', de: 'Partizip' }, { en: 'meaning', de: 'Bedeutung' }],
+        rows: [
+          ['yo', 'he', 'bailado', { en: 'I have danced', de: 'ich habe getanzt' }],
+          ['tú', 'has', 'bailado', { en: 'you have danced', de: 'du hast getanzt' }],
+          ['él, ella', 'ha', 'bailado', { en: 'he, she has danced', de: 'er, sie hat getanzt' }],
+          ['nosotros', 'hemos', 'bailado', { en: 'we have danced', de: 'wir haben getanzt' }],
+          ['ellos, ellas, ustedes', 'han', 'bailado', { en: 'they, you all have danced', de: 'sie haben, ihr habt getanzt' }],
+        ],
+      } },
+      { p: {
+        en: 'Nothing comes between the two words. No, nunca, ya and todavía stand before haber: nunca he bailado, I have never danced. English puts "never" in the middle, Spanish does not.',
+        de: 'Zwischen den beiden Wörtern steht nichts. No, nunca, ya und todavía stehen vor haber: nunca he bailado, ich habe noch nie getanzt. Das Partizip wandert auch nicht ans Satzende: he bailado en Cuba, ich habe in Kuba getanzt.',
+      } },
+      { p: {
+        en: 'Haber is only this helper. To have something is tener: tengo una entrada, but he comprado una entrada.',
+        de: 'Haber ist nur dieses Hilfsverb. Etwas haben heißt tener: tengo una entrada, aber he comprado una entrada.',
+      } },
+      { examples: [
+        { es: '¿Has estado en Cuba?', en: 'Have you been to Cuba?', de: 'Bist du schon in Kuba gewesen?' },
+        { es: '¿Has bailado bachata alguna vez?', en: 'Have you ever danced bachata?', de: 'Hast du schon einmal Bachata getanzt?' },
+        { es: 'Nunca he estado en México.', en: 'I have never been to Mexico.', de: 'Ich bin noch nie in Mexiko gewesen.' },
+        { es: 'Todavía no he comido.', en: 'I haven\'t eaten yet.', de: 'Ich habe noch nicht gegessen.' },
+      ] },
+    ],
+  },
+  {
+    id: 'participles', level: 14, words: ['bailado', 'comido', 'estado', 'visto', 'hecho', 'ver', 'hacer', 'decir', 'escribir', 'volver'],
+    title: { en: 'Participles: bailado, comido, visto', de: 'Partizipien: bailado, comido, visto' },
+    summary: { en: 'how they are made, and the irregular ones', de: 'wie man sie bildet, und die unregelmäßigen' },
+    blocks: [
+      { table: {
+        head: [{ en: 'verbs on', de: 'Verben auf' }, { en: 'ending', de: 'Endung' }, { en: 'example', de: 'Beispiel' }],
+        rows: [
+          ['-ar', '-ado', 'bailar, bailado'],
+          ['-er', '-ido', 'comer, comido'],
+          ['-ir', '-ido', 'vivir, vivido'],
+        ],
+      } },
+      { p: {
+        en: 'That covers almost all verbs, also those that are irregular elsewhere: ir, ido; ser, sido; tener, tenido; estar, estado. After a, e or o the i gets an accent: leer, leído.',
+        de: 'Das gilt für fast alle Verben, auch für solche, die sonst unregelmäßig sind: ir, ido; ser, sido; tener, tenido; estar, estado. Nach a, e oder o bekommt das i einen Akzent: leer, leído.',
+      } },
+      { table: {
+        head: [{ en: 'verb', de: 'Verb' }, { en: 'participle', de: 'Partizip' }, { en: 'meaning', de: 'Bedeutung' }],
+        rows: [
+          ['ver', 'visto', { en: 'seen', de: 'gesehen' }],
+          ['hacer', 'hecho', { en: 'done, made', de: 'gemacht' }],
+          ['decir', 'dicho', { en: 'said', de: 'gesagt' }],
+          ['escribir', 'escrito', { en: 'written', de: 'geschrieben' }],
+          ['volver', 'vuelto', { en: 'returned', de: 'zurückgekommen' }],
+        ],
+      } },
+      { p: {
+        en: 'After haber the participle never changes, whoever is speaking: Ana ha llegado, mis amigos han llegado. You already know some participles as describing words, and there they do change: cansado, cansada; cerrado, cerrada.',
+        de: 'Nach haber verändert sich das Partizip nie, egal wer spricht: Ana ha llegado, mis amigos han llegado. Einige Partizipien kennst du schon als beschreibende Wörter, und dort verändern sie sich: cansado, cansada; cerrado, cerrada.',
+      } },
+      { examples: [
+        { es: '¿Has visto esta película?', en: 'Have you seen this film?', de: 'Hast du diesen Film gesehen?' },
+        { es: '¿Qué has hecho hoy?', en: 'What have you done today?', de: 'Was hast du heute gemacht?' },
+        { es: 'Nadie me ha dicho nada.', en: 'Nobody has told me anything.', de: 'Niemand hat mir etwas gesagt.' },
+      ] },
+    ],
+  },
+  {
+    id: 'perfect-or-past', level: 14, words: ['he', 'fui', 'ayer', 'alguna-vez', 'ya', 'todavia', 'primera-vez'],
+    title: { en: 'He bailado or bailé?', de: 'He bailado oder bailé?' },
+    summary: { en: 'experience so far, or something that is over', de: 'Erfahrung bis jetzt, oder etwas, das vorbei ist' },
+    blocks: [
+      { p: {
+        en: 'If you say when it happened, use the simple past. If you ask whether it has happened at all, up to now, use the perfect. English works much the same way. German does not: "ich habe getanzt" covers both.',
+        de: 'Wenn du sagst, wann es war, nimm die einfache Vergangenheit. Wenn es darum geht, ob es bis jetzt überhaupt schon vorgekommen ist, nimm das Perfekt. Das Deutsche macht diesen Unterschied nicht: „Ich habe getanzt“ deckt beides ab.',
+      } },
+      { table: {
+        head: [{ en: 'simple past: over', de: 'einfache Vergangenheit: vorbei' }, { en: 'perfect: up to now', de: 'Perfekt: bis jetzt' }],
+        rows: [
+          ['Ayer bailé bachata.', 'He bailado bachata.'],
+          ['Fui a Cuba el año pasado.', 'He estado en Cuba dos veces.'],
+          ['No comí nada anoche.', 'Todavía no he comido.'],
+          ['¿Qué hiciste ayer?', '¿Has bailado alguna vez?'],
+        ],
+      } },
+      { p: {
+        en: 'A conversation often starts with the perfect and goes on in the simple past: ¿Has estado en Cuba? Sí, fui hace cinco años.',
+        de: 'Ein Gespräch beginnt oft im Perfekt und geht in der einfachen Vergangenheit weiter: ¿Has estado en Cuba? Sí, fui hace cinco años.',
+      } },
+      { p: {
+        en: 'Latin America uses the simple past more than Spain does. For something finished earlier today, most Latin Americans say hoy trabajé mucho, where many people in Spain say hoy he trabajado mucho. In many places you also hear it for experiences: ¿ya comiste? instead of ¿ya has comido? Both are understood everywhere.',
+        de: 'Lateinamerika benutzt die einfache Vergangenheit mehr als Spanien. Für etwas, das heute schon abgeschlossen ist, sagen die meisten in Lateinamerika hoy trabajé mucho, wo viele in Spanien hoy he trabajado mucho sagen. Vielerorts hört man sie auch in Fragen wie ¿ya comiste? statt ¿ya has comido? Beides wird überall verstanden.',
+      } },
+      { examples: [
+        { es: 'Sí, he estado en Cuba dos veces.', en: 'Yes, I have been to Cuba twice.', de: 'Ja, ich bin zweimal in Kuba gewesen.' },
+        { es: 'Ella fue a Cuba el año pasado.', en: 'She went to Cuba last year.', de: 'Sie ist letztes Jahr nach Kuba gefahren.' },
+        { es: 'Hoy trabajé hasta las siete.', en: 'Today I worked until seven.', de: 'Heute habe ich bis sieben gearbeitet.' },
+      ] },
+    ],
+  },
+  {
+    id: 'someone-nobody', level: 14, words: ['alguien', 'nadie', 'algo', 'nada', 'nunca', 'alguna-vez', 'no'],
+    title: { en: 'Someone, nobody, ever, never', de: 'Jemand, niemand, jemals, nie' },
+    summary: { en: 'alguien and nadie, and the double no again', de: 'alguien und nadie, und noch einmal das doppelte no' },
+    blocks: [
+      { table: {
+        head: ['', { en: 'there is one', de: 'es gibt eines' }, { en: 'there is none', de: 'es gibt keines' }],
+        rows: [
+          [{ en: 'people', de: 'Personen' }, 'alguien', 'nadie'],
+          [{ en: 'things', de: 'Sachen' }, 'algo', 'nada'],
+          [{ en: 'time', de: 'Zeit' }, 'alguna vez', 'nunca'],
+        ],
+      } },
+      { p: {
+        en: 'The words on the right work alike. Before the verb they stand alone: nadie baila, nunca bailo. After the verb, no has to stand before it: no conozco a nadie, no hice nada.',
+        de: 'Die Wörter rechts funktionieren alle gleich. Vor dem Verb stehen sie allein: nadie baila, nunca bailo. Nach dem Verb muss no davor stehen: no conozco a nadie, no hice nada.',
+      } },
+      { p: {
+        en: 'Several of them in one sentence do not cancel each other out: nadie me ha dicho nada is "nobody has told me anything".',
+        de: 'Mehrere davon in einem Satz heben sich nicht auf: nadie me ha dicho nada heißt „niemand hat mir etwas gesagt“.',
+      } },
+      { p: {
+        en: 'Alguien and nadie are people, so they take the small a when something is done to them: ¿conoces a alguien?, no he visto a nadie.',
+        de: 'Alguien und nadie sind Personen, also bekommen sie das kleine a, wenn ihnen etwas gilt: ¿conoces a alguien?, no he visto a nadie.',
+      } },
+      { examples: [
+        { es: '¿Conoces a alguien aquí?', en: 'Do you know anyone here?', de: 'Kennst du hier jemanden?' },
+        { es: 'No conozco a nadie.', en: 'I don\'t know anyone.', de: 'Ich kenne niemanden.' },
+        { es: '¿Alguien ha visto a Pablo?', en: 'Has anyone seen Pablo?', de: 'Hat jemand Pablo gesehen?' },
+      ] },
+    ],
+  },
 ];

@@ -2,7 +2,10 @@ import { h } from '../dom.js';
 import {
   es, langTag, speakButton, switchableEntry, wordByWord, ipaFor, example, plural,
 } from '../components.js';
-import { getWord, sentenceContains, grammar } from '../content.js';
+import {
+  getWord, getTopic, sentenceContains, grammar,
+} from '../content.js';
+import { pastOf, participleOf } from '../verbs.js';
 import { spanishOf, spokenOf, translationOf } from '../practice.js';
 import { daysToLearn } from '../schedule.js';
 import { inDays } from './daily.js';
@@ -42,11 +45,15 @@ const headword = (word) => {
 const PERSONS = ['yo', 'tú', 'él, ella', 'nosotros', 'ellos, ustedes'];
 
 /* A verb with all five forms shows who each form belongs to. Everything else is a plain list. */
-function formsOfWord(word) {
-  if (word.pos !== 'verb' || word.forms.length !== PERSONS.length) return h('p', null, es(word.forms.join(', ')));
-  return h('dl', { class: 'verb-forms' }, word.forms.map((form, i) =>
+function formsOfWord(word, forms = word.forms) {
+  if (word.pos !== 'verb' || forms.length !== PERSONS.length) return h('p', null, es(forms.join(', ')));
+  return h('dl', { class: 'verb-forms' }, forms.map((form, i) =>
     h('div', null, h('dt', { lang: 'es' }, PERSONS[i]), h('dd', null, es(form)))));
 }
+
+/* The past of a verb, as soon as its level is open. */
+const pastFormsOf = (word) => (isTopicUnlocked(getTopic('past-regular')) && word.pos === 'verb' ? pastOf(word) : []);
+const participleFormOf = (word) => (isTopicUnlocked(getTopic('perfect')) && word.pos === 'verb' ? participleOf(word) : null);
 
 function wordDetail(id) {
   const word = getWord(id);
@@ -60,6 +67,8 @@ function wordDetail(id) {
   const progress = record.learned
     ? `Learned. Next review ${record.due > today() ? inDays(record.due - today()) : 'is due'}.`
     : `Learning: recalled on ${record.days} of ${daysToLearn(word.level)} days.`;
+  const past = pastFormsOf(word);
+  const participle = participleFormOf(word);
   const examples = knownSentences().filter((s) => sentenceContains(s, word)).slice(0, 3);
   const hasPartFrom = (g) => g.inPhrases && word.parts?.length > 1
     && word.parts.some((part) => g.words.some((other) => getWord(other).es === part.es));
@@ -82,7 +91,12 @@ function wordDetail(id) {
         h('div', { class: 'section-head' }, h('h2', null, 'Meaning'), languageSwitch),
         h('p', { lang }, word.note[lang])),
       word.parts && h('section', null, h('h2', null, word.parts.length > 1 ? 'Word by word' : 'Where it comes from'), wordByWord(word, [lang])),
-      word.forms && h('section', null, h('h2', null, 'Other forms'), formsOfWord(word)),
+      word.formOf && h('section', null, h('h2', null, 'The verb'),
+        h('ul', { class: 'link-list' }, word.formOf.verbs.map(getWord).filter(isKnown).map((verb) =>
+          h('li', null, h('a', { href: `#/dictionary/${verb.id}` }, es(verb.es)))))),
+      word.forms && h('section', null, h('h2', null, past.length ? 'Present' : 'Other forms'), formsOfWord(word)),
+      past.length > 0 && h('section', null, h('h2', null, 'Simple past'), formsOfWord(word, past)),
+      participle && h('section', null, h('h2', null, 'Participle'), h('p', null, es(participle))),
       examples.length > 0 && h('section', null,
         h('h2', null, 'In sentences'),
         h('ul', { class: 'examples' }, examples.map((s) => example(s, lang)))),
@@ -105,7 +119,7 @@ export const dictionaryView = (id) => lookupView({
     .map((word) => ({
       id: word.id,
       group: searchKey(plain(word)[0]).toUpperCase(),
-      terms: [word.es, word.feminine ?? '', ...(word.forms ?? []), ...word.en, ...word.de],
+      terms: [word.es, word.feminine ?? '', ...(word.forms ?? []), ...pastFormsOf(word), participleFormOf(word) ?? '', ...word.en, ...word.de],
       link: () => [
         headword(word),
         h('span', { class: 'entry-note' }, langTag('en'), word.en[0]),

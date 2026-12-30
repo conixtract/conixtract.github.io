@@ -9,6 +9,8 @@
    pos      noun | verb | adjective | pronoun | article | preposition | conjunction |
             adverb | question | name | expression | phrase
             ('expression' is a single word, 'phrase' has several)
+            verb form | participle: a form of the past that is learned as an item of its
+            own. It needs formOf and parts.
    syl      syllables split by '-', the stressed one between '*', without ¿ ? ¡ !.
             Not for phrases.
    ipa      optional. The phonetic spelling is worked out from the spelling by
@@ -20,6 +22,12 @@
    forms    further forms of the word that may appear in sentences. A verb lists its
             present in this order: yo, tú, él/ella, nosotros, ellos/ustedes. Five forms
             are shown with these persons, any other number as a plain list.
+   past     verbs only, if irregular: the simple past in the same order as forms. The
+            regular past is worked out by js/verbs.js. [] if it is not taught.
+   participle  verbs only, if irregular: 'visto'. '' if it is not taught.
+   formOf   { verbs: [ids], tense: 'past' | 'participle' } on an item that is one form of
+            a verb, such as fui. Other forms of the past need no item. They appear in
+            sentences once the item that teaches their pattern has been met.
    accept   other Spanish answers that are just as right
    parts    how the item is built: [{ es, en, de, form? }], one entry per word of a
             phrase, in order. form: { en, de } says which form of which word it is.
@@ -384,6 +392,7 @@ export const words = [
     en: ['to be'], de: ['sein'],
     hint: { en: 'identity, origin', de: 'Identität, Herkunft' },
     forms: ['soy', 'eres', 'es', 'somos', 'son'],
+    past: ['fui', 'fuiste', 'fue', 'fuimos', 'fueron'],
     note: {
       en: 'Used for what someone or something is: names, origin, professions, lasting characteristics. Spanish has a second verb for "to be", estar.',
       de: 'Für das, was jemand oder etwas ist: Namen, Herkunft, Berufe, dauerhafte Eigenschaften. Das Spanische hat ein zweites Verb für „sein“: estar.',
@@ -708,6 +717,7 @@ export const words = [
     en: ['to be'], de: ['sein'],
     hint: { en: 'condition, location', de: 'Zustand, Ort' },
     forms: ['estoy', 'estás', 'está', 'estamos', 'están'],
+    past: ['estuve', 'estuviste', 'estuvo', 'estuvimos', 'estuvieron'],
     note: {
       en: 'Used for how someone feels at the moment and for where something is. For what something is, use ser.',
       de: 'Dafür, wie es jemandem gerade geht und wo etwas ist. Für das, was etwas ist, nimmt man ser.',
@@ -1475,7 +1485,9 @@ export const words = [
   {
     id: 'tener', level: 5, es: 'tener', pos: 'verb', syl: 'te-*ner*',
     en: ['to have'], de: ['haben'],
+    hint: { en: 'to own something', de: 'etwas besitzen' },
     forms: ['tengo', 'tienes', 'tiene', 'tenemos', 'tienen'],
+    past: ['tuve', 'tuviste', 'tuvo', 'tuvimos', 'tuvieron'],
     note: {
       en: 'To have or own something. The yo form is irregular, tengo, and the e becomes ie in tienes, tiene, tienen.',
       de: 'Etwas haben oder besitzen. Die yo-Form ist unregelmäßig, tengo, und das e wird zu ie in tienes, tiene, tienen.',
@@ -1913,6 +1925,7 @@ export const words = [
     id: 'ver', level: 7, es: 'ver', pos: 'verb', syl: '*ver*',
     en: ['to see', 'to watch'], de: ['sehen', 'schauen'],
     forms: ['veo', 'ves', 've', 'vemos', 'ven'],
+    past: ['vi', 'viste', 'vio', 'vimos', 'vieron'], participle: 'visto',
     note: {
       en: 'To see, and to watch a film or a show. The yo form keeps an e: veo.',
       de: 'Sehen, und einen Film oder eine Show schauen. Die yo-Form behält ein e: veo.',
@@ -1922,6 +1935,7 @@ export const words = [
     id: 'hacer', level: 7, es: 'hacer', pos: 'verb', syl: 'ha-*cer*',
     en: ['to do', 'to make'], de: ['machen', 'tun'],
     forms: ['hago', 'haces', 'hace', 'hacemos', 'hacen'],
+    past: ['hice', 'hiciste', 'hizo', 'hicimos', 'hicieron'], participle: 'hecho',
     note: {
       en: 'One verb for doing and making. The yo form is irregular: hago. The h is silent.',
       de: 'Ein Verb für machen und tun. Die yo-Form ist unregelmäßig: hago. Das h ist stumm.',
@@ -1953,6 +1967,7 @@ export const words = [
     id: 'escribir', level: 7, es: 'escribir', pos: 'verb', syl: 'es-cri-*bir*',
     en: ['to write'], de: ['schreiben'],
     forms: ['escribo', 'escribes', 'escribe', 'escribimos', 'escriben'],
+    participle: 'escrito',
     note: {
       en: 'Regular, on -ir.',
       de: 'Regelmäßig, auf -ir.',
@@ -1962,6 +1977,7 @@ export const words = [
     id: 'dormir', level: 7, es: 'dormir', pos: 'verb', syl: 'dor-*mir*',
     en: ['to sleep'], de: ['schlafen'],
     forms: ['duermo', 'duermes', 'duerme', 'dormimos', 'duermen'],
+    past: ['dormí', 'dormiste', 'durmió', 'dormimos', 'durmieron'],
     note: {
       en: 'The o becomes ue when it is stressed: duermo, I sleep. Not in dormimos.',
       de: 'Das o wird zu ue, wenn es betont ist: duermo, ich schlafe. Nicht in dormimos.',
@@ -2216,6 +2232,7 @@ export const words = [
   {
     id: 'hay', level: 8, es: 'hay', pos: 'verb', syl: '*hay*',
     en: ['there is', 'there are'], de: ['es gibt'],
+    past: ['hubo'],
     note: {
       en: 'Says that something exists, one thing or many. It never changes. The h is silent, and it sounds like English "eye".',
       de: 'Sagt, dass es etwas gibt, eines oder viele. Es verändert sich nie. Das h ist stumm, es klingt wie „ai“.',
@@ -2775,6 +2792,7 @@ export const words = [
     id: 'querer', level: 10, es: 'querer', pos: 'verb', syl: 'que-*rer*',
     en: ['to want'], de: ['wollen', 'möchten'],
     forms: ['quiero', 'quieres', 'quiere', 'queremos', 'quieren'],
+    past: ['quise', 'quisiste', 'quiso', 'quisimos', 'quisieron'],
     note: {
       en: 'The e becomes ie when it is stressed: quiero, quieres, quiere. Followed by a thing, or by a verb in its basic form: quiero bailar.',
       de: 'Das e wird zu ie, wenn es betont ist: quiero, quieres, quiere. Danach folgt eine Sache oder ein Verb in der Grundform: quiero bailar.',
@@ -3061,6 +3079,7 @@ export const words = [
     id: 'ir', level: 11, es: 'ir', pos: 'verb', syl: '*ir*',
     en: ['to go'], de: ['gehen', 'fahren'],
     forms: ['voy', 'vas', 'va', 'vamos', 'van'],
+    past: ['fui', 'fuiste', 'fue', 'fuimos', 'fueron'],
     note: {
       en: 'Irregular in every form: voy, vas, va, vamos, van. The place follows after a: voy a casa. Vamos also means "let\'s go".',
       de: 'In jeder Form unregelmäßig: voy, vas, va, vamos, van. Der Ort folgt nach a: voy a casa. Vamos heißt auch „los geht\'s“.',
@@ -3088,6 +3107,7 @@ export const words = [
     id: 'volver', level: 11, es: 'volver', pos: 'verb', syl: 'vol-*ver*',
     en: ['to return', 'to come back', 'to go back'], de: ['zurückkommen', 'zurückkehren'],
     forms: ['vuelvo', 'vuelves', 'vuelve', 'volvemos', 'vuelven'],
+    participle: 'vuelto',
     note: {
       en: 'The o becomes ue when it is stressed: vuelvo. Both v sound like b.',
       de: 'Das o wird zu ue, wenn es betont ist: vuelvo. Beide v klingen wie b.',
@@ -3331,6 +3351,7 @@ export const words = [
     id: 'poder', level: 12, es: 'poder', pos: 'verb', syl: 'po-*der*',
     en: ['can', 'to be able to'], de: ['können'],
     forms: ['puedo', 'puedes', 'puede', 'podemos', 'pueden'],
+    past: ['pude', 'pudiste', 'pudo', 'pudimos', 'pudieron'],
     note: {
       en: 'The o becomes ue when it is stressed: puedo, puedes. Followed by a verb in its basic form: puedo venir. You know it from ¿puedes repetir?',
       de: 'Das o wird zu ue, wenn es betont ist: puedo, puedes. Danach folgt ein Verb in der Grundform: puedo venir. Bekannt aus ¿puedes repetir?',
@@ -3340,6 +3361,7 @@ export const words = [
     id: 'venir', level: 12, es: 'venir', pos: 'verb', syl: 've-*nir*',
     en: ['to come'], de: ['kommen'],
     forms: ['vengo', 'vienes', 'viene', 'venimos', 'vienen'],
+    past: ['vine', 'viniste', 'vino', 'vinimos', 'vinieron'],
     note: {
       en: 'The yo form is vengo, and the e becomes ie in vienes, viene, vienen. As an instruction: ven.',
       de: 'Die yo-Form ist vengo, und das e wird zu ie in vienes, viene, vienen. Als Aufforderung: ven.',
@@ -3349,6 +3371,7 @@ export const words = [
     id: 'saber', level: 12, es: 'saber', pos: 'verb', syl: 'sa-*ber*',
     en: ['to know', 'to know how to'], de: ['wissen', 'können'],
     forms: ['sé', 'sabes', 'sabe', 'sabemos', 'saben'],
+    past: ['supe', 'supiste', 'supo', 'supimos', 'supieron'],
     note: {
       en: 'To know a fact, and with a verb in its basic form to know how to do something: sé bailar. The yo form is sé.',
       de: 'Eine Tatsache wissen, und mit einem Verb in der Grundform etwas können: sé bailar. Die yo-Form ist sé.',
@@ -3612,6 +3635,689 @@ export const words = [
     note: {
       en: 'From invitar. Words on -ción are feminine.',
       de: 'Von invitar. Wörter auf -ción sind weiblich.',
+    },
+  },
+
+  // ── Level 13: Today and yesterday ────────────────────────────────────────────
+  {
+    id: 'ayer', level: 13, es: 'ayer', pos: 'adverb', syl: 'a-*yer*',
+    en: ['yesterday'], de: ['gestern'],
+    note: {
+      en: 'The day before today. It goes with the simple past: ayer trabajé.',
+      de: 'Der Tag vor heute. Es steht mit der einfachen Vergangenheit: ayer trabajé.',
+    },
+  },
+  {
+    id: 'trabaje', level: 13, es: 'trabajé', pos: 'verb form', syl: 'tra-ba-*jé*',
+    en: ['I worked'], de: ['ich habe gearbeitet', 'ich arbeitete'],
+    parts: [
+      { es: 'trabajé', en: 'I worked', de: 'ich habe gearbeitet', person: 'yo', form: { en: 'yo form of trabajar in the simple past', de: 'yo-Form von trabajar in der einfachen Vergangenheit' } },
+    ],
+    formOf: { verbs: ['trabajar'], tense: 'past' },
+    note: {
+      en: 'The model for all regular verbs on -ar: take off -ar and add é. Bailar gives bailé, hablar gives hablé. The stress moves to the end.',
+      de: 'Das Muster für alle regelmäßigen Verben auf -ar: -ar weg, é dazu. Bailar wird zu bailé, hablar zu hablé. Die Betonung wandert ans Ende.',
+    },
+  },
+  {
+    id: 'trabajaste', level: 13, es: 'trabajaste', pos: 'verb form', syl: 'tra-ba-*jas*-te',
+    en: ['you worked'], de: ['du hast gearbeitet', 'du arbeitetest'],
+    parts: [
+      { es: 'trabajaste', en: 'you worked', de: 'du hast gearbeitet', person: 'tú', form: { en: 'tú form of trabajar in the simple past', de: 'tú-Form von trabajar in der einfachen Vergangenheit' } },
+    ],
+    formOf: { verbs: ['trabajar'], tense: 'past' },
+    note: {
+      en: 'The tú form of the same pattern: -aste. ¿Bailaste? is "did you dance?". There is no word for "did".',
+      de: 'Die tú-Form desselben Musters: -aste. ¿Bailaste? heißt „hast du getanzt?“.',
+    },
+  },
+  {
+    id: 'trabajo-past', level: 13, es: 'trabajó', pos: 'verb form', syl: 'tra-ba-*jó*',
+    en: ['he worked', 'she worked'], de: ['er hat gearbeitet', 'sie hat gearbeitet', 'er arbeitete', 'sie arbeitete'],
+    parts: [
+      { es: 'trabajó', en: 'he or she worked', de: 'er oder sie hat gearbeitet', form: { en: 'él/ella form of trabajar in the simple past', de: 'él/ella-Form von trabajar in der einfachen Vergangenheit' } },
+    ],
+    formOf: { verbs: ['trabajar'], tense: 'past' },
+    note: {
+      en: 'The accent matters: trabajó, stressed at the end, is "he worked". Trabajo, stressed on ba, is "I work".',
+      de: 'Der Akzent ist wichtig: trabajó, am Ende betont, heißt „er hat gearbeitet“. Trabajo, auf ba betont, heißt „ich arbeite“.',
+    },
+  },
+  {
+    id: 'anoche', level: 13, es: 'anoche', pos: 'adverb', syl: 'a-*no*-che',
+    en: ['last night'], de: ['gestern Abend', 'letzte Nacht'],
+    note: {
+      en: 'Yesterday evening and the night after it, in one word. Related to la noche.',
+      de: 'Der gestrige Abend und die Nacht danach, in einem Wort. Verwandt mit la noche.',
+    },
+  },
+  {
+    id: 'fui', level: 13, es: 'fui', pos: 'verb form', syl: '*fui*',
+    en: ['I went', 'I was'], de: ['ich bin gegangen', 'ich war', 'ich ging'],
+    parts: [
+      { es: 'fui', en: 'I went, I was', de: 'ich bin gegangen, ich war', person: 'yo', form: { en: 'yo form of ir or ser in the simple past', de: 'yo-Form von ir oder ser in der einfachen Vergangenheit' } },
+    ],
+    formOf: { verbs: ['ir', 'ser'], tense: 'past' },
+    note: {
+      en: 'Ir and ser share their whole past. What follows makes clear which one is meant: fui a la fiesta is "I went to the party". One syllable, no accent.',
+      de: 'Ir und ser haben dieselbe Vergangenheit. Was folgt, zeigt, welches gemeint ist: fui a la fiesta heißt „ich bin zur Party gegangen“. Eine Silbe, kein Akzent.',
+    },
+  },
+  {
+    id: 'fuiste', level: 13, es: 'fuiste', pos: 'verb form', syl: '*fuis*-te',
+    en: ['you went', 'you were'], de: ['du bist gegangen', 'du warst', 'du gingst'],
+    parts: [
+      { es: 'fuiste', en: 'you went, you were', de: 'du bist gegangen, du warst', person: 'tú', form: { en: 'tú form of ir or ser in the simple past', de: 'tú-Form von ir oder ser in der einfachen Vergangenheit' } },
+    ],
+    formOf: { verbs: ['ir', 'ser'], tense: 'past' },
+    note: {
+      en: 'Mostly met as a question: ¿adónde fuiste?, where did you go?',
+      de: 'Begegnet einem meist als Frage: ¿adónde fuiste?, wohin bist du gegangen?',
+    },
+  },
+  {
+    id: 'fue', level: 13, es: 'fue', pos: 'verb form', syl: '*fue*',
+    en: ['it was', 'he went', 'she went'], de: ['es war', 'er ist gegangen', 'sie ist gegangen', 'er ging', 'sie ging'],
+    hint: { en: 'what it was, from ser', de: 'was es war, von ser' },
+    parts: [
+      { es: 'fue', en: 'it was, he or she went', de: 'es war, er oder sie ist gegangen', form: { en: 'él/ella form of ir or ser in the simple past', de: 'él/ella-Form von ir oder ser in der einfachen Vergangenheit' } },
+    ],
+    formOf: { verbs: ['ir', 'ser'], tense: 'past' },
+    note: {
+      en: 'From ser, "it was", for what something was: fue una buena idea. From ir, "he went" or "she went".',
+      de: 'Von ser, „es war“, dafür, was etwas war: fue una buena idea. Von ir, „er ist gegangen“ oder „sie ist gegangen“.',
+    },
+  },
+  {
+    id: 'comi', level: 13, es: 'comí', pos: 'verb form', syl: 'co-*mí*',
+    en: ['I ate'], de: ['ich habe gegessen', 'ich aß'],
+    parts: [
+      { es: 'comí', en: 'I ate', de: 'ich habe gegessen', person: 'yo', form: { en: 'yo form of comer in the simple past', de: 'yo-Form von comer in der einfachen Vergangenheit' } },
+    ],
+    formOf: { verbs: ['comer'], tense: 'past' },
+    note: {
+      en: 'The model for all regular verbs on -er and -ir: take off the ending and add í. Aprender gives aprendí, vivir gives viví.',
+      de: 'Das Muster für alle regelmäßigen Verben auf -er und -ir: Endung weg, í dazu. Aprender wird zu aprendí, vivir zu viví.',
+    },
+  },
+  {
+    id: 'comiste', level: 13, es: 'comiste', pos: 'verb form', syl: 'co-*mis*-te',
+    en: ['you ate'], de: ['du hast gegessen', 'du aßt'],
+    parts: [
+      { es: 'comiste', en: 'you ate', de: 'du hast gegessen', person: 'tú', form: { en: 'tú form of comer in the simple past', de: 'tú-Form von comer in der einfachen Vergangenheit' } },
+    ],
+    formOf: { verbs: ['comer'], tense: 'past' },
+    note: {
+      en: 'The tú form of the same pattern: -iste. ¿Qué comiste? is "what did you eat?".',
+      de: 'Die tú-Form desselben Musters: -iste. ¿Qué comiste? heißt „was hast du gegessen?“.',
+    },
+  },
+  {
+    id: 'comio', level: 13, es: 'comió', pos: 'verb form', syl: 'co-*mió*',
+    en: ['he ate', 'she ate'], de: ['er hat gegessen', 'sie hat gegessen', 'er aß', 'sie aß'],
+    parts: [
+      { es: 'comió', en: 'he or she ate', de: 'er oder sie hat gegessen', form: { en: 'él/ella form of comer in the simple past', de: 'él/ella-Form von comer in der einfachen Vergangenheit' } },
+    ],
+    formOf: { verbs: ['comer'], tense: 'past' },
+    note: {
+      en: 'The ending is -ió, one syllable, stressed.',
+      de: 'Die Endung ist -ió, eine Silbe, betont.',
+    },
+  },
+  {
+    id: 'gente', level: 13, es: 'gente', article: 'la', pos: 'noun', syl: '*gen*-te',
+    en: ['people'], de: ['Leute', 'Menschen'],
+    note: {
+      en: 'Many people, but one word in the singular: la gente es simpática. The g sounds like the ch in "loch".',
+      de: 'Viele Menschen, aber ein Wort in der Einzahl: la gente es simpática. Das g klingt wie das ch in „Bach“.',
+    },
+  },
+  {
+    id: 'hice', level: 13, es: 'hice', pos: 'verb form', syl: '*hi*-ce',
+    en: ['I did', 'I made'], de: ['ich habe gemacht', 'ich machte'],
+    parts: [
+      { es: 'hice', en: 'I did, I made', de: 'ich habe gemacht', person: 'yo', form: { en: 'yo form of hacer in the simple past', de: 'yo-Form von hacer in der einfachen Vergangenheit' } },
+    ],
+    formOf: { verbs: ['hacer'], tense: 'past' },
+    note: {
+      en: 'Irregular verbs have their own stem in the past and no accents: hacer gives hic-, with -e for yo.',
+      de: 'Unregelmäßige Verben haben in der Vergangenheit einen eigenen Stamm und keine Akzente: hacer wird zu hic-, mit -e für yo.',
+    },
+  },
+  {
+    id: 'hiciste', level: 13, es: 'hiciste', pos: 'verb form', syl: 'hi-*cis*-te',
+    en: ['you did', 'you made'], de: ['du hast gemacht', 'du machtest'],
+    parts: [
+      { es: 'hiciste', en: 'you did, you made', de: 'du hast gemacht', person: 'tú', form: { en: 'tú form of hacer in the simple past', de: 'tú-Form von hacer in der einfachen Vergangenheit' } },
+    ],
+    formOf: { verbs: ['hacer'], tense: 'past' },
+    note: {
+      en: 'The question to know: ¿qué hiciste?, what did you do?',
+      de: 'Die Frage, die man braucht: ¿qué hiciste?, was hast du gemacht?',
+    },
+  },
+  {
+    id: 'estuve', level: 13, es: 'estuve', pos: 'verb form', syl: 'es-*tu*-ve',
+    en: ['I was'], de: ['ich war', 'ich bin gewesen'],
+    hint: { en: 'where or how', de: 'wo oder wie' },
+    parts: [
+      { es: 'estuve', en: 'I was', de: 'ich war', person: 'yo', form: { en: 'yo form of estar in the simple past', de: 'yo-Form von estar in der einfachen Vergangenheit' } },
+    ],
+    formOf: { verbs: ['estar'], tense: 'past' },
+    note: {
+      en: 'From estar, so for where you were and how you were: estuve en casa, estuve enfermo.',
+      de: 'Von estar, also dafür, wo und wie man war: estuve en casa, estuve enfermo.',
+    },
+  },
+  {
+    id: 'estuvo', level: 13, es: 'estuvo', pos: 'verb form', syl: 'es-*tu*-vo',
+    en: ['it was', 'he was', 'she was'], de: ['es war', 'er war', 'sie war'],
+    hint: { en: 'how or where it was, from estar', de: 'wie oder wo es war, von estar' },
+    parts: [
+      { es: 'estuvo', en: 'it, he or she was', de: 'es, er oder sie war', form: { en: 'él/ella form of estar in the simple past', de: 'él/ella-Form von estar in der einfachen Vergangenheit' } },
+    ],
+    formOf: { verbs: ['estar'], tense: 'past' },
+    note: {
+      en: 'What people say about an evening, a concert or a meal: estuvo genial. Fue genial is right as well.',
+      de: 'Das sagt man über einen Abend, ein Konzert oder ein Essen: estuvo genial. Fue genial ist auch richtig.',
+    },
+  },
+  {
+    id: 'me-gusto', level: 13, es: 'me gustó …', pos: 'phrase',
+    en: ['I liked …'], de: ['mir hat … gefallen', 'mir gefiel …'],
+    forms: ['me gustaron'],
+    parts: [
+      { es: 'me', en: 'to me', de: 'mir' },
+      { es: 'gustó', en: 'it pleased', de: 'es hat gefallen', form: { en: 'él/ella form of gustar in the simple past', de: 'él/ella-Form von gustar in der einfachen Vergangenheit' } },
+    ],
+    literal: { en: 'to-me it-pleased …', de: 'mir es-hat-gefallen …' },
+    note: {
+      en: 'The past of me gusta: it pleased me. For several things it is me gustaron.',
+      de: 'Die Vergangenheit von me gusta: es hat mir gefallen. Bei mehreren Dingen heißt es me gustaron.',
+    },
+  },
+  {
+    id: 'te-gusto', level: 13, es: '¿te gustó …?', pos: 'phrase',
+    en: ['did you like …?'], de: ['hat dir … gefallen?'],
+    forms: ['te gustaron'],
+    parts: [
+      { es: 'te', en: 'to you', de: 'dir' },
+      { es: 'gustó', en: 'it pleased', de: 'es hat gefallen', form: { en: 'él/ella form of gustar in the simple past', de: 'él/ella-Form von gustar in der einfachen Vergangenheit' } },
+    ],
+    literal: { en: 'to-you it-pleased …?', de: 'dir es-hat-gefallen …?' },
+    note: {
+      en: 'Asks what someone thought of something: ¿te gustó la clase?',
+      de: 'Fragt, wie jemandem etwas gefallen hat: ¿te gustó la clase?',
+    },
+  },
+  {
+    id: 'pasado', level: 13, es: 'pasado', pos: 'adjective', syl: 'pa-*sa*-do',
+    en: ['last', 'past'], de: ['letzter', 'letzte', 'vergangen'],
+    feminine: 'pasada', forms: ['pasados', 'pasadas'],
+    note: {
+      en: 'The one before this one. It stands after the noun: la semana pasada, el año pasado. Próximo stands before it.',
+      de: 'Der oder die vor diesem. Es steht hinter dem Nomen: la semana pasada, el año pasado. Próximo steht davor.',
+    },
+  },
+  {
+    id: 'hace-ago', level: 13, es: 'hace', pos: 'preposition', syl: '*ha*-ce',
+    en: ['ago'], de: ['vor'],
+    hint: { en: 'time', de: 'Zeit' },
+    note: {
+      en: 'Stands before the time, where English puts "ago" after it: hace dos días, two days ago. It is a form of hacer: "it makes two days".',
+      de: 'Steht vor der Zeitangabe, wie „vor“: hace dos días, vor zwei Tagen. Es ist eine Form von hacer: „es macht zwei Tage“.',
+    },
+  },
+  {
+    id: 'pasar', level: 13, es: 'pasar', pos: 'verb', syl: 'pa-*sar*',
+    en: ['to happen', 'to spend (time)', 'to pass'], de: ['passieren', 'geschehen', 'verbringen'],
+    forms: ['paso', 'pasas', 'pasa', 'pasamos', 'pasan'],
+    note: {
+      en: 'What happens, and how you spend time: pasé el domingo en casa.',
+      de: 'Was geschieht, und wie man Zeit verbringt: pasé el domingo en casa.',
+    },
+  },
+  {
+    id: 'que-paso', level: 13, es: '¿qué pasó?', pos: 'phrase',
+    en: ['what happened?'], de: ['was ist passiert?'],
+    parts: [
+      { es: 'qué', en: 'what', de: 'was' },
+      { es: 'pasó', en: 'it happened', de: 'es ist passiert', form: { en: 'él/ella form of pasar in the simple past', de: 'él/ella-Form von pasar in der einfachen Vergangenheit' } },
+    ],
+    literal: { en: 'what it-happened?', de: 'was es-ist-passiert?' },
+    note: {
+      en: 'Asks about an event. In the present, ¿qué pasa? is "what is going on?".',
+      de: 'Fragt nach einem Ereignis. In der Gegenwart heißt ¿qué pasa? „was ist los?“.',
+    },
+  },
+  {
+    id: 'tuve', level: 13, es: 'tuve', pos: 'verb form', syl: '*tu*-ve',
+    en: ['I had'], de: ['ich hatte', 'ich habe gehabt'],
+    parts: [
+      { es: 'tuve', en: 'I had', de: 'ich hatte', person: 'yo', form: { en: 'yo form of tener in the simple past', de: 'yo-Form von tener in der einfachen Vergangenheit' } },
+    ],
+    formOf: { verbs: ['tener'], tense: 'past' },
+    note: {
+      en: 'With que it is "I had to": tuve que trabajar.',
+      de: 'Mit que heißt es „ich musste“: tuve que trabajar.',
+    },
+  },
+  {
+    id: 'vi', level: 13, es: 'vi', pos: 'verb form', syl: '*vi*',
+    en: ['I saw'], de: ['ich habe gesehen', 'ich sah'],
+    parts: [
+      { es: 'vi', en: 'I saw', de: 'ich habe gesehen', person: 'yo', form: { en: 'yo form of ver in the simple past', de: 'yo-Form von ver in der einfachen Vergangenheit' } },
+    ],
+    formOf: { verbs: ['ver'], tense: 'past' },
+    note: {
+      en: 'One syllable, so no accent. The other forms: viste, vio.',
+      de: 'Eine Silbe, deshalb kein Akzent. Die anderen Formen: viste, vio.',
+    },
+  },
+  {
+    id: 'hubo', level: 13, es: 'hubo', pos: 'verb form', syl: '*hu*-bo',
+    en: ['there was', 'there were'], de: ['es gab', 'es hat gegeben'],
+    parts: [
+      { es: 'hubo', en: 'there was, there were', de: 'es gab', form: { en: 'simple past of hay', de: 'einfache Vergangenheit von hay' } },
+    ],
+    formOf: { verbs: ['hay'], tense: 'past' },
+    note: {
+      en: 'The past of hay. Like hay, it never changes: hubo una fiesta, hubo dos fiestas. The h is silent.',
+      de: 'Die Vergangenheit von hay. Wie hay verändert es sich nie: hubo una fiesta, hubo dos fiestas. Das h ist stumm.',
+    },
+  },
+  {
+    id: 'conocer', level: 13, es: 'conocer', pos: 'verb', syl: 'co-no-*cer*',
+    en: ['to meet (for the first time)', 'to know'], de: ['kennenlernen', 'kennen'],
+    forms: ['conozco', 'conoces', 'conoce', 'conocemos', 'conocen'],
+    note: {
+      en: 'To know a person or a place, and in the past to meet someone for the first time: conocí a Ana. For facts, use saber.',
+      de: 'Eine Person oder einen Ort kennen, und in der Vergangenheit jemanden kennenlernen: conocí a Ana. Für Tatsachen nimmt man saber.',
+    },
+  },
+  {
+    id: 'como-te-fue', level: 13, es: '¿cómo te fue?', pos: 'phrase',
+    en: ['how did it go?'], de: ['wie ist es gelaufen?', 'wie war es?'],
+    parts: [
+      { es: 'cómo', en: 'how', de: 'wie' },
+      { es: 'te', en: 'to you, for you', de: 'dir' },
+      { es: 'fue', en: 'it went', de: 'es ist gegangen', form: { en: 'él/ella form of ir in the simple past', de: 'él/ella-Form von ir in der einfachen Vergangenheit' } },
+    ],
+    literal: { en: 'how to-you it-went?', de: 'wie dir es-ist-gegangen?' },
+    note: {
+      en: 'Asks how something went for someone: a trip, a class, a day. The answer: me fue bien.',
+      de: 'Fragt, wie etwas für jemanden gelaufen ist: eine Reise, ein Kurs, ein Tag. Die Antwort: me fue bien.',
+    },
+  },
+  {
+    id: 'viaje', level: 13, es: 'viaje', article: 'el', pos: 'noun', syl: '*via*-je',
+    en: ['trip', 'journey'], de: ['Reise'],
+    forms: ['viajes'],
+    note: {
+      en: 'Masculine: un viaje. From viajar.',
+      de: 'Männlich: un viaje. Von viajar.',
+    },
+  },
+  {
+    id: 'playa', level: 13, es: 'playa', article: 'la', pos: 'noun', syl: '*pla*-ya',
+    en: ['beach'], de: ['Strand'],
+    forms: ['playas'],
+    note: {
+      en: 'The y sounds like in "yes".',
+      de: 'Das y klingt wie ein j.',
+    },
+  },
+  {
+    id: 'perder', level: 13, es: 'perder', pos: 'verb', syl: 'per-*der*',
+    en: ['to lose', 'to miss'], de: ['verlieren', 'verpassen'],
+    forms: ['pierdo', 'pierdes', 'pierde', 'perdemos', 'pierden'],
+    note: {
+      en: 'To lose something, and to miss a train or a class. The e becomes ie when it is stressed: pierdo. The past is regular: perdí.',
+      de: 'Etwas verlieren, und einen Zug oder einen Kurs verpassen. Das e wird zu ie, wenn es betont ist: pierdo. Die Vergangenheit ist regelmäßig: perdí.',
+    },
+  },
+  {
+    id: 'aburrido', level: 13, es: 'aburrido', pos: 'adjective', syl: 'a-bu-*rri*-do',
+    en: ['boring', 'bored'], de: ['langweilig', 'gelangweilt'],
+    feminine: 'aburrida', forms: ['aburridos', 'aburridas'],
+    note: {
+      en: 'With ser it is boring, with estar it is bored: la película es aburrida, estoy aburrido.',
+      de: 'Mit ser heißt es langweilig, mit estar gelangweilt: la película es aburrida, estoy aburrido.',
+    },
+  },
+  {
+    id: 'increible', level: 13, es: 'increíble', pos: 'adjective', syl: 'in-cre-*í*-ble',
+    en: ['incredible', 'amazing'], de: ['unglaublich'],
+    forms: ['increíbles'],
+    note: {
+      en: 'Very good, or hard to believe. The same form for masculine and feminine.',
+      de: 'Sehr gut, oder kaum zu glauben. Dieselbe Form für männlich und weiblich.',
+    },
+  },
+
+  // ── Level 14: Have you ever? ─────────────────────────────────────────────────
+  {
+    id: 'haber', level: 14, es: 'haber', pos: 'verb', syl: 'ha-*ber*',
+    en: ['to have'], de: ['haben'],
+    hint: { en: 'to have done something', de: 'etwas getan haben' },
+    forms: ['he', 'has', 'ha', 'hemos', 'han'],
+    past: [], participle: '',
+    note: {
+      en: 'The helping verb for what you have done: he bailado, I have danced. Only for that. To own something is tener. The h is silent.',
+      de: 'Das Hilfsverb für das, was man getan hat: he bailado, ich habe getanzt. Nur dafür. Etwas besitzen heißt tener. Das h ist stumm.',
+    },
+  },
+  {
+    id: 'he', level: 14, es: 'he', pos: 'verb form', syl: '*he*',
+    en: ['I have'], de: ['ich habe'],
+    hint: { en: 'done something', de: 'etwas getan' },
+    parts: [
+      { es: 'he', en: 'I have', de: 'ich habe', person: 'yo', form: { en: 'yo form of haber', de: 'yo-Form von haber' } },
+    ],
+    note: {
+      en: 'Always followed by the form of the past: he bailado, he estado. Nothing comes between the two. For things you own it is tengo.',
+      de: 'Danach folgt immer die Form der Vergangenheit: he bailado, he estado. Dazwischen steht nichts. Für Dinge, die man besitzt, heißt es tengo.',
+    },
+  },
+  {
+    id: 'bailado', level: 14, es: 'bailado', pos: 'participle', syl: 'bai-*la*-do',
+    en: ['danced'], de: ['getanzt'],
+    parts: [
+      { es: 'bailado', en: 'danced', de: 'getanzt', form: { en: 'participle of bailar', de: 'Partizip von bailar' } },
+    ],
+    formOf: { verbs: ['bailar'], tense: 'participle' },
+    note: {
+      en: 'The model for all verbs on -ar: take off -ar and add -ado. Hablar gives hablado. After haber it never changes, also for a woman: ella ha bailado.',
+      de: 'Das Muster für alle Verben auf -ar: -ar weg, -ado dazu. Hablar wird zu hablado. Nach haber verändert es sich nie, auch bei einer Frau: ella ha bailado.',
+    },
+  },
+  {
+    id: 'has', level: 14, es: 'has', pos: 'verb form', syl: '*has*',
+    en: ['you have'], de: ['du hast'],
+    hint: { en: 'done something', de: 'etwas getan' },
+    parts: [
+      { es: 'has', en: 'you have', de: 'du hast', person: 'tú', form: { en: 'tú form of haber', de: 'tú-Form von haber' } },
+    ],
+    note: {
+      en: 'Opens the question about an experience: ¿has bailado …?, have you danced …?',
+      de: 'Damit beginnt die Frage nach einer Erfahrung: ¿has bailado …?, hast du … getanzt?',
+    },
+  },
+  {
+    id: 'estado', level: 14, es: 'estado', pos: 'participle', syl: 'es-*ta*-do',
+    en: ['been'], de: ['gewesen'],
+    parts: [
+      { es: 'estado', en: 'been', de: 'gewesen', form: { en: 'participle of estar', de: 'Partizip von estar' } },
+    ],
+    formOf: { verbs: ['estar'], tense: 'participle' },
+    note: {
+      en: 'For places where you have been: he estado en Cuba. Spanish says "been in", not "been to".',
+      de: 'Für Orte, an denen man gewesen ist: he estado en Cuba.',
+    },
+  },
+  {
+    id: 'has-estado', level: 14, es: '¿has estado en …?', pos: 'phrase',
+    en: ['have you been to …?', 'have you been in …?'], de: ['bist du schon in … gewesen?', 'warst du schon in …?'],
+    parts: [
+      { es: 'has', en: 'you have', de: 'du hast', person: 'tú', form: { en: 'tú form of haber', de: 'tú-Form von haber' } },
+      { es: 'estado', en: 'been', de: 'gewesen', form: { en: 'participle of estar', de: 'Partizip von estar' } },
+      { es: 'en', en: 'in', de: 'in' },
+    ],
+    literal: { en: 'you-have been in …?', de: 'du-hast gewesen in …?' },
+    note: {
+      en: 'The question about places. Alguna vez makes it "have you ever".',
+      de: 'Die Frage nach Orten. Mit alguna vez heißt es „jemals“.',
+    },
+  },
+  {
+    id: 'alguna-vez', level: 14, es: 'alguna vez', pos: 'phrase',
+    en: ['ever', 'at some time'], de: ['jemals', 'schon einmal'],
+    parts: [
+      { es: 'alguna', en: 'some', de: 'irgendeine', form: { en: 'feminine of alguno, to match vez', de: 'weibliche Form von alguno, passend zu vez' } },
+      { es: 'vez', en: 'time, occasion', de: 'Mal', form: { en: 'la vez', de: 'la vez' } },
+    ],
+    literal: { en: 'some time', de: 'irgendein Mal' },
+    note: {
+      en: 'In a question about experience: ¿has bailado bachata alguna vez? The opposite answer is nunca.',
+      de: 'In einer Frage nach Erfahrungen: ¿has bailado bachata alguna vez? Die Gegenantwort ist nunca.',
+    },
+  },
+  {
+    id: 'nunca-he', level: 14, es: 'nunca he …', pos: 'phrase',
+    en: ['I have never …'], de: ['ich habe noch nie …', 'ich bin noch nie …'],
+    parts: [
+      { es: 'nunca', en: 'never', de: 'nie' },
+      { es: 'he', en: 'I have', de: 'ich habe', person: 'yo', form: { en: 'yo form of haber', de: 'yo-Form von haber' } },
+    ],
+    literal: { en: 'never I-have …', de: 'nie ich-habe …' },
+    note: {
+      en: 'Nunca stands before he, never between he and the next word: nunca he estado en México.',
+      de: 'Nunca steht vor he, nie zwischen he und dem nächsten Wort: nunca he estado en México.',
+    },
+  },
+  {
+    id: 'comido', level: 14, es: 'comido', pos: 'participle', syl: 'co-*mi*-do',
+    en: ['eaten'], de: ['gegessen'],
+    parts: [
+      { es: 'comido', en: 'eaten', de: 'gegessen', form: { en: 'participle of comer', de: 'Partizip von comer' } },
+    ],
+    formOf: { verbs: ['comer'], tense: 'participle' },
+    note: {
+      en: 'The model for all verbs on -er and -ir: take off the ending and add -ido. Aprender gives aprendido, vivir gives vivido.',
+      de: 'Das Muster für alle Verben auf -er und -ir: Endung weg, -ido dazu. Aprender wird zu aprendido, vivir zu vivido.',
+    },
+  },
+  {
+    id: 'ha', level: 14, es: 'ha', pos: 'verb form', syl: '*ha*',
+    en: ['he has', 'she has'], de: ['er hat', 'sie hat'],
+    hint: { en: 'done something', de: 'etwas getan' },
+    parts: [
+      { es: 'ha', en: 'he has or she has', de: 'er hat oder sie hat', form: { en: 'él/ella form of haber', de: 'él/ella-Form von haber' } },
+    ],
+    note: {
+      en: 'It sounds like a alone, because the h is silent: ha llegado, he has arrived.',
+      de: 'Es klingt wie ein bloßes a, weil das h stumm ist: ha llegado, er ist angekommen.',
+    },
+  },
+  {
+    id: 'visto', level: 14, es: 'visto', pos: 'participle', syl: '*vis*-to',
+    en: ['seen'], de: ['gesehen'],
+    parts: [
+      { es: 'visto', en: 'seen', de: 'gesehen', form: { en: 'participle of ver', de: 'Partizip von ver' } },
+    ],
+    formOf: { verbs: ['ver'], tense: 'participle' },
+    note: {
+      en: 'Irregular. ¿Has visto …? is one of the most useful questions: have you seen …?',
+      de: 'Unregelmäßig. ¿Has visto …? ist eine der nützlichsten Fragen: hast du … gesehen?',
+    },
+  },
+  {
+    id: 'hecho', level: 14, es: 'hecho', pos: 'participle', syl: '*he*-cho',
+    en: ['done', 'made'], de: ['gemacht', 'getan'],
+    parts: [
+      { es: 'hecho', en: 'done', de: 'gemacht', form: { en: 'participle of hacer', de: 'Partizip von hacer' } },
+    ],
+    formOf: { verbs: ['hacer'], tense: 'participle' },
+    note: {
+      en: 'Irregular: ¿qué has hecho?, what have you done? A few more end in -cho or -to: dicho, escrito, vuelto.',
+      de: 'Unregelmäßig: ¿qué has hecho?, was hast du gemacht? Einige weitere enden auf -cho oder -to: dicho, escrito, vuelto.',
+    },
+  },
+  {
+    id: 'pais', level: 14, es: 'país', article: 'el', pos: 'noun', syl: 'pa-*ís*',
+    en: ['country'], de: ['Land'],
+    forms: ['países'],
+    note: {
+      en: 'Two syllables, shown by the accent: pa-ís. Plural: los países.',
+      de: 'Zwei Silben, das zeigt der Akzent: pa-ís. Mehrzahl: los países.',
+    },
+  },
+  {
+    id: 'mundo', level: 14, es: 'mundo', article: 'el', pos: 'noun', syl: '*mun*-do',
+    en: ['world'], de: ['Welt'],
+    note: {
+      en: 'Todo el mundo is "the whole world", and also "everybody".',
+      de: 'Todo el mundo heißt „die ganze Welt“, und auch „alle“.',
+    },
+  },
+  {
+    id: 'visitar', level: 14, es: 'visitar', pos: 'verb', syl: 'vi-si-*tar*',
+    en: ['to visit'], de: ['besuchen'],
+    forms: ['visito', 'visitas', 'visita', 'visitamos', 'visitan'],
+    note: {
+      en: 'A place, or a person with a: visito a mi familia.',
+      de: 'Einen Ort, oder mit a eine Person: visito a mi familia.',
+    },
+  },
+  {
+    id: 'avion', level: 14, es: 'avión', article: 'el', pos: 'noun', syl: 'a-*vión*',
+    en: ['plane', 'airplane'], de: ['Flugzeug'],
+    forms: ['aviones'],
+    note: {
+      en: 'How you travel takes en: en avión. Plural without accent: aviones.',
+      de: 'Das Verkehrsmittel steht mit en: en avión. Mehrzahl ohne Akzent: aviones.',
+    },
+  },
+  {
+    id: 'de-vacaciones', level: 14, es: 'de vacaciones', pos: 'phrase',
+    en: ['on holiday', 'on vacation'], de: ['im Urlaub', 'in den Urlaub'],
+    parts: [
+      { es: 'de', en: 'of', de: 'von' },
+      { es: 'vacaciones', en: 'holidays', de: 'Ferien', form: { en: 'las vacaciones, always plural', de: 'las vacaciones, immer Mehrzahl' } },
+    ],
+    literal: { en: 'of holidays', de: 'von Ferien' },
+    note: {
+      en: 'With estar and with ir: estoy de vacaciones, voy de vacaciones. Vacaciones is always plural.',
+      de: 'Mit estar und mit ir: estoy de vacaciones, voy de vacaciones. Vacaciones steht immer in der Mehrzahl.',
+    },
+  },
+  {
+    id: 'primera-vez', level: 14, es: 'la primera vez', pos: 'phrase',
+    en: ['the first time'], de: ['das erste Mal'],
+    parts: [
+      { es: 'la', en: 'the', de: 'das' },
+      { es: 'primera', en: 'first', de: 'erste', form: { en: 'feminine of primero, to match vez', de: 'weibliche Form von primero, passend zu vez' } },
+      { es: 'vez', en: 'time, occasion', de: 'Mal', form: { en: 'la vez', de: 'la vez' } },
+    ],
+    literal: { en: 'the first time', de: 'das erste Mal' },
+    note: {
+      en: 'Es la primera vez que … says that you are doing something for the first time, with the verb in the present.',
+      de: 'Es la primera vez que … sagt, dass man etwas zum ersten Mal tut, mit dem Verb in der Gegenwart.',
+    },
+  },
+  {
+    id: 'probar', level: 14, es: 'probar', pos: 'verb', syl: 'pro-*bar*',
+    en: ['to try', 'to taste'], de: ['probieren', 'kosten'],
+    forms: ['pruebo', 'pruebas', 'prueba', 'probamos', 'prueban'],
+    note: {
+      en: 'To try food, or to try something out. The o becomes ue when it is stressed: pruebo.',
+      de: 'Essen probieren, oder etwas ausprobieren. Das o wird zu ue, wenn es betont ist: pruebo.',
+    },
+  },
+  {
+    id: 'encontrar', level: 14, es: 'encontrar', pos: 'verb', syl: 'en-con-*trar*',
+    en: ['to find'], de: ['finden'],
+    forms: ['encuentro', 'encuentras', 'encuentra', 'encontramos', 'encuentran'],
+    note: {
+      en: 'The o becomes ue when it is stressed: encuentro. The opposite of perder, the result of buscar.',
+      de: 'Das o wird zu ue, wenn es betont ist: encuentro. Das Gegenteil von perder, das Ergebnis von buscar.',
+    },
+  },
+  {
+    id: 'olvidar', level: 14, es: 'olvidar', pos: 'verb', syl: 'ol-vi-*dar*',
+    en: ['to forget'], de: ['vergessen'],
+    forms: ['olvido', 'olvidas', 'olvida', 'olvidamos', 'olvidan'],
+    note: {
+      en: 'Regular. The thing follows directly: olvidé la entrada.',
+      de: 'Regelmäßig. Die Sache folgt direkt: olvidé la entrada.',
+    },
+  },
+  {
+    id: 'decir', level: 14, es: 'decir', pos: 'verb', syl: 'de-*cir*',
+    en: ['to say', 'to tell'], de: ['sagen'],
+    forms: ['digo', 'dices', 'dice', 'decimos', 'dicen'],
+    past: ['dije', 'dijiste', 'dijo', 'dijimos', 'dijeron'], participle: 'dicho',
+    note: {
+      en: 'Irregular: digo, dices. The past is dije, dijo, and the participle dicho. You know dice from ¿cómo se dice …?',
+      de: 'Unregelmäßig: digo, dices. Die Vergangenheit ist dije, dijo, das Partizip dicho. Dice ist bekannt aus ¿cómo se dice …?',
+    },
+  },
+  {
+    id: 'alguien', level: 14, es: 'alguien', pos: 'pronoun', syl: '*al*-guien',
+    en: ['someone', 'somebody', 'anyone', 'anybody'], de: ['jemand'],
+    note: {
+      en: 'An unnamed person. As the person something is done to it takes a: ¿conoces a alguien?',
+      de: 'Eine nicht genannte Person. Als Person, der etwas gilt, steht a davor: ¿conoces a alguien?',
+    },
+  },
+  {
+    id: 'nadie', level: 14, es: 'nadie', pos: 'pronoun', syl: '*na*-die',
+    en: ['nobody', 'no one'], de: ['niemand'],
+    note: {
+      en: 'Before the verb it stands alone: nadie baila. After the verb it needs no before it: no conozco a nadie.',
+      de: 'Vor dem Verb steht es allein: nadie baila. Nach dem Verb braucht es no davor: no conozco a nadie.',
+    },
+  },
+  {
+    id: 'varios', level: 14, es: 'varios', pos: 'adjective', syl: '*va*-rios',
+    en: ['several'], de: ['mehrere', 'einige'],
+    feminine: 'varias',
+    note: {
+      en: 'Always plural: varios países, varias veces.',
+      de: 'Immer in der Mehrzahl: varios países, varias veces.',
+    },
+  },
+  {
+    id: 'foto', level: 14, es: 'foto', article: 'la', pos: 'noun', syl: '*fo*-to',
+    en: ['photo', 'picture'], de: ['Foto'],
+    forms: ['fotos'],
+    note: {
+      en: 'Feminine although it ends in o, because it is short for fotografía: la foto.',
+      de: 'Weiblich, obwohl es auf o endet, weil es die Kurzform von fotografía ist: la foto.',
+    },
+  },
+  {
+    id: 'historia', level: 14, es: 'historia', article: 'la', pos: 'noun', syl: 'his-*to*-ria',
+    en: ['story', 'history'], de: ['Geschichte'],
+    forms: ['historias'],
+    note: {
+      en: 'A story you tell, and history. The h is silent.',
+      de: 'Eine Geschichte, die man erzählt, und die Geschichte als Fach. Das h ist stumm.',
+    },
+  },
+  {
+    id: 'vida', level: 14, es: 'vida', article: 'la', pos: 'noun', syl: '*vi*-da',
+    en: ['life'], de: ['Leben'],
+    forms: ['vidas'],
+    note: {
+      en: 'Related to vivir. In general statements it takes the article: la vida es bonita.',
+      de: 'Verwandt mit vivir. In allgemeinen Aussagen steht der Artikel: la vida es bonita.',
+    },
+  },
+  {
+    id: 'interesante', level: 14, es: 'interesante', pos: 'adjective', syl: 'in-te-re-*san*-te',
+    en: ['interesting'], de: ['interessant'],
+    forms: ['interesantes'],
+    note: {
+      en: 'The same form for masculine and feminine.',
+      de: 'Dieselbe Form für männlich und weiblich.',
+    },
+  },
+  {
+    id: 'diferente', level: 14, es: 'diferente', pos: 'adjective', syl: 'di-fe-*ren*-te',
+    en: ['different'], de: ['anders', 'verschieden'],
+    forms: ['diferentes'],
+    note: {
+      en: 'Followed by de or a for the comparison: es diferente de Alemania.',
+      de: 'Beim Vergleich folgt de oder a: es diferente de Alemania.',
+    },
+  },
+  {
+    id: 'casi', level: 14, es: 'casi', pos: 'adverb', syl: '*ca*-si',
+    en: ['almost', 'nearly'], de: ['fast', 'beinahe'],
+    note: {
+      en: 'Before the word it limits: casi siempre, casi todos los días. Casi no is "hardly".',
+      de: 'Vor dem Wort, das es einschränkt: casi siempre, casi todos los días. Casi no heißt „kaum“.',
     },
   },
 ];
