@@ -38,14 +38,14 @@
   --correct-tint: color-mix(in srgb, var(--correct) 10%, var(--surface));
   --wrong-tint: color-mix(in srgb, var(--wrong) 10%, var(--surface));
 
-  /* Only for the calendar of the track record: shades of the accent, stronger for what matters
-     more, and one gold for a passed level check. */
+  /* Only for the calendar of the track record. Chosen together so that any two of them stay
+     apart, also with colour blindness, in both modes. */
   --day-none: #EAE5DE;
-  --day-practice: #85B7CD;
-  --day-daily: #5997B4;
-  --day-both: #2E6C89;
-  --day-focus: #123F55;
-  --day-passed: #E5A823;
+  --day-passed: #E8AC26;
+  --day-focus: #941754;
+  --day-both: #B78FFA;
+  --day-daily: #0A4EAC;
+  --day-practice: #0E9888;
 
   --sans: 'Alegreya Sans', 'Segoe UI', system-ui, sans-serif;
   --serif: 'Alegreya', Georgia, 'Times New Roman', serif;
@@ -66,12 +66,12 @@
   --on-accent: #1B1A18;
   --correct: #85C29B;
   --wrong: #E5938A;
-  --day-none: #2F2C29;
-  --day-practice: #3C6B80;
-  --day-daily: #5590AB;
-  --day-both: #7FB9D1;
-  --day-focus: #BFE3F1;
+  --day-none: #35312E;
   --day-passed: #F0B63C;
+  --day-focus: #B13D68;
+  --day-both: #AE84F4;
+  --day-daily: #2E63C6;
+  --day-practice: #1CB09A;
 }
 
 /* ── Base ────────────────────────────────────────────────────────────────── */
@@ -553,20 +553,15 @@ td .es { font-size: 1.1875rem; font-weight: 700; }
 .month-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .month-title { text-align: center; }
 .month-step { width: 48px; padding: 0; }
-.calendar { table-layout: fixed; border-collapse: separate; border-spacing: 4px; margin: 0 -4px; width: calc(100% + 8px); }
-.calendar th { padding: 0 0 2px; border: 0; color: var(--text-muted); font-size: 0.875rem; font-weight: 500; text-align: center; }
-.calendar td { padding: 0; border: 0; }
-.day { display: grid; place-items: center; width: 100%; aspect-ratio: 1; padding: 0; border: 0; border-radius: 4px; font-size: 0.9375rem; line-height: 1; font-variant-numeric: tabular-nums lining-nums; }
-.day-ahead { color: var(--text-muted); }
-.day-none { background: var(--day-none); color: var(--text-muted); }
-.day-practice { background: var(--day-practice); color: #2B2926; }
-.day-daily { background: var(--day-daily); color: #1B1A18; }
-.day-both { background: var(--day-both); color: #FFFFFF; }
-.day-focus { background: var(--day-focus); color: #FFFFFF; }
-.day-passed { background: var(--day-passed); color: #1B1A18; font-weight: 700; }
-[data-theme='dark'] .day-practice { color: #FFFFFF; }
-[data-theme='dark'] :is(.day-both, .day-focus) { color: #1B1A18; }
-.day-today { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 2px; }
+.calendar { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+.day { display: block; width: 100%; aspect-ratio: 1; padding: 0; border: 0; border-radius: 4px; }
+.day-ahead { border: 1px solid var(--border); }
+.day-none { background: var(--day-none); }
+.day-passed { background: var(--day-passed); }
+.day-focus { background: var(--day-focus); }
+.day-both { background: var(--day-both); }
+.day-daily { background: var(--day-daily); }
+.day-practice { background: var(--day-practice); }
 @media (hover: hover) { button.day:hover { box-shadow: inset 0 0 0 2px var(--text-muted); } }
 .day[aria-pressed='true'] { outline: 2px solid var(--text); outline-offset: 1px; }
 .day:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
@@ -578,7 +573,7 @@ td .es { font-size: 1.1875rem; font-weight: 700; }
 .legend dt { display: flex; align-items: center; gap: 12px; }
 .legend dd { margin: 0; font-variant-numeric: tabular-nums lining-nums; white-space: nowrap; }
 .swatch { flex: none; width: 20px; height: 20px; border-radius: 4px; }
-.record { max-width: 420px; }
+.record { max-width: 380px; }
 @media (forced-colors: active) { .day, .swatch { forced-color-adjust: none; } }
 @media (min-width: 560px) { .choices { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 359px) { .segmented span { padding-inline: 6px; font-size: 1rem; } }

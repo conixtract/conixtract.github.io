@@ -624,7 +624,7 @@ and 2.
   the most important thing done on it. The learner's order: level check passed, focused
   practice, daily exercises and vocabulary practice, daily exercises, vocabulary practice. A
   check that was not passed counts as daily exercises. (A first version with a square for
-  every session was rejected as too much.) It only shows what was done: no streaks, no targets, no
+  every session was rejected as too much, a second one with shades of blue as well.) It only shows what was done: no streaks, no targets, no
   empty day is commented on. Days before the calendar existed are worked out from the saved
   words (a day with new words had a daily session) and marked as incomplete.
 - **2026-12-30, daily limit:** the learner can set how many new words a day are introduced,

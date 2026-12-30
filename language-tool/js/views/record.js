@@ -24,7 +24,6 @@ const KINDS = [
   { id: 'practice', label: 'Vocabulary practice', one: 'round' },
   { id: 'focus', label: 'Focused practice', one: 'step' },
 ];
-const WEEKDAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
 /* Months are counted through, so that the one before January is December. */
@@ -75,33 +74,33 @@ export function recordView() {
   const detail = h('div', { class: 'day-detail', role: 'status' });
   const legend = h('div');
 
-  function dayCell(day) {
-    const { date } = partsOf(day);
-    if (day > today) return h('td', null, h('span', { class: 'day day-ahead' }, String(date)));
+  function daySquare(day) {
+    if (day > today) return h('li', { 'aria-hidden': 'true' }, h('span', { class: 'day day-ahead' }));
     const activity = activityOn(day);
+    const name = `${partsOf(day).date} ${MONTHS[month % 12]}`;
     const texts = describe(activity);
-    return h('td', null, h('button', {
+    return h('li', null, h('button', {
       type: 'button',
-      class: `day day-${colourOf(activity)}${day === today ? ' day-today' : ''}`,
+      class: `day day-${colourOf(activity)}`,
       'data-day': day,
       'aria-pressed': String(day === selected),
       'aria-current': day === today ? 'date' : null,
-      'aria-label': `${date} ${MONTHS[month % 12]}: ${texts.join(', ') || 'no practice'}`,
-      title: texts.join('\n') || null,
+      'aria-label': `${name}: ${texts.join(', ') || 'no practice'}`,
+      title: [name, ...texts].join('\n'),
       onclick: () => {
         selected = day;
         for (const button of calendar.querySelectorAll('button')) button.setAttribute('aria-pressed', String(Number(button.dataset.day) === day));
         drawDetail();
       },
-    }, String(date)));
+    }));
   }
 
   function drawDetail() {
     if (selected === null) return fill(detail, h('p', { class: 'muted' }, 'Choose a day to see what you did.'));
-    const { date, weekday } = partsOf(selected);
+    const { date } = partsOf(selected);
     const texts = describe(activityOn(selected));
     return fill(detail,
-      h('h3', null, `${WEEKDAYS[weekday]}, ${date} ${MONTHS[month % 12]}${selected === today ? ' (today)' : ''}`),
+      h('h3', null, `${date} ${MONTHS[month % 12]}${selected === today ? ' (today)' : ''}`),
       texts.length ? h('ul', null, texts.map((text) => h('li', null, text))) : h('p', { class: 'muted' }, 'No practice.'));
   }
 
@@ -110,11 +109,7 @@ export function recordView() {
     earlier.disabled = month <= firstMonth;
     later.disabled = month >= thisMonth;
     const days = daysOf(month);
-    const cells = [...Array(partsOf(days[0]).weekday).fill(null), ...days];
-    const weeks = Array.from({ length: Math.ceil(cells.length / 7) }, (_, i) => cells.slice(i * 7, i * 7 + 7));
-    fill(calendar, h('table', { class: 'calendar', 'aria-label': nameOf(month) },
-      h('thead', null, h('tr', null, WEEKDAYS.map((name) => h('th', { scope: 'col', abbr: name }, name.slice(0, 2))))),
-      h('tbody', null, weeks.map((week) => h('tr', null, week.map((day) => (day === null ? h('td') : dayCell(day))))))));
+    fill(calendar, h('ol', { class: 'calendar', 'aria-label': nameOf(month) }, days.map(daySquare)));
     drawDetail();
 
     const active = days.map(activityOn).filter(Boolean);
