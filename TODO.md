@@ -6,7 +6,7 @@ checked off once they are merged to `main`. Newest finished items first.
 ## Open
 
 ### To decide or design together
-- [ ] Tune the numbers of the progress rules after using them (3 days, 80 and 60 percent,
+- [ ] Tune the numbers of the progress rules after using them (2 or 3 days, 80 and 60 percent,
       review gaps, 5 new items, session size)
 - [ ] Review the level plan for levels 15 to 17 in `CURRICULUM.md`
 - [ ] A missing accent that makes another word (trabajo for trabajó): keep counting it as
@@ -14,7 +14,6 @@ checked off once they are merged to `main`. Newest finished items first.
 - [ ] Collect the phrases really used in class and at socials for the dance level (level 15)
 
 ### To build
-- [ ] Sentences like "Mi amigo es Carlos" once "mi" is taught (level 5 in the plan)
 - [ ] Focused practice, further task types: there and back, rebuild it, words in use, mixed
       grammar, journal, say it, my mistakes
 - [ ] Focused practice: take the photo on the site and hand it to Claude together with the prompt
@@ -43,6 +42,7 @@ checked off once they are merged to `main`. Newest finished items first.
 - [x] Stage E written: levels 13 and 14 (today and yesterday; have you ever?) with 63 words
       and phrases, 97 sentences, 10 grammar topics and 2 texts
 - [x] Verb entries in the dictionary show the simple past and the participle
+- [x] Sentences like "Este es mi amigo Carlos" since "mi" is taught (level 5)
 - [x] A note when a missing accent makes another word that is already known
 - [x] Grammar tables fit on narrow phones
 - [x] Vocabulary practice: a slider for the number of questions in a round, 5 to 50
