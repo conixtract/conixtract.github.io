@@ -53,6 +53,14 @@ for (const w of words) {
   if (w.pos === 'noun' && !['el', 'la'].includes(w.article)) errors.push(`${where}: noun without article`);
   if (w.feminine && w.article && w.article !== 'el') errors.push(`${where}: a noun with a feminine form is listed in its masculine form, with el`);
   if (w.feminine && (w.forms ?? []).includes(w.feminine)) errors.push(`${where}: the feminine form does not belong in forms as well`);
+  if (w.feminine) {
+    const split = w.en.some((text) => text.includes(' / '));
+    if (!split && w.hints?.length !== 2) errors.push(`${where}: a word with a feminine form needs hints for both forms, or a translation such as 'brother / sister'`);
+    if (w.hints && w.hints[0].en === w.hints[1].en) errors.push(`${where}: both forms have the same hint`);
+    for (const { en, de } of w.hints ?? []) { // a Spanish noun as a hint has to be known
+      if (en === de && !vocabularyOf(en).every((part) => part.candidates.some((other) => other.level <= w.level))) errors.push(`${where}: the hint "${en}" is not taught by level ${w.level}`);
+    }
+  }
   if (w.syl && w.syl.replace(/[*-]/g, '') !== w.es.replace(/[¿?¡!]/g, '')) errors.push(`${where}: syllables do not spell "${w.es}"`);
   if (w.syl && w.syl.split('*').length !== 3) errors.push(`${where}: mark exactly one stressed syllable with *`);
   const twin = mainTranslations.get(w.en?.[0]);

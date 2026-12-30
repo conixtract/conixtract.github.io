@@ -7,7 +7,7 @@ import {
 import { levels } from '../content.js';
 import {
   settings, setSetting, introduce, gradeItem, recordSentence, currentLevel, levelProgress, moveUp,
-  stepBackInfo, isCourseFinished, earlyLevel, failCheck, metToday,
+  stepBackInfo, isCourseFinished, earlyLevel, failCheck, metToday, noteVersion,
 } from '../progress.js';
 import {
   outlook, planSession, planCheck, resolveStep, passMark, LIMITS,
@@ -194,7 +194,7 @@ export function dailyView({ setInSession }) {
       } else if (step.target || step.sentence) {
         tally();
         const text = step.target ?? step.sentence;
-        if (!('pos' in text)) recordSentence(text, correct);
+        if ('pos' in text) noteVersion(text, correct); else recordSentence(text, correct);
       }
     }
   }

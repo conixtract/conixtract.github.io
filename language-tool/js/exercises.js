@@ -4,7 +4,7 @@
    ctx: { speaking, listening, german: { isShown, toggle }, done(result) } */
 import { h, icon, fill } from './dom.js';
 import {
-  es, speakButton, translationPair, wordByWord, ipaLine, toast, plural, thinkFirst, dictionaryLinks,
+  es, speakButton, translationPair, wordByWord, ipaLine, toast, plural, thinkFirst, dictionaryLinks, twinLine,
 } from './components.js';
 import { speak } from './speech.js';
 import {
@@ -53,7 +53,7 @@ export function showFeedback(box, result, { body = [], about, allowOverride = fa
 /* The Spanish of a word or sentence with its audio and phonetic spelling. */
 const solutionOf = (item) => h('div', { class: 'solution-block' },
   h('p', { class: 'solution' }, es(spanishOf(item)), speakButton(spokenOf(item))),
-  ipaLine(item));
+  ipaLine(item), twinLine(item));
 
 /* A text field with the Spanish letters, a Check button and "Show answer". */
 export function typedForm({ spanish, onAnswer, onGiveUp }) {
@@ -100,7 +100,7 @@ const HINTS = {
 export function hintLine(note, clash) {
   if (!note) return null;
   if (note === 'accentWord') return h('p', null, 'Only the accent is different, but that makes another word: ', es(clash.token), ` is ${clash.meaning}. Here it has to be:`);
-  if (note === 'twin') return h('p', null, `Your sentence fits “${clash.typed.en}”. Asked was “${clash.asked.en}”:`);
+  if (note === 'twin') return h('p', null, `That is right for “${clash.typed}”, but asked was “${clash.asked}”:`);
   return h('p', null, HINTS[note]);
 }
 
@@ -191,10 +191,8 @@ function meaning({ target, options, audio }, ctx) {
 }
 
 // ── Listening: type what you hear ──────────────────────────────────────────
-/* form: for a word with two forms, the one that is read out. */
-function dictation({ target, form: oneForm }, ctx) {
-  const heard = oneForm ? { es: oneForm } : target;
-  const spoken = spokenOf(heard);
+function dictation({ target }, ctx) {
+  const spoken = spokenOf(target);
   say(spoken);
   const box = h('div', { class: 'feedback', role: 'status' });
   const finish = (typed) => {
@@ -205,7 +203,7 @@ function dictation({ target, form: oneForm }, ctx) {
     showFeedback(box, { correct }, {
       body: [
         same && given !== wanted && hintLine(clash ? 'accentWord' : 'accent', clash),
-        solutionOf(heard),
+        solutionOf(target),
         h('p', { class: 'muted' }, translationPair(target)),
       ],
       about: target,

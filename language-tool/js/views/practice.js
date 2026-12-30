@@ -3,7 +3,7 @@ import {
   h, icon, fill, choiceGroup,
 } from '../dom.js';
 import {
-  es, speakButton, translationPair, ipaLine, germanControl, progressBar, toast, plural, thinkFirst, dictionaryLinks, checkbox, slider,
+  es, speakButton, translationPair, ipaLine, germanControl, progressBar, toast, plural, thinkFirst, dictionaryLinks, checkbox, slider, twinLine,
 } from '../components.js';
 import {
   knownWords, knownSentences, settings, setSetting, recordOf, gradeItem, recordSentence,
@@ -11,7 +11,7 @@ import {
 } from '../progress.js';
 import { levels, levelOfSentence } from '../content.js';
 import {
-  pickRound, buildChoices, checkTyped, spanishOf, spokenOf, formsOf, shuffle,
+  pickRound, buildChoices, checkTyped, spanishOf, spokenOf, shuffle,
 } from '../practice.js';
 import { EXERCISES, hintLine } from '../exercises.js';
 import { canListen } from '../speech.js';
@@ -181,10 +181,9 @@ export function practiceView({ setInSession }) {
           if (results.length < items.length) ask(); else showResult();
         },
       };
-      const oneForm = () => { const forms = formsOf(item); return forms.length > 1 ? forms[Math.floor(Math.random() * forms.length)] : null; };
       const exercise = {
         speak: () => (content === 'words' ? EXERCISES.recall({ item }, ctx) : EXERCISES.say({ sentence: item }, ctx)),
-        dictation: () => EXERCISES.dictation({ target: item, form: oneForm() }, ctx),
+        dictation: () => EXERCISES.dictation({ target: item }, ctx),
         listen: () => EXERCISES.meaning({ target: item, options: buildChoices(item, allOf(content), 'from-es'), audio: true }, ctx),
       }[kind]();
       show(bar(), exercise);
@@ -305,6 +304,7 @@ export function practiceView({ setInSession }) {
           // The choices already show the solution; repeat it only where it can be listened to.
           (answer === 'type' || toSpanish) && solution,
           toSpanish && ipaLine(item),
+          toSpanish && twinLine(item),
           dictionaryLinks(item),
           h('div', { class: 'button-row' }, next, accept),
         ].filter(Boolean));

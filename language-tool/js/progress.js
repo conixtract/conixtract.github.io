@@ -12,7 +12,7 @@
      save of the old format to tools/saves/ and run  node language-tool/tools/check-saves.mjs
    Never throw progress away because it is old. */
 import {
-  levels, words, renamedIds, sentences, grammar, sentenceUsesOnly,
+  levels, words, renamedIds, sentences, grammar, sentenceUsesOnly, askedForms,
 } from './content.js';
 import {
   dayOf, newRecord, grade, stateOf, daysToLearn, SHARE_TO_MOVE_UP, SHARE_TO_STEP_BACK, MAX_LEARNING,
@@ -36,8 +36,9 @@ export const LAST_LEVEL = levels.length;
    practiceRounds { words, sentences }: how many rounds of vocabulary practice were started.
               Its notes sit on the records of words and sentences: again (missed, comes
               back in the next round), asked (the round it was last asked in), and for
-              sentences streak (right answers in a row) and version (which one of two
-              was asked last, see versionOf).
+              sentences streak (right answers in a row).
+              Items with two forms also have version (the form asked last) and retry
+              (it was missed), see versionOf.
    checkFailed null, or { key, day }: the level check that was last failed, and on which
               day. It cannot be taken again on that day.
 
@@ -209,11 +210,14 @@ export function introduce(word) {
   save();
 }
 
+const recordFor = (item) => ('pos' in item ? state.items[item.id] : state.sentences[item.id]);
+
 /* A typed or spoken recall into Spanish. Returns what changed, including a level change. */
 export function gradeItem(word, correct) {
   if (!isKnown(word)) return { counted: false };
   const result = grade(state.items[word.id], correct, today(), daysToLearn(word.level));
   const levelChange = result.counted ? adjustLevel() : null;
+  noteVersion(word, correct);
   save();
   return { ...result, levelChange };
 }
@@ -229,24 +233,28 @@ export function recordSentence(sentence, correct) {
   const r = state.sentences[sentence.id] ?? { seen: 0, right: 0 };
   state.sentences[sentence.id] = {
     ...r, seen: r.seen + 1, right: r.right + (correct ? 1 : 0), streak: correct ? sentenceStreak(sentence) + 1 : 0,
-    ...(sentence.version !== undefined && { version: sentence.version }),
   };
+  noteVersion(sentence, correct);
   save();
 }
-/* A sentence that differs for a man and for a woman has a second version (other). Both are
-   asked in turn, so that neither form is favoured. After a miss the same one comes again.
-   Returns the sentence as it is to be asked. twin is the version that is not asked. */
-export function versionOf(sentence) {
-  if (!sentence.other) return sentence;
-  const r = state.sentences[sentence.id];
-  const version = r?.version === undefined ? 0 : (r.streak === 0 ? r.version : 1 - r.version);
-  const { es, accept, hint, other } = sentence;
-  const versions = [{ es, accept, hint }, { accept: undefined, ...other }];
-  return { ...sentence, ...versions[version], version, twin: versions[1 - version] };
+/* A word or sentence that differs for a man and a woman is asked in one of its two forms,
+   in turn, so that neither is favoured. After a miss the same form comes again. */
+export function versionOf(item) {
+  const forms = askedForms(item);
+  if (!forms) return item;
+  const r = recordFor(item);
+  return forms[r?.version === undefined ? 0 : (r.retry ? r.version : 1 - r.version)];
+}
+/* Notes which form was asked, and whether it was missed. */
+export function noteVersion(item, correct) {
+  const record = recordFor(item);
+  if (item.version === undefined || !record) return;
+  record.version = item.version;
+  if (correct) delete record.retry; else record.retry = true;
+  save();
 }
 
 // ── Vocabulary practice: what was missed, and what was asked last ───────────
-const practiceRecordOf = (item) => ('pos' in item ? state.items[item.id] : state.sentences[item.id]);
 /* The number of the last round of this kind ('words' or 'sentences'). */
 export const practiceRound = (content) => state.practiceRounds[content];
 export function startPracticeRound(content) {
@@ -256,16 +264,17 @@ export function startPracticeRound(content) {
 /* Notes an answer in vocabulary practice. Does not touch the review schedule. */
 export function notePractice(item, correct, content) {
   if (!('pos' in item)) state.sentences[item.id] ??= { seen: 0, right: 0 };
-  const record = practiceRecordOf(item);
+  const record = recordFor(item);
   if (!record) return;
   record.asked = practiceRound(content);
   if (correct) delete record.again; else record.again = true;
+  noteVersion(item, correct);
   save();
 }
 /* Missed in vocabulary practice and not answered right since. */
-export const isMissedInPractice = (item) => practiceRecordOf(item)?.again === true;
+export const isMissedInPractice = (item) => recordFor(item)?.again === true;
 /* Asked in the last round of this kind. */
-export const wasAskedLastRound = (item, content) => practiceRound(content) > 0 && practiceRecordOf(item)?.asked === practiceRound(content);
+export const wasAskedLastRound = (item, content) => practiceRound(content) > 0 && recordFor(item)?.asked === practiceRound(content);
 
 /* Items whose review is due and that were not yet graded today. */
 export const dueItems = () => knownWords().filter((w) => {

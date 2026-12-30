@@ -18,6 +18,21 @@ export const getTopic = (id) => topicById.get(id);
 
 export const withArticle = (word) => (word.article ? `${word.article} ${word.es}` : word.es);
 
+/* 'brother / sister' → 'brother' (0) or 'sister' (1). Everything else stays as it is. */
+const sideOf = (list, i) => [...new Set(list.map((text) => text.split(' / ')[i] ?? text))];
+/* The two forms of a word or sentence that differs for a man and a woman, each as an item
+   to be asked by itself, or null if there is only one. version: 0 or 1, twin: the other. */
+export function askedForms(item) {
+  if (item.version !== undefined || !(item.other || item.feminine)) return null;
+  const forms = item.other
+    ? [{ es: item.es, accept: item.accept, hint: item.hint }, { accept: undefined, ...item.other }]
+    : [item.es, item.feminine].map((es, i) => ({
+      es, article: item.article && ['el', 'la'][i], feminine: undefined, accept: undefined,
+      en: sideOf(item.en, i), de: sideOf(item.de, i), hint: item.hints?.[i] ?? item.hint,
+    }));
+  return forms.map((form, i) => ({ ...item, ...form, version: i, twin: { ...item, ...forms[1 - i] } }));
+}
+
 /* Every spelling (dictionary form and other forms) → the words it can belong to. */
 const spellings = new Map();
 let longestPhrase = 1;

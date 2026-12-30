@@ -1,7 +1,9 @@
 /* Pieces used by several views. */
 import { h, svg, icon, choiceGroup } from './dom.js';
 import { speak } from './speech.js';
-import { translationOf, formsOf, spanishOf } from './practice.js';
+import {
+  translationOf, formsOf, spanishOf, formLabel,
+} from './practice.js';
 import { ipaOf } from './phonetics.js';
 import { settings, setSetting, isKnown } from './progress.js';
 import { vocabularyOf, getTopic, getWord } from './content.js';
@@ -41,6 +43,10 @@ export function translationPair(item) {
     h('span', { lang: 'en' }, langTag('en'), en, hint && h('small', null, ` (${hint.en})`)),
     h('span', { lang: 'de', class: 'german' }, langTag('de'), de, hint && h('small', null, ` (${hint.de})`)));
 }
+
+/* After a word was asked in one form: the other one, so that both are seen together. */
+export const twinLine = (item) => 'pos' in item && item.twin
+  && h('p', { class: 'muted twin' }, `${formLabel(item.twin, item)}: `, es(spanishOf(item.twin)));
 
 /* How a phrase is built: what each word means and which form it is.
    langs: ['en'] or ['de'] for one language, or ['en', 'de'] where the German
@@ -171,7 +177,7 @@ export function thinkFirst(buttons, focusAfter) {
    the words in a sentence ({ es }). Only words the learner has met are linked. */
 export function dictionaryLinks(item) {
   const isWord = 'pos' in item;
-  const entries = isWord ? [item]
+  const entries = isWord ? [getWord(item.id)]
     : [...vocabularyOf(item.es).filter((part) => !part.implied).map((part) => part.candidates.find(isKnown)), ...(item.needs ?? []).map(getWord)];
   const met = [...new Set(entries)].filter((word) => word && isKnown(word));
   if (!met.length) return null;

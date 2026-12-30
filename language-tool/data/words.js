@@ -18,7 +18,13 @@
    en, de   translations; the first one is the main one, all are accepted as answers
    hint     optional { en, de }: tells apart items that share a translation
    feminine the feminine form, for a word that has one: 'amiga', 'alemana'. Both forms
-            are shown together (el amigo / la amiga) and both are right as an answer.
+            are shown together (el amigo / la amiga), but a question asks for one of them.
+            The two are asked in turn. Which one is meant has to be clear from
+            - the translation: 'brother / sister' asks for brother or for sister, or
+            - hints
+   hints    [{ en, de }, { en, de }] for the masculine and the feminine form: a man and a
+            woman, or a noun that goes with it (el vino, la cerveza)
+   other    { es, hint } on a phrase with two forms, next to its own hint, as in sentences.js
    forms    further forms of the word that may appear in sentences. A verb lists its
             present in this order: yo, tú, él/ella, nosotros, ellos/ustedes. Five forms
             are shown with these persons, any other number as a plain list.
@@ -221,6 +227,7 @@ export const words = [
     parts: [
       { es: 'encantado', en: 'enchanted, delighted', de: 'bezaubert, begeistert', form: { en: 'from encantar, to delight', de: 'von encantar, begeistern' } },
     ],
+    hints: [{ en: 'a man says it', de: 'ein Mann sagt es' }, { en: 'a woman says it', de: 'eine Frau sagt es' }],
     note: {
       en: 'Said when you are introduced, a little more formal than mucho gusto. A man says encantado, a woman says encantada. The same verb is in me encanta.',
       de: 'Sagt man beim Kennenlernen, etwas förmlicher als mucho gusto. Ein Mann sagt encantado, eine Frau encantada. Dasselbe Verb steckt in me encanta.',
@@ -367,8 +374,9 @@ export const words = [
   },
   {
     id: 'amigo', level: 1, es: 'amigo', article: 'el', pos: 'noun', syl: 'a-*mi*-go',
-    en: ['friend'], de: ['Freund', 'Freundin'],
+    en: ['friend'], de: ['Freund / Freundin'],
     feminine: 'amiga', forms: ['amigos', 'amigas'],
+    hints: [{ en: 'a man', de: 'ein Mann' }, { en: 'a woman', de: 'eine Frau' }],
     note: {
       en: 'El amigo for a man, la amiga for a woman. A mixed group is los amigos.',
       de: 'El amigo für einen Mann, la amiga für eine Frau. Eine gemischte Gruppe heißt los amigos.',
@@ -452,8 +460,9 @@ export const words = [
   },
   {
     id: 'aleman', level: 2, es: 'alemán', pos: 'adjective', syl: 'a-le-*mán*',
-    en: ['German'], de: ['deutsch', 'Deutscher'],
+    en: ['German'], de: ['deutsch', 'Deutscher / Deutsche'],
     feminine: 'alemana', forms: ['alemanes', 'alemanas'],
+    hints: [{ en: 'a man', de: 'ein Mann' }, { en: 'a woman', de: 'eine Frau' }],
     note: {
       en: 'The nationality and the language. Written with a small letter. A woman is alemana.',
       de: 'Die Nationalität und die Sprache. Man schreibt es klein. Eine Frau ist alemana.',
@@ -461,8 +470,9 @@ export const words = [
   },
   {
     id: 'espanol', level: 2, es: 'español', pos: 'adjective', syl: 'es-pa-*ñol*',
-    en: ['Spanish'], de: ['spanisch', 'Spanier'],
+    en: ['Spanish'], de: ['spanisch', 'Spanier / Spanierin'],
     feminine: 'española', forms: ['españoles', 'españolas'],
+    hints: [{ en: 'a man', de: 'ein Mann' }, { en: 'a woman', de: 'eine Frau' }],
     note: {
       en: 'The nationality and the language. A woman is española.',
       de: 'Die Nationalität und die Sprache. Eine Frau ist española.',
@@ -470,8 +480,9 @@ export const words = [
   },
   {
     id: 'ingles', level: 2, es: 'inglés', pos: 'adjective', syl: 'in-*glés*',
-    en: ['English'], de: ['englisch', 'Engländer'],
+    en: ['English'], de: ['englisch', 'Engländer / Engländerin'],
     feminine: 'inglesa', forms: ['ingleses', 'inglesas'],
+    hints: [{ en: 'a man', de: 'ein Mann' }, { en: 'a woman', de: 'eine Frau' }],
     note: {
       en: 'The nationality and the language. The feminine form inglesa has no accent.',
       de: 'Die Nationalität und die Sprache. Die weibliche Form inglesa hat keinen Akzent.',
@@ -727,6 +738,7 @@ export const words = [
     id: 'cansado', level: 3, es: 'cansado', pos: 'adjective', syl: 'can-*sa*-do',
     en: ['tired'], de: ['müde'],
     feminine: 'cansada', forms: ['cansados', 'cansadas'],
+    hints: [{ en: 'a man', de: 'ein Mann' }, { en: 'a woman', de: 'eine Frau' }],
     note: {
       en: 'Goes with estar: estoy cansado. A woman says cansada.',
       de: 'Steht mit estar: estoy cansado. Eine Frau sagt cansada.',
@@ -736,6 +748,7 @@ export const words = [
     id: 'contento', level: 3, es: 'contento', pos: 'adjective', syl: 'con-*ten*-to',
     en: ['happy', 'glad', 'pleased'], de: ['zufrieden', 'froh'],
     feminine: 'contenta', forms: ['contentos', 'contentas'],
+    hints: [{ en: 'a man', de: 'ein Mann' }, { en: 'a woman', de: 'eine Frau' }],
     note: {
       en: 'Happy at the moment. Goes with estar. A woman says contenta.',
       de: 'Im Moment froh. Steht mit estar. Eine Frau sagt contenta.',
@@ -783,6 +796,7 @@ export const words = [
     id: 'el', level: 3, es: 'el', pos: 'article', syl: '*el*',
     en: ['the'], de: ['der', 'die', 'das'],
     feminine: 'la', forms: ['los', 'las'], accept: ['los', 'las'],
+    hints: [{ en: 'día', de: 'día' }, { en: 'noche', de: 'noche' }],
     note: {
       en: 'The definite article. It is el for masculine and la for feminine nouns, los and las in the plural.',
       de: 'Der bestimmte Artikel: el bei männlichen, la bei weiblichen Nomen, los und las im Plural.',
@@ -792,6 +806,7 @@ export const words = [
     id: 'un', level: 3, es: 'un', pos: 'article', syl: '*un*',
     en: ['a', 'an'], de: ['ein', 'eine'],
     feminine: 'una',
+    hints: [{ en: 'día', de: 'día' }, { en: 'noche', de: 'noche' }],
     note: {
       en: 'The indefinite article. It is un for masculine and una for feminine nouns.',
       de: 'Der unbestimmte Artikel: un bei männlichen, una bei weiblichen Nomen.',
@@ -876,6 +891,7 @@ export const words = [
     id: 'este', level: 3, es: 'este', pos: 'adjective', syl: '*es*-te',
     en: ['this'], de: ['dieser', 'diese', 'dieses'],
     feminine: 'esta', forms: ['estos', 'estas'],
+    hints: [{ en: 'el día', de: 'el día' }, { en: 'la noche', de: 'la noche' }],
     note: {
       en: 'Points at something near you. It is este for masculine and esta for feminine nouns: esta canción.',
       de: 'Zeigt auf etwas in der Nähe: este bei männlichen, esta bei weiblichen Nomen: esta canción.',
@@ -903,6 +919,7 @@ export const words = [
     en: ['good'], de: ['gut'],
     hint: { en: 'describes a thing or person', de: 'beschreibt eine Sache oder Person' },
     feminine: 'buena', forms: ['buenos', 'buenas', 'buen'],
+    hints: [{ en: 'el día', de: 'el día' }, { en: 'la canción', de: 'la canción' }],
     note: {
       en: 'Describes a noun: la música es buena. Before a masculine noun it shortens to buen: un buen día.',
       de: 'Beschreibt ein Nomen: la música es buena. Vor einem männlichen Nomen wird es zu buen: un buen día.',
@@ -912,6 +929,7 @@ export const words = [
     id: 'bonito', level: 3, es: 'bonito', pos: 'adjective', syl: 'bo-*ni*-to',
     en: ['pretty', 'nice', 'beautiful', 'lovely'], de: ['schön', 'hübsch'],
     feminine: 'bonita', forms: ['bonitos', 'bonitas'],
+    hints: [{ en: 'el día', de: 'el día' }, { en: 'la canción', de: 'la canción' }],
     note: {
       en: 'For things, places, songs. The ending follows the noun: una canción bonita.',
       de: 'Für Dinge, Orte, Lieder. Die Endung richtet sich nach dem Nomen: una canción bonita.',
@@ -1380,7 +1398,7 @@ export const words = [
   },
   {
     id: 'chico', level: 5, es: 'chico', article: 'el', pos: 'noun', syl: '*chi*-co',
-    en: ['boy / girl', 'guy'], de: ['Junge / Mädchen', 'Typ'],
+    en: ['boy / girl', 'guy / girl'], de: ['Junge / Mädchen', 'Typ / Mädchen'],
     feminine: 'chica', forms: ['chicos', 'chicas'],
     note: {
       en: 'Casual word for a young person: el chico, la chica. Teachers often call the class chicos.',
@@ -1398,8 +1416,9 @@ export const words = [
   },
   {
     id: 'profesor', level: 5, es: 'profesor', article: 'el', pos: 'noun', syl: 'pro-fe-*sor*',
-    en: ['teacher'], de: ['Lehrer', 'Lehrerin'],
+    en: ['teacher'], de: ['Lehrer / Lehrerin'],
     feminine: 'profesora', forms: ['profesores', 'profesoras'],
+    hints: [{ en: 'a man', de: 'ein Mann' }, { en: 'a woman', de: 'eine Frau' }],
     note: {
       en: 'El profesor, la profesora. Stressed on the last syllable. Short and casual: el profe, la profe.',
       de: 'El profesor, la profesora. Auf der letzten Silbe betont. Kurz und locker: el profe, la profe.',
@@ -1471,12 +1490,12 @@ export const words = [
   {
     id: 'este-es', level: 5, es: 'este es …', pos: 'phrase',
     en: ['this is …'], de: ['das ist …'],
-    accept: ['esta es …'],
     parts: [
       { es: 'este', en: 'this', de: 'dieser', form: { en: 'esta for a woman', de: 'esta bei einer Frau' } },
       { es: 'es', en: 'is', de: 'ist', form: { en: 'él/ella form of ser', de: 'él/ella-Form von ser' } },
     ],
     literal: { en: 'this is …', de: 'dieser ist …' },
+    hint: { en: 'a man', de: 'ein Mann' }, other: { es: 'esta es …', hint: { en: 'a woman', de: 'eine Frau' } },
     note: {
       en: 'How you introduce someone. For a woman it is esta es: esta es mi hermana.',
       de: 'So stellt man jemanden vor. Bei einer Frau heißt es esta es: esta es mi hermana.',
@@ -1505,6 +1524,7 @@ export const words = [
     id: 'nosotros', level: 5, es: 'nosotros', pos: 'pronoun', syl: 'no-*so*-tros',
     en: ['we'], de: ['wir'],
     feminine: 'nosotras',
+    hints: [{ en: 'at least one man', de: 'mindestens ein Mann' }, { en: 'only women', de: 'nur Frauen' }],
     note: {
       en: 'A group that includes the speaker. A group of women only says nosotras. Usually left out, because the verb shows it.',
       de: 'Eine Gruppe mit der sprechenden Person. Eine Gruppe nur aus Frauen sagt nosotras. Meist weggelassen, weil das Verb es zeigt.',
@@ -1515,6 +1535,7 @@ export const words = [
     en: ['they'], de: ['sie'],
     hint: { en: 'several people', de: 'mehrere Personen' },
     feminine: 'ellas',
+    hints: [{ en: 'at least one man', de: 'mindestens ein Mann' }, { en: 'only women', de: 'nur Frauen' }],
     note: {
       en: 'Several people. A group of women only is ellas. The ll sounds like the y in "yes".',
       de: 'Mehrere Personen. Eine Gruppe nur aus Frauen ist ellas. Das ll klingt wie ein j.',
@@ -1524,6 +1545,7 @@ export const words = [
     id: 'todos', level: 5, es: 'todos', pos: 'pronoun', syl: '*to*-dos',
     en: ['everyone', 'everybody', 'all'], de: ['alle'],
     feminine: 'todas', forms: ['todo', 'toda'],
+    hints: [{ en: 'at least one man', de: 'mindestens ein Mann' }, { en: 'only women', de: 'nur Frauen' }],
     note: {
       en: 'All the people of a group. Todas for a group of women only.',
       de: 'Alle Personen einer Gruppe. Todas bei einer Gruppe nur aus Frauen.',
@@ -1533,6 +1555,7 @@ export const words = [
     id: 'simpatico', level: 5, es: 'simpático', pos: 'adjective', syl: 'sim-*pá*-ti-co',
     en: ['nice', 'friendly', 'likeable'], de: ['nett', 'sympathisch'],
     feminine: 'simpática', forms: ['simpáticos', 'simpáticas'],
+    hints: [{ en: 'a man', de: 'ein Mann' }, { en: 'a woman', de: 'eine Frau' }],
     note: {
       en: 'Describes a pleasant person. Not the same as English "sympathetic".',
       de: 'Beschreibt einen angenehmen Menschen.',
@@ -1542,6 +1565,7 @@ export const words = [
     id: 'divertido', level: 5, es: 'divertido', pos: 'adjective', syl: 'di-ver-*ti*-do',
     en: ['fun', 'funny', 'entertaining'], de: ['lustig', 'unterhaltsam'],
     feminine: 'divertida', forms: ['divertidos', 'divertidas'],
+    hints: [{ en: 'a man', de: 'ein Mann' }, { en: 'a woman', de: 'eine Frau' }],
     note: {
       en: 'For people and things that are fun: una clase divertida.',
       de: 'Für Menschen und Dinge, die Spaß machen: una clase divertida.',
@@ -1551,6 +1575,7 @@ export const words = [
     id: 'alto', level: 5, es: 'alto', pos: 'adjective', syl: '*al*-to',
     en: ['tall', 'high'], de: ['groß', 'hoch'],
     feminine: 'alta', forms: ['altos', 'altas'],
+    hints: [{ en: 'a man', de: 'ein Mann' }, { en: 'a woman', de: 'eine Frau' }],
     note: {
       en: 'For a tall person. Also "high" and, for music, "loud".',
       de: 'Für einen großen Menschen. Auch „hoch“ und, bei Musik, „laut“.',
@@ -1560,6 +1585,7 @@ export const words = [
     id: 'guapo', level: 5, es: 'guapo', pos: 'adjective', syl: '*gua*-po',
     en: ['good-looking', 'handsome'], de: ['gut aussehend', 'hübsch'],
     feminine: 'guapa', forms: ['guapos', 'guapas'],
+    hints: [{ en: 'a man', de: 'ein Mann' }, { en: 'a woman', de: 'eine Frau' }],
     note: {
       en: 'For an attractive person. The u glides into the a: "gwa-po".',
       de: 'Für einen attraktiven Menschen. Das u gleitet ins a: „gwa-po“.',
@@ -1578,6 +1604,7 @@ export const words = [
     id: 'nuevo', level: 5, es: 'nuevo', pos: 'adjective', syl: '*nue*-vo',
     en: ['new'], de: ['neu'],
     feminine: 'nueva', forms: ['nuevos', 'nuevas'],
+    hints: [{ en: 'el número', de: 'el número' }, { en: 'la clase', de: 'la clase' }],
     note: {
       en: 'Usually after the noun: un amigo nuevo.',
       de: 'Steht meist hinter dem Nomen: un amigo nuevo.',
@@ -1646,8 +1673,9 @@ export const words = [
   },
   {
     id: 'estudiante', level: 6, es: 'estudiante', article: 'el', pos: 'noun', syl: 'es-tu-*dian*-te',
-    en: ['student'], de: ['Student', 'Studentin'],
+    en: ['student'], de: ['Student / Studentin'],
     feminine: 'estudiante', forms: ['estudiantes'],
+    hints: [{ en: 'a man', de: 'ein Mann' }, { en: 'a woman', de: 'eine Frau' }],
     note: {
       en: 'The same word for men and women, only the article changes. A job comes without un or una: soy estudiante.',
       de: 'Dasselbe Wort für Männer und Frauen, nur der Artikel wechselt. Ein Beruf steht ohne un oder una: soy estudiante.',
@@ -2474,6 +2502,7 @@ export const words = [
     id: 'pequeno', level: 8, es: 'pequeño', pos: 'adjective', syl: 'pe-*que*-ño',
     en: ['small', 'little'], de: ['klein'],
     feminine: 'pequeña', forms: ['pequeños', 'pequeñas'],
+    hints: [{ en: 'el bar', de: 'el bar' }, { en: 'la casa', de: 'la casa' }],
     note: {
       en: 'The opposite of grande.',
       de: 'Das Gegenteil von grande.',
@@ -2483,6 +2512,7 @@ export const words = [
     id: 'abierto', level: 8, es: 'abierto', pos: 'adjective', syl: 'a-*bier*-to',
     en: ['open'], de: ['geöffnet', 'offen'],
     feminine: 'abierta', forms: ['abiertos', 'abiertas'],
+    hints: [{ en: 'el restaurante', de: 'el restaurante' }, { en: 'la tienda', de: 'la tienda' }],
     note: {
       en: 'A state, so it goes with estar: la tienda está abierta.',
       de: 'Ein Zustand, deshalb mit estar: la tienda está abierta.',
@@ -2492,6 +2522,7 @@ export const words = [
     id: 'cerrado', level: 8, es: 'cerrado', pos: 'adjective', syl: 'ce-*rra*-do',
     en: ['closed'], de: ['geschlossen'],
     feminine: 'cerrada', forms: ['cerrados', 'cerradas'],
+    hints: [{ en: 'el bar', de: 'el bar' }, { en: 'la tienda', de: 'la tienda' }],
     note: {
       en: 'A state, so it goes with estar. The rr is rolled.',
       de: 'Ein Zustand, deshalb mit estar. Das rr wird gerollt.',
@@ -2704,6 +2735,7 @@ export const words = [
     en: ['right'], de: ['rechter', 'rechte'],
     hint: { en: 'side', de: 'Seite' },
     feminine: 'derecha', forms: ['derechos', 'derechas'],
+    hints: [{ en: 'el pie', de: 'el pie' }, { en: 'la mano', de: 'la mano' }],
     note: {
       en: 'The right side of the body: el pie derecho, la mano derecha. As a word on its own, derecho means "straight ahead".',
       de: 'Die rechte Körperseite: el pie derecho, la mano derecha. Allein stehend heißt derecho „geradeaus“.',
@@ -2713,6 +2745,7 @@ export const words = [
     id: 'izquierdo', level: 9, es: 'izquierdo', pos: 'adjective', syl: 'iz-*quier*-do',
     en: ['left'], de: ['linker', 'linke'],
     feminine: 'izquierda', forms: ['izquierdos', 'izquierdas'],
+    hints: [{ en: 'el pie', de: 'el pie' }, { en: 'la mano', de: 'la mano' }],
     note: {
       en: 'The left side: el pie izquierdo, la mano izquierda.',
       de: 'Die linke Seite: el pie izquierdo, la mano izquierda.',
@@ -2738,6 +2771,7 @@ export const words = [
     id: 'lento', level: 9, es: 'lento', pos: 'adjective', syl: '*len*-to',
     en: ['slow'], de: ['langsam'],
     feminine: 'lenta', forms: ['lentos', 'lentas'],
+    hints: [{ en: 'el paso', de: 'el paso' }, { en: 'la canción', de: 'la canción' }],
     note: {
       en: 'Describes a thing or person. For how something is done, despacio is also common.',
       de: 'Beschreibt eine Sache oder Person. Dafür, wie etwas getan wird, sagt man auch despacio.',
@@ -2747,6 +2781,7 @@ export const words = [
     id: 'rapido', level: 9, es: 'rápido', pos: 'adjective', syl: '*rá*-pi-do',
     en: ['fast', 'quick'], de: ['schnell'],
     feminine: 'rápida', forms: ['rápidos', 'rápidas'],
+    hints: [{ en: 'el paso', de: 'el paso' }, { en: 'la canción', de: 'la canción' }],
     note: {
       en: 'Stressed on the first syllable, shown by the accent. Also used for "quickly".',
       de: 'Auf der ersten Silbe betont, das zeigt der Akzent.',
@@ -2818,6 +2853,7 @@ export const words = [
     id: 'otro', level: 10, es: 'otro', pos: 'adjective', syl: '*o*-tro',
     en: ['another', 'other'], de: ['noch ein', 'ein anderer'],
     feminine: 'otra', forms: ['otros', 'otras'],
+    hints: [{ en: 'el café', de: 'el café' }, { en: 'la cerveza', de: 'la cerveza' }],
     note: {
       en: 'One more, or a different one. Never with un or una before it: otra cerveza. You know it from otra vez.',
       de: 'Noch eins, oder ein anderes. Nie mit un oder una davor: otra cerveza. Bekannt aus otra vez.',
@@ -2979,6 +3015,7 @@ export const words = [
     id: 'caro', level: 10, es: 'caro', pos: 'adjective', syl: '*ca*-ro',
     en: ['expensive'], de: ['teuer'],
     feminine: 'cara', forms: ['caros', 'caras'],
+    hints: [{ en: 'el vino', de: 'el vino' }, { en: 'la cerveza', de: 'la cerveza' }],
     note: {
       en: 'With a single r. Carro, with rr, is a car.',
       de: 'Mit einfachem r. Carro, mit rr, ist ein Auto.',
@@ -2988,6 +3025,7 @@ export const words = [
     id: 'barato', level: 10, es: 'barato', pos: 'adjective', syl: 'ba-*ra*-to',
     en: ['cheap'], de: ['billig', 'günstig'],
     feminine: 'barata', forms: ['baratos', 'baratas'],
+    hints: [{ en: 'el vino', de: 'el vino' }, { en: 'la cerveza', de: 'la cerveza' }],
     note: {
       en: 'The opposite of caro.',
       de: 'Das Gegenteil von caro.',
@@ -2997,6 +3035,7 @@ export const words = [
     id: 'frio', level: 10, es: 'frío', pos: 'adjective', syl: '*frí*-o',
     en: ['cold'], de: ['kalt'],
     feminine: 'fría', forms: ['fríos', 'frías'],
+    hints: [{ en: 'el café', de: 'el café' }, { en: 'la cerveza', de: 'la cerveza' }],
     note: {
       en: 'For food and drink it goes with estar: la cerveza está fría.',
       de: 'Bei Essen und Getränken steht es mit estar: la cerveza está fría.',
@@ -3015,6 +3054,7 @@ export const words = [
     id: 'rico', level: 10, es: 'rico', pos: 'adjective', syl: '*ri*-co',
     en: ['tasty', 'delicious'], de: ['lecker'],
     feminine: 'rica', forms: ['ricos', 'ricas'],
+    hints: [{ en: 'el pollo', de: 'el pollo' }, { en: 'la ensalada', de: 'la ensalada' }],
     note: {
       en: 'For food and drink, with estar: está muy rico. With ser, about a person, it means "rich".',
       de: 'Für Essen und Getränke, mit estar: está muy rico. Mit ser, über eine Person, heißt es „reich“.',
@@ -3168,6 +3208,7 @@ export const words = [
     id: 'perfecto', level: 11, es: 'perfecto', pos: 'adjective', syl: 'per-*fec*-to',
     en: ['perfect'], de: ['perfekt'],
     feminine: 'perfecta', forms: ['perfectos', 'perfectas'],
+    hints: [{ en: 'el plan', de: 'el plan' }, { en: 'la noche', de: 'la noche' }],
     note: {
       en: 'Also said on its own to agree: ¡perfecto!',
       de: 'Auch allein als Zustimmung: ¡perfecto!',
@@ -3242,6 +3283,7 @@ export const words = [
     id: 'proximo', level: 11, es: 'próximo', pos: 'adjective', syl: '*pró*-xi-mo',
     en: ['next'], de: ['nächster', 'nächste'],
     feminine: 'próxima', forms: ['próximos', 'próximas'],
+    hints: [{ en: 'el sábado', de: 'el sábado' }, { en: 'la semana', de: 'la semana' }],
     note: {
       en: 'The one that comes next. It stands before the noun: el próximo sábado, la próxima semana.',
       de: 'Der oder die Nächste. Es steht vor dem Nomen: el próximo sábado, la próxima semana.',
@@ -3251,6 +3293,7 @@ export const words = [
     id: 'juntos', level: 11, es: 'juntos', pos: 'adjective', syl: '*jun*-tos',
     en: ['together'], de: ['zusammen', 'gemeinsam'],
     feminine: 'juntas',
+    hints: [{ en: 'at least one man', de: 'mindestens ein Mann' }, { en: 'only women', de: 'nur Frauen' }],
     note: {
       en: 'Always plural. Juntas for a group of women only.',
       de: 'Immer in der Mehrzahl. Juntas bei einer Gruppe nur aus Frauen.',
@@ -3578,6 +3621,7 @@ export const words = [
     id: 'solo', level: 12, es: 'solo', pos: 'adjective', syl: '*so*-lo',
     en: ['alone', 'only'], de: ['allein', 'nur'],
     feminine: 'sola', forms: ['solos', 'solas'],
+    hints: [{ en: 'a man', de: 'ein Mann' }, { en: 'a woman', de: 'eine Frau' }],
     note: {
       en: 'Alone: voy solo, voy sola. Before a number or a verb it means "only" and does not change: solo tengo diez euros.',
       de: 'Allein: voy solo, voy sola. Vor einer Zahl oder einem Verb heißt es „nur“ und bleibt unverändert: solo tengo diez euros.',
@@ -3587,6 +3631,7 @@ export const words = [
     id: 'ocupado', level: 12, es: 'ocupado', pos: 'adjective', syl: 'o-cu-*pa*-do',
     en: ['busy'], de: ['beschäftigt'],
     feminine: 'ocupada', forms: ['ocupados', 'ocupadas'],
+    hints: [{ en: 'a man', de: 'ein Mann' }, { en: 'a woman', de: 'eine Frau' }],
     note: {
       en: 'A state, so it goes with estar: estoy ocupada.',
       de: 'Ein Zustand, deshalb mit estar: estoy ocupada.',
@@ -3596,6 +3641,7 @@ export const words = [
     id: 'enfermo', level: 12, es: 'enfermo', pos: 'adjective', syl: 'en-*fer*-mo',
     en: ['ill', 'sick'], de: ['krank'],
     feminine: 'enferma', forms: ['enfermos', 'enfermas'],
+    hints: [{ en: 'a man', de: 'ein Mann' }, { en: 'a woman', de: 'eine Frau' }],
     note: {
       en: 'A state, so it goes with estar: estoy enfermo.',
       de: 'Ein Zustand, deshalb mit estar: estoy enfermo.',
@@ -3605,6 +3651,7 @@ export const words = [
     id: 'seguro', level: 12, es: 'seguro', pos: 'adjective', syl: 'se-*gu*-ro',
     en: ['sure', 'certain'], de: ['sicher'],
     feminine: 'segura', forms: ['seguros', 'seguras'],
+    hints: [{ en: 'a man', de: 'ein Mann' }, { en: 'a woman', de: 'eine Frau' }],
     note: {
       en: 'With estar: no estoy segura. As a question on its own: ¿seguro?, are you sure?',
       de: 'Mit estar: no estoy segura. Als Frage allein: ¿seguro?, sicher?',
@@ -3854,6 +3901,7 @@ export const words = [
     id: 'pasado', level: 13, es: 'pasado', pos: 'adjective', syl: 'pa-*sa*-do',
     en: ['last', 'past'], de: ['letzter', 'letzte', 'vergangen'],
     feminine: 'pasada', forms: ['pasados', 'pasadas'],
+    hints: [{ en: 'el año', de: 'el año' }, { en: 'la semana', de: 'la semana' }],
     note: {
       en: 'The one before this one. It stands after the noun: la semana pasada, el año pasado. Próximo stands before it.',
       de: 'Der oder die vor diesem. Es steht hinter dem Nomen: la semana pasada, el año pasado. Próximo steht davor.',
@@ -3980,6 +4028,7 @@ export const words = [
     id: 'aburrido', level: 13, es: 'aburrido', pos: 'adjective', syl: 'a-bu-*rri*-do',
     en: ['boring', 'bored'], de: ['langweilig', 'gelangweilt'],
     feminine: 'aburrida', forms: ['aburridos', 'aburridas'],
+    hints: [{ en: 'el viaje', de: 'el viaje' }, { en: 'la película', de: 'la película' }],
     note: {
       en: 'With ser it is boring, with estar it is bored: la película es aburrida, estoy aburrido.',
       de: 'Mit ser heißt es langweilig, mit estar gelangweilt: la película es aburrida, estoy aburrido.',
@@ -4262,6 +4311,7 @@ export const words = [
     id: 'varios', level: 14, es: 'varios', pos: 'adjective', syl: '*va*-rios',
     en: ['several'], de: ['mehrere', 'einige'],
     feminine: 'varias',
+    hints: [{ en: 'los países', de: 'los países' }, { en: 'las fotos', de: 'las fotos' }],
     note: {
       en: 'Always plural: varios países, varias veces.',
       de: 'Immer in der Mehrzahl: varios países, varias veces.',

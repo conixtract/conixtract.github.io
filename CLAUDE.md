@@ -49,8 +49,10 @@ Static GitHub Pages site, no build step and no server. See `README.md` for the s
 - **Phonetic spelling** comes from `language-tool/js/phonetics.js`, not from the data. A word
   needs its own `ipa` only if the rules get it wrong.
 - **Masculine and feminine:** a word with both forms gets `feminine` in `data/words.js`. Both
-  are shown together (el amigo / la amiga), and either one is a right answer. Do not leave
-  such words out of an exercise; where only one form fits, use that form (as in dictation).
+  are shown together where it is introduced and in the dictionary (el amigo / la amiga). A
+  question asks for one of them, in turn, so that neither is favoured: `versionOf` in
+  `js/progress.js` picks it. The question has to say which one, through `hints` (a woman, or
+  a noun such as la cerveza) or a translation such as 'brother / sister'.
 - **What counts as right:** never mark a correct answer wrong because the prompt was open.
   Every new sentence needs `accept` for its other right word orders. Where the English
   does not say whether a man or a woman is meant (my friend, I am tired), do not accept

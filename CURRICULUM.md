@@ -617,7 +617,9 @@ and 2.
     learner asked how to know that "my friend" means amiga. Accepting both forms was the
     first answer, but it would let one form be practised only (learner's objection, 2026-12-30).
     Now 37 sentences have a version for a man and one for a woman, each with a hint (to a
-    woman). They are asked in turn, and after a miss the same one comes again.
+    woman). They are asked in turn, and after a miss the same one comes again. The 46
+    words with two forms work the same way: friend (a woman), expensive (la cerveza),
+    sister. This replaces the earlier rule that either form counts.
 - **2026-12-30, daily limit:** the learner can set how many new words a day are introduced,
   5 to 60, on the settings page. Sixty is what the limit on words being learned allows
   anyway, and the start value.

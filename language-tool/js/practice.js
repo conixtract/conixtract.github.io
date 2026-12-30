@@ -1,5 +1,7 @@
 /* Practice logic: picking items, building choices, checking answers. No DOM. */
-import { withArticle, keepsCapital, words } from './content.js';
+import {
+  withArticle, keepsCapital, words, askedForms,
+} from './content.js';
 import { accentClash } from './accents.js';
 import { pastOf } from './verbs.js';
 import { normalizeAnswer, stripAccents, foldGerman } from './text.js';
@@ -49,6 +51,8 @@ export function formsOf(item) {
 }
 /* What the learner reads: 'el amigo / la amiga' */
 export const spanishOf = (item) => formsOf(item).join(' / ');
+/* What tells a form from its twin: 'sister' for sister and brother, otherwise its hint. */
+export const formLabel = (item, twin) => (item.en[0] !== twin.en[0] ? item.en[0] : item.hint?.en ?? '');
 /* The text to read out: without the gap of a phrase and without quotation marks. */
 export const spokenOf = (item) => formsOf(item).join(', ').replace(/…|["“”„]/g, '').trim();
 
@@ -69,6 +73,9 @@ export function translationOf(item) {
   return { en: text(item.en), de: text(item.de), hint: item.hint };
 }
 
+/* An item with two forms as one of them, at random. For wrong answers, where a pair would stand out. */
+export const oneFormOf = (item) => { const forms = askedForms(item); return forms ? forms[Math.floor(Math.random() * 2)] : item; };
+
 /* The item plus up to three wrong ones, similar words first. */
 export function buildChoices(item, pool, direction) {
   const label = (x) => {
@@ -77,9 +84,9 @@ export function buildChoices(item, pool, direction) {
     return `${en}|${hint?.en ?? ''}`;
   };
   // The version for the other gender is always on offer: the hint in the question decides.
-  const twin = direction === 'to-es' && item.twin ? [{ ...item, ...item.twin }] : [];
+  const twin = direction === 'to-es' && item.twin && spanishOf(item.twin) !== spanishOf(item) ? [item.twin] : [];
   const used = new Set([item, ...twin].map(label));
-  const others = shuffle(pool.filter((x) => x.id !== item.id))
+  const others = shuffle(pool.filter((x) => x.id !== item.id)).map(oneFormOf)
     .sort((a, b) => (b.pos === item.pos) - (a.pos === item.pos));
   const wrong = [...twin];
   for (const other of others) {
@@ -151,7 +158,7 @@ export function matchLoosely(given, wanted) {
    'other'       right, another version of the sentence, such as another word order
    'pronoun'     right, with a subject pronoun more or less
    'accentWord'  wrong, the accent made another word of it. clash says which one.
-   'twin'        wrong, right for the other gender. clash has the hints of both. */
+   'twin'        wrong, right for the other gender. clash says what each form is for. */
 export function checkTyped(item, direction, input, langs = ['en']) {
   const given = normalizeAnswer(input);
   return direction === 'to-es' ? checkSpanish(item, given) : checkTranslation(item, given, langs);
@@ -179,9 +186,7 @@ function checkSpanish(item, given) {
     clash ??= match?.clash ?? null;
   }
   if (clash) return { correct: false, note: 'accentWord', clash };
-  if (item.twin && checkSpanish({ ...item, ...item.twin, twin: undefined }, given).correct) {
-    return { correct: false, note: 'twin', clash: { typed: item.twin.hint, asked: item.hint } };
-  }
+  if (item.twin && checkSpanish(item.twin, given).correct) return { correct: false, note: 'twin', clash: { typed: formLabel(item.twin, item), asked: formLabel(item, item.twin) } };
   return { correct: false, note: null };
 }
 

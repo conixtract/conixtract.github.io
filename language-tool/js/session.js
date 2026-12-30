@@ -6,7 +6,7 @@ import {
   today, canTakeCheck, isCheckLocked, isEarlyPaused, isDailyLimitReached, nextReviewInDays, isKnown, versionOf,
 } from './progress.js';
 import {
-  shuffle, tilesOf, translationOf, formsOf,
+  shuffle, tilesOf, translationOf, oneFormOf,
 } from './practice.js';
 import { tokenize } from './text.js';
 
@@ -99,7 +99,7 @@ function meaningTask(targets, pool, used) {
   const target = versionOf(chosen);
   const options = [target];
   const sameKind = (text) => ('pos' in text) === ('pos' in target); // sentences next to sentences
-  for (const other of shuffle(pool).sort((a, b) => sameKind(b) - sameKind(a))) {
+  for (const other of shuffle(pool).sort((a, b) => sameKind(b) - sameKind(a)).map(oneFormOf)) {
     if (options.length === 4) break;
     if (other.id !== target.id && !options.some((o) => meaningOf(o) === meaningOf(other))) options.push(other);
   }
@@ -124,6 +124,8 @@ function buildTask(candidates, pool, used) {
 /* Turns a planned step into a concrete exercise, or returns null to skip it.
    used: ids of texts this session has already shown. */
 export function resolveStep(step, used, { speaking, listening }) {
+  // A word with two forms is asked in one of them: el amigo or la amiga. Only a new word shows both.
+  if (step.type === 'recall') return { ...step, item: versionOf(step.item) };
   if (!['listen', 'build', 'fluency'].includes(step.type)) return step;
   const known = knownSentences();
   const texts = [...known, ...knownWords()];
@@ -134,10 +136,7 @@ export function resolveStep(step, used, { speaking, listening }) {
       if (!chosen) return null;
       const target = versionOf(chosen);
       used.add(target.id);
-      // A word with two forms is dictated in one of them: 'el amigo' or 'la amiga'.
-      const forms = formsOf(target);
-      const form = forms.length > 1 ? forms[Math.floor(Math.random() * forms.length)] : null;
-      return { ...step, type: 'dictation', target, form };
+      return { ...step, type: 'dictation', target };
     }
     const task = meaningTask(known.length ? known : texts, texts, used);
     return task && { ...step, type: 'meaning', audio: listening, phase: listening ? 'Listen' : 'Read', ...task };
@@ -151,7 +150,7 @@ export function resolveStep(step, used, { speaking, listening }) {
     return chosen.length ? { ...step, type: 'shadow', sentences: chosen } : null;
   }
   const solid = knownWords().filter((w) => recordOf(w.id).step >= 2);
-  return solid.length >= LIMITS.quick ? { ...step, type: 'quick', items: shuffle(solid).slice(0, LIMITS.quick) } : null;
+  return solid.length >= LIMITS.quick ? { ...step, type: 'quick', items: shuffle(solid).slice(0, LIMITS.quick).map(versionOf) } : null;
 }
 
 // ── Level check ────────────────────────────────────────────────────────────
