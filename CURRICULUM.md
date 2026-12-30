@@ -620,6 +620,11 @@ and 2.
     woman). They are asked in turn, and after a miss the same one comes again. The 46
     words with two forms work the same way: friend (a woman), expensive (la cerveza),
     sister. This replaces the earlier rule that either form counts.
+- **2026-12-30, track record:** a calendar of one month shows a square for every finished daily
+  session, round of vocabulary practice and step of focused practice, and marks the days on
+  which a level check was passed. It only shows what was done: no streaks, no targets, no
+  empty day is commented on. Days before the calendar existed are worked out from the saved
+  words (a day with new words had a daily session) and marked as incomplete.
 - **2026-12-30, daily limit:** the learner can set how many new words a day are introduced,
   5 to 60, on the settings page. Sixty is what the limit on words being learned allows
   anyway, and the start value.

@@ -39,6 +39,9 @@ export const LAST_LEVEL = levels.length;
               sentences streak (right answers in a row).
               Items with two forms also have version (the form asked last) and retry
               (it was missed), see versionOf.
+   log        what was done on which day: day number → { daily, practice, focus, failed: how
+              many were finished, passed: keys of the levels passed on that day,
+              estimated: true if it was worked out later, see logFromBefore }
    checkFailed null, or { key, day }: the level check that was last failed, and on which
               day. It cannot be taken again on that day.
 
@@ -100,6 +103,18 @@ const MIGRATIONS = {
   },
 };
 
+/* The log came later than the rest. For the days before it, a save still tells on which days
+   new words were met (so there was a daily session) and texts were worked on. */
+function logFromBefore({ items, work, skippedDays }) {
+  const log = {};
+  const on = (day) => (log[day - skippedDays] ??= { daily: 0, practice: 0, focus: 0, failed: 0, passed: [], estimated: true });
+  for (const { intro } of Object.values(items)) if (intro > skippedDays) on(intro).daily = 1;
+  for (const { steps } of Object.values(work)) {
+    for (const step of Object.values(steps)) if (Number.isInteger(step?.day) && step.day > skippedDays) on(step.day).focus += 1;
+  }
+  return log;
+}
+
 /* Builds a valid state from a save of any format, or from nothing. Damaged parts
    fall back to their defaults one by one, so the rest is kept. */
 export function restore(raw, renamed = renamedIds) {
@@ -122,6 +137,7 @@ export function restore(raw, renamed = renamedIds) {
     sentences: {},
     missions: {},
     work: {},
+    log: {},
   };
   if (typeof save.focus?.key === 'string') state.focus = { key: save.focus.key, manual: save.focus.manual === true };
   if (typeof save.checkFailed?.key === 'string' && Number.isInteger(save.checkFailed.day)) {
@@ -153,6 +169,15 @@ export function restore(raw, renamed = renamedIds) {
   for (const [key, done] of Object.entries(isObject(save.missions) ? save.missions : {})) {
     if (done === true) state.missions[key] = true;
   }
+  if (isObject(save.log)) {
+    for (const [day, entry] of Object.entries(save.log)) {
+      if (!/^\d+$/.test(day) || !isObject(entry)) continue;
+      state.log[day] = {
+        ...entry, daily: count(entry.daily), practice: count(entry.practice), focus: count(entry.focus), failed: count(entry.failed),
+        passed: (Array.isArray(entry.passed) ? entry.passed : []).filter((k) => typeof k === 'string'),
+      };
+    }
+  } else state.log = logFromBefore(state);
   return state;
 }
 
@@ -193,6 +218,19 @@ export function onExternalChange(callback) {
    still had its debug box can carry a value, and all their days are counted with it. */
 export const skippedDays = () => state.skippedDays;
 export const today = () => dayOf(Date.now()) + state.skippedDays;
+
+// ── Track record: what was done on which day ───────────────────────────────
+/* The real date, without skipped days. */
+export const calendarDay = () => dayOf(Date.now());
+const logToday = () => (state.log[calendarDay()] ??= { daily: 0, practice: 0, focus: 0, failed: 0, passed: [] });
+/* kind: daily | practice | focus. Called when a session, a round or a step is finished. */
+export function logDone(kind) {
+  logToday()[kind] += 1;
+  save();
+}
+/* What was done on a day, or null. */
+export const activityOn = (day) => state.log[day] ?? null;
+export const firstActiveDay = () => { const days = Object.keys(state.log).map(Number); return days.length ? Math.min(...days) : null; };
 
 // ── Items: words and phrases ───────────────────────────────────────────────
 export const recordOf = (id) => state.items[id];
@@ -377,11 +415,13 @@ export const canTakeCheck = () => isCheckReady() && !isCheckLocked();
 /* The level check was not passed. */
 export function failCheck() {
   state.checkFailed = { key: levels[frontier() - 1].key, day: today() };
+  logToday().failed += 1;
   save();
 }
 
 /* The level check was passed. Returns the level that is current now, or null after the last one. */
 export function moveUp() {
+  logToday().passed.push(levels[frontier() - 1].key);
   state.passed.push(levels[frontier() - 1].key);
   state.checkFailed = null;
   save();
@@ -418,7 +458,7 @@ export function recordStep(textId, step, result) {
   const work = state.work[textId] ?? { steps: {}, writing: '' };
   work.steps[step] = { ...result, day: today() };
   state.work[textId] = work;
-  save();
+  logDone('focus');
 }
 export function saveWriting(textId, text) {
   state.work[textId] = { ...(state.work[textId] ?? { steps: {} }), writing: text };

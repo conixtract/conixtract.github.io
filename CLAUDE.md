@@ -25,7 +25,9 @@ Static GitHub Pages site, no build step and no server. See `README.md` for the s
   use the accent only for clickable things and progress, ideally with one filled button
   per screen. Show green and red only after an answer, always with an icon or word (✓/✗).
   Show translations in the muted colour with a small EN/DE label, so the Spanish stands
-  out. Do not colour-code gender for now. Do not add hues.
+  out. Do not colour-code gender for now. Do not add hues. One exception: the calendar of
+  the track record has a colour for each kind of practice (`--kind-…`), because the user
+  asked for it. Use those three nowhere else.
 - **Level system:** the rules and their numbers are in `language-tool/js/schedule.js` and
   `js/session.js` (two days to learn in early levels, three later; the day changes at 4 in
   the morning; the next level's words can be met early), explained in `CURRICULUM.md` under "Built so far" and "Rules for progress".
@@ -38,6 +40,8 @@ Static GitHub Pages site, no build step and no server. See `README.md` for the s
   Dictionary and Grammar. The user looks things up during an exercise, so a running
   exercise must survive leaving its page and coming back (see `app.js`), and the bar must
   stay visible during exercises.
+- **Track record:** a new kind of practice has to call `logDone` in `js/progress.js` when it is
+  finished, or it is missing in the calendar. No streaks and no targets there.
 - **Focused practice:** texts are in `data/texts.js` and may only use words up to their
   level. Paper answers and free writing are checked by Claude through a prompt built in
   `js/focus.js`; keep that prompt complete enough that a new chat needs no explanation.

@@ -175,6 +175,14 @@ check('which version of a sentence comes next is kept, and old saves start with 
   const s = sentences.find((x) => x.other); use({ ...base(), sentences: { [s.id]: { seen: 4, right: 4 } } }); assert.equal(P.versionOf(s).es, s.es);
   P.recordSentence(P.versionOf(s), true); use(JSON.stringify(current())); assert.equal(P.versionOf(s).es, s.other.es); P.recordSentence(P.versionOf(s), false); assert.equal(P.versionOf(s).es, s.other.es, 'after a miss the same one again');
 });
+check('the track record is kept, repaired where damaged, and worked out for saves from before it', () => {
+  const day = P.calendarDay(); const save = base(); delete save.log; save.skippedDays = 0; save.items = { hola: { intro: day - 3 }, gracias: { intro: day - 3 }, si: { intro: 0 } };
+  save.work = { x: { steps: { listen: { day: day - 2, mode: 'type' }, gaps: { day: day - 2 } } } }; use(save);
+  assert.deepEqual([P.activityOn(day - 3).daily, P.activityOn(day - 2).focus, P.firstActiveDay()], [1, 2, day - 3]); assert.equal(P.activityOn(day - 3).estimated, true);
+  P.logDone('daily'); P.logDone('practice'); P.logDone('practice'); P.failCheck(); P.moveUp(); use(JSON.stringify(current()));
+  const { daily, practice, focus, failed, passed, estimated } = P.activityOn(day); assert.deepEqual([daily, practice, focus, failed, passed.length, estimated], [1, 2, 0, 1, 1, undefined]); assert.equal(P.activityOn(day - 3).daily, 1);
+  use(JSON.stringify({ ...current(), log: { [day]: { daily: -1, practice: 'x', passed: 'hello', later: 7 }, nonsense: { daily: 1 }, [day - 1]: null } })); assert.deepEqual(P.activityOn(day), { daily: 0, practice: 0, focus: 0, failed: 0, passed: [], later: 7 }); assert.equal(P.firstActiveDay(), day);
+});
 check('a word was renamed', () => {
   const state = P.restore({ format: P.FORMAT, items: { 'old-id': { days: 3, learned: true, due: 7 }, 'other-old': { days: 1 }, hola: { days: 2 } } }, { 'old-id': 'gracias', 'other-old': 'hola' });
   assert.equal(state.items.gracias.days, 3); assert(state.items.gracias.learned); assert.equal(state.items['old-id'], undefined);

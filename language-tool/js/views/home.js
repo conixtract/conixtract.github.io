@@ -9,6 +9,7 @@ import {
   textsToShow, isTextOpen, wordsToMeet, stepsOf, stepsDone,
 } from '../focus.js';
 import { inDays, levelNotice, levelProgressBlock } from './daily.js';
+import { recordStatus } from './record.js';
 
 function sectionLink({ href, iconName, title, status }) {
   return h('li', null,
@@ -78,7 +79,8 @@ export function homeView() {
         sectionLink({
           href: '#/grammar', iconName: 'grammar', title: 'Grammar lookup',
           status: `${plural(unlockedTopics().length, 'topic')} unlocked`,
-        })),
+        }),
+        sectionLink({ href: '#/record', iconName: 'record', title: 'Track record', status: recordStatus() })),
       levelPanel()),
   };
 }

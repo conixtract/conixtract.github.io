@@ -10,6 +10,7 @@ import { practiceView } from './js/views/practice.js';
 import { focusView } from './js/views/focus.js';
 import { dictionaryView } from './js/views/dictionary.js';
 import { grammarView } from './js/views/grammar.js';
+import { recordView } from './js/views/record.js';
 import { levelView } from './js/views/level.js';
 import { settingsView } from './js/views/settings.js';
 
@@ -22,6 +23,7 @@ const NAV = [
   ['focus', 'Focus', 'focus'],
   ['dictionary', 'Dictionary', 'dictionary'],
   ['grammar', 'Grammar', 'grammar'],
+  ['record', 'Record', 'record'], // not in the bottom bar of small screens
 ];
 const VIEWS = {
   '': (id, context) => homeView(context),
@@ -30,13 +32,14 @@ const VIEWS = {
   focus: (id, context) => focusView(context, id),
   dictionary: dictionaryView,
   grammar: grammarView,
+  record: () => recordView(),
   level: levelView,
   settings: (id, context) => settingsView(context),
 };
 
 const main = document.getElementById('main');
 const navLinks = NAV.map(([section, label, iconName]) =>
-  h('a', { href: `#/${section}`, 'data-section': section, class: EXERCISES.includes(section) ? 'nav-exercise' : null },
+  h('a', { href: `#/${section}`, 'data-section': section, class: EXERCISES.includes(section) ? 'nav-exercise' : section === 'record' ? 'nav-wide' : null },
     icon(iconName), h('span', null, label)));
 document.getElementById('nav').append(...navLinks);
 document.getElementById('settings-link').append(icon('settings'));

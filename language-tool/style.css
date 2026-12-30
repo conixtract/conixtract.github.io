@@ -38,6 +38,12 @@
   --correct-tint: color-mix(in srgb, var(--correct) 10%, var(--surface));
   --wrong-tint: color-mix(in srgb, var(--wrong) 10%, var(--surface));
 
+  /* Only for telling the kinds of practice apart in the calendar of the track record.
+     Chosen so that they stay apart with colour blindness, in both modes. */
+  --kind-daily: #3A78C2;
+  --kind-practice: #B8741A;
+  --kind-focus: #B0457C;
+
   --sans: 'Alegreya Sans', 'Segoe UI', system-ui, sans-serif;
   --serif: 'Alegreya', Georgia, 'Times New Roman', serif;
   --radius: 6px;
@@ -57,6 +63,9 @@
   --on-accent: #1B1A18;
   --correct: #85C29B;
   --wrong: #E5938A;
+  --kind-daily: #5590E0;
+  --kind-practice: #C4872C;
+  --kind-focus: #CF5F8F;
 }
 
 /* ── Base ────────────────────────────────────────────────────────────────── */
@@ -146,7 +155,7 @@ main {
   }
   .site-nav a[aria-current] { color: var(--accent); border-top-color: var(--accent); font-weight: 700; }
   /* One exercise only: the kind used last. The others are reached from the home page. */
-  .site-nav a.nav-exercise:not(.current-exercise) { display: none; }
+  .site-nav a.nav-exercise:not(.current-exercise), .site-nav a.nav-wide { display: none; }
 }
 @media (min-width: 760px) {
   :root { --gutter: 32px; }
@@ -533,6 +542,51 @@ td .es { font-size: 1.1875rem; font-weight: 700; }
 .missed li { display: flex; align-items: center; gap: 8px; margin-left: -10px; line-height: 1.35; }
 .missed .es { font-size: 1.3125rem; font-weight: 700; }
 .missed .translation-pair { gap: 0; }
+
+/* ── Track record ────────────────────────────────────────────────────────── */
+.kind-daily { --kind: var(--kind-daily); }
+.kind-practice { --kind: var(--kind-practice); }
+.kind-focus { --kind: var(--kind-focus); }
+.month-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.month-title { text-align: center; }
+.month-step { width: 48px; padding: 0; }
+.calendar { table-layout: fixed; border-collapse: separate; border-spacing: 4px; margin: 0 -4px; width: calc(100% + 8px); }
+.calendar th { padding: 0 0 2px; border: 0; color: var(--text-muted); font-size: 0.875rem; font-weight: 500; text-align: center; }
+.calendar td { padding: 0; border: 0; }
+/* The three rows keep their place, so that a kind is known by its position as well. */
+.day { display: grid; grid-template-rows: 20px repeat(3, 8px); gap: 3px; width: 100%; padding: 0 3px 4px; border: 1px solid var(--border); border-radius: 4px; background: var(--surface); overflow: hidden; }
+.day-head { display: flex; align-items: center; justify-content: space-between; margin: 0 -3px; padding: 0 4px; font-size: 0.875rem; line-height: 1; font-variant-numeric: tabular-nums lining-nums; }
+.day-head .icon { width: 14px; height: 14px; stroke-width: 2.5; }
+.day-ahead { border-color: transparent; background: none; color: var(--text-muted); }
+button.day:hover { background: var(--hover); }
+.day-today .day-head { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.day-passed { border: 2px solid var(--accent); padding: 0 2px 3px; }
+.day-passed .day-head { margin: 0 -2px; background: var(--accent); color: var(--on-accent); font-weight: 700; }
+.day-passed .icon, .flag-passed .icon { fill: currentColor; }
+.day[aria-pressed='true'] { outline: 2px solid var(--text); outline-offset: 1px; }
+.day:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
+.squares { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; }
+.squares i { border-radius: 1.5px; background: var(--kind); }
+.day-detail { min-height: 92px; }
+.day-detail h3 { margin: 0; font-size: 1.125rem; line-height: 1.3; }
+.day-detail ul { display: grid; gap: 2px; margin-top: 4px; }
+.legend { display: grid; margin: 4px 0 12px; }
+.legend > div { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; border-bottom: 1px solid var(--border); }
+.legend dt { display: flex; align-items: center; gap: 12px; }
+.legend dd { margin: 0; font-variant-numeric: tabular-nums lining-nums; white-space: nowrap; }
+.legend .squares { grid-template-columns: 14px; grid-auto-rows: 14px; width: 20px; justify-content: center; }
+.legend .icon { width: 20px; height: 20px; }
+.flag-passed, .flag-open { display: inline-flex; }
+.flag-passed { color: var(--accent); }
+@media (min-width: 560px) {
+  .record { max-width: 560px; }
+  .day { grid-template-rows: 24px repeat(3, 12px); padding-inline: 6px; padding-bottom: 6px; }
+  .day-head { margin-inline: -6px; padding-inline: 7px; font-size: 1rem; }
+  .day-head .icon { width: 17px; height: 17px; }
+  .day-passed { padding: 0 5px 5px; }
+  .day-passed .day-head { margin-inline: -5px; }
+}
+@media (forced-colors: active) { .squares i { forced-color-adjust: none; } }
 @media (min-width: 560px) { .choices { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 359px) { .segmented span { padding-inline: 6px; font-size: 1rem; } }
 

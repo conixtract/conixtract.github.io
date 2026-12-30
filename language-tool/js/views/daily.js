@@ -7,7 +7,7 @@ import {
 import { levels } from '../content.js';
 import {
   settings, setSetting, introduce, gradeItem, recordSentence, currentLevel, levelProgress, moveUp,
-  stepBackInfo, isCourseFinished, earlyLevel, failCheck, metToday, noteVersion,
+  stepBackInfo, isCourseFinished, earlyLevel, failCheck, metToday, noteVersion, logDone,
 } from '../progress.js';
 import {
   outlook, planSession, planCheck, resolveStep, passMark, LIMITS,
@@ -147,7 +147,9 @@ export function dailyView({ setInSession }) {
         if (step) return showStep(step);
       }
       setInSession(false);
-      if (kind === 'check') showCheckResult(stats); else showSummary(stats);
+      if (kind === 'check') return showCheckResult(stats);
+      if (stats.tasks || stats.fresh) logDone('daily');
+      showSummary(stats);
     }
 
     function showStep(step) {

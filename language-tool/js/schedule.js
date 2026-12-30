@@ -20,6 +20,14 @@ export function dayOf(timestamp) {
   return Math.floor((shifted - new Date(shifted).getTimezoneOffset() * 60000) / 86400000);
 }
 
+/* Day numbers and dates. A day number stands for a date and has no time zone, hence UTC.
+   month: 0 to 11, weekday: 0 for Monday. */
+export const dayAt = (year, month, date) => Math.floor(Date.UTC(year, month, date) / 86400000);
+export function partsOf(day) {
+  const d = new Date(day * 86400000);
+  return { year: d.getUTCFullYear(), month: d.getUTCMonth(), date: d.getUTCDate(), weekday: (d.getUTCDay() + 6) % 7 };
+}
+
 /* A new item. It is due at once, so its first recall in the session counts. */
 export const newRecord = (today) => ({
   intro: today, step: 0, due: today, days: 0, gradedOn: null, learned: false, seen: 0, right: 0,
