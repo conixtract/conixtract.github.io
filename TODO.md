@@ -8,8 +8,9 @@ checked off once they are merged to `main`. Newest finished items first.
 ### To decide or design together
 - [ ] Tune the numbers of the progress rules after using them (2 or 3 days, 80 and 60 percent,
       review gaps, 5 new items, session size)
-- [ ] Review the level plan for levels 15 to 17 in `CURRICULUM.md`
-- [ ] Collect the phrases really used in class and at socials for the dance level (level 15)
+- [ ] Collect the phrases really used in class and at socials, and add the missing ones to
+      the dance level (level 15). It is written from general knowledge so far
+- [ ] Decide what part 2 is about (first ideas under "Later parts" in `CURRICULUM.md`)
 
 ### To build
 - [ ] Focused practice, further task types: there and back, rebuild it, words in use, mixed
@@ -22,9 +23,7 @@ checked off once they are merged to `main`. Newest finished items first.
       of a syllable), which is what much of the salsa community speaks
 
 ### Content
-- [ ] Write levels 15 to 17 (plan in `CURRICULUM.md`), each with a text for focused practice.
-      The dance level 15 is next. It needs real phrases from classes and socials
-- [ ] Have the Spanish and German of levels 1 to 14 checked by a native speaker or teacher
+- [ ] Have the Spanish and German of levels 1 to 17 checked by a native speaker or teacher
 
 ## Done
 
@@ -43,6 +42,10 @@ checked off once they are merged to `main`. Newest finished items first.
 - [x] An accent that makes another word (trabajo for trabajó, tu for tú) counts as wrong, and
       the feedback says which word it is
 - [x] Dropped: taking the photo for focused practice on the site (not needed)
+- [x] Track record: smaller squares, no colour for "daily and vocabulary", no explaining text
+- [x] Stages F and G written: levels 15 to 17 (on the dance floor; reactions and questions;
+      opinions) with 81 words and phrases, 211 sentences, 16 grammar topics and 3 texts.
+      Part 1 of the course is complete
 - [x] Stage E written: levels 13 and 14 (today and yesterday; have you ever?) with 63 words
       and phrases, 97 sentences, 10 grammar topics and 2 texts
 - [x] Verb entries in the dictionary show the simple past and the participle

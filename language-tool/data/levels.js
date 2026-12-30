@@ -80,4 +80,19 @@ export const levels = [
     summary: 'Talk about places you have been to, and things you have done or never done.',
     mission: 'Ask someone where they have danced: ¿Has bailado en otros países?',
   },
+  {
+    id: 15, key: 'dance-floor', title: 'On the dance floor', word: 'baile',
+    summary: 'Get through a class, a social and a workshop in Spanish: ask for a dance, say that a step does not work, thank.',
+    mission: 'Spend a whole evening with as much Spanish as possible. Start with ¿Bailas conmigo?',
+  },
+  {
+    id: 16, key: 'reactions-questions', title: 'Reactions and questions', word: 'cuéntame',
+    summary: 'React to what someone tells you, and ask back.',
+    mission: 'Keep a chat in Spanish going between two songs: react once and ask back twice.',
+  },
+  {
+    id: 17, key: 'opinions', title: 'Opinions', word: 'mejor',
+    summary: 'Compare, say what you prefer and why, agree and disagree.',
+    mission: 'Tell someone in Spanish what you thought of a workshop or a party: Me pareció …',
+  },
 ];

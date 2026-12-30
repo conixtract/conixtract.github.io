@@ -146,6 +146,7 @@ export const words = [
   {
     id: 'y-tu', level: 1, es: '¿y tú?', pos: 'phrase',
     en: ['and you?'], de: ['und du?'],
+    hint: { en: 'after bien, gracias', de: 'nach bien, gracias' },
     parts: [
       { es: 'y', en: 'and', de: 'und' },
       { es: 'tú', en: 'you', de: 'du', form: { en: 'informal, one person', de: 'vertraut, eine Person' } },
@@ -244,6 +245,7 @@ export const words = [
   {
     id: 'tu', level: 1, es: 'tú', pos: 'pronoun', syl: '*tú*',
     en: ['you'], de: ['du'],
+    hint: { en: 'informal, one person', de: 'vertraut, eine Person' },
     note: {
       en: 'Informal "you" for one person. The accent matters: tu without it means "your".',
       de: 'Das vertraute „du“ für eine Person. Der Akzent ist wichtig: tu ohne Akzent bedeutet „dein“.',
@@ -3423,6 +3425,7 @@ export const words = [
   {
     id: 'creer', level: 12, es: 'creer', pos: 'verb', syl: 'cre-*er*',
     en: ['to think', 'to believe'], de: ['glauben', 'denken'],
+    hint: { en: 'to be of an opinion', de: 'eine Meinung haben' },
     forms: ['creo', 'crees', 'cree', 'creemos', 'creen'],
     note: {
       en: 'Gives an opinion, usually with que: creo que sí, I think so.',
@@ -3468,6 +3471,7 @@ export const words = [
   {
     id: 'que-that', level: 12, es: 'que', pos: 'conjunction', syl: '*que*',
     en: ['that'], de: ['dass'],
+    hint: { en: 'joins two sentences', de: 'verbindet zwei Sätze' },
     note: {
       en: 'Links two parts of a sentence: creo que sí. English often drops "that", Spanish never drops que. Without an accent, unlike the question word qué.',
       de: 'Verbindet zwei Satzteile: creo que sí. Ohne Akzent, anders als das Fragewort qué.',
@@ -4368,6 +4372,845 @@ export const words = [
     note: {
       en: 'Before the word it limits: casi siempre, casi todos los días. Casi no is "hardly".',
       de: 'Vor dem Wort, das es einschränkt: casi siempre, casi todos los días. Casi no heißt „kaum“.',
+    },
+  },
+  // ── Level 15: On the dance floor ────────────────────────────────────────────
+  {
+    id: 'baile', level: 15, es: 'baile', article: 'el', pos: 'noun', syl: '*bai*-le',
+    en: ['dance'], de: ['Tanz'],
+    forms: ['bailes'],
+    note: {
+      en: 'One dance, or dancing in general. A baile is also an evening where people dance.',
+      de: 'Ein einzelner Tanz oder das Tanzen allgemein. Ein baile ist auch ein Tanzabend.',
+    },
+  },
+  {
+    id: 'conmigo', level: 15, es: 'conmigo', pos: 'pronoun', syl: 'con-*mi*-go',
+    en: ['with me'], de: ['mit mir'],
+    note: {
+      en: 'One word: con and mí grew together. Con yo or con mí does not exist.',
+      de: 'Ein Wort: con und mí sind zusammengewachsen. Con yo oder con mí gibt es nicht.',
+    },
+  },
+  {
+    id: 'contigo', level: 15, es: 'contigo', pos: 'pronoun', syl: 'con-*ti*-go',
+    en: ['with you'], de: ['mit dir'],
+    note: {
+      en: 'The partner of conmigo, for one person you call tú. For everyone else it stays con and the person: con ella, con ustedes.',
+      de: 'Das Gegenstück zu conmigo, für eine Person, die man mit tú anspricht. Bei allen anderen bleibt es con und die Person: con ella, con ustedes.',
+    },
+  },
+  {
+    id: 'pista', level: 15, es: 'pista', article: 'la', pos: 'noun', syl: '*pis*-ta',
+    en: ['dance floor', 'floor'], de: ['Tanzfläche'],
+    forms: ['pistas'],
+    note: {
+      en: 'In full la pista de baile. The word also means "track" and "clue".',
+      de: 'Vollständig la pista de baile. Das Wort heißt auch „Piste“ und „Hinweis“.',
+    },
+  },
+  {
+    id: 'ritmo', level: 15, es: 'ritmo', article: 'el', pos: 'noun', syl: '*rit*-mo',
+    en: ['rhythm', 'beat'], de: ['Rhythmus'],
+    forms: ['ritmos'],
+    note: {
+      en: 'In class you hear escucha el ritmo and sigue el ritmo.',
+      de: 'Im Kurs hört man escucha el ritmo und sigue el ritmo.',
+    },
+  },
+  {
+    id: 'basico', level: 15, es: 'básico', pos: 'adjective', syl: '*bá*-si-co',
+    en: ['basic'], de: ['grundlegend', 'Grund-'],
+    feminine: 'básica', forms: ['básicos', 'básicas'],
+    hints: [{ en: 'el paso', de: 'el paso' }, { en: 'la clase', de: 'la clase' }],
+    note: {
+      en: 'El paso básico is the basic step. In class often just el básico.',
+      de: 'El paso básico ist der Grundschritt. Im Kurs oft nur el básico.',
+    },
+  },
+  {
+    id: 'dar', level: 15, es: 'dar', pos: 'verb', syl: '*dar*',
+    en: ['to give'], de: ['geben'],
+    forms: ['doy', 'das', 'da', 'damos', 'dan'],
+    past: ['di', 'diste', 'dio', 'dimos', 'dieron'],
+    note: {
+      en: 'Irregular: doy, das, da. You know it from dame, give me. It also builds fixed pairs: dar clases, to teach, dar una vuelta, to do a turn. The past is di, diste, dio.',
+      de: 'Unregelmäßig: doy, das, da. Bekannt aus dame, gib mir. Es bildet auch feste Verbindungen: dar clases, unterrichten, dar una vuelta, eine Drehung machen. Die Vergangenheit ist di, diste, dio.',
+    },
+  },
+  {
+    id: 'vuelta', level: 15, es: 'vuelta', article: 'la', pos: 'noun', syl: '*vuel*-ta',
+    en: ['turn', 'spin'], de: ['Drehung'],
+    forms: ['vueltas'],
+    note: {
+      en: 'It belongs to volver, to come back: after a turn you are back where you started. It goes with dar: da una vuelta. Off the dance floor, dar una vuelta means to go for a stroll.',
+      de: 'Es gehört zu volver, zurückkommen: Nach einer Drehung ist man wieder am Anfang. Es steht mit dar: da una vuelta. Außerhalb der Tanzfläche heißt dar una vuelta „eine Runde drehen, spazieren gehen“.',
+    },
+  },
+  {
+    id: 'cadera', level: 15, es: 'cadera', article: 'la', pos: 'noun', syl: 'ca-*de*-ra',
+    en: ['hip'], de: ['Hüfte'],
+    forms: ['caderas'],
+    note: {
+      en: 'Teachers say both la cadera and las caderas.',
+      de: 'Im Kurs hört man la cadera und las caderas.',
+    },
+  },
+  {
+    id: 'rodilla', level: 15, es: 'rodilla', article: 'la', pos: 'noun', syl: 'ro-*di*-lla',
+    en: ['knee'], de: ['Knie'],
+    forms: ['rodillas'],
+    note: {
+      en: 'Feminine in Spanish: la rodilla.',
+      de: 'Im Spanischen weiblich: la rodilla.',
+    },
+  },
+  {
+    id: 'guiar', level: 15, es: 'guiar', pos: 'verb', syl: '*guiar*',
+    en: ['to lead', 'to guide'], de: ['führen'],
+    forms: ['guío', 'guías', 'guía', 'guiamos', 'guían'],
+    past: [],
+    note: {
+      en: 'Guío has an accent, because the i is stressed. For dancing you also hear llevar, to carry: ¿llevas tú?',
+      de: 'Guío hat einen Akzent, weil das i betont ist. Beim Tanzen hört man auch llevar, tragen: ¿llevas tú?',
+    },
+  },
+  {
+    id: 'seguir', level: 15, es: 'seguir', pos: 'verb', syl: 'se-*guir*',
+    en: ['to follow', 'to go on', 'to continue', 'to keep going'], de: ['folgen', 'weitermachen'],
+    forms: ['sigo', 'sigues', 'sigue', 'seguimos', 'siguen'],
+    past: ['seguí', 'seguiste', 'siguió', 'seguimos', 'siguieron'],
+    note: {
+      en: 'To follow a partner or the rhythm, and to go on. The e becomes i when it is stressed: sigo, sigues, sigue. Said to someone, sigue means "keep going".',
+      de: 'Einer Person oder dem Rhythmus folgen, und weitermachen. Das e wird zu i, wenn es betont ist: sigo, sigues, sigue. Zu jemandem gesagt heißt sigue „mach weiter“.',
+    },
+  },
+  {
+    id: 'principio', level: 15, es: 'principio', article: 'el', pos: 'noun', syl: 'prin-*ci*-pio',
+    en: ['beginning', 'start'], de: ['Anfang'],
+    note: {
+      en: 'Related to primero. In class: desde el principio, from the beginning.',
+      de: 'Verwandt mit primero. Im Kurs: desde el principio, von Anfang an.',
+    },
+  },
+  {
+    id: 'nivel', level: 15, es: 'nivel', article: 'el', pos: 'noun', syl: 'ni-*vel*',
+    en: ['level'], de: ['Niveau', 'Stufe'],
+    forms: ['niveles'],
+    note: {
+      en: 'Workshops are listed by it: nivel principiante, nivel intermedio, nivel avanzado. Stressed on the last syllable.',
+      de: 'Workshops werden danach sortiert: nivel principiante, nivel intermedio, nivel avanzado. Auf der letzten Silbe betont.',
+    },
+  },
+  {
+    id: 'principiante', level: 15, es: 'principiante', article: 'el', pos: 'noun', syl: 'prin-ci-*pian*-te',
+    en: ['beginner'], de: ['Anfänger / Anfängerin'],
+    feminine: 'principiante', forms: ['principiantes'],
+    hints: [{ en: 'a man', de: 'ein Mann' }, { en: 'a woman', de: 'eine Frau' }],
+    note: {
+      en: 'From principio. The same word for men and women. Without un or una: soy principiante.',
+      de: 'Von principio. Dasselbe Wort für Männer und Frauen. Ohne un oder una: soy principiante.',
+    },
+  },
+  {
+    id: 'no-me-sale', level: 15, es: 'no me sale', pos: 'phrase',
+    en: ['I can\'t get it right', 'it isn\'t working for me'], de: ['es klappt bei mir nicht', 'ich kriege es nicht hin'],
+    parts: [
+      { es: 'no', en: 'not', de: 'nicht' },
+      { es: 'me', en: 'to me', de: 'mir' },
+      { es: 'sale', en: 'it comes out', de: 'es kommt heraus', form: { en: 'él/ella form of salir', de: 'él/ella-Form von salir' } },
+    ],
+    literal: { en: 'not to-me it-comes-out', de: 'nicht mir es-kommt-heraus' },
+    note: {
+      en: 'The natural way to say that a step does not work yet. With the thing: no me sale la vuelta. The happy opposite: ¡ya me sale!',
+      de: 'So sagt man, dass ein Schritt noch nicht klappt. Mit der Sache: no me sale la vuelta. Das erfreuliche Gegenteil: ¡ya me sale!',
+    },
+  },
+  {
+    id: 'no-te-preocupes', level: 15, es: 'no te preocupes', pos: 'phrase',
+    en: ['don\'t worry'], de: ['mach dir keine Sorgen', 'keine Sorge'],
+    parts: [
+      { es: 'no', en: 'not', de: 'nicht' },
+      { es: 'te', en: 'yourself', de: 'dich' },
+      { es: 'preocupes', en: 'worry', de: 'sorge', form: { en: 'form of preocupar used after no, to tell someone not to do something', de: 'Form von preocupar nach no, um jemandem zu sagen, dass er etwas nicht tun soll' } },
+    ],
+    literal: { en: 'not yourself worry', de: 'nicht dich sorge' },
+    note: {
+      en: 'What people answer when you apologise for a mistake. To a group: no se preocupen.',
+      de: 'Das antworten viele, wenn man sich für einen Fehler entschuldigt. Zu einer Gruppe: no se preocupen.',
+    },
+  },
+  {
+    id: 'con-permiso', level: 15, es: 'con permiso', pos: 'phrase',
+    en: ['excuse me, may I get past?', 'excuse me'], de: ['Entschuldigung, darf ich mal durch?', 'darf ich mal vorbei?'],
+    accept: ['permiso'],
+    parts: [
+      { es: 'con', en: 'with', de: 'mit' },
+      { es: 'permiso', en: 'permission', de: 'Erlaubnis', form: { en: 'el permiso', de: 'el permiso' } },
+    ],
+    literal: { en: 'with permission', de: 'mit Erlaubnis' },
+    note: {
+      en: 'For getting through a crowd. Perdón is for a mistake, con permiso is said before you pass. Often just permiso.',
+      de: 'Um durch eine Menge zu kommen. Perdón sagt man nach einem Missgeschick, con permiso, bevor man vorbeigeht. Oft nur permiso.',
+    },
+  },
+  {
+    id: 'dile-que-no', level: 15, es: 'dile que no', pos: 'phrase',
+    en: ['tell her no', 'tell him no'], de: ['sag ihr nein', 'sag ihm nein'],
+    parts: [
+      { es: 'dile', en: 'tell her, tell him', de: 'sag ihr, sag ihm', form: { en: 'di, the request form of decir, and le, to her or to him', de: 'di, Aufforderung von decir, und le, ihr oder ihm' } },
+      { es: 'que', en: 'that', de: 'dass' },
+      { es: 'no', en: 'no', de: 'nein' },
+    ],
+    literal: { en: 'tell-her that no', de: 'sag-ihr dass nein' },
+    note: {
+      en: 'A casino call, one of the first you learn: the follower passes in front of the leader to the other side. You also use it off the dance floor. Le stands for him and for her.',
+      de: 'Eine Ansage im Casino, eine der ersten, die man lernt: Die folgende Person geht vor der führenden auf die andere Seite. Man sagt es auch außerhalb der Tanzfläche. Le steht für ihm und für ihr.',
+    },
+  },
+
+  // ── Level 16: Reactions and questions ───────────────────────────────────────
+  {
+    id: 'en-serio', level: 16, es: '¿en serio?', pos: 'phrase',
+    en: ['seriously?', 'really?', 'are you serious?'], de: ['im Ernst?', 'wirklich?'],
+    accept: ['¿de verdad?'],
+    parts: [
+      { es: 'en', en: 'in', de: 'in' },
+      { es: 'serio', en: 'serious', de: 'ernst', form: { en: 'serio, feminine seria', de: 'serio, weiblich seria' } },
+    ],
+    literal: { en: 'in serious?', de: 'in ernst?' },
+    note: {
+      en: 'The most common way to show surprise. Said with a rising voice it invites the other person to go on.',
+      de: 'Die häufigste Art, Überraschung zu zeigen. Mit steigender Stimme lädt es zum Weitererzählen ein.',
+    },
+  },
+  {
+    id: 'de-verdad', level: 16, es: '¿de verdad?', pos: 'phrase',
+    en: ['really?', 'is that true?'], de: ['wirklich?', 'echt?'],
+    accept: ['¿en serio?'],
+    parts: [
+      { es: 'de', en: 'of', de: 'von' },
+      { es: 'verdad', en: 'truth', de: 'Wahrheit', form: { en: 'la verdad', de: 'la verdad' } },
+    ],
+    literal: { en: 'of truth?', de: 'von Wahrheit?' },
+    note: {
+      en: 'Means the same as ¿en serio? You know verdad from ¿verdad? In front of a verb it asks whether something is really so: ¿de verdad bailas?',
+      de: 'Heißt dasselbe wie ¿en serio? Verdad ist bekannt aus ¿verdad? Vor einem Verb fragt es, ob etwas wirklich so ist: ¿de verdad bailas?',
+    },
+  },
+  {
+    id: 'exacto', level: 16, es: 'exacto', pos: 'expression', syl: 'e-*xac*-to',
+    en: ['exactly'], de: ['genau'],
+    note: {
+      en: 'Agrees completely. As a full sentence: exacto, así es.',
+      de: 'Stimmt völlig zu. Als ganzer Satz: exacto, así es.',
+    },
+  },
+  {
+    id: 'suerte', level: 16, es: 'suerte', article: 'la', pos: 'noun', syl: '*suer*-te',
+    en: ['luck'], de: ['Glück'],
+    note: {
+      en: '¡Qué suerte! is "how lucky!", ¡buena suerte! or just ¡suerte! is "good luck!". With tener: tienes suerte, you are lucky.',
+      de: '¡Qué suerte! heißt „was für ein Glück!“, ¡buena suerte! oder nur ¡suerte! heißt „viel Glück!“. Mit tener: tienes suerte, du hast Glück.',
+    },
+  },
+  {
+    id: 'raro', level: 16, es: 'raro', pos: 'adjective', syl: '*ra*-ro',
+    en: ['strange', 'odd', 'weird'], de: ['seltsam', 'komisch'],
+    feminine: 'rara', forms: ['raros', 'raras'],
+    hints: [{ en: 'el libro', de: 'el libro' }, { en: 'la historia', de: 'la historia' }],
+    note: {
+      en: 'Unlike English "rare" it mostly means strange: ¡qué raro! The first r is rolled.',
+      de: 'Anders als „rar“ heißt es meist „seltsam“: ¡qué raro! Das erste r wird gerollt.',
+    },
+  },
+  {
+    id: 'me-alegro', level: 16, es: 'me alegro', pos: 'phrase',
+    en: ['I am glad', 'I am happy for you'], de: ['das freut mich', 'ich freue mich'],
+    hint: { en: 'an answer to good news', de: 'eine Antwort auf gute Nachrichten' },
+    parts: [
+      { es: 'me', en: 'myself', de: 'mich' },
+      { es: 'alegro', en: 'I gladden', de: 'ich erfreue', person: 'yo', form: { en: 'yo form of alegrar', de: 'yo-Form von alegrar' } },
+    ],
+    literal: { en: 'myself I-gladden', de: 'mich ich-erfreue' },
+    note: {
+      en: 'The warm answer to good news: ¡me alegro mucho! With a reason it takes de: me alegro de estar aquí.',
+      de: 'Die herzliche Antwort auf gute Nachrichten: ¡me alegro mucho! Der Grund steht mit de: me alegro de estar aquí.',
+    },
+  },
+  {
+    id: 'ojala', level: 16, es: 'ojalá', pos: 'expression', syl: 'o-ja-*lá*',
+    en: ['hopefully', 'I hope so', 'I wish'], de: ['hoffentlich', 'schön wär\'s'],
+    note: {
+      en: 'On its own it answers a hope: ¿Vas a Cuba? ¡Ojalá! It comes from Arabic, "if God wills". In front of a verb it needs forms that come later.',
+      de: 'Allein antwortet es auf eine Hoffnung: ¿Vas a Cuba? ¡Ojalá! Es kommt aus dem Arabischen, „so Gott will“. Vor einem Verb braucht es Formen, die erst später kommen.',
+    },
+  },
+  {
+    id: 'depende', level: 16, es: 'depende', pos: 'expression', syl: 'de-*pen*-de',
+    en: ['it depends', 'that depends'], de: ['es kommt darauf an', 'das kommt darauf an'],
+    note: {
+      en: 'A complete answer. What it depends on follows with de: depende del día.',
+      de: 'Eine vollständige Antwort. Wovon es abhängt, steht mit de: depende del día.',
+    },
+  },
+  {
+    id: 'felicidades', level: 16, es: 'felicidades', pos: 'expression', syl: 'fe-li-ci-*da*-des',
+    en: ['congratulations'], de: ['Glückwunsch', 'herzlichen Glückwunsch'],
+    accept: ['felicitaciones'],
+    note: {
+      en: 'For a success and for a birthday. For a success many also say felicitaciones. The reason follows with por.',
+      de: 'Zu einem Erfolg und zum Geburtstag. Bei einem Erfolg sagen viele auch felicitaciones. Der Anlass steht mit por.',
+    },
+  },
+  {
+    id: 'mi-me', level: 16, es: 'mí', pos: 'pronoun', syl: '*mí*',
+    en: ['me'], de: ['mich', 'mir'],
+    hint: { en: 'after para, a or por', de: 'nach para, a oder por' },
+    note: {
+      en: 'The form of yo after a small word such as para, a or por: para mí, a mí. With con it becomes conmigo. The accent keeps it apart from mi, my.',
+      de: 'Die Form von yo nach kleinen Wörtern wie para, a oder por: para mí, a mí. Mit con wird es zu conmigo. Der Akzent unterscheidet es von mi, mein.',
+    },
+  },
+  {
+    id: 'ti', level: 16, es: 'ti', pos: 'pronoun', syl: '*ti*',
+    en: ['you'], de: ['dich', 'dir'],
+    hint: { en: 'after para, a or por', de: 'nach para, a oder por' },
+    note: {
+      en: 'The form of tú after para, a or por: es para ti. With con it becomes contigo. No accent, because there is no second word ti.',
+      de: 'Die Form von tú nach para, a oder por: es para ti. Mit con wird es zu contigo. Kein Akzent, weil es kein zweites Wort ti gibt.',
+    },
+  },
+  {
+    id: 'y-a-ti', level: 16, es: '¿y a ti?', pos: 'phrase',
+    en: ['and you?', 'what about you?'], de: ['und dir?', 'und du?'],
+    hint: { en: 'after me gusta …', de: 'nach me gusta …' },
+    parts: [
+      { es: 'y', en: 'and', de: 'und' },
+      { es: 'a', en: 'to', de: 'zu' },
+      { es: 'ti', en: 'you', de: 'dir', form: { en: 'the form of tú after a', de: 'die Form von tú nach a' } },
+    ],
+    literal: { en: 'and to you?', de: 'und zu dir?' },
+    note: {
+      en: 'Asks back after me gusta, me encanta and me duele, because these say "to me". After soy, tengo or trabajo it is ¿y tú?',
+      de: 'Die Rückfrage nach me gusta, me encanta und me duele, weil dort „mir“ steht. Nach soy, tengo oder trabajo heißt es ¿y tú?',
+    },
+  },
+  {
+    id: 'a-mi-tambien', level: 16, es: 'a mí también', pos: 'phrase',
+    en: ['me too', 'so do I'], de: ['mir auch', 'ich auch'],
+    hint: { en: 'after me gusta …', de: 'nach me gusta …' },
+    parts: [
+      { es: 'a', en: 'to', de: 'zu' },
+      { es: 'mí', en: 'me', de: 'mir', form: { en: 'the form of yo after a', de: 'die Form von yo nach a' } },
+      { es: 'también', en: 'also', de: 'auch' },
+    ],
+    literal: { en: 'to me also', de: 'zu mir auch' },
+    note: {
+      en: 'Agrees with me gusta and me encanta. The opposite answers: a mí no, not me, and a mí tampoco, me neither. After soy or tengo it is yo también.',
+      de: 'Stimmt me gusta und me encanta zu. Die Gegenantworten: a mí no, mir nicht, und a mí tampoco, mir auch nicht. Nach soy oder tengo heißt es yo también.',
+    },
+  },
+  {
+    id: 'pues', level: 16, es: 'pues', pos: 'adverb', syl: '*pues*',
+    en: ['well', 'then'], de: ['na ja', 'also', 'tja'],
+    hint: { en: 'at the start of a sentence', de: 'am Satzanfang' },
+    note: {
+      en: 'A small word that wins time to think: pues no sé. It also softens an answer.',
+      de: 'Ein kleines Wort, das Zeit zum Nachdenken schafft: pues no sé. Es macht eine Antwort auch sanfter.',
+    },
+  },
+  {
+    id: 'a-ver', level: 16, es: 'a ver', pos: 'phrase',
+    en: ['let\'s see', 'let me see'], de: ['mal sehen', 'lass mal sehen'],
+    parts: [
+      { es: 'a', en: 'to', de: 'zu' },
+      { es: 'ver', en: 'see', de: 'sehen', form: { en: 'basic form', de: 'Grundform' } },
+    ],
+    literal: { en: 'to see', de: 'zu sehen' },
+    note: {
+      en: 'While you think or look for something. Said as a question, ¿a ver?, it means "show me".',
+      de: 'Während man nachdenkt oder etwas sucht. Als Frage, ¿a ver?, heißt es „zeig mal“.',
+    },
+  },
+  {
+    id: 'es-que', level: 16, es: 'es que …', pos: 'phrase',
+    en: ['it\'s just that …', 'the thing is that …'], de: ['es ist nur so, dass …', 'es ist nämlich so, dass …'],
+    parts: [
+      { es: 'es', en: 'it is', de: 'es ist', form: { en: 'él/ella form of ser', de: 'él/ella-Form von ser' } },
+      { es: 'que', en: 'that', de: 'dass' },
+    ],
+    literal: { en: 'it-is that …', de: 'es-ist dass …' },
+    note: {
+      en: 'Gives a reason and sounds softer than porque. Very common after a no: no puedo, es que tengo que trabajar.',
+      de: 'Nennt einen Grund und klingt sanfter als porque. Sehr häufig nach einer Absage: no puedo, es que tengo que trabajar.',
+    },
+  },
+  {
+    id: 'por-ejemplo', level: 16, es: 'por ejemplo', pos: 'phrase',
+    en: ['for example', 'for instance'], de: ['zum Beispiel'],
+    parts: [
+      { es: 'por', en: 'for, by', de: 'für, durch' },
+      { es: 'ejemplo', en: 'example', de: 'Beispiel', form: { en: 'el ejemplo', de: 'el ejemplo' } },
+    ],
+    literal: { en: 'for example', de: 'für Beispiel' },
+    note: {
+      en: 'Works exactly as in English, before or after the example.',
+      de: 'Funktioniert genau wie im Deutschen, vor oder nach dem Beispiel.',
+    },
+  },
+  {
+    id: 'ademas', level: 16, es: 'además', pos: 'adverb', syl: 'a-de-*más*',
+    en: ['besides', 'in addition', 'what is more', 'moreover'], de: ['außerdem'],
+    note: {
+      en: 'Adds a second point, and más is hidden in it: es divertida y además no es cara.',
+      de: 'Fügt einen zweiten Punkt hinzu, und más steckt darin: es divertida y además no es cara.',
+    },
+  },
+  {
+    id: 'cuando-when', level: 16, es: 'cuando', pos: 'conjunction', syl: '*cuan*-do',
+    en: ['when'], de: ['wenn', 'als'],
+    hint: { en: 'joins two sentences', de: 'verbindet zwei Sätze' },
+    note: {
+      en: 'Without an accent it joins two sentences: cuando bailo, estoy contento. With an accent, cuándo asks a question. For "if" it is si.',
+      de: 'Ohne Akzent verbindet es zwei Sätze: cuando bailo, estoy contento. Mit Akzent fragt cuándo nach der Zeit. Für „falls“ nimmt man si.',
+    },
+  },
+  {
+    id: 'pregunta', level: 16, es: 'pregunta', article: 'la', pos: 'noun', syl: 'pre-*gun*-ta',
+    en: ['question'], de: ['Frage'],
+    forms: ['preguntas'],
+    note: {
+      en: 'To ask a question is hacer una pregunta, literally "to make a question".',
+      de: 'Eine Frage stellen heißt hacer una pregunta, wörtlich „eine Frage machen“.',
+    },
+  },
+  {
+    id: 'preguntar', level: 16, es: 'preguntar', pos: 'verb', syl: 'pre-gun-*tar*',
+    en: ['to ask'], de: ['fragen'],
+    forms: ['pregunto', 'preguntas', 'pregunta', 'preguntamos', 'preguntan'],
+    note: {
+      en: 'To ask a question. The person takes a: pregunto a la profesora. To ask for something is pedir, which comes later. To ask about something or someone takes por.',
+      de: 'Eine Frage stellen. Die Person steht mit a: pregunto a la profesora. Um etwas bitten heißt pedir, das kommt später. Nach etwas oder jemandem fragen steht mit por.',
+    },
+  },
+  {
+    id: 'contar', level: 16, es: 'contar', pos: 'verb', syl: 'con-*tar*',
+    en: ['to tell', 'to count'], de: ['erzählen', 'zählen'],
+    hint: { en: 'a story, or numbers', de: 'eine Geschichte, oder Zahlen' },
+    forms: ['cuento', 'cuentas', 'cuenta', 'contamos', 'cuentan'],
+    note: {
+      en: 'Both meanings in one verb, as in English "recount". The o becomes ue when it is stressed: cuento. The teacher counts too: contamos uno, dos, tres.',
+      de: 'Beide Bedeutungen in einem Verb, wie erzählen und zählen. Das o wird zu ue, wenn es betont ist: cuento. Auch im Kurs wird gezählt: contamos uno, dos, tres.',
+    },
+  },
+  {
+    id: 'cuentame', level: 16, es: 'cuéntame', pos: 'expression', syl: '*cuén*-ta-me',
+    en: ['tell me'], de: ['erzähl mir', 'erzähl mal'],
+    parts: [
+      { es: 'cuéntame', en: 'tell me', de: 'erzähl mir', form: { en: 'cuenta, the request form of contar, and me, to me', de: 'cuenta, Aufforderung von contar, und me, mir' } },
+    ],
+    note: {
+      en: 'Keeps the other person talking. Built like dame: cuenta, tell, and me attached. Written together it needs an accent, so that the stress stays on cuen.',
+      de: 'Hält das Gespräch am Laufen. Gebaut wie dame: cuenta, erzähl, und me angehängt. Zusammengeschrieben braucht es einen Akzent, damit die Betonung auf cuen bleibt.',
+    },
+  },
+  {
+    id: 'entender', level: 16, es: 'entender', pos: 'verb', syl: 'en-ten-*der*',
+    en: ['to understand'], de: ['verstehen'],
+    forms: ['entiendo', 'entiendes', 'entiende', 'entendemos', 'entienden'], accept: ['comprender'],
+    note: {
+      en: 'You know it from no entiendo. The e becomes ie when it is stressed: entiendo, entiendes. The past is regular: no entendí.',
+      de: 'Bekannt aus no entiendo. Das e wird zu ie, wenn es betont ist: entiendo, entiendes. Die Vergangenheit ist regelmäßig: no entendí.',
+    },
+  },
+  {
+    id: 'explicar', level: 16, es: 'explicar', pos: 'verb', syl: 'ex-pli-*car*',
+    en: ['to explain'], de: ['erklären'],
+    forms: ['explico', 'explicas', 'explica', 'explicamos', 'explican'],
+    note: {
+      en: 'Regular. To someone: ¿me explicas el paso? The past of yo is written expliqué, to keep the sound.',
+      de: 'Regelmäßig. Jemandem: ¿me explicas el paso? Die Vergangenheit von yo schreibt man expliqué, damit der Laut bleibt.',
+    },
+  },
+  {
+    id: 'recordar', level: 16, es: 'recordar', pos: 'verb', syl: 're-cor-*dar*',
+    en: ['to remember'], de: ['sich erinnern', 'sich erinnern an'],
+    forms: ['recuerdo', 'recuerdas', 'recuerda', 'recordamos', 'recuerdan'],
+    note: {
+      en: 'The thing follows directly: no recuerdo la palabra. The o becomes ue when it is stressed. You also hear me acuerdo, which means the same.',
+      de: 'Die Sache folgt direkt: no recuerdo la palabra. Das o wird zu ue, wenn es betont ist. Man hört auch me acuerdo, das heißt dasselbe.',
+    },
+  },
+  {
+    id: 'palabra', level: 16, es: 'palabra', article: 'la', pos: 'noun', syl: 'pa-*la*-bra',
+    en: ['word'], de: ['Wort'],
+    forms: ['palabras'],
+    note: {
+      en: 'Feminine: una palabra nueva. Useful when you are stuck: no recuerdo la palabra.',
+      de: 'Weiblich: una palabra nueva. Nützlich, wenn man nicht weiterweiß: no recuerdo la palabra.',
+    },
+  },
+  {
+    id: 'cosa', level: 16, es: 'cosa', article: 'la', pos: 'noun', syl: '*co*-sa',
+    en: ['thing'], de: ['Sache', 'Ding'],
+    forms: ['cosas'],
+    note: {
+      en: 'Stands for anything whose name you do not know: ¿cómo se llama esta cosa?',
+      de: 'Steht für alles, dessen Namen man nicht kennt: ¿cómo se llama esta cosa?',
+    },
+  },
+  {
+    id: 'tipo', level: 16, es: 'tipo', article: 'el', pos: 'noun', syl: '*ti*-po',
+    en: ['kind', 'type', 'sort'], de: ['Art', 'Typ'],
+    forms: ['tipos'],
+    note: {
+      en: 'A good way to ask back: ¿qué tipo de música? In casual speech un tipo is also "a guy".',
+      de: 'Eine gute Rückfrage: ¿qué tipo de música? Umgangssprachlich ist un tipo auch „ein Typ“.',
+    },
+  },
+  {
+    id: 'favorito', level: 16, es: 'favorito', pos: 'adjective', syl: 'fa-vo-*ri*-to',
+    en: ['favourite', 'favorite'], de: ['Lieblings-'],
+    feminine: 'favorita', forms: ['favoritos', 'favoritas'],
+    hints: [{ en: 'el libro', de: 'el libro' }, { en: 'la canción', de: 'la canción' }],
+    note: {
+      en: 'Stands after the noun: mi canción favorita.',
+      de: 'Steht nach dem Nomen: mi canción favorita.',
+    },
+  },
+  {
+    id: 'nervioso', level: 16, es: 'nervioso', pos: 'adjective', syl: 'ner-*vio*-so',
+    en: ['nervous'], de: ['nervös', 'aufgeregt'],
+    feminine: 'nerviosa', forms: ['nerviosos', 'nerviosas'],
+    hints: [{ en: 'a man', de: 'ein Mann' }, { en: 'a woman', de: 'eine Frau' }],
+    note: {
+      en: 'With estar, because it passes: estoy nervioso.',
+      de: 'Mit estar, weil es vorübergeht: estoy nervioso.',
+    },
+  },
+  {
+    id: 'listo', level: 16, es: 'listo', pos: 'adjective', syl: '*lis*-to',
+    en: ['ready'], de: ['fertig', 'bereit'],
+    feminine: 'lista', forms: ['listos', 'listas'],
+    hints: [{ en: 'a man', de: 'ein Mann' }, { en: 'a woman', de: 'eine Frau' }],
+    note: {
+      en: 'With estar it means ready: ¿estás lista? With ser it means clever. Alone, ¡listo! says "done!". Teachers ask the class: ¿listos?',
+      de: 'Mit estar heißt es „fertig, bereit“: ¿estás lista? Mit ser heißt es „schlau“. Allein sagt ¡listo! „fertig!“. Im Kurs hört man: ¿listos?',
+    },
+  },
+
+  // ── Level 17: Opinions ──────────────────────────────────────────────────────
+  {
+    id: 'opinion', level: 17, es: 'opinión', article: 'la', pos: 'noun', syl: 'o-pi-*nión*',
+    en: ['opinion'], de: ['Meinung'],
+    forms: ['opiniones'],
+    note: {
+      en: 'En mi opinión opens a statement, as in English. Plural without accent: opiniones.',
+      de: 'En mi opinión leitet eine Aussage ein: meiner Meinung nach. Mehrzahl ohne Akzent: opiniones.',
+    },
+  },
+  {
+    id: 'pensar', level: 17, es: 'pensar', pos: 'verb', syl: 'pen-*sar*',
+    en: ['to think'], de: ['denken', 'nachdenken'],
+    hint: { en: 'to use your head', de: 'den Kopf benutzen' },
+    forms: ['pienso', 'piensas', 'piensa', 'pensamos', 'piensan'],
+    note: {
+      en: 'To use your head, and to have an opinion: ¿qué piensas de la clase? To think about someone takes en: pienso en ti. The e becomes ie when it is stressed.',
+      de: 'Den Kopf benutzen, und eine Meinung haben: ¿qué piensas de la clase? An jemanden denken steht mit en: pienso en ti. Das e wird zu ie, wenn es betont ist.',
+    },
+  },
+  {
+    id: 'parecer', level: 17, es: 'parecer', pos: 'verb', syl: 'pa-re-*cer*',
+    en: ['to seem'], de: ['scheinen', 'wirken'],
+    forms: ['parezco', 'pareces', 'parece', 'parecemos', 'parecen'],
+    note: {
+      en: 'Mostly used like gustar: me parece bien, it seems good to me, I think it is good. For several things it is parecen. The yo form is parezco.',
+      de: 'Meist wie gustar gebraucht: me parece bien, es scheint mir gut, ich finde es gut. Bei mehreren Dingen heißt es parecen. Die yo-Form ist parezco.',
+    },
+  },
+  {
+    id: 'que-te-parece', level: 17, es: '¿qué te parece …?', pos: 'phrase',
+    en: ['what do you think of …?', 'how do you like …?'], de: ['wie findest du …?', 'was hältst du von …?'],
+    parts: [
+      { es: 'qué', en: 'what', de: 'was' },
+      { es: 'te', en: 'to you', de: 'dir' },
+      { es: 'parece', en: 'it seems', de: 'es scheint', form: { en: 'él/ella form of parecer', de: 'él/ella-Form von parecer' } },
+    ],
+    literal: { en: 'what to-you seems …?', de: 'was dir scheint …?' },
+    note: {
+      en: 'Asks for an opinion. After the event it is ¿qué te pareció? The answer starts with me: me parece interesante.',
+      de: 'Fragt nach einer Meinung. Hinterher heißt es ¿qué te pareció? Die Antwort beginnt mit me: me parece interesante.',
+    },
+  },
+  {
+    id: 'que-than', level: 17, es: 'que', pos: 'conjunction', syl: '*que*',
+    en: ['than'], de: ['als'],
+    hint: { en: 'in a comparison', de: 'in einem Vergleich' },
+    note: {
+      en: 'In a comparison: más alto que yo, taller than me. The same word as que, that.',
+      de: 'In einem Vergleich: más alto que yo, größer als ich. Dasselbe Wort wie que, dass.',
+    },
+  },
+  {
+    id: 'tan', level: 17, es: 'tan', pos: 'adverb', syl: '*tan*',
+    en: ['so', 'as'], de: ['so'],
+    hint: { en: 'before an adjective', de: 'vor einem Adjektiv' },
+    note: {
+      en: 'Stands before an adjective or adverb: no es tan fácil. With como it compares two equal things: tan alto como tú. Before a noun or alone it is tanto.',
+      de: 'Steht vor einem Adjektiv oder Adverb: no es tan fácil. Mit como vergleicht es zwei gleiche Dinge: tan alto como tú. Vor einem Nomen oder allein heißt es tanto.',
+    },
+  },
+  {
+    id: 'como-like', level: 17, es: 'como', pos: 'conjunction', syl: '*co*-mo',
+    en: ['like', 'as'], de: ['wie'],
+    hint: { en: 'in a comparison', de: 'in einem Vergleich' },
+    note: {
+      en: 'Compares: baila como un profesor. Without an accent, unlike cómo in a question. The same spelling is also "I eat".',
+      de: 'Vergleicht: baila como un profesor. Ohne Akzent, anders als cómo in einer Frage. Genauso geschrieben wird auch „ich esse“.',
+    },
+  },
+  {
+    id: 'peor', level: 17, es: 'peor', pos: 'adjective', syl: 'pe-*or*',
+    en: ['worse'], de: ['schlechter', 'schlimmer'],
+    forms: ['peores'],
+    note: {
+      en: 'The "more" form of malo and mal, without más. The partner of mejor. With the article it is "the worst": el peor día.',
+      de: 'Die Steigerung von malo und mal, ohne más. Das Gegenstück zu mejor. Mit Artikel heißt es „der schlechteste“: el peor día.',
+    },
+  },
+  {
+    id: 'malo', level: 17, es: 'malo', pos: 'adjective', syl: '*ma*-lo',
+    en: ['bad'], de: ['schlecht'],
+    hint: { en: 'describes a thing or person', de: 'beschreibt eine Sache oder Person' },
+    feminine: 'mala', forms: ['malos', 'malas', 'mal'],
+    hints: [{ en: 'el café', de: 'el café' }, { en: 'la idea', de: 'la idea' }],
+    note: {
+      en: 'Describes a noun, while mal describes how something is done. Before a masculine noun it shortens to mal: un mal día.',
+      de: 'Beschreibt ein Nomen, während mal beschreibt, wie etwas getan wird. Vor einem männlichen Nomen wird es zu mal: un mal día.',
+    },
+  },
+  {
+    id: 'igual', level: 17, es: 'igual', pos: 'adjective', syl: 'i-*gual*',
+    en: ['equal', 'the same'], de: ['gleich'],
+    forms: ['iguales'],
+    note: {
+      en: 'Two things that are alike: son iguales. Igual que is "the same as". In answers igual can also mean "likewise".',
+      de: 'Zwei Dinge, die sich gleichen: son iguales. Igual que heißt „genauso wie“. In Antworten kann igual auch „gleichfalls“ heißen.',
+    },
+  },
+  {
+    id: 'me-da-igual', level: 17, es: 'me da igual', pos: 'phrase',
+    en: ['I don\'t mind', 'it\'s all the same to me'], de: ['mir ist es egal', 'mir egal'],
+    parts: [
+      { es: 'me', en: 'to me', de: 'mir' },
+      { es: 'da', en: 'it gives', de: 'es gibt', form: { en: 'él/ella form of dar', de: 'él/ella-Form von dar' } },
+      { es: 'igual', en: 'the same', de: 'gleich' },
+    ],
+    literal: { en: 'to-me it-gives the same', de: 'mir es-gibt gleich' },
+    note: {
+      en: 'For leaving the choice to others. Said friendly, it is polite. Said flatly, it can sound like "I don\'t care".',
+      de: 'Um anderen die Wahl zu lassen. Freundlich gesagt ist es höflich, trocken gesagt klingt es gleichgültig.',
+    },
+  },
+  {
+    id: 'mismo', level: 17, es: 'mismo', pos: 'adjective', syl: '*mis*-mo',
+    en: ['same'], de: ['selbe', 'gleiche'],
+    feminine: 'misma', forms: ['mismos', 'mismas'],
+    hints: [{ en: 'el día', de: 'el día' }, { en: 'la canción', de: 'la canción' }],
+    note: {
+      en: 'Stands before the noun, with the article: el mismo día, la misma canción. Lo mismo is "the same thing".',
+      de: 'Steht vor dem Nomen, mit Artikel: el mismo día, la misma canción. Lo mismo heißt „dasselbe“.',
+    },
+  },
+  {
+    id: 'preferir', level: 17, es: 'preferir', pos: 'verb', syl: 'pre-fe-*rir*',
+    en: ['to prefer'], de: ['lieber mögen', 'bevorzugen'],
+    forms: ['prefiero', 'prefieres', 'prefiere', 'preferimos', 'prefieren'],
+    past: ['preferí', 'preferiste', 'prefirió', 'preferimos', 'prefirieron'],
+    note: {
+      en: 'Followed by a thing or by a verb in its basic form: prefiero bailar. The e becomes ie when it is stressed, and in the past él says prefirió.',
+      de: 'Danach folgt eine Sache oder ein Verb in der Grundform: prefiero bailar. Das e wird zu ie, wenn es betont ist, und in der Vergangenheit heißt es bei él prefirió.',
+    },
+  },
+  {
+    id: 'importante', level: 17, es: 'importante', pos: 'adjective', syl: 'im-por-*tan*-te',
+    en: ['important'], de: ['wichtig'],
+    forms: ['importantes'],
+    note: {
+      en: 'One form for masculine and feminine. Lo más importante is "the most important thing".',
+      de: 'Eine Form für männlich und weiblich. Lo más importante heißt „das Wichtigste“.',
+    },
+  },
+  {
+    id: 'eso', level: 17, es: 'eso', pos: 'pronoun', syl: '*e*-so',
+    en: ['that'], de: ['das'],
+    hint: { en: 'that thing, what you said', de: 'das da, was du gesagt hast' },
+    note: {
+      en: 'Points back to something that was said or shown, without naming it: eso no es verdad. Esto is "this". With a noun it changes: ese libro, esa canción.',
+      de: 'Weist auf etwas Gesagtes oder Gezeigtes, ohne es zu nennen: eso no es verdad. Esto heißt „dies hier“. Vor einem Nomen verändert es sich: ese libro, esa canción.',
+    },
+  },
+  {
+    id: 'por-eso', level: 17, es: 'por eso', pos: 'phrase',
+    en: ['that\'s why', 'that is why', 'therefore'], de: ['deshalb', 'darum'],
+    parts: [
+      { es: 'por', en: 'because of', de: 'wegen' },
+      { es: 'eso', en: 'that', de: 'das' },
+    ],
+    literal: { en: 'because-of that', de: 'wegen das' },
+    note: {
+      en: 'Gives the result, while porque gives the reason: estoy enfermo, por eso no voy.',
+      de: 'Nennt die Folge, während porque den Grund nennt: estoy enfermo, por eso no voy.',
+    },
+  },
+  {
+    id: 'aunque', level: 17, es: 'aunque', pos: 'conjunction', syl: '*aun*-que',
+    en: ['although', 'even though', 'though'], de: ['obwohl'],
+    note: {
+      en: 'Joins two sentences that do not quite fit: me gustó, aunque fue difícil. It can also come first.',
+      de: 'Verbindet zwei Sätze, die nicht ganz zusammenpassen: me gustó, aunque fue difícil. Es kann auch am Anfang stehen.',
+    },
+  },
+  {
+    id: 'tienes-razon', level: 17, es: 'tienes razón', pos: 'phrase',
+    en: ['you are right'], de: ['du hast recht'],
+    parts: [
+      { es: 'tienes', en: 'you have', de: 'du hast', person: 'tú', form: { en: 'tú form of tener', de: 'tú-Form von tener' } },
+      { es: 'razón', en: 'reason, right', de: 'Recht, Vernunft', form: { en: 'la razón', de: 'la razón' } },
+    ],
+    literal: { en: 'you-have reason', de: 'du-hast Vernunft' },
+    note: {
+      en: 'Being right is something you have in Spanish, like being hungry. I am right: tengo razón.',
+      de: 'Recht hat man im Spanischen, genau wie im Deutschen. Ich habe recht: tengo razón.',
+    },
+  },
+  {
+    id: 'sobre-todo', level: 17, es: 'sobre todo', pos: 'phrase',
+    en: ['especially', 'above all', 'mainly'], de: ['vor allem'],
+    parts: [
+      { es: 'sobre', en: 'above, on', de: 'über, auf' },
+      { es: 'todo', en: 'everything', de: 'alles' },
+    ],
+    literal: { en: 'above everything', de: 'über alles' },
+    note: {
+      en: 'Picks out the most important thing: me gusta la comida, sobre todo el arroz.',
+      de: 'Hebt das Wichtigste hervor: me gusta la comida, sobre todo el arroz.',
+    },
+  },
+  {
+    id: 'bastante', level: 17, es: 'bastante', pos: 'adverb', syl: 'bas-*tan*-te',
+    en: ['quite', 'fairly', 'pretty', 'enough'], de: ['ziemlich', 'genug'],
+    forms: ['bastantes'],
+    note: {
+      en: 'Between un poco and muy: bastante difícil. Before a noun it means "enough" or "quite a lot": bastante tiempo.',
+      de: 'Zwischen un poco und muy: bastante difícil. Vor einem Nomen heißt es „genug“ oder „ziemlich viel“: bastante tiempo.',
+    },
+  },
+  {
+    id: 'fuerte', level: 17, es: 'fuerte', pos: 'adjective', syl: '*fuer*-te',
+    en: ['strong', 'loud'], de: ['stark', 'laut'],
+    forms: ['fuertes'],
+    note: {
+      en: 'A strong person, a strong coffee, and loud music: la música está muy fuerte.',
+      de: 'Eine starke Person, ein starker Kaffee, und laute Musik: la música está muy fuerte.',
+    },
+  },
+  {
+    id: 'largo', level: 17, es: 'largo', pos: 'adjective', syl: '*lar*-go',
+    en: ['long'], de: ['lang'],
+    feminine: 'larga', forms: ['largos', 'largas'],
+    hints: [{ en: 'el libro', de: 'el libro' }, { en: 'la película', de: 'la película' }],
+    note: {
+      en: 'Careful, it is not "large", which is grande. The opposite is corto.',
+      de: 'Nicht mit grande, groß, verwechseln. Das Gegenteil ist corto.',
+    },
+  },
+  {
+    id: 'corto', level: 17, es: 'corto', pos: 'adjective', syl: '*cor*-to',
+    en: ['short'], de: ['kurz'],
+    feminine: 'corta', forms: ['cortos', 'cortas'],
+    hints: [{ en: 'el libro', de: 'el libro' }, { en: 'la película', de: 'la película' }],
+    note: {
+      en: 'For things and for time: una canción corta. A person who is not tall is bajo, not corto.',
+      de: 'Für Dinge und für die Zeit: una canción corta. Eine Person, die nicht groß ist, ist bajo, nicht corto.',
+    },
+  },
+  {
+    id: 'grupo', level: 17, es: 'grupo', article: 'el', pos: 'noun', syl: '*gru*-po',
+    en: ['group', 'band'], de: ['Gruppe', 'Band'],
+    forms: ['grupos'],
+    note: {
+      en: 'A group of people, and also a band. Masculine: el grupo.',
+      de: 'Eine Gruppe von Menschen, und auch eine Band. Männlich: el grupo.',
+    },
+  },
+  {
+    id: 'horrible', level: 17, es: 'horrible', pos: 'adjective', syl: 'ho-*rri*-ble',
+    en: ['horrible', 'awful'], de: ['schrecklich', 'furchtbar'],
+    forms: ['horribles'],
+    note: {
+      en: 'The opposite end from genial. One form for masculine and feminine. The h is silent.',
+      de: 'Das andere Ende von genial. Eine Form für männlich und weiblich. Das h ist stumm.',
+    },
+  },
+  {
+    id: 'vale-la-pena', level: 17, es: 'vale la pena', pos: 'phrase',
+    en: ['it\'s worth it', 'it is worth it'], de: ['es lohnt sich'],
+    parts: [
+      { es: 'vale', en: 'it is worth', de: 'es ist wert', form: { en: 'él/ella form of valer', de: 'él/ella-Form von valer' } },
+      { es: 'la', en: 'the', de: 'die' },
+      { es: 'pena', en: 'trouble, sorrow', de: 'Mühe, Kummer', form: { en: 'la pena, as in ¡qué pena!', de: 'la pena, wie in ¡qué pena!' } },
+    ],
+    literal: { en: 'it-is-worth the trouble', de: 'es-ist-wert die Mühe' },
+    note: {
+      en: 'For a workshop, a trip, a film. With a verb: vale la pena ir. The opposite: no vale la pena.',
+      de: 'Für einen Workshop, eine Reise, einen Film. Mit einem Verb: vale la pena ir. Das Gegenteil: no vale la pena.',
+    },
+  },
+  {
+    id: 'recomendar', level: 17, es: 'recomendar', pos: 'verb', syl: 're-co-men-*dar*',
+    en: ['to recommend'], de: ['empfehlen'],
+    forms: ['recomiendo', 'recomiendas', 'recomienda', 'recomendamos', 'recomiendan'],
+    note: {
+      en: 'With me and te for the person: ¿qué me recomiendas? The e becomes ie when it is stressed: recomiendo.',
+      de: 'Mit me und te für die Person: ¿qué me recomiendas? Das e wird zu ie, wenn es betont ist: recomiendo.',
+    },
+  },
+  {
+    id: 'me-interesa', level: 17, es: 'me interesa …', pos: 'phrase',
+    en: ['I am interested in …', '… interests me'], de: ['mich interessiert …', 'ich interessiere mich für …'],
+    forms: ['me interesan', 'te interesa', 'te interesan'],
+    parts: [
+      { es: 'me', en: 'me', de: 'mich' },
+      { es: 'interesa', en: 'interests', de: 'interessiert', form: { en: 'él/ella form of interesar', de: 'él/ella-Form von interesar' } },
+    ],
+    literal: { en: 'me interests …', de: 'mich interessiert …' },
+    note: {
+      en: 'Works like me gusta: the thing does the interesting. For several things: me interesan.',
+      de: 'Funktioniert wie me gusta: Die Sache interessiert mich. Bei mehreren Dingen: me interesan.',
+    },
+  },
+  {
+    id: 'parte', level: 17, es: 'parte', article: 'la', pos: 'noun', syl: '*par*-te',
+    en: ['part'], de: ['Teil'],
+    forms: ['partes'],
+    note: {
+      en: 'Feminine: la mejor parte, the best part.',
+      de: 'Weiblich: la mejor parte, der beste Teil.',
+    },
+  },
+  {
+    id: 'al-final', level: 17, es: 'al final', pos: 'phrase',
+    en: ['in the end', 'at the end'], de: ['am Ende', 'zum Schluss'],
+    parts: [
+      { es: 'al', en: 'to the, at the', de: 'zum, am', form: { en: 'a and el in one word', de: 'a und el in einem Wort' } },
+      { es: 'final', en: 'end', de: 'Ende', form: { en: 'el final', de: 'el final' } },
+    ],
+    literal: { en: 'at-the end', de: 'am Ende' },
+    note: {
+      en: 'For how a story ends. At the end of something takes de: al final de la clase.',
+      de: 'Für den Ausgang einer Geschichte. Am Ende von etwas steht mit de: al final de la clase.',
     },
   },
 ];

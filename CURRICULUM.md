@@ -44,12 +44,12 @@ ideas and decisions from the chat are collected here. Tasks that follow from the
 - The device voice is the only audio the site has: one synthetic voice, no real speakers.
 - Saved for each word and phrase: when it was met, its place on the review ladder, the next
   review day, on how many days it was recalled, and whether it is learned.
-- Content so far: levels 1 to 14 with 432 words and phrases, 577 sentences, 54 grammar
-  topics and 14 texts for focused practice.
+- Content so far: levels 1 to 17 with 513 words and phrases, 788 sentences, 70 grammar
+  topics and 17 texts for focused practice.
 
 ## Built so far
 
-State of 2026-12-27. Levels 1 to 14 are written, and the session system below is live.
+State of 2026-12-30. Levels 1 to 17 are written, which is all of part 1, and the session system below is live.
 
 **Works as described under "Method":** sessions without a calendar, reviews first, the two
 switches, the exercise types review, new, listen, build and fluency, the rules for
@@ -94,7 +94,7 @@ progress including the level check and stepping back, and a mission per level.
   `js/progress.js` for the checks, without a button.
 
 **Not built yet:** islands, a note field for the missions, the personal word
-list, Latin American listening, and levels 4 to 17.
+list, Latin American listening, and part 2.
 
 ## Method
 
@@ -191,7 +191,7 @@ For when there is more time and quiet: longer tasks that need concentration, on 
 on the screen. The reasons are in findings 16 to 27.
 
 **State on 2026-12-27:** the concept is decided and a first version is built: the six
-steps below, with one text for each of levels 1 to 14. The further task types are not built.
+steps below, with one text for each of levels 1 to 17. The further task types are not built.
 
 ### Decisions
 
@@ -319,8 +319,32 @@ Further task types, mixed in over time:
 
 ## Level plan, second draft
 
-Levels 1 to 14 are written. The others are still a plan. What changed against the plan
-while writing stage E:
+All 17 levels of part 1 are written.
+
+What changed while writing stages F and G (levels 15 to 17):
+- **Level 15** has 19 items instead of about 30: 15 words and 4 phrases. More than half are
+  dance words, the rest is useful everywhere (conmigo, contigo, dar, principio, seguir, con
+  permiso, no te preocupes). It has 64 sentences, because the level is about combining
+  known words. The Spanish comes from general knowledge and the sources in finding 14, not
+  yet from the learner's own classes.
+- **dar** is a word of its own there, because dame (level 9) and da una vuelta both come
+  from it. **no me sale** is an entry, me sale and ya me sale follow from it.
+- **Casino calls** are a table for looking up, with what the words mean. Only dame and dile
+  que no are vocabulary. The follow-up of a call differs between schools, and the page says so.
+- The four topics of level 15 collect phrases by situation (at a social, in class). Only
+  conmigo and contigo are new as grammar.
+- **Level 16** adds what a conversation needs besides reactions: mí and ti (¿y a ti?, a mí
+  también), cuando without an accent, and the small words that win time (pues, a ver, es que).
+- **Level 17** adds the word que in the sense of "who, which" (la película que vi). It costs
+  no new word and makes longer sentences possible.
+- **que** (than) and **como** (like) are spelled like words from earlier levels, so sentences
+  that compare name them in `needs`. Otherwise they would open too early. The same goes for
+  la mejor clase (needs peor, whose note explains "the worst") and me cuentas (needs contar,
+  because cuentas is also the plural of la cuenta).
+- tú, ¿y tú?, creer and que (that) got a hint, because ti, ¿y a ti?, pensar and eso share
+  their translation.
+
+What changed while writing stage E:
 - **Forms of the past are items of their own** where they carry a pattern or are irregular
   and frequent: trabajé, trabajaste, trabajó and comí, comiste, comió as the two models,
   then fui, fuiste, fue, estuve, estuvo, hice, hiciste, tuve, vi, hubo. The learner recalls
@@ -534,7 +558,7 @@ count per day, and the learning day changes at 4 in the morning.
 time, family and friends, work and free time, my day), each with about 30 words and
 phrases, sentences, grammar topics and a text for focused practice. Stage C (levels 8
 to 10) followed on the same day. Stage D (levels 11 and 12) followed on 2026-12-28. Stage E (levels 13 and 14, the
-past) followed on 2026-12-30. The dance level 15 is next.
+past) and stages F and G (levels 15 to 17) followed on 2026-12-30.
 
 **What the mix gives.** With ideas 1 and 2, a learner with a lot of time can meet two
 levels on the first day and, from the second day on, pass about one level a day. The
@@ -580,8 +604,7 @@ and 2.
 
 - [ ] After using it for a while: are the numbers right? Three days to learn, 80 and 60
       percent, the review gaps, five new items, the size of a session.
-- [ ] Does the second draft of the level plan fit for levels 4 to 17? Which everyday
-      topics are missing?
+- [ ] Which everyday topics are missing in levels 1 to 17? They would come first in part 2.
 - [ ] Is level 15 the right place for the dance level? It comes after the past tenses, so
       sentences like "Me gustó mucho" are possible.
 - [ ] Which phrases are really used in the learner's classes and socials?
@@ -616,8 +639,8 @@ and 2.
   - Where the English leaves the gender open, the question says which form is wanted. The
     learner asked how to know that "my friend" means amiga. Accepting both forms was the
     first answer, but it would let one form be practised only (learner's objection, 2026-12-30).
-    Now 37 sentences have a version for a man and one for a woman, each with a hint (to a
-    woman). They are asked in turn, and after a miss the same one comes again. The 49
+    Now 49 sentences have a version for a man and one for a woman, each with a hint (to a
+    woman). They are asked in turn, and after a miss the same one comes again. The 59
     words with two forms, and the phrase este es …, work the same way: friend (a woman), expensive (la cerveza),
     sister. This replaces the earlier rule that either form counts.
 - **2026-12-30, track record:** a calendar of one month shows one square per day, in the colour of
@@ -891,11 +914,17 @@ words (dame, pelota "ball", candela "flame").
 *Consequence:* useful words for practising, and commands can come as fixed phrases long
 before the grammar behind them, which school courses teach late.
 *Decided: dance words stay a small part of the content, see Decisions.*
+Meanings of the calls used in level 15: guapea comes from guapear, in Cuba "to act with
+swagger"; enchufla is given as "plug"; setenta is seventy, sombrero is hat; vacílala is
+given as "check her out". The lists are kept by dancers and do not always agree.
 The lists are general vocabulary pages. Usage differs by teacher and style.
 Sources: [dance vocabulary](https://www.spanish.academy/blog/80-dance-vocabulary-words-in-spanish/),
 [dance terms](https://www.fluentu.com/blog/spanish/spanish-dance-terms/),
 [Rueda de Casino](https://en.wikibooks.org/wiki/Rueda_de_Casino),
-[rueda culture](https://rueda.casino/rueda/rueda-culture/)
+[rueda culture](https://rueda.casino/rueda/rueda-culture/),
+[guapea](https://sonycasino.com/2023/10/19/rethinking-guapea-in-casino-dancing-from-meaning-to-musicality/),
+[enchufla](https://ruedawiki.org/rueda/index.php/Enchufla_con_Mambo),
+[term list](https://salsaselfie.com/list-of-dance-terms-in-cuban-salsa-casino/)
 
 **15. Technical: checking speech in the browser.** Speech recognition works in Chrome,
 where the audio is sent to a web service, and in Safari from 14.1 with Siri enabled, but

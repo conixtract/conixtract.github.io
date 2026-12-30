@@ -1782,4 +1782,517 @@ export const grammar = [
       ] },
     ],
   },
+  // ── Level 15 ─────────────────────────────────────────────────────────────
+  {
+    id: 'at-a-social', level: 15, words: ['baile', 'conmigo', 'contigo', 'no-te-preocupes', 'con-permiso', 'bailamos', 'guiar', 'seguir'],
+    title: { en: 'At a social: what to say', de: 'Beim Tanzabend: was man sagt' },
+    summary: { en: 'asking for a dance, saying no, thanking, saying sorry', de: 'auffordern, absagen, danken, sich entschuldigen' },
+    blocks: [
+      { table: {
+        head: [{ en: 'to do this', de: 'Absicht' }, { en: 'say', de: 'sagen' }, { en: 'meaning', de: 'Bedeutung' }],
+        rows: [
+          [{ en: 'ask for a dance', de: 'auffordern' }, '¿Bailamos?', { en: 'Shall we dance?', de: 'Tanzen wir?' }],
+          [{ en: 'ask for a dance', de: 'auffordern' }, '¿Quieres bailar conmigo?', { en: 'Do you want to dance with me?', de: 'Möchtest du mit mir tanzen?' }],
+          [{ en: 'settle the roles', de: 'Rollen klären' }, '¿Guías o sigues?', { en: 'Do you lead or follow?', de: 'Führst du oder folgst du?' }],
+          [{ en: 'say yes', de: 'zusagen' }, 'Sí, claro.', { en: 'Yes, of course.', de: 'Ja, klar.' }],
+          [{ en: 'say no', de: 'absagen' }, 'Ahora no, gracias. ¿Más tarde?', { en: 'Not now, thank you. Later?', de: 'Jetzt nicht, danke. Später?' }],
+          [{ en: 'say sorry', de: 'sich entschuldigen' }, 'Perdón, ¿estás bien?', { en: 'Sorry, are you okay?', de: 'Entschuldigung, alles in Ordnung?' }],
+          [{ en: 'answer it', de: 'darauf antworten' }, 'No te preocupes.', { en: 'Don\'t worry.', de: 'Mach dir keine Sorgen.' }],
+          [{ en: 'pay a compliment', de: 'ein Kompliment machen' }, 'Me gusta bailar contigo.', { en: 'I like dancing with you.', de: 'Ich tanze gern mit dir.' }],
+          [{ en: 'thank', de: 'danken' }, 'Gracias por el baile.', { en: 'Thank you for the dance.', de: 'Danke für den Tanz.' }],
+          [{ en: 'get through the crowd', de: 'durch die Menge kommen' }, 'Con permiso.', { en: 'Excuse me, may I get past?', de: 'Darf ich mal durch?' }],
+        ],
+      } },
+      { p: {
+        en: 'A no is easier to hear with a reason or an offer behind it: ahora no, estoy cansado, or quizás la próxima canción.',
+        de: 'Ein Nein klingt freundlicher mit einem Grund oder einem Angebot dahinter: ahora no, estoy cansado, oder quizás la próxima canción.',
+      } },
+      { p: {
+        en: 'For the talk between two songs you already have everything: ¿de dónde eres?, ¿desde hace cuánto tiempo bailas?, ¿vienes mucho por aquí?',
+        de: 'Für das Gespräch zwischen zwei Liedern hast du schon alles: ¿de dónde eres?, ¿desde hace cuánto tiempo bailas?, ¿vienes mucho por aquí?',
+      } },
+      { examples: [
+        { es: '¿Bailas conmigo?', en: 'Will you dance with me?', de: 'Tanzt du mit mir?' },
+        { es: 'Quizás la próxima canción.', en: 'Maybe the next song.', de: 'Vielleicht das nächste Lied.' },
+        { es: 'Gracias por el baile.', en: 'Thank you for the dance.', de: 'Danke für den Tanz.' },
+      ] },
+    ],
+  },
+  {
+    id: 'in-class', level: 15, words: ['no-me-sale', 'vuelta', 'dar', 'ritmo', 'basico', 'principio', 'seguir', 'cadera', 'rodilla', 'nivel', 'principiante'],
+    title: { en: 'In class: what you hear and what you say', de: 'Im Kurs: was man hört und was man sagt' },
+    summary: { en: 'the teacher\'s short instructions, and how to ask when something does not work', de: 'die kurzen Anweisungen im Kurs, und wie man fragt, wenn etwas nicht klappt' },
+    blocks: [
+      { p: {
+        en: 'What you hear. The left column is said to one person, the middle one to the whole class. You only need to recognise the group forms.',
+        de: 'Was man hört. Die linke Spalte gilt einer Person, die mittlere der ganzen Gruppe. Die Gruppenformen musst du nur erkennen.',
+      } },
+      { table: {
+        head: [{ en: 'to one person', de: 'an eine Person' }, { en: 'to the class', de: 'an die Gruppe' }, { en: 'meaning', de: 'Bedeutung' }],
+        rows: [
+          ['Escucha el ritmo.', 'Escuchen el ritmo.', { en: 'Listen to the rhythm.', de: 'Hör auf den Rhythmus.' }],
+          ['Sigue.', 'Sigan.', { en: 'Keep going.', de: 'Mach weiter.' }],
+          ['Da una vuelta.', 'Den una vuelta.', { en: 'Do a turn.', de: 'Mach eine Drehung.' }],
+          ['Da un paso atrás.', 'Den un paso atrás.', { en: 'Take a step back.', de: 'Mach einen Schritt zurück.' }],
+          ['Mueve la cadera.', 'Muevan la cadera.', { en: 'Move your hips.', de: 'Beweg die Hüfte.' }],
+          ['Cambia de pareja.', 'Cambien de pareja.', { en: 'Change partners.', de: 'Wechsle den Partner.' }],
+          ['Otra vez desde el principio.', 'Otra vez desde el principio.', { en: 'Again from the beginning.', de: 'Noch einmal von Anfang an.' }],
+        ],
+      } },
+      { p: {
+        en: 'What you say when something does not work. No me sale is the phrase for it: the step does not "come out" of you.',
+        de: 'Was man sagt, wenn etwas nicht klappt. Die Wendung dafür ist no me sale: Der Schritt „kommt nicht heraus“.',
+      } },
+      { table: {
+        head: [{ en: 'say', de: 'sagen' }, { en: 'meaning', de: 'Bedeutung' }],
+        rows: [
+          ['No me sale la vuelta.', { en: 'I can\'t get the turn right.', de: 'Die Drehung klappt bei mir nicht.' }],
+          ['¿Con qué pie empiezo?', { en: 'Which foot do I start with?', de: 'Mit welchem Fuß fange ich an?' }],
+          ['¿Puedes hacer el paso más lento?', { en: 'Can you do the step more slowly?', de: 'Kannst du den Schritt langsamer machen?' }],
+          ['¿Me enseñas la vuelta otra vez?', { en: 'Will you show me the turn again?', de: 'Zeigst du mir die Drehung noch einmal?' }],
+          ['¡Ya me sale!', { en: 'Now I can do it!', de: 'Jetzt klappt es!' }],
+        ],
+      } },
+      { examples: [
+        { es: 'Este paso no me sale.', en: 'I can\'t get this step right.', de: 'Dieser Schritt klappt bei mir nicht.' },
+        { es: 'Empezamos en el uno.', en: 'We start on one.', de: 'Wir fangen auf der Eins an.' },
+        { es: 'Es un taller para principiantes.', en: 'It is a workshop for beginners.', de: 'Es ist ein Workshop für Anfänger.' },
+      ] },
+    ],
+  },
+  {
+    id: 'casino-calls', level: 15, words: ['dile-que-no', 'dame', 'decir', 'dar'],
+    title: { en: 'Casino calls, word for word', de: 'Ansagen im Casino, Wort für Wort' },
+    summary: { en: 'dame, dile que no, enchufla, setenta: what the names mean', de: 'dame, dile que no, enchufla, setenta: was die Namen bedeuten' },
+    blocks: [
+      { p: {
+        en: 'In Cuban salsa and in rueda de casino, figures are called out by name. The names are ordinary Spanish words. This table is for looking up, the names are not part of the exercises, apart from dame and dile que no.',
+        de: 'In der kubanischen Salsa und in der Rueda de Casino werden Figuren mit Namen angesagt. Die Namen sind normale spanische Wörter. Die Tabelle ist zum Nachschlagen, in den Übungen kommen nur dame und dile que no vor.',
+      } },
+      { table: {
+        head: [{ en: 'call', de: 'Ansage' }, { en: 'the words mean', de: 'die Wörter bedeuten' }, { en: 'what happens', de: 'was passiert' }],
+        rows: [
+          ['guapea', { en: 'swagger, show off', de: 'gib an, zeig dich' }, { en: 'the basic step facing each other', de: 'der Grundschritt, einander gegenüber' }],
+          ['dile que no', { en: 'tell her no', de: 'sag ihr nein' }, { en: 'the follower crosses in front to the other side', de: 'die folgende Person geht vorn vorbei auf die andere Seite' }],
+          ['dame', { en: 'give me', de: 'gib mir' }, { en: 'the leaders move on to the next partner', de: 'die Führenden gehen weiter zur nächsten Person' }],
+          ['enchufla', { en: 'plug in', de: 'steck ein' }, { en: 'both turn and change places', de: 'beide drehen und tauschen die Plätze' }],
+          ['vacílala', { en: 'check her out', de: 'schau sie dir an' }, { en: 'the follower turns alone in front of the leader', de: 'die folgende Person dreht allein vor der führenden' }],
+          ['sombrero', { en: 'hat', de: 'Hut' }, { en: 'the arms end up behind the heads, like a hat', de: 'die Arme landen hinter den Köpfen, wie ein Hut' }],
+          ['setenta', { en: 'seventy', de: 'siebzig' }, { en: 'a figure with a number as its name', de: 'eine Figur mit einer Zahl als Namen' }],
+        ],
+      } },
+      { p: {
+        en: 'The la at the end of vacílala is "her". It is attached to the verb, like me in dame. The le in dile means "to her" or "to him".',
+        de: 'Das la am Ende von vacílala heißt „sie“. Es hängt am Verb, wie me in dame. Das le in dile heißt „ihr“ oder „ihm“.',
+      } },
+      { p: {
+        en: 'Names and details differ from school to school. If your teacher does it differently, your teacher is right.',
+        de: 'Namen und Einzelheiten unterscheiden sich von Schule zu Schule. Wenn es in deinem Kurs anders ist, gilt dein Kurs.',
+      } },
+      { examples: [
+        { es: 'Después de "dame" viene "dile que no".', en: 'After "dame" comes "dile que no".', de: 'Nach „dame“ kommt „dile que no“.' },
+      ] },
+    ],
+  },
+  {
+    id: 'with-me', level: 15, words: ['conmigo', 'contigo', 'con', 'para-mi'],
+    title: { en: 'With me, with you', de: 'Mit mir, mit dir' },
+    summary: { en: 'conmigo and contigo are one word', de: 'conmigo und contigo sind ein Wort' },
+    blocks: [
+      { p: {
+        en: 'Con joins with "me" and "you" into one word. With all other persons it stays separate.',
+        de: 'Con verschmilzt mit „mir“ und „dir“ zu einem Wort. Bei allen anderen Personen bleibt es getrennt.',
+      } },
+      { table: {
+        head: [{ en: 'Spanish', de: 'Spanisch' }, { en: 'meaning', de: 'Bedeutung' }],
+        rows: [
+          ['conmigo', { en: 'with me', de: 'mit mir' }],
+          ['contigo', { en: 'with you', de: 'mit dir' }],
+          ['con él, con ella', { en: 'with him, with her', de: 'mit ihm, mit ihr' }],
+          ['con nosotros', { en: 'with us', de: 'mit uns' }],
+          ['con ustedes', { en: 'with you all', de: 'mit euch' }],
+        ],
+      } },
+      { examples: [
+        { es: '¿Bailas conmigo?', en: 'Will you dance with me?', de: 'Tanzt du mit mir?' },
+        { es: 'Me gusta bailar contigo.', en: 'I like dancing with you.', de: 'Ich tanze gern mit dir.' },
+        { es: '¿Vienes con nosotros?', en: 'Are you coming with us?', de: 'Kommst du mit uns mit?' },
+      ] },
+    ],
+  },
+
+  // ── Level 16 ─────────────────────────────────────────────────────────────
+  {
+    id: 'reactions', level: 16, words: ['en-serio', 'de-verdad', 'exacto', 'suerte', 'raro', 'me-alegro', 'ojala', 'depende', 'felicidades', 'que-bien', 'que-pena', 'claro'],
+    title: { en: 'Reacting', de: 'Reagieren' },
+    summary: { en: 'one or two words that keep the other person talking', de: 'ein, zwei Wörter, die das Gespräch am Laufen halten' },
+    blocks: [
+      { p: {
+        en: 'A short reaction shows that you are listening, and it gives you time to think of a question.',
+        de: 'Eine kurze Reaktion zeigt, dass du zuhörst, und verschafft dir Zeit für eine Frage.',
+      } },
+      { table: {
+        head: [{ en: 'what you heard', de: 'was du gehört hast' }, { en: 'say', de: 'sagen' }, { en: 'meaning', de: 'Bedeutung' }],
+        rows: [
+          [{ en: 'good news', de: 'gute Nachrichten' }, '¡Qué bien! ¡Me alegro!', { en: 'How nice! I am glad!', de: 'Wie schön! Das freut mich!' }],
+          [{ en: 'a success, a birthday', de: 'Erfolg, Geburtstag' }, '¡Felicidades!', { en: 'Congratulations!', de: 'Herzlichen Glückwunsch!' }],
+          [{ en: 'bad news', de: 'schlechte Nachrichten' }, '¡Qué pena! Lo siento.', { en: 'What a pity! I am sorry.', de: 'Wie schade! Tut mir leid.' }],
+          [{ en: 'something surprising', de: 'etwas Überraschendes' }, '¿En serio? ¿De verdad?', { en: 'Seriously? Really?', de: 'Im Ernst? Wirklich?' }],
+          [{ en: 'something odd', de: 'etwas Seltsames' }, '¡Qué raro!', { en: 'How strange!', de: 'Wie seltsam!' }],
+          [{ en: 'a hope', de: 'eine Hoffnung' }, '¡Ojalá!', { en: 'I hope so!', de: 'Hoffentlich!' }],
+          [{ en: 'you agree', de: 'du stimmst zu' }, 'Exacto. Claro.', { en: 'Exactly. Of course.', de: 'Genau. Klar.' }],
+          [{ en: 'yes and no', de: 'ja und nein' }, 'Depende.', { en: 'It depends.', de: 'Kommt darauf an.' }],
+        ],
+      } },
+      { examples: [
+        { es: '¿En serio? ¡Qué bien!', en: 'Seriously? How nice!', de: 'Im Ernst? Wie schön!' },
+        { es: 'Depende de la música.', en: 'It depends on the music.', de: 'Es kommt auf die Musik an.' },
+        { es: '¡Me alegro mucho!', en: 'I am very glad!', de: 'Das freut mich sehr!' },
+      ] },
+    ],
+  },
+  {
+    id: 'exclamations', level: 16, words: ['suerte', 'raro', 'que', 'que-bien', 'que-pena', 'mas', 'como'],
+    title: { en: 'How nice! What a song!', de: 'Wie schön! Was für ein Lied!' },
+    summary: { en: '¡Qué …! with almost any word', de: '¡Qué …! mit fast jedem Wort' },
+    blocks: [
+      { p: {
+        en: 'One small word builds nearly every exclamation. Qué stands before an adjective, a noun or an adverb, always with an accent.',
+        de: 'Ein kleines Wort bildet fast jeden Ausruf. Qué steht vor einem Adjektiv, einem Nomen oder einem Adverb, immer mit Akzent.',
+      } },
+      { table: {
+        head: [{ en: 'qué with', de: 'qué mit' }, { en: 'example', de: 'Beispiel' }, { en: 'meaning', de: 'Bedeutung' }],
+        rows: [
+          [{ en: 'an adjective', de: 'einem Adjektiv' }, '¡Qué bonito!', { en: 'How pretty!', de: 'Wie schön!' }],
+          [{ en: 'a noun', de: 'einem Nomen' }, '¡Qué suerte!', { en: 'What luck!', de: 'Was für ein Glück!' }],
+          [{ en: 'an adverb', de: 'einem Adverb' }, '¡Qué bien bailas!', { en: 'How well you dance!', de: 'Wie gut du tanzt!' }],
+          [{ en: 'a noun and más', de: 'einem Nomen und más' }, '¡Qué canción más bonita!', { en: 'What a pretty song!', de: 'Was für ein schönes Lied!' }],
+        ],
+      } },
+      { p: {
+        en: 'English needs "how" or "what a". Spanish has only qué, and no word for "a": ¡qué día!, what a day!',
+        de: 'Das Deutsche braucht „wie“ oder „was für ein“. Das Spanische hat nur qué, ohne ein Wort für „ein“: ¡qué día!, was für ein Tag!',
+      } },
+      { examples: [
+        { es: '¡Qué raro!', en: 'How strange!', de: 'Wie seltsam!' },
+        { es: '¡Qué suerte!', en: 'How lucky!', de: 'Was für ein Glück!' },
+        { es: '¡Qué bien bailas!', en: 'How well you dance!', de: 'Wie gut du tanzt!' },
+      ] },
+    ],
+  },
+  {
+    id: 'me-too', level: 16, words: ['a-mi-tambien', 'y-a-ti', 'y-tu', 'mi-me', 'ti', 'tambien', 'tampoco', 'me-gusta', 'me-encanta'],
+    title: { en: 'Me too, me neither, and you?', de: 'Ich auch, ich auch nicht, und du?' },
+    summary: { en: 'yo también or a mí también: it depends on the sentence before', de: 'yo también oder a mí también: Es kommt auf den Satz davor an' },
+    blocks: [
+      { p: {
+        en: 'Soy, tengo and trabajo say "I", so you answer with yo. Me gusta, me encanta and me duele say "to me", so you answer with a mí. German makes the same difference: "ich auch" and "mir auch".',
+        de: 'In soy, tengo und trabajo steckt „ich“, also antwortet man mit yo. In me gusta, me encanta und me duele steckt „mir“, also antwortet man mit a mí. Das Deutsche macht denselben Unterschied: „ich auch“ und „mir auch“.',
+      } },
+      { table: {
+        head: [{ en: 'you hear', de: 'du hörst' }, { en: 'the same for me', de: 'bei mir auch' }, { en: 'not for me', de: 'bei mir nicht' }, { en: 'ask back', de: 'Rückfrage' }],
+        rows: [
+          ['Soy de aquí.', 'Yo también.', 'Yo no.', '¿Y tú?'],
+          ['Me gusta bailar.', 'A mí también.', 'A mí no.', '¿Y a ti?'],
+          ['No soy de aquí.', 'Yo tampoco.', 'Yo sí.', '¿Y tú?'],
+          ['No me gusta bailar.', 'A mí tampoco.', 'A mí sí.', '¿Y a ti?'],
+        ],
+      } },
+      { p: {
+        en: 'Mí and ti are the forms of yo and tú after a small word: para mí, a ti, por ti. A mí can also stand in front of me gusta for emphasis: a mí me gusta la salsa. Me stays in the sentence all the same.',
+        de: 'Mí und ti sind die Formen von yo und tú nach einem kleinen Wort: para mí, a ti, por ti. A mí kann auch zur Betonung vor me gusta stehen: a mí me gusta la salsa. Me bleibt trotzdem im Satz.',
+      } },
+      { examples: [
+        { es: 'Me gusta la bachata. ¿Y a ti?', en: 'I like bachata. And you?', de: 'Ich mag Bachata. Und du?' },
+        { es: 'A mí también me gusta.', en: 'I like it too.', de: 'Mir gefällt es auch.' },
+        { es: 'A mí tampoco me gusta.', en: 'I don\'t like it either.', de: 'Mir gefällt es auch nicht.' },
+        { es: 'Yo tampoco.', en: 'Me neither.', de: 'Ich auch nicht.' },
+      ] },
+    ],
+  },
+  {
+    id: 'asking-back', level: 16, words: ['pregunta', 'preguntar', 'cuentame', 'contar', 'tipo', 'favorito', 'por-que', 'que', 'con', 'desde'], pos: 'question',
+    title: { en: 'Asking back', de: 'Nachfragen' },
+    summary: { en: 'one question for every answer', de: 'zu jeder Antwort eine Frage' },
+    blocks: [
+      { p: {
+        en: 'Pick up one word of what was said and ask about it with a question word. You need no long sentence.',
+        de: 'Greif ein Wort aus dem Gesagten auf und frag mit einem Fragewort danach. Ein langer Satz ist nicht nötig.',
+      } },
+      { table: {
+        head: [{ en: 'you hear', de: 'du hörst' }, { en: 'ask back', de: 'nachfragen' }, { en: 'meaning', de: 'Bedeutung' }],
+        rows: [
+          ['Fui a una fiesta.', '¿Y cómo estuvo?', { en: 'And how was it?', de: 'Und wie war es?' }],
+          ['Escucho mucha música.', '¿Qué tipo de música?', { en: 'What kind of music?', de: 'Was für Musik?' }],
+          ['Hablé con Ana.', '¿De qué hablaron?', { en: 'What did you talk about?', de: 'Worüber habt ihr geredet?' }],
+          ['Bailo salsa.', '¿Desde cuándo?', { en: 'Since when?', de: 'Seit wann?' }],
+          ['No voy al festival.', '¿Por qué no?', { en: 'Why not?', de: 'Warum nicht?' }],
+          ['Estuve en Cuba.', '¡Cuéntame!', { en: 'Tell me about it!', de: 'Erzähl mal!' }],
+          ['Hice varias cosas.', '¿Qué más hiciste?', { en: 'What else did you do?', de: 'Was hast du noch gemacht?' }],
+        ],
+      } },
+      { p: {
+        en: 'A small word stands in front of the question word, never at the end: ¿con quién hablaste?, ¿de qué hablan?, ¿para qué es?',
+        de: 'Ein kleines Wort steht vor dem Fragewort: ¿con quién hablaste?, mit wem, ¿de qué hablan?, worüber, ¿para qué es?, wofür.',
+      } },
+      { p: {
+        en: 'The easiest question of all is to give the same one back: ¿y tú? or ¿y a ti?',
+        de: 'Am einfachsten gibt man dieselbe Frage zurück: ¿y tú? oder ¿y a ti?',
+      } },
+      { examples: [
+        { es: '¿Y qué pasó después?', en: 'And what happened then?', de: 'Und was ist dann passiert?' },
+        { es: '¿Qué tipo de música escuchas?', en: 'What kind of music do you listen to?', de: 'Was für Musik hörst du?' },
+        { es: 'Cuéntame algo de tu viaje.', en: 'Tell me something about your trip.', de: 'Erzähl mir etwas von deiner Reise.' },
+      ] },
+    ],
+  },
+  {
+    id: 'fillers', level: 16, words: ['pues', 'a-ver', 'es-que', 'ademas', 'por-ejemplo', 'entonces', 'bueno', 'mirar'],
+    title: { en: 'Small words that win time', de: 'Kleine Wörter, die Zeit schaffen' },
+    summary: { en: 'pues, a ver, es que, entonces', de: 'pues, a ver, es que, entonces' },
+    blocks: [
+      { p: {
+        en: 'Every language has words for the moment before the answer. Using the Spanish ones instead of "ehm" keeps you in the language, and the other person knows that something is coming.',
+        de: 'Jede Sprache hat Wörter für den Moment vor der Antwort. Wer die spanischen statt „äh“ benutzt, bleibt in der Sprache, und der andere weiß, dass noch etwas kommt.',
+      } },
+      { table: {
+        head: [{ en: 'word', de: 'Wort' }, { en: 'like', de: 'wie' }, { en: 'example', de: 'Beispiel' }],
+        rows: [
+          ['pues …', { en: 'well …', de: 'na ja …' }, 'Pues no sé.'],
+          ['bueno …', { en: 'well, all right …', de: 'na gut …' }, 'Bueno, vamos.'],
+          ['a ver …', { en: 'let\'s see …', de: 'mal sehen …' }, 'A ver, ¿qué hora es?'],
+          ['es que …', { en: 'it\'s just that …', de: 'es ist nämlich so …' }, 'Es que no tengo tiempo.'],
+          ['mira …', { en: 'look …', de: 'schau …' }, 'Mira, es muy fácil.'],
+          ['entonces …', { en: 'so …', de: 'also …' }, 'Entonces, ¿vamos?'],
+          ['además …', { en: 'besides …', de: 'außerdem …' }, 'Y además no es cara.'],
+        ],
+      } },
+      { p: {
+        en: 'Es que is the soft way to give a reason, above all after a no: no puedo, es que tengo que trabajar. Porque answers the question why, es que explains yourself.',
+        de: 'Es que ist die sanfte Art, einen Grund zu nennen, vor allem nach einem Nein: no puedo, es que tengo que trabajar. Porque antwortet auf die Frage warum, mit es que erklärt man sich.',
+      } },
+      { examples: [
+        { es: 'Pues no sé.', en: 'Well, I don\'t know.', de: 'Tja, ich weiß nicht.' },
+        { es: 'A ver, ¿dónde está mi libro?', en: 'Let\'s see, where is my book?', de: 'Mal sehen, wo ist mein Buch?' },
+        { es: 'No puedo, es que tengo que trabajar.', en: 'I can\'t, it\'s just that I have to work.', de: 'Ich kann nicht, ich muss nämlich arbeiten.' },
+      ] },
+    ],
+  },
+  {
+    id: 'cuando-si', level: 16, words: ['cuando-when', 'cuando', 'si-if'],
+    title: { en: 'When and if', de: 'Wenn und falls' },
+    summary: { en: 'cuando for what happens, si for what may happen', de: 'cuando für das, was geschieht, si für das, was sein kann' },
+    blocks: [
+      { table: {
+        head: [{ en: 'word', de: 'Wort' }, { en: 'use', de: 'Verwendung' }, { en: 'example', de: 'Beispiel' }],
+        rows: [
+          ['cuando', { en: 'every time: when', de: 'jedes Mal: wenn' }, 'Cuando bailo, estoy contento.'],
+          ['si', { en: 'only perhaps: if', de: 'nur vielleicht: wenn, falls' }, 'Si tengo tiempo, voy.'],
+          ['¿cuándo?', { en: 'a question: when?', de: 'eine Frage: wann?' }, '¿Cuándo bailas?'],
+        ],
+      } },
+      { p: {
+        en: 'Both halves stay in the present, and either can come first: cuando tengo tiempo, leo, or leo cuando tengo tiempo. If the half with cuando or si comes first, a comma follows.',
+        de: 'Beide Hälften stehen in der Gegenwart, und jede kann vorn stehen: cuando tengo tiempo, leo, oder leo cuando tengo tiempo. Steht die Hälfte mit cuando oder si vorn, folgt ein Komma.',
+      } },
+      { p: {
+        en: 'About a single event in the future, cuando takes other verb forms, as in cuando llegues, "when you arrive". You may hear them, they come later.',
+        de: 'Für ein einzelnes Ereignis in der Zukunft braucht cuando andere Verbformen, etwa cuando llegues, „wenn du ankommst“. Man hört sie, sie kommen später.',
+      } },
+      { examples: [
+        { es: 'Te llamo cuando tengo tiempo.', en: 'I call you when I have time.', de: 'Ich rufe dich an, wenn ich Zeit habe.' },
+        { es: 'Si tengo tiempo, te llamo.', en: 'If I have time, I will call you.', de: 'Wenn ich Zeit habe, rufe ich dich an.' },
+      ] },
+    ],
+  },
+
+  // ── Level 17 ─────────────────────────────────────────────────────────────
+  {
+    id: 'opinions', level: 17, words: ['opinion', 'pensar', 'creer', 'parecer', 'que-te-parece', 'tienes-razon', 'de-acuerdo', 'para-mi', 'me-da-igual', 'vale-la-pena'],
+    title: { en: 'Giving your opinion', de: 'Seine Meinung sagen' },
+    summary: { en: 'me parece, creo que, en mi opinión, and how to agree or not', de: 'me parece, creo que, en mi opinión, und wie man zustimmt oder nicht' },
+    blocks: [
+      { table: {
+        head: [{ en: 'to do this', de: 'Absicht' }, { en: 'say', de: 'sagen' }, { en: 'meaning', de: 'Bedeutung' }],
+        rows: [
+          [{ en: 'ask', de: 'fragen' }, '¿Qué te parece?', { en: 'What do you think of it?', de: 'Wie findest du es?' }],
+          [{ en: 'ask', de: 'fragen' }, '¿Qué piensas?', { en: 'What do you think?', de: 'Was meinst du?' }],
+          [{ en: 'answer', de: 'antworten' }, 'Me parece interesante.', { en: 'I find it interesting.', de: 'Ich finde es interessant.' }],
+          [{ en: 'answer', de: 'antworten' }, 'Creo que es una buena idea.', { en: 'I think it is a good idea.', de: 'Ich glaube, das ist eine gute Idee.' }],
+          [{ en: 'answer', de: 'antworten' }, 'Para mí es importante.', { en: 'It is important to me.', de: 'Für mich ist es wichtig.' }],
+          [{ en: 'agree', de: 'zustimmen' }, 'Tienes razón.', { en: 'You are right.', de: 'Du hast recht.' }],
+          [{ en: 'agree', de: 'zustimmen' }, 'Estoy de acuerdo contigo.', { en: 'I agree with you.', de: 'Ich stimme dir zu.' }],
+          [{ en: 'disagree', de: 'widersprechen' }, 'No estoy de acuerdo.', { en: 'I don\'t agree.', de: 'Da bin ich anderer Meinung.' }],
+          [{ en: 'disagree, softer', de: 'widersprechen, sanfter' }, 'Sí, pero …', { en: 'Yes, but …', de: 'Ja, aber …' }],
+          [{ en: 'have no preference', de: 'keine Vorliebe haben' }, 'Me da igual.', { en: 'I don\'t mind.', de: 'Mir ist es egal.' }],
+        ],
+      } },
+      { p: {
+        en: 'After the event, parecer goes into the past: ¿qué te pareció la clase? Me pareció muy buena. The describing word matches the thing: la clase, buena; el taller, bueno.',
+        de: 'Hinterher steht parecer in der Vergangenheit: ¿qué te pareció la clase? Me pareció muy buena. Das beschreibende Wort richtet sich nach der Sache: la clase, buena; el taller, bueno.',
+      } },
+      { p: {
+        en: 'After no creo que the verb takes a form that comes much later. Until then, put the no behind que: creo que no es fácil.',
+        de: 'Nach no creo que braucht das Verb eine Form, die erst viel später kommt. Bis dahin setzt man das no hinter que: creo que no es fácil.',
+      } },
+      { examples: [
+        { es: 'Me parece una buena idea.', en: 'It seems like a good idea to me.', de: 'Ich finde, das ist eine gute Idee.' },
+        { es: 'Creo que tienes razón.', en: 'I think you are right.', de: 'Ich glaube, du hast recht.' },
+        { es: 'En mi opinión, el taller fue demasiado largo.', en: 'In my opinion, the workshop was too long.', de: 'Meiner Meinung nach war der Workshop zu lang.' },
+      ] },
+    ],
+  },
+  {
+    id: 'comparing', level: 17, words: ['que-than', 'mas', 'menos', 'mejor', 'peor', 'bueno', 'malo', 'preferir'],
+    title: { en: 'Comparing: more than', de: 'Vergleichen: mehr als' },
+    summary: { en: 'más … que, mejor que, peor que', de: 'más … que, mejor que, peor que' },
+    blocks: [
+      { p: {
+        en: 'You know más and menos before an adjective. The thing you compare with follows with que, "than".',
+        de: 'Más und menos vor einem Adjektiv kennst du schon. Womit man vergleicht, folgt mit que, „als“.',
+      } },
+      { table: {
+        head: [{ en: 'pattern', de: 'Muster' }, { en: 'example', de: 'Beispiel' }, { en: 'meaning', de: 'Bedeutung' }],
+        rows: [
+          ['más … que', 'más alto que yo', { en: 'taller than me', de: 'größer als ich' }],
+          ['menos … que', 'menos caro que el avión', { en: 'less expensive than the plane', de: 'weniger teuer als das Flugzeug' }],
+          ['mejor que', 'mejor que ayer', { en: 'better than yesterday', de: 'besser als gestern' }],
+          ['peor que', 'peor que ayer', { en: 'worse than yesterday', de: 'schlechter als gestern' }],
+        ],
+      } },
+      { p: {
+        en: 'Bueno and bien become mejor, malo and mal become peor, both without más. After que stands yo or tú, not me: mejor que yo.',
+        de: 'Bueno und bien werden zu mejor, malo und mal zu peor, beide ohne más. Nach que steht yo oder tú: mejor que yo.',
+      } },
+      { p: {
+        en: 'To say what you like more: me gusta más la salsa que la bachata. Shorter is prefiero la salsa. Before a number, "more than" is más de: más de diez personas.',
+        de: 'Was man lieber mag: me gusta más la salsa que la bachata. Kürzer ist prefiero la salsa. Vor einer Zahl heißt „mehr als“ más de: más de diez personas.',
+      } },
+      { examples: [
+        { es: 'La bachata es más lenta que la salsa.', en: 'Bachata is slower than salsa.', de: 'Bachata ist langsamer als Salsa.' },
+        { es: 'Bailas mejor que yo.', en: 'You dance better than me.', de: 'Du tanzt besser als ich.' },
+        { es: 'Me gusta más la salsa que la bachata.', en: 'I like salsa more than bachata.', de: 'Ich mag Salsa lieber als Bachata.' },
+      ] },
+    ],
+  },
+  {
+    id: 'as-as', level: 17, words: ['tan', 'como-like', 'igual', 'mismo', 'como'],
+    title: { en: 'Just as, the same', de: 'Genauso, dasselbe' },
+    summary: { en: 'tan … como, igual, el mismo', de: 'tan … como, igual, el mismo' },
+    blocks: [
+      { table: {
+        head: [{ en: 'pattern', de: 'Muster' }, { en: 'example', de: 'Beispiel' }, { en: 'meaning', de: 'Bedeutung' }],
+        rows: [
+          ['tan … como', 'tan alta como yo', { en: 'as tall as me', de: 'so groß wie ich' }],
+          ['no tan … como', 'no tan buena como la otra', { en: 'not as good as the other one', de: 'nicht so gut wie die andere' }],
+          ['tan', 'No es tan fácil.', { en: 'It is not so easy.', de: 'Es ist nicht so einfach.' }],
+          ['igual', 'Son iguales.', { en: 'They are the same.', de: 'Sie sind gleich.' }],
+          ['el mismo, la misma', 'la misma calle', { en: 'the same street', de: 'dieselbe Straße' }],
+        ],
+      } },
+      { p: {
+        en: 'Más goes with que, tan goes with como. Mixing them up is the most common mistake here.',
+        de: 'Zu más gehört que, zu tan gehört como, genau wie „größer als“ und „so groß wie“.',
+      } },
+      { p: {
+        en: 'Como without an accent is "like" and "as". With an accent, cómo asks "how?". El mismo is one and the same thing, igual means that two things look alike.',
+        de: 'Como ohne Akzent heißt „wie“ im Vergleich. Mit Akzent fragt cómo „wie?“. El mismo ist ein und dieselbe Sache, igual heißt, dass zwei Dinge sich gleichen.',
+      } },
+      { examples: [
+        { es: 'Mi hermana es tan alta como yo.', en: 'My sister is as tall as me.', de: 'Meine Schwester ist so groß wie ich.' },
+        { es: 'Carlos baila como un profesor.', en: 'Carlos dances like a teacher.', de: 'Carlos tanzt wie ein Lehrer.' },
+        { es: 'Vivimos en la misma calle.', en: 'We live in the same street.', de: 'Wir wohnen in derselben Straße.' },
+      ] },
+    ],
+  },
+  {
+    id: 'the-best', level: 17, words: ['mejor', 'peor', 'mas', 'parte', 'el'],
+    title: { en: 'The best, the most difficult', de: 'Das Beste, das Schwierigste' },
+    summary: { en: 'el or la turns "more" into "most"', de: 'el oder la macht aus „mehr“ „am meisten“' },
+    blocks: [
+      { p: {
+        en: 'Spanish has no separate form for "most". The article does the work: mejor is "better", la mejor is "the best".',
+        de: 'Das Spanische hat keine eigene Form für „am meisten“. Das leistet der Artikel: mejor heißt „besser“, la mejor „die beste“.',
+      } },
+      { table: {
+        head: [{ en: 'more', de: 'mehr' }, { en: 'most', de: 'am meisten' }, { en: 'meaning', de: 'Bedeutung' }],
+        rows: [
+          ['mejor', 'la mejor clase', { en: 'the best class', de: 'der beste Kurs' }],
+          ['peor', 'el peor café', { en: 'the worst coffee', de: 'der schlechteste Kaffee' }],
+          ['más difícil', 'el paso más difícil', { en: 'the most difficult step', de: 'der schwierigste Schritt' }],
+          ['más alto', 'el más alto de todos', { en: 'the tallest of all', de: 'der größte von allen' }],
+        ],
+      } },
+      { p: {
+        en: 'Mejor and peor stand before the noun, más with an adjective stands after it. "In the city" or "of the week" takes de: el mejor bar de la ciudad.',
+        de: 'Mejor und peor stehen vor dem Nomen, más mit einem Adjektiv dahinter. „In der Stadt“ oder „der Woche“ steht mit de: el mejor bar de la ciudad.',
+      } },
+      { examples: [
+        { es: 'Es la mejor clase de la semana.', en: 'It is the best class of the week.', de: 'Es ist der beste Kurs der Woche.' },
+        { es: '¿Cuál es el paso más difícil?', en: 'Which is the most difficult step?', de: 'Welcher ist der schwierigste Schritt?' },
+        { es: 'La mejor parte fue la música.', en: 'The best part was the music.', de: 'Das Beste war die Musik.' },
+      ] },
+    ],
+  },
+  {
+    id: 'many-que', level: 17, words: ['que', 'que-that', 'que-than', 'es-que', 'tener-que', 'eso'],
+    title: { en: 'The many jobs of que', de: 'Die vielen Aufgaben von que' },
+    summary: { en: 'what, that, than, who and which', de: 'was, dass, als, der, die, das' },
+    blocks: [
+      { p: {
+        en: 'Que is one of the most frequent words in Spanish. With an accent it asks or exclaims. Without one it joins things together.',
+        de: 'Que ist eines der häufigsten Wörter im Spanischen. Mit Akzent fragt es oder ruft es aus. Ohne Akzent verbindet es.',
+      } },
+      { table: {
+        head: [{ en: 'job', de: 'Aufgabe' }, { en: 'example', de: 'Beispiel' }, { en: 'meaning', de: 'Bedeutung' }],
+        rows: [
+          [{ en: 'question', de: 'Frage' }, '¿Qué piensas?', { en: 'What do you think?', de: 'Was meinst du?' }],
+          [{ en: 'exclamation', de: 'Ausruf' }, '¡Qué suerte!', { en: 'How lucky!', de: 'Was für ein Glück!' }],
+          [{ en: 'that', de: 'dass' }, 'Creo que sí.', { en: 'I think so.', de: 'Ich glaube schon.' }],
+          [{ en: 'than', de: 'als' }, 'más alto que yo', { en: 'taller than me', de: 'größer als ich' }],
+          [{ en: 'who, which', de: 'der, die, das' }, 'la película que vi', { en: 'the film I saw', de: 'der Film, den ich gesehen habe' }],
+          [{ en: 'have to', de: 'müssen' }, 'Tengo que trabajar.', { en: 'I have to work.', de: 'Ich muss arbeiten.' }],
+        ],
+      } },
+      { p: {
+        en: 'The fifth line is new and very useful: que describes a person or a thing with a whole sentence. It never changes, for people and things, for one and several. English can leave the word out, Spanish cannot: la película que vi, the film I saw.',
+        de: 'Die fünfte Zeile ist neu und sehr nützlich: Que beschreibt eine Person oder Sache mit einem ganzen Satz. Es verändert sich nie, während das Deutsche der, die, das, den oder dem braucht.',
+      } },
+      { examples: [
+        { es: 'Es el libro que me recomendó Ana.', en: 'It is the book that Ana recommended to me.', de: 'Das ist das Buch, das mir Ana empfohlen hat.' },
+        { es: 'La película que vi anoche fue bastante mala.', en: 'The film I saw last night was quite bad.', de: 'Der Film, den ich gestern Abend gesehen habe, war ziemlich schlecht.' },
+      ] },
+    ],
+  },
+  {
+    id: 'like-gustar', level: 17, words: ['me-interesa', 'parecer', 'que-te-parece', 'me-da-igual', 'me-gusta', 'me-encanta', 'me-duele', 'no-me-sale'],
+    title: { en: 'Verbs that work like me gusta', de: 'Verben, die wie me gusta funktionieren' },
+    summary: { en: 'me interesa, me parece, me duele, me sale', de: 'me interesa, me parece, me duele, me sale' },
+    blocks: [
+      { p: {
+        en: 'By now you know a whole family of them. In all of them the thing does something to you, and me or te says who is affected.',
+        de: 'Inzwischen kennst du eine ganze Familie davon. Bei allen tut die Sache etwas, und me oder te sagt, wen es betrifft.',
+      } },
+      { table: {
+        head: [{ en: 'one thing', de: 'eine Sache' }, { en: 'several things', de: 'mehrere Sachen' }, { en: 'meaning', de: 'Bedeutung' }],
+        rows: [
+          ['me gusta', 'me gustan', { en: 'I like', de: 'mir gefällt' }],
+          ['me encanta', 'me encantan', { en: 'I love', de: 'ich finde toll' }],
+          ['me interesa', 'me interesan', { en: 'I am interested in', de: 'mich interessiert' }],
+          ['me parece', 'me parecen', { en: 'it seems to me', de: 'ich finde' }],
+          ['me duele', 'me duelen', { en: 'my … hurts', de: 'mir tut … weh' }],
+          ['me sale', 'me salen', { en: 'I get it right', de: 'es klappt bei mir' }],
+        ],
+      } },
+      { p: {
+        en: 'For other people the small word changes: te for you, le for him or her, nos for us, les for them and for you all: le gusta la música, nos interesa el arte.',
+        de: 'Für andere Personen wechselt das kleine Wort: te für dich, le für ihn oder sie, nos für uns, les für sie und für euch: le gusta la música, nos interesa el arte.',
+      } },
+      { examples: [
+        { es: 'Eso me interesa mucho.', en: 'That interests me a lot.', de: 'Das interessiert mich sehr.' },
+        { es: 'Me parece muy difícil.', en: 'It seems very difficult to me.', de: 'Ich finde es sehr schwierig.' },
+        { es: '¿Te interesa la historia?', en: 'Are you interested in history?', de: 'Interessierst du dich für Geschichte?' },
+      ] },
+    ],
+  },
 ];

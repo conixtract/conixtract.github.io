@@ -80,7 +80,8 @@ for (const s of sentences) {
   for (const other of [...(s.accept ?? []), ...(s.other ? [s.other.es, ...(s.other.accept ?? [])] : [])]) {
     if (other === s.es) errors.push(`sentence "${s.id}": accepts itself`);
     // me and te can also be attached to a verb: ayudarme is ayudar and me.
-    checkVocabulary(other.replace(/([aei]r)(me|te)\b/g, '$1 $2'), `sentence "${s.id}", accepted version`, errors);
+    const apart = other.replace(/\p{L}+[aei]r(me|te)(?!\p{L})/gu, (word) => (vocabularyOf(word)[0].candidates.length ? word : `${word.slice(0, -2)} ${word.slice(-2)}`));
+    checkVocabulary(apart, `sentence "${s.id}", accepted version`, errors);
   }
   if (Boolean(s.hint) !== Boolean(s.other) || (s.other && !s.other.hint)) errors.push(`sentence "${s.id}": two versions need a hint each, one version needs none`);
   if (s.other && s.hint.en === s.other.hint.en) errors.push(`sentence "${s.id}": both versions have the same hint`);
@@ -89,7 +90,7 @@ for (const s of sentences) {
     for (const text of accept ?? []) {
       const [a, b] = [wordsKey(es), wordsKey(text)].map((key) => key.split(' '));
       const changed = b.filter((token) => !a.includes(token));
-      if (changed.some((token) => a.some((x) => x !== token && !b.includes(x) && x.replace(/[oa](s?)$/, '$1') === token.replace(/[oa](s?)$/, '$1')))) errors.push(`sentence "${s.id}": "${text}" is the other gender, use other with a hint`);
+      if (changed.some((token) => a.some((x) => x !== token && !b.includes(x) && /[oa]s?$/.test(x) && /[oa]s?$/.test(token) && x.replace(/[oa](s?)$/, '$1') === token.replace(/[oa](s?)$/, '$1')))) errors.push(`sentence "${s.id}": "${text}" is the other gender, use other with a hint`);
     }
   }
   // The first English translation is the task the learner sees, so it must lead to one sentence only.

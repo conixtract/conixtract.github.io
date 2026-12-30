@@ -50,7 +50,8 @@ Static GitHub Pages site, no build step and no server. See `README.md` for the s
 - **The past:** `language-tool/js/verbs.js` works out the simple past and the participle of a
   verb. Only irregular ones are in `data/words.js` (`past`, `participle`). An item that is
   itself one form of a verb (fui, visto) has `formOf`. Sentences may use any form, and open
-  once the item that teaches its pattern is met. Exception: vino is taken for wine, and
+  once the item that teaches its pattern is met. A sentence that compares names `que-than`
+  or `como-like` in `needs`, because que and como are known earlier in another sense. Exception: vino is taken for wine, and
   pasado for "last", so do not use them as forms of venir and pasar.
 - **Phonetic spelling** comes from `language-tool/js/phonetics.js`, not from the data. A word
   needs its own `ipa` only if the rules get it wrong.
