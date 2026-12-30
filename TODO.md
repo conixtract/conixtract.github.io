@@ -36,6 +36,7 @@ checked off once they are merged to `main`. Newest finished items first.
 - [x] Levels 1 to 3: a word is learned after two different days
 - [x] The learning day changes at 4 in the morning, so a night lies between two recalls that count
 - [x] The home page shows which level is open early and how many of its words are met
+- [x] Vocabulary practice: a slider for the number of questions in a round, 5 to 50
 - [x] Vocabulary practice: "I can speak aloud" and "I can listen" mix three spoken and
       three listening tasks into a round of ten, with the same switches as the daily exercises
 - [x] Vocabulary practice: what was missed comes back in the next round, a round does not

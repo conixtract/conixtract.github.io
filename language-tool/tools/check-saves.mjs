@@ -161,6 +161,11 @@ check('vocabulary practice keeps its notes, and old saves start without any', ()
   P.startPracticeRound('words'); assert(!P.wasAskedLastRound(w, 'words')); P.notePractice(w, true, 'words'); assert(!P.isMissedInPractice(w)); assert(!('again' in current().items[w.id]));
   use(JSON.stringify({ ...current(), practiceRounds: 'nonsense', sentences: { [s.id]: { seen: 4, right: 4 } } })); assert.deepEqual(current().practiceRounds, { words: 0, sentences: 0 }); assert.equal(P.sentenceStreak(s), 3, 'a sentence from before the streak was counted starts from its totals');
 });
+check('the number of questions in a round is kept, and a number that is not offered falls back', () => {
+  use(base()); assert.equal(P.settings().questions, 10);
+  P.setSetting('questions', 35); use(JSON.stringify(current())); assert.equal(P.settings().questions, 35);
+  for (const bad of [0, 3, 12, 55, '20', null]) { use(JSON.stringify({ ...current(), settings: { ...current().settings, questions: bad } })); assert.equal(P.settings().questions, 10, String(bad)); }
+});
 check('a word was renamed', () => {
   const state = P.restore({ format: P.FORMAT, items: { 'old-id': { days: 3, learned: true, due: 7 }, 'other-old': { days: 1 }, hola: { days: 2 } } }, { 'old-id': 'gracias', 'other-old': 'hola' });
   assert.equal(state.items.gracias.days, 3); assert(state.items.gracias.learned); assert.equal(state.items['old-id'], undefined);

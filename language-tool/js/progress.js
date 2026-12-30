@@ -52,7 +52,11 @@ const DEFAULT_SETTINGS = {
   exercise: 'daily',    // daily | practice | focus: the kind of exercise used last
   focusMode: 'type',    // type | paper: how focused practice is answered
   early: 'on',          // on | off: meet the words of the next level before the current one is passed
+  questions: 10,        // vocabulary practice: questions in a round, see QUESTIONS
 };
+/* The number of questions in a round of vocabulary practice can be chosen in these steps. */
+export const QUESTIONS = { min: 5, max: 50, step: 5 };
+const isQuestionCount = (n) => Number.isInteger(n) && n >= QUESTIONS.min && n <= QUESTIONS.max && n % QUESTIONS.step === 0;
 const ALLOWED = {
   content: ['words', 'sentences'],
   answer: ['type', 'choice'],
@@ -120,6 +124,7 @@ export function restore(raw, renamed = renamedIds) {
   for (const key of Object.keys(ALLOWED)) {
     if (!ALLOWED[key].includes(state.settings[key])) state.settings[key] = DEFAULT_SETTINGS[key];
   }
+  if (!isQuestionCount(state.settings.questions)) state.settings.questions = DEFAULT_SETTINGS.questions;
   for (const [id, r] of Object.entries(isObject(save.items) ? save.items : {})) {
     if (!isObject(r)) continue;
     const record = {

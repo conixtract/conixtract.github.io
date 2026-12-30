@@ -2,7 +2,7 @@
 import { withArticle, keepsCapital, words } from './content.js';
 import { normalizeAnswer, stripAccents, foldGerman } from './text.js';
 
-export const SESSION_LENGTH = 10;
+export const SESSION_LENGTH = 10; // questions in a round, unless the learner chose another number
 
 export function shuffle(list) {
   const out = [...list];

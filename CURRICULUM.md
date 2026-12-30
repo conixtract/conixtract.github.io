@@ -584,7 +584,10 @@ and 2.
   choose the meaning; one of them is a dictation). With "I can speak aloud", three are
   said aloud and rated by the learner. The rest follows "Answer by" and "Translate".
   A word said aloud counts towards progress like a typed one, as in the daily exercises.
-  The numbers are `MIXED_IN` in `js/views/practice.js`.
+  The share is `MIXED_IN` in `js/views/practice.js`: three in ten, whatever the length
+  of the round.
+- **2026-12-30, length of a round:** the learner chooses 5 to 50 questions with a slider,
+  in steps of five. Ten is the start value.
 - **2026-12-28, how vocabulary practice picks its ten items** (asked for by the learner,
   who uses sentence practice most):
   1. Items missed in vocabulary practice come back in the next round, at most five of
