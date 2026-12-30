@@ -38,8 +38,8 @@ checked off once they are merged to `main`. Newest finished items first.
 - [x] Where the English does not say whether a man or a woman is meant, the question asks
       for one form, and the two forms take turns, in sentences and in single words
 - [x] A daily limit for new words, with a slider on the settings page
-- [x] Track record: a pixel calendar of one month with daily, vocabulary and focused practice
-      and level checks; days with a passed check stand out
+- [x] Track record: a pixel calendar of one month, one square per day, coloured by the most
+      important thing done on it; days with a passed level check stand out in gold
 - [x] An accent that makes another word (trabajo for trabajó, tu for tú) counts as wrong, and
       the feedback says which word it is
 - [x] Dropped: taking the photo for focused practice on the site (not needed)

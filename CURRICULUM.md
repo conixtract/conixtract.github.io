@@ -620,9 +620,11 @@ and 2.
     woman). They are asked in turn, and after a miss the same one comes again. The 49
     words with two forms, and the phrase este es …, work the same way: friend (a woman), expensive (la cerveza),
     sister. This replaces the earlier rule that either form counts.
-- **2026-12-30, track record:** a calendar of one month shows a square for every finished daily
-  session, round of vocabulary practice and step of focused practice, and marks the days on
-  which a level check was passed. It only shows what was done: no streaks, no targets, no
+- **2026-12-30, track record:** a calendar of one month shows one square per day, in the colour of
+  the most important thing done on it. The learner's order: level check passed, focused
+  practice, daily exercises and vocabulary practice, daily exercises, vocabulary practice. A
+  check that was not passed counts as daily exercises. (A first version with a square for
+  every session was rejected as too much.) It only shows what was done: no streaks, no targets, no
   empty day is commented on. Days before the calendar existed are worked out from the saved
   words (a day with new words had a daily session) and marked as incomplete.
 - **2026-12-30, daily limit:** the learner can set how many new words a day are introduced,

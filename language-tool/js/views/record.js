@@ -1,13 +1,24 @@
-/* Track record: one month as a pixel calendar. Every day shows a row of squares for each
-   kind of practice, one square per session. A passed level check marks the whole day. */
+/* Track record: one month as a pixel calendar. Every day is one square, in the colour of
+   the most important thing that was done on it. */
 import { h, icon, fill } from '../dom.js';
 import { backLink, plural } from '../components.js';
 import { levels } from '../content.js';
 import { calendarDay, activityOn, firstActiveDay } from '../progress.js';
 import { dayAt, partsOf } from '../schedule.js';
 
-const SQUARES = 4; // the most that are drawn for one kind on one day
-/* In the order of the rows within a day. The colours are in style.css under .kind-… */
+/* The first one that fits decides the colour of a day. The order was chosen by the user,
+   the colours are in style.css under .day-… */
+const COLOURS = [
+  { id: 'passed', label: 'Level check passed', fits: (a) => a.passed.length > 0 },
+  { id: 'focus', label: 'Focused practice', fits: (a) => a.focus > 0 },
+  { id: 'both', label: 'Daily exercises and vocabulary practice', fits: (a) => didDaily(a) && a.practice > 0 },
+  { id: 'daily', label: 'Daily exercises', fits: (a) => didDaily(a) },
+  { id: 'practice', label: 'Vocabulary practice', fits: (a) => a.practice > 0 },
+];
+/* A level check that was not passed is work on the daily page as well. */
+const didDaily = (a) => a.daily > 0 || a.failed > 0;
+const colourOf = (activity) => (activity && COLOURS.find(({ fits }) => fits(activity))?.id) || 'none';
+
 const KINDS = [
   { id: 'daily', label: 'Daily exercises', one: 'session' },
   { id: 'practice', label: 'Vocabulary practice', one: 'round' },
@@ -62,34 +73,27 @@ export function recordView() {
   const later = step(1, 'Later month', 'forward');
   const calendar = h('div');
   const detail = h('div', { class: 'day-detail', role: 'status' });
-  const totals = h('div');
-
-  const squares = (kind, count) => h('span', { class: `squares kind-${kind}` },
-    Array.from({ length: Math.min(count, SQUARES) }, () => h('i')));
+  const legend = h('div');
 
   function dayCell(day) {
     const { date } = partsOf(day);
-    if (day > today) return h('td', null, h('span', { class: 'day day-ahead' }, h('span', { class: 'day-head' }, String(date))));
+    if (day > today) return h('td', null, h('span', { class: 'day day-ahead' }, String(date)));
     const activity = activityOn(day);
     const texts = describe(activity);
-    const name = `${date} ${MONTHS[month % 12]}`;
     return h('td', null, h('button', {
       type: 'button',
-      class: ['day', activity?.passed.length && 'day-passed', day === today && 'day-today'].filter(Boolean).join(' '),
+      class: `day day-${colourOf(activity)}${day === today ? ' day-today' : ''}`,
       'data-day': day,
       'aria-pressed': String(day === selected),
       'aria-current': day === today ? 'date' : null,
-      'aria-label': `${name}: ${texts.join(', ') || 'no practice'}`,
+      'aria-label': `${date} ${MONTHS[month % 12]}: ${texts.join(', ') || 'no practice'}`,
       title: texts.join('\n') || null,
       onclick: () => {
         selected = day;
         for (const button of calendar.querySelectorAll('button')) button.setAttribute('aria-pressed', String(Number(button.dataset.day) === day));
         drawDetail();
       },
-    },
-    h('span', { class: 'day-head' }, String(date),
-      activity?.passed.length ? icon('flag') : activity?.failed > 0 && icon('flag')),
-    activity && KINDS.map(({ id }) => squares(id, activity[id]))));
+    }, String(date)));
   }
 
   function drawDetail() {
@@ -114,16 +118,11 @@ export function recordView() {
     drawDetail();
 
     const active = days.map(activityOn).filter(Boolean);
-    const sum = (count) => active.reduce((n, activity) => n + count(activity), 0);
-    const passed = sum((a) => a.passed.length);
-    const failed = sum((a) => a.failed);
-    fill(totals,
-      h('dl', { class: 'legend' },
-        KINDS.map(({ id, label, one }) => h('div', null,
-          h('dt', null, squares(id, 1), label), h('dd', null, plural(sum((a) => a[id]), one)))),
-        h('div', null, h('dt', null, h('span', { class: 'flag-passed' }, icon('flag')), 'Level check passed'), h('dd', null, String(passed))),
-        h('div', null, h('dt', null, h('span', { class: 'flag-open' }, icon('flag')), 'Level check not passed'), h('dd', null, String(failed)))),
-      h('p', { class: 'muted' }, `One square for each, up to ${SQUARES}. A session, round or step counts when it is finished.`),
+    const daysIn = (id) => active.filter((activity) => colourOf(activity) === id).length;
+    fill(legend,
+      h('dl', { class: 'legend' }, COLOURS.map(({ id, label }) => h('div', null,
+        h('dt', null, h('span', { class: `swatch day-${id}` }), label), h('dd', null, plural(daysIn(id), 'day'))))),
+      h('p', { class: 'muted' }, 'A day has the colour of the first of these that fits. A session, round or step counts when it is finished.'),
       active.some((a) => a.estimated) && h('p', { class: 'muted' }, 'Some of these days are from before this page existed. They are worked out from your saved words, so rounds of vocabulary practice and level checks are missing.'));
   }
   draw();
@@ -135,6 +134,6 @@ export function recordView() {
       h('div', { class: 'month-bar' }, earlier, title, later),
       calendar,
       detail,
-      h('section', null, h('h2', null, 'This month in numbers'), totals)),
+      h('section', null, h('h2', null, 'Colours'), legend)),
   };
 }
