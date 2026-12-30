@@ -11,7 +11,6 @@ import { dayAt, partsOf } from '../schedule.js';
 const COLOURS = [
   { id: 'passed', label: 'Level check passed', fits: (a) => a.passed.length > 0 },
   { id: 'focus', label: 'Focused practice', fits: (a) => a.focus > 0 },
-  { id: 'both', label: 'Daily exercises and vocabulary practice', fits: (a) => didDaily(a) && a.practice > 0 },
   { id: 'daily', label: 'Daily exercises', fits: (a) => didDaily(a) },
   { id: 'practice', label: 'Vocabulary practice', fits: (a) => a.practice > 0 },
 ];
@@ -116,9 +115,7 @@ export function recordView() {
     const daysIn = (id) => active.filter((activity) => colourOf(activity) === id).length;
     fill(legend,
       h('dl', { class: 'legend' }, COLOURS.map(({ id, label }) => h('div', null,
-        h('dt', null, h('span', { class: `swatch day-${id}` }), label), h('dd', null, plural(daysIn(id), 'day'))))),
-      h('p', { class: 'muted' }, 'A day has the colour of the first of these that fits. A session, round or step counts when it is finished.'),
-      active.some((a) => a.estimated) && h('p', { class: 'muted' }, 'Some of these days are from before this page existed. They are worked out from your saved words, so rounds of vocabulary practice and level checks are missing.'));
+        h('dt', null, h('span', { class: `swatch day-${id}` }), label), h('dd', null, plural(daysIn(id), 'day'))))));
   }
   draw();
 

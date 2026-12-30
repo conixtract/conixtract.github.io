@@ -622,11 +622,11 @@ and 2.
     sister. This replaces the earlier rule that either form counts.
 - **2026-12-30, track record:** a calendar of one month shows one square per day, in the colour of
   the most important thing done on it. The learner's order: level check passed, focused
-  practice, daily exercises and vocabulary practice, daily exercises, vocabulary practice. A
-  check that was not passed counts as daily exercises. (A first version with a square for
+  practice, daily exercises, vocabulary practice. (Daily and vocabulary practice on one day
+  had a colour of its own at first; the learner removed it.) A check that was not passed counts as daily exercises. (A first version with a square for
   every session was rejected as too much, a second one with shades of blue as well.) It only shows what was done: no streaks, no targets, no
   empty day is commented on. Days before the calendar existed are worked out from the saved
-  words (a day with new words had a daily session) and marked as incomplete.
+  words (a day with new words had a daily session) and say "at least".
 - **2026-12-30, daily limit:** the learner can set how many new words a day are introduced,
   5 to 60, on the settings page. Sixty is what the limit on words being learned allows
   anyway, and the start value.

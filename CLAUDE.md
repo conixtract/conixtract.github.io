@@ -26,7 +26,7 @@ Static GitHub Pages site, no build step and no server. See `README.md` for the s
   per screen. Show green and red only after an answer, always with an icon or word (✓/✗).
   Show translations in the muted colour with a small EN/DE label, so the Spanish stands
   out. Do not colour-code gender for now. Do not add hues. One exception: the calendar of
-  the track record (`--day-…`) has five colours of its own, one for each item, because the
+  the track record (`--day-…`) has four colours of its own, one for each item, because the
   user asked for that and not for shades of one colour. Use them nowhere else.
 - **Level system:** the rules and their numbers are in `language-tool/js/schedule.js` and
   `js/session.js` (two days to learn in early levels, three later; the day changes at 4 in
@@ -40,9 +40,9 @@ Static GitHub Pages site, no build step and no server. See `README.md` for the s
   Dictionary and Grammar. The user looks things up during an exercise, so a running
   exercise must survive leaving its page and coming back (see `app.js`), and the bar must
   stay visible during exercises.
-- **Track record:** one plain square per day, without numbers or weekdays. Its colour is the
-  first that fits: level check passed, focused practice, daily and vocabulary, daily,
-  vocabulary. A new kind of practice has to call `logDone` in `js/progress.js` when it is
+- **Track record:** one small plain square per day, without numbers or weekdays, and no
+  explaining text on the page. Its colour is the first that fits: level check passed,
+  focused practice, daily, vocabulary. A new kind of practice has to call `logDone` in `js/progress.js` when it is
   finished, or it is missing in the calendar. No streaks and no targets there.
 - **Focused practice:** texts are in `data/texts.js` and may only use words up to their
   level. Paper answers and free writing are checked by Claude through a prompt built in

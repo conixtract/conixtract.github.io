@@ -43,7 +43,6 @@
   --day-none: #EAE5DE;
   --day-passed: #E8AC26;
   --day-focus: #941754;
-  --day-both: #B78FFA;
   --day-daily: #0A4EAC;
   --day-practice: #0E9888;
 
@@ -69,7 +68,6 @@
   --day-none: #35312E;
   --day-passed: #F0B63C;
   --day-focus: #B13D68;
-  --day-both: #AE84F4;
   --day-daily: #2E63C6;
   --day-practice: #1CB09A;
 }
@@ -553,13 +551,14 @@ td .es { font-size: 1.1875rem; font-weight: 700; }
 .month-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .month-title { text-align: center; }
 .month-step { width: 48px; padding: 0; }
-.calendar { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
-.day { display: block; width: 100%; aspect-ratio: 1; padding: 0; border: 0; border-radius: 4px; }
+.calendar { display: grid; grid-template-columns: repeat(7, 28px); justify-content: center; gap: 6px; }
+.day { position: relative; display: block; width: 100%; aspect-ratio: 1; padding: 0; border: 0; border-radius: 4px; }
+/* The gaps belong to the squares, so that a finger finds them. */
+button.day::after { content: ''; position: absolute; inset: -3px; }
 .day-ahead { border: 1px solid var(--border); }
 .day-none { background: var(--day-none); }
 .day-passed { background: var(--day-passed); }
 .day-focus { background: var(--day-focus); }
-.day-both { background: var(--day-both); }
 .day-daily { background: var(--day-daily); }
 .day-practice { background: var(--day-practice); }
 @media (hover: hover) { button.day:hover { box-shadow: inset 0 0 0 2px var(--text-muted); } }
