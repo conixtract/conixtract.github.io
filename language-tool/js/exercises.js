@@ -8,9 +8,10 @@ import {
 } from './components.js';
 import { speak } from './speech.js';
 import {
-  checkTyped, spanishOf, spokenOf, tilesOf, isBuiltRight, accentNote, shuffle,
+  checkTyped, spanishOf, spokenOf, tilesOf, isBuiltRight, shuffle,
 } from './practice.js';
 import { normalizeAnswer, stripAccents } from './text.js';
+import { accentClash, isHeardTheSame } from './accents.js';
 
 const SPECIAL_LETTERS = ['á', 'é', 'í', 'ó', 'ú', 'ü', 'ñ'];
 
@@ -89,12 +90,16 @@ export function typedForm({ spanish, onAnswer, onGiveUp }) {
   return { form, input };
 }
 
-export const hintFor = {
+const HINTS = {
   accent: 'Watch the accents. This is the exact spelling:',
-  accentWord: 'Careful: without the right accent this is another word you know. This is the exact spelling:',
   article: 'Learn the noun with its article:',
+  other: 'Your version is right as well. This is the one here:',
   pronoun: 'Right with and without the pronoun. This is the version here:',
 };
+/* The line that explains a note of checkTyped. clash: for 'accentWord', from accentClash. */
+export const hintLine = (note, clash) => note && h('p', null, note === 'accentWord'
+  ? ['Only the accent is different, but that makes another word: ', es(clash.token), ` is ${clash.meaning}. Here it has to be:`]
+  : HINTS[note]);
 
 // ── New item ───────────────────────────────────────────────────────────────
 function present({ item }, ctx) {
@@ -134,9 +139,9 @@ function recall({ item }, ctx) {
   if (ctx.speaking) return spokenAnswer(ctx, 'Say it in Spanish, aloud', prompt, item);
 
   const box = h('div', { class: 'feedback', role: 'status' });
-  const finish = ({ correct, note }, typed) => showFeedback(box, { correct }, {
+  const finish = ({ correct, note, clash }, typed) => showFeedback(box, { correct }, {
     // After a miss, show how the phrase is built: understanding it helps more than repeating it.
-    body: [note && h('p', null, hintFor[note]), solutionOf(item), !correct && wordByWord(item)],
+    body: [hintLine(note, clash), solutionOf(item), !correct && wordByWord(item)],
     about: item,
     allowOverride: Boolean(typed),
     onNext: ctx.done,
@@ -191,10 +196,12 @@ function dictation({ target, form: oneForm }, ctx) {
   const box = h('div', { class: 'feedback', role: 'status' });
   const finish = (typed) => {
     const [given, wanted] = [normalizeAnswer(typed ?? ''), normalizeAnswer(spoken)];
-    const correct = stripAccents(given) === stripAccents(wanted);
+    const same = stripAccents(given) === stripAccents(wanted);
+    const clash = same && !isHeardTheSame(given, wanted) ? accentClash(given, wanted) : null;
+    const correct = same && !clash;
     showFeedback(box, { correct }, {
       body: [
-        correct && given !== wanted && h('p', null, hintFor[accentNote(given, wanted)]),
+        same && given !== wanted && hintLine(clash ? 'accentWord' : 'accent', clash),
         solutionOf(heard),
         h('p', { class: 'muted' }, translationPair(target)),
       ],

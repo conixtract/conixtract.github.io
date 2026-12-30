@@ -58,6 +58,7 @@ language-tool/            the language tool, served at /language-tool/
   js/exercises.js         the exercise screens
   js/focus.js             focused practice: its steps, checking, and the prompt for Claude
   js/phonetics.js         phonetic spelling (IPA), worked out from the Spanish spelling
+  js/accents.js           accents that make another word (tu and tú), which count as mistakes
   js/verbs.js             the simple past and the participle, worked out from the verb
   js/                     further logic (content, practice, speech) and shared UI
   js/views/               one file per page

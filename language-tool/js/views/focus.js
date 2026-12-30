@@ -12,11 +12,11 @@ import {
   settings, setSetting, workOn, recordStep, saveWriting,
 } from '../progress.js';
 import {
-  STEPS, getText, stepsOf, stepsDone, wordsToMeet, isTextOpen, textsToShow, compare, compareAny,
+  STEPS, getText, stepsOf, stepsDone, wordsToMeet, isTextOpen, textsToShow, compare, compareAny, versionsOf, clashWith,
   gapOf, markMissing, unknownWords, claudePrompt,
 } from '../focus.js';
 import {
-  say, nextButton, showFeedback, typedForm, hintFor,
+  say, nextButton, showFeedback, typedForm, hintLine,
 } from '../exercises.js';
 import { speakAll, stopSpeaking, canListen } from '../speech.js';
 
@@ -219,10 +219,11 @@ export function focusView({ setInSession }, startId) {
       const box = h('div', { class: 'feedback', role: 'status' });
       const answered = (value) => {
         const outcome = value === null ? 'wrong' : compare(value, line.es, { exact: true });
+        const clash = outcome === 'wrong' && value ? clashWith(value, [line.es]) : null;
         if (outcome === 'wrong') missed.push(line);
         showFeedback(box, { correct: outcome !== 'wrong' }, {
           body: [
-            outcome === 'accents' && h('p', null, hintFor.accent),
+            hintLine(outcome === 'accents' ? 'accent' : clash && 'accentWord', clash),
             h('p', { class: 'solution' }, es(line.es), speakButton(line.es)), ipaLine(line),
             h('p', { class: 'muted' }, meaning(line)),
           ],
@@ -286,7 +287,7 @@ export function focusView({ setInSession }, startId) {
     const summary = h('div', { class: 'summary' });
     const check = (e) => {
       e.preventDefault();
-      const outcomes = text.lines.map((line, i) => compare(fields[i].value, line.es) !== 'wrong');
+      const outcomes = text.lines.map((line, i) => compareAny(fields[i].value, versionsOf(line)) !== 'wrong');
       const count = h('p', { class: 'facts', role: 'status' });
       const updateCount = () => { count.textContent = `${outcomes.filter(Boolean).length} of ${outcomes.length} correct`; };
       text.lines.forEach((line, i) => {
@@ -335,9 +336,10 @@ export function focusView({ setInSession }, startId) {
       const box = h('div', { class: 'feedback', role: 'status' });
       const answered = (value) => {
         const outcome = value === null ? 'wrong' : compareAny(value, item.to);
+        const clash = outcome === 'wrong' && value ? clashWith(value, item.to) : null;
         showFeedback(box, { correct: outcome !== 'wrong' }, {
           body: [
-            outcome === 'accents' && h('p', null, hintFor.accent),
+            hintLine(outcome === 'accents' ? 'accent' : clash && 'accentWord', clash),
             h('p', { class: 'solution' }, es(item.to[0]), speakButton(item.to[0])), ipaLine({ es: item.to[0] }),
             item.to.length > 1 && h('p', { class: 'muted' }, 'Also right: ', es(item.to.slice(1).join(' · '))),
           ],

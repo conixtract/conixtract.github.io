@@ -51,6 +51,12 @@ Static GitHub Pages site, no build step and no server. See `README.md` for the s
 - **Masculine and feminine:** a word with both forms gets `feminine` in `data/words.js`. Both
   are shown together (el amigo / la amiga), and either one is a right answer. Do not leave
   such words out of an exercise; where only one form fits, use that form (as in dictation).
+- **What counts as right:** never mark a correct answer wrong because the prompt was open.
+  Every new sentence needs `accept` for its other right word orders, and for the other
+  gender wherever the English does not say which is meant (my friend, I am tired). Lines in
+  `data/texts.js` have `accept` too. A subject pronoun more or less is handled by the code.
+  An accent that makes another word (trabajo for trabajó) is wrong, see `js/accents.js`;
+  other missing accents are only pointed out.
 - **Words before phrases:** the user wants to understand questions and phrases from their
   words, not learn them as wholes. A word that carries a phrase (a question word, a small
   word like más) is taught as a word of its own before or with that phrase, and sentences

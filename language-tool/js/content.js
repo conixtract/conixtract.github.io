@@ -92,12 +92,6 @@ export function vocabularyOf(text) {
   return parts;
 }
 
-/* True if this exact spelling, accents included, is a word isKnown accepts. */
-export function isWordOf(token, isKnown) {
-  const parts = vocabularyOf(token);
-  return parts.length > 0 && parts.every((part) => part.candidates.some(isKnown));
-}
-
 /* The vocabulary of each sentence. Items a sentence "needs" count like a word in it:
    they are what the sentence is built on, although its words do not spell them. */
 const sentenceVocabulary = new Map(sentences.map((s) => [s.id, [

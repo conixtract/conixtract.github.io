@@ -3,7 +3,7 @@
 import {
   levels, words, sentences, grammar, texts, getWord, vocabularyOf, sentenceUsesOnly,
 } from '../js/content.js';
-import { tokenize } from '../js/text.js';
+import { tokenize, wordsKey } from '../js/text.js';
 
 const errors = [];
 const warnings = [];
@@ -69,6 +69,11 @@ for (const s of sentences) {
   if (!s.en?.length || !s.de?.length) errors.push(`sentence "${s.id}": needs English and German translations`);
   checkVocabulary(s.es, `sentence "${s.id}"`, errors);
   for (const id of s.needs ?? []) if (!getWord(id)) errors.push(`sentence "${s.id}": needs an unknown word "${id}"`);
+  for (const other of s.accept ?? []) {
+    if (other === s.es) errors.push(`sentence "${s.id}": accepts itself`);
+    // me and te can also be attached to a verb: ayudarme is ayudar and me.
+    checkVocabulary(other.replace(/([aei]r)(me|te)\b/g, '$1 $2'), `sentence "${s.id}", accepted version`, errors);
+  }
   // The first English translation is the task the learner sees, so it must lead to one sentence only.
   const twin = shownAs.get(s.en?.[0]);
   if (twin) errors.push(`sentence "${s.id}" and "${twin.id}" are both shown as "${s.en[0]}"`);
@@ -104,6 +109,10 @@ for (const t of texts) {
     if (!line.who || !line.es || !line.en || !line.de) errors.push(`${where}, ${what}: needs who, es, en and de`);
     if (!line.gap || line.es.split(line.gap).length !== 2) errors.push(`${where}, ${what}: the gap "${line.gap}" must occur exactly once in the line`);
     withinLevel(line.es, what);
+    const sentencesOf = (text) => text.split(/[.!?]+/).map(wordsKey);
+    for (const other of line.accept ?? []) {
+      if (!sentencesOf(line.es).includes(wordsKey(other))) errors.push(`${where}, ${what}: "${other}" is not another version of one of its sentences`);
+    }
   });
   (t.changes ?? []).forEach((change, i) => {
     const what = `change ${i + 1}`;

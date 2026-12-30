@@ -13,7 +13,7 @@ import { levels, levelOfSentence } from '../content.js';
 import {
   pickRound, buildChoices, checkTyped, spanishOf, spokenOf, formsOf, shuffle,
 } from '../practice.js';
-import { EXERCISES, hintFor } from '../exercises.js';
+import { EXERCISES, hintLine } from '../exercises.js';
 import { canListen } from '../speech.js';
 import { tokenize } from '../text.js';
 
@@ -274,7 +274,7 @@ export function practiceView({ setInSession }) {
         hidden.querySelector('button').focus({ preventScroll: true });
       }
 
-      function showFeedback({ correct, note }, { typed }) {
+      function showFeedback({ correct, note, clash }, { typed }) {
         const result = { item, correct };
         results.push(result);
         const verdict = h('p', { class: 'verdict' });
@@ -306,7 +306,7 @@ export function practiceView({ setInSession }) {
 
         feedback.append(...[
           verdict,
-          note && h('p', null, hintFor[note]),
+          hintLine(note, clash),
           // The choices already show the solution; repeat it only where it can be listened to.
           (answer === 'type' || toSpanish) && solution,
           toSpanish && ipaLine(item),

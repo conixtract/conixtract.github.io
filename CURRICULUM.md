@@ -316,8 +316,6 @@ Further task types, mixed in over time:
 - The further task types above: there and back, rebuild it, words in use, mixed grammar,
   journal, say it, my mistakes.
 - A choice of how long to work. For now the learner picks single steps.
-- Sending the photo along from the site. For now the prompt is copied, opened in Claude
-  through a link, or shared, and the photo is attached there.
 
 ## Level plan, second draft
 
@@ -339,8 +337,8 @@ while writing stage E:
 - Following the plan, today's finished events take the simple past (hoy trabajé mucho), as
   is usual in Latin America. A topic explains the difference from Spain.
 - Sentences whose word order is free accept the other order (`accept` in
-  `data/sentences.js`): Ayer trabajé mucho, Trabajé mucho ayer. Older sentences do not
-  have this yet.
+  `data/sentences.js`): Ayer trabajé mucho, Trabajé mucho ayer. The older levels got
+  this on the same day.
 
 What changed while writing stage D:
 - **me and te** are vocabulary in level 11, with a grammar topic of their own. They
@@ -607,9 +605,18 @@ and 2.
   A word said aloud counts towards progress like a typed one, as in the daily exercises.
   The share is `MIXED_IN` in `js/views/practice.js`: three in ten, whatever the length
   of the round.
-- **2026-12-30, accents that change the word:** a missing accent is still counted as
-  right, but if it makes another word the learner knows (trabajo for trabajó, tu for tú),
-  the feedback says so. Own judgment, can be made stricter.
+- **2026-12-30, what counts as right:**
+  - An accent that makes another word is a mistake (learner's decision): trabajo for
+    trabajó, tu for tú, que for qué. It does not matter whether the other word has been
+    taught. The feedback says what it means. Any other missing accent (adios, comi) is
+    pointed out and counts as right. In a dictation of a single word, twins that sound the
+    same (tu, tú) both count, because nobody can hear the difference.
+  - Another word order is right if the sentence stays correct (learner's wish). The orders
+    were written by hand for every sentence and every line of the texts.
+  - Where the English leaves the gender open, both forms are right. The learner asked how
+    to know that "my friend" means amiga: it cannot be known.
+- **2026-12-30, no photo on the site:** the photo of a paper answer goes to Claude directly
+  (learner's decision).
 - **2026-12-30, length of a round:** the learner chooses 5 to 50 questions with a slider,
   in steps of five. Ten is the start value.
 - **2026-12-28, how vocabulary practice picks its ten items** (asked for by the learner,

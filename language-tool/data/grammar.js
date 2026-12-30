@@ -1535,8 +1535,8 @@ export const grammar = [
         ],
       } },
       { p: {
-        en: 'If you type trabajo where trabajó is meant, the site counts it as right but tells you that it is another word. In a message to a friend the accent decides who worked, and when.',
-        de: 'Wenn du trabajo tippst, wo trabajó gemeint ist, zählt die Seite das als richtig, sagt dir aber, dass es ein anderes Wort ist. In einer Nachricht an einen Freund entscheidet der Akzent, wer gearbeitet hat und wann.',
+        en: 'If you type trabajo where trabajó is meant, the site counts it as wrong, because it is another word. In a message to a friend, too, the accent decides who worked, and when.',
+        de: 'Wenn du trabajo tippst, wo trabajó gemeint ist, zählt die Seite das als falsch, weil es ein anderes Wort ist. Auch in einer Nachricht an einen Freund entscheidet der Akzent, wer gearbeitet hat und wann.',
       } },
       { p: {
         en: 'Forms of one syllable need no accent: fui, fue, vi, vio. The irregular ones are not stressed at the end, so they have none either: hice, hizo, tuvo.',

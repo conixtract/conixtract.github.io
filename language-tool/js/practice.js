@@ -1,6 +1,6 @@
 /* Practice logic: picking items, building choices, checking answers. No DOM. */
-import { withArticle, keepsCapital, words, isWordOf } from './content.js';
-import { isKnown } from './progress.js';
+import { withArticle, keepsCapital, words } from './content.js';
+import { accentClash } from './accents.js';
 import { pastOf } from './verbs.js';
 import { normalizeAnswer, stripAccents, foldGerman } from './text.js';
 
@@ -125,17 +125,30 @@ export function withoutSubject(text) {
   }).join(' ');
 }
 
-/* For two answers that differ only in accents: 'accentWord' if that made another word of
-   it that the learner knows (trabajo, I work, for trabajó, he worked), else 'accent'. */
-export function accentNote(given, wanted) {
-  const right = wanted.split(' ');
-  return given.split(' ').some((token, i) => token !== right[i] && isWordOf(token, isKnown)) ? 'accentWord' : 'accent';
+/* Compares two texts that may differ in accents and in subject pronouns. Returns null if
+   they differ in anything else, otherwise { clash }: an accent that made another word. */
+export function matchLoosely(given, wanted) {
+  const right = withoutSubject(wanted).split(' ');
+  const typed = normalizeAnswer(given).split(' ');
+  const corrected = []; // what was typed, with the accents of the right answer
+  let next = 0;
+  for (const token of typed) {
+    if (next < right.length && stripAccents(token) === stripAccents(right[next])) corrected.push(right[next++]);
+    else if (SUBJECTS.has(token)) corrected.push(token);
+    else return null;
+  }
+  // The pronouns have to belong to the verbs: "ella trabajó", but not "ella trabajo".
+  if (next < right.length || withoutSubject(corrected.join(' ')) !== right.join(' ')) return null;
+  return { clash: accentClash(typed.join(' '), corrected.join(' ')) };
 }
 
 /* Checks a typed answer. langs: the languages in which a translation is accepted.
-   note: 'accent' (accents differ), 'accentWord' (they differ, and what was typed is
-   another word), 'article' (noun without its article) or 'pronoun' (right, with a
-   subject pronoun more or less than the answer shown). */
+   note: why an answer is right although it is not the one shown, or nearly right:
+   'accent'      right, an accent is missing or too many
+   'article'     right, a noun without its article
+   'other'       right, another version of the sentence, such as another word order
+   'pronoun'     right, with a subject pronoun more or less
+   'accentWord'  wrong, the accent made another word of it. clash says which one. */
 export function checkTyped(item, direction, input, langs = ['en']) {
   const given = normalizeAnswer(input);
   return direction === 'to-es' ? checkSpanish(item, given) : checkTranslation(item, given, langs);
@@ -147,18 +160,22 @@ function checkSpanish(item, given) {
   const others = (item.accept ?? []).map((text) => (item.article ? `${item.article} ${text}` : text));
   const withoutArticle = item.article ? [item.es, item.feminine].filter(Boolean) : [];
   const accepted = [
-    ...[...forms, ...both, ...others].map((text) => ({ text, note: null })),
+    ...[...forms, ...both].map((text) => ({ text, note: null })),
+    ...others.map((text) => ({ text, note: 'other' })),
     ...withoutArticle.map((text) => ({ text, note: 'article' })),
   ];
   for (const { text, note } of accepted) {
     if (normalizeAnswer(text) === given) return { correct: true, note };
   }
-  for (const { text } of accepted) {
-    if (stripAccents(normalizeAnswer(text)) === stripAccents(given)) return { correct: true, note: accentNote(given, normalizeAnswer(text)) };
+  // From here on the answer differs in accents, or in a subject pronoun, or in both.
+  let clash = null;
+  const isAccentOnly = ({ text }) => stripAccents(normalizeAnswer(text)) === stripAccents(given);
+  for (const { text } of [...accepted.filter(isAccentOnly), ...accepted.filter((other) => !isAccentOnly(other))]) {
+    const match = isAccentOnly({ text }) ? { clash: accentClash(given, text) } : matchLoosely(given, text);
+    if (match && !match.clash) return { correct: true, note: isAccentOnly({ text }) ? 'accent' : 'pronoun' };
+    clash ??= match?.clash ?? null;
   }
-  for (const { text } of accepted) {
-    if (stripAccents(withoutSubject(text)) === stripAccents(withoutSubject(given))) return { correct: true, note: 'pronoun' };
-  }
+  if (clash) return { correct: false, note: 'accentWord', clash };
   return { correct: false, note: null };
 }
 

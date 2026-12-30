@@ -2,8 +2,11 @@
    The concept and its reasons are in ../../CURRICULUM.md. */
 import { texts, vocabularyOf, levels } from './content.js';
 import { isKnown, knownWords, workOn } from './progress.js';
-import { normalizeAnswer, stripAccents, tokenize } from './text.js';
-import { spanishOf, withoutSubject } from './practice.js';
+import {
+  normalizeAnswer, stripAccents, tokenize, wordsKey,
+} from './text.js';
+import { accentClash } from './accents.js';
+import { spanishOf, withoutSubject, matchLoosely } from './practice.js';
 
 export const STEPS = [
   { id: 'listen', title: 'Listen and read', about: 'Hear the text while you read it, then without reading.' },
@@ -48,22 +51,36 @@ export function textsToShow() {
 
 // ── Checking ───────────────────────────────────────────────────────────────
 /* 'right', 'accents' (right apart from accent marks) or 'wrong' */
-/* 'right', 'accents' (right apart from accents) or 'wrong'.
+/* 'right', 'accents' (right apart from accents) or 'wrong'. An accent that makes another
+   word (trabajo for trabajó) is wrong, see accents.js.
    exact: for dictation and gaps, where the answer is what was heard or what is missing.
    Otherwise a subject pronoun more or less is right as well ("yo me llamo", "me llamo"). */
 export function compare(given, wanted, { exact = false } = {}) {
   const [a, b] = [normalizeAnswer(given), normalizeAnswer(wanted)];
   if (a === b) return 'right';
-  if (stripAccents(a) === stripAccents(b)) return 'accents';
-  if (exact) return 'wrong';
-  const [c, d] = [withoutSubject(given), withoutSubject(wanted)];
-  if (c === d) return 'right';
-  return stripAccents(c) === stripAccents(d) ? 'accents' : 'wrong';
+  if (stripAccents(a) === stripAccents(b)) return accentClash(a, b) ? 'wrong' : 'accents';
+  const match = exact ? null : matchLoosely(given, wanted);
+  if (!match || match.clash) return 'wrong';
+  return withoutSubject(given) === withoutSubject(wanted) ? 'right' : 'accents';
 }
 /* The best result among several right answers. */
 export function compareAny(given, wanted) {
   const results = wanted.map((w) => compare(given, w));
   return results.includes('right') ? 'right' : results.includes('accents') ? 'accents' : 'wrong';
+}
+/* The accent that made an answer wrong, or null. */
+export const clashWith = (given, wanted) => wanted.map((w) => accentClash(given, w) ?? matchLoosely(given, w)?.clash).find(Boolean) ?? null;
+
+/* Every right version of a line. line.accept holds other versions of its sentences. Each
+   one stands for the sentence that consists of the same words. */
+export function versionsOf(line) {
+  const sentences = (text) => text.split(/[.!?]+/).map((part) => part.trim()).filter((part) => tokenize(part).length);
+  let versions = [''];
+  for (const sentence of sentences(line.es)) {
+    const orders = [sentence, ...(line.accept ?? []).filter((other) => wordsKey(other) === wordsKey(sentence))];
+    versions = versions.flatMap((start) => orders.map((order) => `${start} ${order}`.trim()));
+  }
+  return versions;
 }
 
 /* A line split around its gap: { before, word, after } */
@@ -129,8 +146,9 @@ ${answer === null
 
 Please check it like this:
 ${answer === null ? '1. First write out what you read in the photo, so I can see how you read my handwriting. If a word is not legible, say so and do not guess.\n' : ''}- List every mistake as: what I wrote → the correct form, with one sentence on why (the rule, the gender, the verb form).
-- Count missing accent marks and missing ¿ or ¡ as small mistakes and list them separately.
-${step === 'translate' || step === 'write' || step === 'change' ? '- A wording that differs from the solution but is correct is not a mistake. Say so when you see one.\n' : ''}- Stay within simple beginner Spanish. The words I have learned so far are listed at the end, so do not suggest words far beyond them.
+- A missing or wrong accent that makes another word is a full mistake (trabajo for trabajó, tu for tú, si for sí). Say what the other word means.
+- Count all other missing accent marks and missing ¿ or ¡ as small mistakes and list them separately.
+${step === 'translate' || step === 'write' || step === 'change' ? '- A wording or word order that differs from the solution but is correct is not a mistake. Say so when you see one.\n' : ''}- Stay within simple beginner Spanish. The words I have learned so far are listed at the end, so do not suggest words far beyond them.
 - Use neutral Latin American Spanish: tú for one person, ustedes for a group, no vosotros.
 - Finish with the number of mistakes and the one thing I should pay most attention to next time.
 - Answer in English and keep it short.
