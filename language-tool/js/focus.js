@@ -71,8 +71,8 @@ export function compareAny(given, wanted) {
 /* The accent that made an answer wrong, or null. */
 export const clashWith = (given, wanted) => wanted.map((w) => accentClash(given, w) ?? matchLoosely(given, w)?.clash).find(Boolean) ?? null;
 
-/* Every right version of a line. line.accept holds other versions of its sentences. Each
-   one stands for the sentence that consists of the same words. */
+/* Every right version of a line. line.accept holds other word orders of its sentences.
+   Each one stands for the sentence that consists of the same words. */
 export function versionsOf(line) {
   const sentences = (text) => text.split(/[.!?]+/).map((part) => part.trim()).filter((part) => tokenize(part).length);
   let versions = [''];
@@ -127,7 +127,7 @@ export function claudePrompt(text, step, answer) {
   const material = {
     dictation: () => `The lines that were read out:\n${lines((l) => l.es)}`,
     gaps: () => `The lines with their gaps:\n${lines((l) => { const g = gapOf(l); return `${g.before}_____${g.after}  (${l.en})`; })}\n\nThe complete lines:\n${lines((l) => l.es)}`,
-    translate: () => `The English lines:\n${lines((l) => l.en)}\n\nThe Spanish original, as one possible solution:\n${lines((l) => l.es)}`,
+    translate: () => `The English lines:\n${lines((l) => l.en + (l.hint ? ` (${l.hint.en})` : ''))}\n\nThe Spanish original, as one possible solution:\n${lines((l) => l.es)}`,
     change: () => `The sentences, what to do with them, and one right answer each:\n${text.changes.map((c, i) => `${i + 1}. "${c.from}" – ${c.task.en} → ${c.to[0]}`).join('\n')}`,
     write: () => `The instructions: ${text.writing.prompt.en}\n${text.writing.points.map((p) => `- ${p.en}`).join('\n')}\n\nA text of the kind I can write at this level, as an example and not as the solution:\n${text.writing.model}`,
   }[step]();

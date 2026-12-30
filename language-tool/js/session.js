@@ -3,7 +3,7 @@
 import { words, contentOfLevel } from './content.js';
 import {
   dueItems, newItems, knownWords, knownSentences, recordOf, stepBackInfo, currentLevel, isLearningFull,
-  today, canTakeCheck, isCheckLocked, isEarlyPaused, nextReviewInDays, isKnown,
+  today, canTakeCheck, isCheckLocked, isEarlyPaused, isDailyLimitReached, nextReviewInDays, isKnown, versionOf,
 } from './progress.js';
 import {
   shuffle, tilesOf, translationOf, formsOf,
@@ -47,6 +47,7 @@ export function outlook() {
     waiting: newItems().length,
     full: isLearningFull(),
     earlyPaused: isEarlyPaused(),
+    limitReached: isDailyLimitReached(),
     known: knownWords().length,
     canCheck: canTakeCheck(),
     checkLocked: isCheckLocked(),
@@ -93,13 +94,14 @@ const unusedFirst = (list, used) => [...shuffle(list.filter((x) => !used.has(x.i
 
 /* A text with three wrong meanings to choose from. */
 function meaningTask(targets, pool, used) {
-  const target = unusedFirst(targets, used)[0];
-  if (!target) return null;
+  const chosen = unusedFirst(targets, used)[0];
+  if (!chosen) return null;
+  const target = versionOf(chosen);
   const options = [target];
   const sameKind = (text) => ('pos' in text) === ('pos' in target); // sentences next to sentences
   for (const other of shuffle(pool).sort((a, b) => sameKind(b) - sameKind(a))) {
     if (options.length === 4) break;
-    if (!options.some((o) => meaningOf(o) === meaningOf(other))) options.push(other);
+    if (other.id !== target.id && !options.some((o) => meaningOf(o) === meaningOf(other))) options.push(other);
   }
   if (options.length < 4) return null;
   used.add(target.id);
@@ -107,12 +109,16 @@ function meaningTask(targets, pool, used) {
 }
 
 function buildTask(candidates, pool, used) {
-  const sentence = unusedFirst(candidates.filter((s) => tilesOf(s.es).length >= 3), used)[0];
-  if (!sentence) return null;
+  const chosen = unusedFirst(candidates.filter((s) => tilesOf(s.es).length >= 3), used)[0];
+  if (!chosen) return null;
+  const sentence = versionOf(chosen);
   used.add(sentence.id);
   const own = new Set(tilesOf(sentence.es).map((t) => t.toLowerCase()));
-  const others = shuffle([...new Set(pool.flatMap((s) => tilesOf(s.es)))]).filter((t) => !own.has(t.toLowerCase()));
-  return { sentence, extra: others.slice(0, 2) };
+  const notOwn = (t) => !own.has(t.toLowerCase());
+  // The form for the other gender is the best wrong tile: cansado next to cansada.
+  const ofTwin = tilesOf(sentence.twin?.es ?? '').filter(notOwn).slice(0, 1);
+  const others = shuffle([...new Set(pool.flatMap((s) => tilesOf(s.es)))]).filter((t) => notOwn(t) && !ofTwin.includes(t));
+  return { sentence, extra: [...ofTwin, ...others].slice(0, 2) };
 }
 
 /* Turns a planned step into a concrete exercise, or returns null to skip it.
@@ -124,8 +130,9 @@ export function resolveStep(step, used, { speaking, listening }) {
 
   if (step.type === 'listen') {
     if (step.dictation && listening) {
-      const target = unusedFirst(texts.filter((t) => tokenize(t.es).length <= 5), used)[0];
-      if (!target) return null;
+      const chosen = unusedFirst(texts.filter((t) => tokenize(t.es).length <= 5), used)[0];
+      if (!chosen) return null;
+      const target = versionOf(chosen);
       used.add(target.id);
       // A word with two forms is dictated in one of them: 'el amigo' or 'la amiga'.
       const forms = formsOf(target);
@@ -140,7 +147,7 @@ export function resolveStep(step, used, { speaking, listening }) {
     return task && { ...step, ...task, type: speaking ? 'say' : 'build' };
   }
   if (speaking) {
-    const chosen = unusedFirst(known, used).slice(0, LIMITS.shadow);
+    const chosen = unusedFirst(known, used).slice(0, LIMITS.shadow).map(versionOf);
     return chosen.length ? { ...step, type: 'shadow', sentences: chosen } : null;
   }
   const solid = knownWords().filter((w) => recordOf(w.id).step >= 2);

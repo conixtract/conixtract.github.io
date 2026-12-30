@@ -69,10 +69,20 @@ for (const s of sentences) {
   if (!s.en?.length || !s.de?.length) errors.push(`sentence "${s.id}": needs English and German translations`);
   checkVocabulary(s.es, `sentence "${s.id}"`, errors);
   for (const id of s.needs ?? []) if (!getWord(id)) errors.push(`sentence "${s.id}": needs an unknown word "${id}"`);
-  for (const other of s.accept ?? []) {
+  for (const other of [...(s.accept ?? []), ...(s.other ? [s.other.es, ...(s.other.accept ?? [])] : [])]) {
     if (other === s.es) errors.push(`sentence "${s.id}": accepts itself`);
     // me and te can also be attached to a verb: ayudarme is ayudar and me.
     checkVocabulary(other.replace(/([aei]r)(me|te)\b/g, '$1 $2'), `sentence "${s.id}", accepted version`, errors);
+  }
+  if (Boolean(s.hint) !== Boolean(s.other) || (s.other && !s.other.hint)) errors.push(`sentence "${s.id}": two versions need a hint each, one version needs none`);
+  if (s.other && s.hint.en === s.other.hint.en) errors.push(`sentence "${s.id}": both versions have the same hint`);
+  // An accepted answer in the other gender would let the learner use one form only.
+  for (const [es, accept] of [[s.es, s.accept], [s.other?.es, s.other?.accept]]) {
+    for (const text of accept ?? []) {
+      const [a, b] = [wordsKey(es), wordsKey(text)].map((key) => key.split(' '));
+      const changed = b.filter((token) => !a.includes(token));
+      if (changed.some((token) => a.some((x) => x !== token && !b.includes(x) && x.replace(/[oa](s?)$/, '$1') === token.replace(/[oa](s?)$/, '$1')))) errors.push(`sentence "${s.id}": "${text}" is the other gender, use other with a hint`);
+    }
   }
   // The first English translation is the task the learner sees, so it must lead to one sentence only.
   const twin = shownAs.get(s.en?.[0]);

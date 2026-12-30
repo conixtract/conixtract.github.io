@@ -36,7 +36,8 @@ export const LAST_LEVEL = levels.length;
    practiceRounds { words, sentences }: how many rounds of vocabulary practice were started.
               Its notes sit on the records of words and sentences: again (missed, comes
               back in the next round), asked (the round it was last asked in), and for
-              sentences streak (right answers in a row).
+              sentences streak (right answers in a row) and version (which one of two
+              was asked last, see versionOf).
    checkFailed null, or { key, day }: the level check that was last failed, and on which
               day. It cannot be taken again on that day.
 
@@ -53,10 +54,14 @@ const DEFAULT_SETTINGS = {
   focusMode: 'type',    // type | paper: how focused practice is answered
   early: 'on',          // on | off: meet the words of the next level before the current one is passed
   questions: 10,        // vocabulary practice: questions in a round, see QUESTIONS
+  perDay: 60,           // new words a day at most, see NEW_PER_DAY
 };
 /* The number of questions in a round of vocabulary practice can be chosen in these steps. */
 export const QUESTIONS = { min: 5, max: 50, step: 5 };
-const isQuestionCount = (n) => Number.isInteger(n) && n >= QUESTIONS.min && n <= QUESTIONS.max && n % QUESTIONS.step === 0;
+/* New words a day. The most is what the limit on words being learned allows anyway,
+   because a word that was met today cannot be learned today. */
+export const NEW_PER_DAY = { min: 5, max: MAX_LEARNING, step: 5 };
+const isOnScale = (n, { min, max, step }) => Number.isInteger(n) && n >= min && n <= max && n % step === 0;
 const ALLOWED = {
   content: ['words', 'sentences'],
   answer: ['type', 'choice'],
@@ -124,7 +129,8 @@ export function restore(raw, renamed = renamedIds) {
   for (const key of Object.keys(ALLOWED)) {
     if (!ALLOWED[key].includes(state.settings[key])) state.settings[key] = DEFAULT_SETTINGS[key];
   }
-  if (!isQuestionCount(state.settings.questions)) state.settings.questions = DEFAULT_SETTINGS.questions;
+  if (!isOnScale(state.settings.questions, QUESTIONS)) state.settings.questions = DEFAULT_SETTINGS.questions;
+  if (!isOnScale(state.settings.perDay, NEW_PER_DAY)) state.settings.perDay = DEFAULT_SETTINGS.perDay;
   for (const [id, r] of Object.entries(isObject(save.items) ? save.items : {})) {
     if (!isObject(r)) continue;
     const record = {
@@ -223,8 +229,20 @@ export function recordSentence(sentence, correct) {
   const r = state.sentences[sentence.id] ?? { seen: 0, right: 0 };
   state.sentences[sentence.id] = {
     ...r, seen: r.seen + 1, right: r.right + (correct ? 1 : 0), streak: correct ? sentenceStreak(sentence) + 1 : 0,
+    ...(sentence.version !== undefined && { version: sentence.version }),
   };
   save();
+}
+/* A sentence that differs for a man and for a woman has a second version (other). Both are
+   asked in turn, so that neither form is favoured. After a miss the same one comes again.
+   Returns the sentence as it is to be asked. twin is the version that is not asked. */
+export function versionOf(sentence) {
+  if (!sentence.other) return sentence;
+  const r = state.sentences[sentence.id];
+  const version = r?.version === undefined ? 0 : (r.streak === 0 ? r.version : 1 - r.version);
+  const { es, accept, hint, other } = sentence;
+  const versions = [{ es, accept, hint }, { accept: undefined, ...other }];
+  return { ...sentence, ...versions[version], version, twin: versions[1 - version] };
 }
 
 // ── Vocabulary practice: what was missed, and what was asked last ───────────
@@ -267,14 +285,23 @@ export function earlyLevel() {
   return unmet((w) => w.level < next).length === 0 ? next : null;
 }
 
+/* The highest level new words can come from right now. */
+const highestOpen = () => (state.settings.early === 'off' ? null : earlyLevel()) ?? currentLevel();
+/* How many words were met today, for the daily limit. */
+export const metToday = () => knownWords().filter((w) => state.items[w.id].intro === today()).length;
+/* True when the learner's own daily limit keeps back words that could be met otherwise. */
+export const isDailyLimitReached = () => metToday() >= state.settings.perDay && !isLearningFull()
+  && unmet((w) => w.level <= highestOpen()).length > 0;
+/* How many words of the current level are still to be met. */
+export const unmetInLevel = () => unmet((w) => w.level <= currentLevel()).length;
+
 /* The words that can be met now, earlier levels first: everything up to the current
    level (also words added to an earlier level later on), then the level that is open
-   early. Never more than fit under the limit of words being learned. */
+   early. Never more than fit under the limit of words being learned and the daily limit. */
 export function newItems() {
-  const room = MAX_LEARNING - learningCount();
+  const room = Math.min(MAX_LEARNING - learningCount(), state.settings.perDay - metToday());
   if (room <= 0) return [];
-  const early = state.settings.early === 'off' ? null : earlyLevel();
-  return unmet((w) => w.level <= (early ?? currentLevel())).slice(0, room);
+  return unmet((w) => w.level <= highestOpen()).slice(0, room);
 }
 /* True when the next level is open early, still has words to meet, and the learner
    has switched them off. */
@@ -414,7 +441,7 @@ export const debug = {
   learnLevel() {
     for (const word of wordsOfLevel(currentLevel())) {
       state.items[word.id] = {
-        ...newRecord(today()), ...state.items[word.id],
+        ...newRecord(today()), intro: today() - 7, ...state.items[word.id],
         days: daysToLearn(word.level), learned: true, step: 2, due: today() + 7, gradedOn: today(),
       };
     }

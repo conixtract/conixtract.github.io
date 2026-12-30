@@ -96,10 +96,13 @@ const HINTS = {
   other: 'Your version is right as well. This is the one here:',
   pronoun: 'Right with and without the pronoun. This is the version here:',
 };
-/* The line that explains a note of checkTyped. clash: for 'accentWord', from accentClash. */
-export const hintLine = (note, clash) => note && h('p', null, note === 'accentWord'
-  ? ['Only the accent is different, but that makes another word: ', es(clash.token), ` is ${clash.meaning}. Here it has to be:`]
-  : HINTS[note]);
+/* The line that explains a note of checkTyped. clash: the details for 'accentWord' and 'twin'. */
+export function hintLine(note, clash) {
+  if (!note) return null;
+  if (note === 'accentWord') return h('p', null, 'Only the accent is different, but that makes another word: ', es(clash.token), ` is ${clash.meaning}. Here it has to be:`);
+  if (note === 'twin') return h('p', null, `Your sentence fits “${clash.typed.en}”. Asked was “${clash.asked.en}”:`);
+  return h('p', null, HINTS[note]);
+}
 
 // ── New item ───────────────────────────────────────────────────────────────
 function present({ item }, ctx) {

@@ -11,7 +11,7 @@ const store = {};
 globalThis.localStorage = { getItem: (k) => store[k] ?? null, setItem: (k, v) => { store[k] = v; } };
 globalThis.window = { addEventListener() {} };
 const P = await import('../js/progress.js');
-const { words, levels } = await import('../js/content.js');
+const { words, levels, sentences } = await import('../js/content.js');
 const { daysToLearn, MAX_LEARNING } = await import('../js/schedule.js');
 
 const dir = new URL('./saves/', import.meta.url);
@@ -165,6 +165,15 @@ check('the number of questions in a round is kept, and a number that is not offe
   use(base()); assert.equal(P.settings().questions, 10);
   P.setSetting('questions', 35); use(JSON.stringify(current())); assert.equal(P.settings().questions, 35);
   for (const bad of [0, 3, 12, 55, '20', null]) { use(JSON.stringify({ ...current(), settings: { ...current().settings, questions: bad } })); assert.equal(P.settings().questions, 10, String(bad)); }
+});
+check('the daily limit is kept and old saves have none of their own', () => {
+  const save = base(); save.passed = []; save.items = {}; use(save); assert.equal(P.settings().perDay, P.NEW_PER_DAY.max);
+  P.setSetting('perDay', 5); use(JSON.stringify(current())); assert.equal(P.settings().perDay, 5); assert.equal(P.newItems().length, 5);
+  use(JSON.stringify({ ...current(), settings: { ...current().settings, perDay: 7 } })); assert.equal(P.settings().perDay, P.NEW_PER_DAY.max);
+});
+check('which version of a sentence comes next is kept, and old saves start with the first', () => {
+  const s = sentences.find((x) => x.other); use({ ...base(), sentences: { [s.id]: { seen: 4, right: 4 } } }); assert.equal(P.versionOf(s).es, s.es);
+  P.recordSentence(P.versionOf(s), true); use(JSON.stringify(current())); assert.equal(P.versionOf(s).es, s.other.es); P.recordSentence(P.versionOf(s), false); assert.equal(P.versionOf(s).es, s.other.es, 'after a miss the same one again');
 });
 check('a word was renamed', () => {
   const state = P.restore({ format: P.FORMAT, items: { 'old-id': { days: 3, learned: true, due: 7 }, 'other-old': { days: 1 }, hola: { days: 2 } } }, { 'old-id': 'gracias', 'other-old': 'hola' });

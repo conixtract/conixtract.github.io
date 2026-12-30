@@ -27,6 +27,9 @@ const meaning = (item) => h('span', { class: 'translation-pair' },
   h('span', { lang: 'en' }, langTag('en'), item.en),
   h('span', { lang: 'de', class: 'german' }, langTag('de'), item.de));
 
+/* For "Translate it": the meaning, and which form is asked for where the English leaves it open. */
+const taskMeaning = (line) => [meaning(line), line.hint && h('span', { class: 'muted' }, ` (${line.hint.en})`)];
+
 /* Buttons that type a Spanish letter into the field that was used last. */
 function letterBar(fields) {
   let target = fields[0];
@@ -321,7 +324,7 @@ export function focusView({ setInSession }, startId) {
       summary.scrollIntoView({ block: 'nearest' });
     };
     const form = h('form', { class: 'work', onsubmit: check },
-      dialogue(text, (line, i) => [h('p', { class: 'line' }, meaning(line)), fields[i]], 'dialogue show-meaning translate'),
+      dialogue(text, (line, i) => [h('p', { class: 'line' }, taskMeaning(line)), fields[i]], 'dialogue show-meaning translate'),
       h('div', { class: 'form-end' }, letterBar(fields),
         h('div', { class: 'button-row' }, h('button', { type: 'submit', class: 'button button-primary' }, 'Check'))));
     show(head(text, 'translate'), h('p', null, 'Write each line in Spanish.'), form, summary);
@@ -449,7 +452,7 @@ export function focusView({ setInSession }, startId) {
         const { before, after } = gapOf(line);
         return [h('p', { class: 'line es', lang: 'es' }, before, h('span', { class: 'blank' }, '_____'), after), h('p', { class: 'muted' }, meaning(line))];
       }, 'dialogue show-meaning'),
-      translate: () => dialogue(text, (line) => h('p', { class: 'line' }, meaning(line)), 'dialogue show-meaning translate'),
+      translate: () => dialogue(text, (line) => h('p', { class: 'line' }, taskMeaning(line)), 'dialogue show-meaning translate'),
       change: () => numbered(text.changes, (item) => [h('p', { class: 'es', lang: 'es' }, item.from), h('p', { class: 'muted' }, meaning(item.task))]),
       write: () => writingTask(text),
     }[stepId]();

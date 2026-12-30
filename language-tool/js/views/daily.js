@@ -7,7 +7,7 @@ import {
 import { levels } from '../content.js';
 import {
   settings, setSetting, introduce, gradeItem, recordSentence, currentLevel, levelProgress, moveUp,
-  stepBackInfo, isCourseFinished, earlyLevel, failCheck,
+  stepBackInfo, isCourseFinished, earlyLevel, failCheck, metToday,
 } from '../progress.js';
 import {
   outlook, planSession, planCheck, resolveStep, passMark, LIMITS,
@@ -90,7 +90,7 @@ export function dailyView({ setInSession }) {
       plan.push('You can still do a round of listening and building.');
     }
     if (o.waiting > 0 && o.fresh === 0 && !o.stepBack) plan.push('New items come back once fewer reviews are due.');
-    if (o.earlyPaused && !o.full) plan.push(`New words from level ${early} are switched off.`);
+    if (o.earlyPaused && !o.full && !o.limitReached) plan.push(`New words from level ${early} are switched off.`);
     if (o.full) plan.push(`No new items for now: ${MAX_LEARNING} are still settling. They become learned over the next days.`);
 
     const startSession = () => run(planSession(), 'session');
@@ -106,6 +106,8 @@ export function dailyView({ setInSession }) {
           }),
           `Meet new words from level ${early}`)),
       h('p', null, plan.join(' ')),
+      o.limitReached && h('p', null, `No more new words today: you have met ${metToday()}, and your daily limit is ${settings().perDay}. `,
+        h('a', { href: '#/settings' }, 'Change the limit')),
       h('fieldset', { class: 'switches' },
         h('legend', null, 'Right now'),
         checkbox('I can speak aloud', settings().speak === 'on', (on) => setSetting('speak', on ? 'on' : 'off')),

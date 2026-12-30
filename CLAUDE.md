@@ -52,9 +52,11 @@ Static GitHub Pages site, no build step and no server. See `README.md` for the s
   are shown together (el amigo / la amiga), and either one is a right answer. Do not leave
   such words out of an exercise; where only one form fits, use that form (as in dictation).
 - **What counts as right:** never mark a correct answer wrong because the prompt was open.
-  Every new sentence needs `accept` for its other right word orders, and for the other
-  gender wherever the English does not say which is meant (my friend, I am tired). Lines in
-  `data/texts.js` have `accept` too. A subject pronoun more or less is handled by the code.
+  Every new sentence needs `accept` for its other right word orders. Where the English
+  does not say whether a man or a woman is meant (my friend, I am tired), do not accept
+  both: the user wants to be asked for one specific form. Give the sentence a `hint` (a
+  woman says it) and an `other` version with its own hint; the two are asked in turn. Lines
+  in `data/texts.js` have `accept` and `hint` too. A subject pronoun more or less is handled by the code.
   An accent that makes another word (trabajo for trabajó) is wrong, see `js/accents.js`;
   other missing accents are only pointed out.
 - **Words before phrases:** the user wants to understand questions and phrases from their

@@ -1,8 +1,10 @@
 import { h, choiceGroup } from '../dom.js';
-import { toast, backLink, checkbox } from '../components.js';
+import {
+  toast, backLink, checkbox, slider, plural,
+} from '../components.js';
 import {
   exportJson, parseBackup, replaceState, reset, isSaveFailing, settings, setSetting, currentLevel,
-  stepBackInfo, stepBackManually, returnFromStepBack,
+  stepBackInfo, stepBackManually, returnFromStepBack, NEW_PER_DAY, metToday,
 } from '../progress.js';
 
 function download() {
@@ -56,6 +58,13 @@ export function settingsView({ refresh }) {
         onOff('speak', 'I can speak aloud', 'on', 'off'),
         onOff('listen', 'I can listen', 'on', 'off'),
         onOff('german', 'Show German next to the English', 'show', 'hide')),
+      h('section', null,
+        slider({
+          id: 'per-day', label: 'New words a day', scale: NEW_PER_DAY, value: settings().perDay,
+          show: (n) => (n === NEW_PER_DAY.max ? `up to ${n}, no limit of your own` : `up to ${n}`),
+          oninput: (n) => setSetting('perDay', n),
+        }),
+        h('p', { class: 'muted' }, `The daily exercises stop introducing words once this many were met. Reviews go on as usual. Met today: ${plural(metToday(), 'word')}.`)),
       h('section', null,
         h('h2', null, 'Level'),
         back

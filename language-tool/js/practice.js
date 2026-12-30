@@ -76,10 +76,12 @@ export function buildChoices(item, pool, direction) {
     const { en, hint } = translationOf(x);
     return `${en}|${hint?.en ?? ''}`;
   };
-  const used = new Set([label(item)]);
+  // The version for the other gender is always on offer: the hint in the question decides.
+  const twin = direction === 'to-es' && item.twin ? [{ ...item, ...item.twin }] : [];
+  const used = new Set([item, ...twin].map(label));
   const others = shuffle(pool.filter((x) => x.id !== item.id))
     .sort((a, b) => (b.pos === item.pos) - (a.pos === item.pos));
-  const wrong = [];
+  const wrong = [...twin];
   for (const other of others) {
     if (wrong.length === 3) break;
     if (used.has(label(other))) continue;
@@ -148,7 +150,8 @@ export function matchLoosely(given, wanted) {
    'article'     right, a noun without its article
    'other'       right, another version of the sentence, such as another word order
    'pronoun'     right, with a subject pronoun more or less
-   'accentWord'  wrong, the accent made another word of it. clash says which one. */
+   'accentWord'  wrong, the accent made another word of it. clash says which one.
+   'twin'        wrong, right for the other gender. clash has the hints of both. */
 export function checkTyped(item, direction, input, langs = ['en']) {
   const given = normalizeAnswer(input);
   return direction === 'to-es' ? checkSpanish(item, given) : checkTranslation(item, given, langs);
@@ -176,6 +179,9 @@ function checkSpanish(item, given) {
     clash ??= match?.clash ?? null;
   }
   if (clash) return { correct: false, note: 'accentWord', clash };
+  if (item.twin && checkSpanish({ ...item, ...item.twin, twin: undefined }, given).correct) {
+    return { correct: false, note: 'twin', clash: { typed: item.twin.hint, asked: item.hint } };
+  }
   return { correct: false, note: null };
 }
 

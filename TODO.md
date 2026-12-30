@@ -6,6 +6,8 @@ checked off once they are merged to `main`. Newest finished items first.
 ## Open
 
 ### To decide or design together
+- [ ] Single words with two forms (friend: el amigo / la amiga): keep accepting either form,
+      or ask for one form as in the sentences?
 - [ ] Tune the numbers of the progress rules after using them (2 or 3 days, 80 and 60 percent,
       review gaps, 5 new items, session size)
 - [ ] Review the level plan for levels 15 to 17 in `CURRICULUM.md`
@@ -35,8 +37,9 @@ checked off once they are merged to `main`. Newest finished items first.
 - [x] The learning day changes at 4 in the morning, so a night lies between two recalls that count
 - [x] The home page shows which level is open early and how many of its words are met
 - [x] Another right word order is accepted in all levels, also in "Translate it" and "Change it"
-- [x] Where the English does not say whether a man or a woman is meant (my friend, I am
-      tired), both forms are right in sentences too
+- [x] Where the English does not say whether a man or a woman is meant, the question asks
+      for one form, and the two forms take turns
+- [x] A daily limit for new words, with a slider on the settings page
 - [x] An accent that makes another word (trabajo for trabajó, tu for tú) counts as wrong, and
       the feedback says which word it is
 - [x] Dropped: taking the photo for focused practice on the site (not needed)

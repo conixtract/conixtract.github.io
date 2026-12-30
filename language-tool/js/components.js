@@ -114,7 +114,7 @@ export const example = (sentence, lang = 'en') =>
     speakButton(sentence.es),
     h('div', null,
       h('p', null, es(sentence.es)),
-      h('p', { class: 'muted', lang }, langTag(lang), [sentence[lang]].flat()[0])));
+      h('p', { class: 'muted', lang }, langTag(lang), [sentence[lang]].flat()[0], sentence.hint && ` (${sentence.hint[lang]})`)));
 
 /* The word that stands for a level. A locked level only shows one blank per letter. */
 export function levelWord(word, unlocked) {
@@ -136,6 +136,19 @@ export function levelWord(word, unlocked) {
 export const backLink = (href, label) => h('a', { class: 'back', href }, icon('back'), label);
 
 export const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+
+/* A slider with its value next to the label. show(value) → the text for the value.
+   id: a name that is unique on the page. */
+export function slider({ id, label, scale, value, show = String, oninput }) {
+  const amount = h('output', { for: id }, show(value));
+  return h('div', { class: 'slider' },
+    h('p', { class: 'slider-label', id: `${id}-label` }, `${label}: `, amount),
+    h('input', {
+      type: 'range', id, 'aria-labelledby': `${id}-label`, min: scale.min, max: scale.max, step: scale.step, value,
+      oninput: (e) => { amount.textContent = show(Number(e.target.value)); oninput(Number(e.target.value)); },
+    }),
+    h('div', { class: 'slider-ends muted', 'aria-hidden': 'true' }, h('span', null, scale.min), h('span', null, scale.max)));
+}
 
 /* Multiple-choice answers that stay hidden until asked for, so that the learner
    recalls first and is not led by what is on offer.

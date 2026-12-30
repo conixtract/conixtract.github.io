@@ -613,8 +613,14 @@ and 2.
     same (tu, tú) both count, because nobody can hear the difference.
   - Another word order is right if the sentence stays correct (learner's wish). The orders
     were written by hand for every sentence and every line of the texts.
-  - Where the English leaves the gender open, both forms are right. The learner asked how
-    to know that "my friend" means amiga: it cannot be known.
+  - Where the English leaves the gender open, the question says which form is wanted. The
+    learner asked how to know that "my friend" means amiga. Accepting both forms was the
+    first answer, but it would let one form be practised only (learner's objection, 2026-12-30).
+    Now 37 sentences have a version for a man and one for a woman, each with a hint (to a
+    woman). They are asked in turn, and after a miss the same one comes again.
+- **2026-12-30, daily limit:** the learner can set how many new words a day are introduced,
+  5 to 60, on the settings page. Sixty is what the limit on words being learned allows
+  anyway, and the start value.
 - **2026-12-30, no photo on the site:** the photo of a paper answer goes to Claude directly
   (learner's decision).
 - **2026-12-30, length of a round:** the learner chooses 5 to 50 questions with a slider,

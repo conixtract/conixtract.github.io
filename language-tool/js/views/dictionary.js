@@ -11,7 +11,7 @@ import { daysToLearn } from '../schedule.js';
 import { inDays } from './daily.js';
 import { searchKey } from '../text.js';
 import {
-  isKnown, isTopicUnlocked, knownWords, knownSentences, recordOf, newItems, today,
+  isKnown, isTopicUnlocked, knownWords, knownSentences, recordOf, unmetInLevel, today,
 } from '../progress.js';
 import { lookupView } from './lookup.js';
 
@@ -126,7 +126,7 @@ export const dictionaryView = (id) => lookupView({
       ],
     })),
   footer: () => {
-    const left = newItems().length;
+    const left = unmetInLevel();
     return left > 0 && h('p', { class: 'muted lookup-footer' }, `${left} more to come in this level.`);
   },
   detail: wordDetail,

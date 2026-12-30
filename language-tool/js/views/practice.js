@@ -3,11 +3,11 @@ import {
   h, icon, fill, choiceGroup,
 } from '../dom.js';
 import {
-  es, speakButton, translationPair, ipaLine, germanControl, progressBar, toast, plural, thinkFirst, dictionaryLinks, checkbox,
+  es, speakButton, translationPair, ipaLine, germanControl, progressBar, toast, plural, thinkFirst, dictionaryLinks, checkbox, slider,
 } from '../components.js';
 import {
   knownWords, knownSentences, settings, setSetting, recordOf, gradeItem, recordSentence,
-  isPracticeLevelOn, setPracticeLevel, sentenceStreak, startPracticeRound, notePractice, isMissedInPractice, wasAskedLastRound, QUESTIONS,
+  isPracticeLevelOn, setPracticeLevel, sentenceStreak, startPracticeRound, notePractice, isMissedInPractice, wasAskedLastRound, QUESTIONS, versionOf,
 } from '../progress.js';
 import { levels, levelOfSentence } from '../content.js';
 import {
@@ -104,20 +104,15 @@ export function practiceView({ setInSession }) {
     };
     describeMix();
     // How many questions a round has. The number next to the label and the notes follow the slider.
-    const amount = h('output', { for: 'questions' }, String(chosen.questions));
     const lengthNote = h('span', null, String(chosen.questions));
-    const slider = h('div', { class: 'slider' },
-      h('p', { class: 'slider-label', id: 'questions-label' }, 'Questions: ', amount),
-      h('input', {
-        type: 'range', id: 'questions', 'aria-labelledby': 'questions-label', min: QUESTIONS.min, max: QUESTIONS.max, step: QUESTIONS.step, value: chosen.questions,
-        oninput: (e) => {
-          setSetting('questions', Number(e.target.value));
-          amount.textContent = e.target.value;
-          lengthNote.textContent = e.target.value;
-          describeMix();
-        },
-      }),
-      h('div', { class: 'slider-ends muted', 'aria-hidden': 'true' }, h('span', null, QUESTIONS.min), h('span', null, QUESTIONS.max)));
+    const length = slider({
+      id: 'questions', label: 'Questions', scale: QUESTIONS, value: chosen.questions,
+      oninput: (value) => {
+        setSetting('questions', value);
+        lengthNote.textContent = String(value);
+        describeMix();
+      },
+    });
     show(
       h('h1', { tabindex: '-1' }, 'Vocabulary practice'),
       h('form', { class: 'setup', onsubmit: (e) => { e.preventDefault(); start(pickFresh()); } },
@@ -128,7 +123,7 @@ export function practiceView({ setInSession }) {
         levelChoice,
         group('answer', 'Answer by', [['type', 'Typing'], ['choice', 'Multiple choice']]),
         group('direction', 'Translate', [['to-es', 'Into Spanish'], ['from-es', 'Into English']]),
-        slider,
+        length,
         h('fieldset', { class: 'switches' },
           h('legend', null, 'Right now'),
           checkbox('I can speak aloud', speakingOn(), (on) => { setSetting('speak', on ? 'on' : 'off'); describeMix(); }),
@@ -147,7 +142,7 @@ export function practiceView({ setInSession }) {
       streakOf: (item) => (content === 'words' ? recordOf(item.id).step : Math.min(sentenceStreak(item), 6)),
       isMissed: isMissedInPractice,
       wasJustAsked: (item) => wasAskedLastRound(item, content),
-    }, settings().questions);
+    }, settings().questions).map(versionOf);
   }
 
   // ── Questions ────────────────────────────────────────────────────────────

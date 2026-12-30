@@ -10,9 +10,10 @@
    intro     { en, de }: one line that sets the scene
    lines     [{ who, es, en, de, gap }]
              gap: the word of the line that is left out in "Fill the gaps"
-             accept: optional, other right versions of single sentences of the line, for
-             "Translate it": another word order, or amiga for amigo where the English
-             does not say which. Otherwise the same words as in the sentence.
+             accept: optional, other right orders of single sentences of the line, for
+             "Translate it". Each has to consist of the same words as its sentence.
+             hint: { en, de }, optional: which form is meant where the English does not
+             say it (a friend: a woman)
    changes   optional, for "Change it": [{ task: { en, de }, from, to: [..] }]
              from: a Spanish sentence, to: every right answer, the first one is shown
    writing   optional, for "Your version": { prompt: { en, de }, points: [{ en, de }],
@@ -180,7 +181,7 @@ export const texts = [
       { who: 'Ana', es: 'Sí, tengo dos hermanos. Son muy altos y muy divertidos.', en: 'Yes, I have two brothers. They are very tall and a lot of fun.', de: 'Ja, ich habe zwei Brüder. Sie sind sehr groß und sehr lustig.', gap: 'altos', accept: ['Son muy divertidos y muy altos.'] },
       { who: 'Carlos', es: '¿Y tus padres? ¿Están aquí?', en: 'And your parents? Are they here?', de: 'Und deine Eltern? Sind sie hier?', gap: 'padres' },
       { who: 'Ana', es: 'No, mis padres están en Colombia con mi abuela.', en: 'No, my parents are in Colombia with my grandmother.', de: 'Nein, meine Eltern sind in Kolumbien bei meiner Großmutter.', gap: 'abuela', accept: ['No, mis padres están con mi abuela en Colombia.'] },
-      { who: 'Carlos', es: 'Yo no tengo hermanos, pero tengo muchos amigos.', en: 'I have no brothers or sisters, but I have many friends.', de: 'Ich habe keine Geschwister, aber ich habe viele Freunde.', gap: 'amigos', accept: ['Yo no tengo hermanos, pero tengo muchas amigas.'] },
+      { who: 'Carlos', es: 'Yo no tengo hermanos, pero tengo muchos amigos.', en: 'I have no brothers or sisters, but I have many friends.', de: 'Ich habe keine Geschwister, aber ich habe viele Freunde.', gap: 'amigos', hint: { en: 'friends: at least one man', de: 'Freunde: mindestens ein Mann' } },
       { who: 'Ana', es: '¿Quién es este chico? ¿Es tu amigo?', en: 'Who is this guy? Is he your friend?', de: 'Wer ist dieser Junge? Ist er dein Freund?', gap: 'chico', accept: ['¿Este chico quién es?'] },
       { who: 'Carlos', es: 'Sí, es mi amigo Pablo. Es profesor de salsa y baila con todos.', en: 'Yes, he is my friend Pablo. He is a salsa teacher and dances with everyone.', de: 'Ja, das ist mein Freund Pablo. Er ist Salsalehrer und tanzt mit allen.', gap: 'profesor' },
       { who: 'Ana', es: 'Mi hermana no tiene pareja hoy.', en: 'My sister has no partner today.', de: 'Meine Schwester hat heute keinen Partner.', gap: 'pareja', accept: ['Hoy mi hermana no tiene pareja.', 'Mi hermana hoy no tiene pareja.'] },
@@ -233,7 +234,7 @@ export const texts = [
       { who: 'Pablo', es: '¿Desde hace cuánto tiempo bailas salsa?', en: 'How long have you been dancing salsa?', de: 'Seit wann tanzt du Salsa?', gap: 'tiempo', accept: ['¿Bailas salsa desde hace cuánto tiempo?'] },
       { who: 'Lucía', es: 'Desde hace tres años. Tomo clases los martes y los jueves.', en: 'For three years. I take classes on Tuesdays and Thursdays.', de: 'Seit drei Jahren. Ich nehme dienstags und donnerstags Unterricht.', gap: 'años', accept: ['Los martes y los jueves tomo clases.', 'Tomo clases los jueves y los martes.'] },
       { who: 'Pablo', es: '¿Y por qué estudias español?', en: 'And why are you studying Spanish?', de: 'Und warum lernst du Spanisch?', gap: 'estudias' },
-      { who: 'Lucía', es: 'Porque mis amigos hablan español. Practico con todos.', en: 'Because my friends speak Spanish. I practise with all of them.', de: 'Weil meine Freunde Spanisch sprechen. Ich übe mit allen.', gap: 'Porque', accept: ['Con todos practico.', 'Porque mis amigas hablan español.', 'Practico con todas.'] },
+      { who: 'Lucía', es: 'Porque mis amigos hablan español. Practico con todos.', en: 'Because my friends speak Spanish. I practise with all of them.', de: 'Weil meine Freunde Spanisch sprechen. Ich übe mit allen.', gap: 'Porque', hint: { en: 'friends: at least one man', de: 'Freunde: mindestens ein Mann' }, accept: ['Con todos practico.'] },
       { who: 'Pablo', es: '¿Trabajas el fin de semana?', en: 'Do you work at the weekend?', de: 'Arbeitest du am Wochenende?', gap: 'semana', accept: ['¿El fin de semana trabajas?'] },
       { who: 'Lucía', es: 'No, nunca. El fin de semana descanso, cocino y a veces viajo.', en: 'No, never. At the weekend I rest, cook and sometimes travel.', de: 'Nein, nie. Am Wochenende ruhe ich mich aus, koche und reise manchmal.', gap: 'descanso', accept: ['Descanso, cocino y a veces viajo el fin de semana.'] },
     ],
@@ -537,7 +538,7 @@ export const texts = [
       { who: 'Pablo', es: 'Me gustaría, pero no puedo. Tengo que trabajar.', en: 'I would like to, but I can\'t. I have to work.', de: 'Ich würde gern, aber ich kann nicht. Ich muss arbeiten.', gap: 'puedo' },
       { who: 'Lucía', es: '¡Qué pena! ¿Y el domingo? Hay otro taller.', en: 'What a pity! And on Sunday? There is another workshop.', de: 'Wie schade! Und am Sonntag? Da gibt es noch einen Workshop.', gap: 'pena' },
       { who: 'Pablo', es: 'El domingo estoy libre. ¿A qué hora es?', en: 'On Sunday I am free. What time is it?', de: 'Am Sonntag habe ich Zeit. Um wie viel Uhr ist er?', gap: 'libre', accept: ['Estoy libre el domingo.'] },
-      { who: 'Lucía', es: 'A las once. Después vamos a tomar algo con los amigos.', en: 'At eleven. Afterwards we are going to have a drink with our friends.', de: 'Um elf. Danach gehen wir mit den Freunden etwas trinken.', gap: 'tomar', accept: ['Vamos a tomar algo con los amigos después.', 'Después vamos a tomar algo con las amigas.'] },
+      { who: 'Lucía', es: 'A las once. Después vamos a tomar algo con los amigos.', en: 'At eleven. Afterwards we are going to have a drink with our friends.', de: 'Um elf. Danach gehen wir mit den Freunden etwas trinken.', gap: 'tomar', hint: { en: 'friends: at least one man', de: 'Freunde: mindestens ein Mann' }, accept: ['Vamos a tomar algo con los amigos después.'] },
       { who: 'Pablo', es: 'Buena idea. Pero no sé bailar bachata.', en: 'Good idea. But I don\'t know how to dance bachata.', de: 'Gute Idee. Aber ich kann nicht Bachata tanzen.', gap: 'idea' },
       { who: 'Lucía', es: 'No hay problema. Es un taller para aprender.', en: 'No problem. It is a workshop for learning.', de: 'Kein Problem. Es ist ein Workshop zum Lernen.', gap: 'problema' },
       { who: 'Pablo', es: '¿Me puedes enseñar un paso antes?', en: 'Can you show me a step beforehand?', de: 'Kannst du mir vorher einen Schritt zeigen?', gap: 'enseñar', accept: ['¿Antes me puedes enseñar un paso?'] },
@@ -587,7 +588,7 @@ export const texts = [
     },
     lines: [
       { who: 'Ana', es: 'Hola, Carlos. ¿Qué hiciste el fin de semana?', en: 'Hello, Carlos. What did you do at the weekend?', de: 'Hallo, Carlos. Was hast du am Wochenende gemacht?', gap: 'hiciste', accept: ['¿El fin de semana qué hiciste?'] },
-      { who: 'Carlos', es: 'El sábado fui a la playa con mis amigos.', en: 'On Saturday I went to the beach with my friends.', de: 'Am Samstag bin ich mit meinen Freunden zum Strand gefahren.', gap: 'fui', accept: ['Fui a la playa con mis amigos el sábado.', 'El sábado fui con mis amigos a la playa.', 'Fui el sábado a la playa con mis amigos.', 'El sábado fui a la playa con mis amigas.', 'Fui a la playa con mis amigas el sábado.', 'El sábado fui con mis amigas a la playa.', 'Fui el sábado a la playa con mis amigas.'] },
+      { who: 'Carlos', es: 'El sábado fui a la playa con mis amigos.', en: 'On Saturday I went to the beach with my friends.', de: 'Am Samstag bin ich mit meinen Freunden zum Strand gefahren.', gap: 'fui', hint: { en: 'friends: at least one man', de: 'Freunde: mindestens ein Mann' }, accept: ['Fui a la playa con mis amigos el sábado.', 'El sábado fui con mis amigos a la playa.', 'Fui el sábado a la playa con mis amigos.'] },
       { who: 'Ana', es: '¡Qué bien! ¿Y cómo estuvo?', en: 'How nice! And how was it?', de: 'Wie schön! Und wie war es?', gap: 'estuvo' },
       { who: 'Carlos', es: 'Estuvo genial. Comimos en un restaurante y después bailamos.', en: 'It was great. We ate at a restaurant and afterwards we danced.', de: 'Es war toll. Wir haben in einem Restaurant gegessen und danach getanzt.', gap: 'Comimos', accept: ['Comimos en un restaurante y bailamos después.'] },
       { who: 'Ana', es: '¿Bailaron en la playa?', en: 'Did you all dance on the beach?', de: 'Habt ihr am Strand getanzt?', gap: 'Bailaron', accept: ['¿En la playa bailaron?'] },
@@ -643,7 +644,7 @@ export const texts = [
       { who: 'Pablo', es: 'No, nunca he estado en Cuba, pero me gustaría ir. ¿Y tú?', en: 'No, I have never been to Cuba, but I would like to go. And you?', de: 'Nein, ich bin noch nie in Kuba gewesen, aber ich würde gern hinfahren. Und du?', gap: 'nunca' },
       { who: 'Lucía', es: 'Sí, he estado dos veces. La primera vez fui hace cinco años.', en: 'Yes, I have been twice. The first time I went was five years ago.', de: 'Ja, ich war zweimal da. Das erste Mal bin ich vor fünf Jahren hingefahren.', gap: 'primera', accept: ['Fui la primera vez hace cinco años.', 'Hace cinco años fui la primera vez.'] },
       { who: 'Pablo', es: '¿Y qué hiciste allí?', en: 'And what did you do there?', de: 'Und was hast du dort gemacht?', gap: 'hiciste', accept: ['¿Y allí qué hiciste?'] },
-      { who: 'Lucía', es: 'Tomé clases de salsa y visité a una amiga.', en: 'I took salsa classes and visited a friend.', de: 'Ich habe Salsaunterricht genommen und eine Freundin besucht.', gap: 'visité', accept: ['Visité a una amiga y tomé clases de salsa.', 'Tomé clases de salsa y visité a un amigo.', 'Visité a un amigo y tomé clases de salsa.'] },
+      { who: 'Lucía', es: 'Tomé clases de salsa y visité a una amiga.', en: 'I took salsa classes and visited a friend.', de: 'Ich habe Salsaunterricht genommen und eine Freundin besucht.', gap: 'visité', hint: { en: 'a woman', de: 'eine Frau' }, accept: ['Visité a una amiga y tomé clases de salsa.'] },
       { who: 'Pablo', es: '¡Qué interesante! ¿Has bailado en otros países?', en: 'How interesting! Have you danced in other countries?', de: 'Wie interessant! Hast du in anderen Ländern getanzt?', gap: 'países', accept: ['¿En otros países has bailado?'] },
       { who: 'Lucía', es: 'Sí, en Colombia y en México. En Colombia bailan muy rápido.', en: 'Yes, in Colombia and in Mexico. In Colombia they dance very fast.', de: 'Ja, in Kolumbien und in Mexiko. In Kolumbien tanzen sie sehr schnell.', gap: 'rápido', accept: ['Sí, en México y en Colombia.', 'Bailan muy rápido en Colombia.'] },
       { who: 'Pablo', es: 'Yo no he viajado mucho. Casi solo he visto el mundo en fotos.', en: 'I haven\'t travelled much. I have seen the world almost only in photos.', de: 'Ich bin nicht viel gereist. Ich habe die Welt fast nur auf Fotos gesehen.', gap: 'visto' },

@@ -3,8 +3,8 @@
 /* 'La casa.' → ['la', 'casa'] */
 export const tokenize = (text) => text.toLowerCase().normalize('NFC').match(/\p{L}+/gu) ?? [];
 
-/* The words of a sentence whatever their order, with masculine and feminine endings as one. */
-export const wordsKey = (text) => tokenize(text).map((token) => token.replace(/[oa](s?)$/, '$1')).sort().join(' ');
+/* The words of a sentence, whatever their order. */
+export const wordsKey = (text) => tokenize(text).sort().join(' ');
 
 /* Removes accents: 'adiós' → 'adios', 'niño' → 'nino'. */
 export const stripAccents = (text) => text.normalize('NFD').replace(/\p{M}/gu, '').normalize('NFC');
