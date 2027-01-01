@@ -7,12 +7,13 @@ import { calendarDay, activityOn, firstActiveDay } from '../progress.js';
 import { dayAt, partsOf } from '../schedule.js';
 
 /* The first one that fits decides the colour of a day. The order was chosen by the user,
-   the colours are in style.css under .day-… */
+   the colours are in style.css under .day-… times says how often it was done on a day. The
+   legend adds that up, whatever colour the day has. */
 const COLOURS = [
-  { id: 'passed', label: 'Level check passed', fits: (a) => a.passed.length > 0 },
-  { id: 'focus', label: 'Focused practice', fits: (a) => a.focus > 0 },
-  { id: 'daily', label: 'Daily exercises', fits: (a) => didDaily(a) },
-  { id: 'practice', label: 'Vocabulary practice', fits: (a) => a.practice > 0 },
+  { id: 'passed', label: 'Level check passed', fits: (a) => a.passed.length > 0, times: (a) => a.passed.length },
+  { id: 'focus', label: 'Focused practice', fits: (a) => a.focus > 0, times: (a) => a.focus },
+  { id: 'daily', label: 'Daily exercises', fits: (a) => didDaily(a), times: (a) => a.daily },
+  { id: 'practice', label: 'Vocabulary practice', fits: (a) => a.practice > 0, times: (a) => a.practice },
 ];
 /* A level check that was not passed is work on the daily page as well. */
 const didDaily = (a) => a.daily > 0 || a.failed > 0;
@@ -112,10 +113,9 @@ export function recordView() {
     drawDetail();
 
     const active = days.map(activityOn).filter(Boolean);
-    const daysIn = (id) => active.filter((activity) => colourOf(activity) === id).length;
     fill(legend,
-      h('dl', { class: 'legend' }, COLOURS.map(({ id, label }) => h('div', null,
-        h('dt', null, h('span', { class: `swatch day-${id}` }), label), h('dd', null, plural(daysIn(id), 'day'))))));
+      h('dl', { class: 'legend' }, COLOURS.map(({ id, label, times }) => h('div', null,
+        h('dt', null, h('span', { class: `swatch day-${id}` }), label), h('dd', null, String(active.reduce((sum, activity) => sum + times(activity), 0)))))));
   }
   draw();
 

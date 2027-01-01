@@ -648,7 +648,8 @@ and 2.
   practice, daily exercises, vocabulary practice. (Daily and vocabulary practice on one day
   had a colour of its own at first; the learner removed it.) A check that was not passed counts as daily exercises. (A first version with a square for
   every session was rejected as too much, a second one with shades of blue as well.) It only shows what was done: no streaks, no targets, no
-  empty day is commented on. Days before the calendar existed are worked out from the saved
+  empty day is commented on. The number next to each colour is how often it was done in that
+  month, whatever colour the days have (2027-01-01; it counted days at first). Days before the calendar existed are worked out from the saved
   words (a day with new words had a daily session) and say "at least".
 - **2026-12-30, daily limit:** the learner can set how many new words a day are introduced,
   5 to 60, on the settings page. Sixty is what the limit on words being learned allows

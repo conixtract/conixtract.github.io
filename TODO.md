@@ -42,6 +42,7 @@ checked off once they are merged to `main`. Newest finished items first.
 - [x] An accent that makes another word (trabajo for trabajó, tu for tú) counts as wrong, and
       the feedback says which word it is
 - [x] Dropped: taking the photo for focused practice on the site (not needed)
+- [x] Track record: the numbers next to the colours are totals of the month, not days
 - [x] Track record: smaller squares, no colour for "daily and vocabulary", no explaining text
 - [x] Stages F and G written: levels 15 to 17 (on the dance floor; reactions and questions;
       opinions) with 81 words and phrases, 211 sentences, 16 grammar topics and 3 texts.

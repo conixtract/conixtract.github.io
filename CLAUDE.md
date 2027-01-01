@@ -42,7 +42,8 @@ Static GitHub Pages site, no build step and no server. See `README.md` for the s
   stay visible during exercises.
 - **Track record:** one small plain square per day, without numbers or weekdays, and no
   explaining text on the page. Its colour is the first that fits: level check passed,
-  focused practice, daily, vocabulary. A new kind of practice has to call `logDone` in `js/progress.js` when it is
+  focused practice, daily, vocabulary. The numbers next to the colours are totals of the
+  month (sessions, rounds, steps, passed checks), not days. A new kind of practice has to call `logDone` in `js/progress.js` when it is
   finished, or it is missing in the calendar. No streaks and no targets there.
 - **Focused practice:** texts are in `data/texts.js` and may only use words up to their
   level. Paper answers and free writing are checked by Claude through a prompt built in
