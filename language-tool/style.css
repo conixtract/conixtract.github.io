@@ -39,14 +39,15 @@
   --wrong-tint: color-mix(in srgb, var(--wrong) 10%, var(--surface));
 
   /* Only for the calendar of the track record: gold for a passed level check, and green from
-     few points (dark) to many (bright). The steps in lightness are equal, and the green leans
-     to blue so that it stays apart from the gold, also with colour blindness. */
+     few points (1) to many (5). More points stand out more from an empty square: darker in
+     light mode, brighter in dark mode. The steps in lightness are equal, and the green leans to
+     blue so that it stays apart from the gold, also with colour blindness. */
   --day-passed: #E8AC26;
-  --day-1: #025631;
-  --day-2: #037343;
+  --day-1: #05D07C;
+  --day-2: #0AB069;
   --day-3: #039256;
-  --day-4: #0AB069;
-  --day-5: #05D07C;
+  --day-4: #037343;
+  --day-5: #025631;
 
   --sans: 'Alegreya Sans', 'Segoe UI', system-ui, sans-serif;
   --serif: 'Alegreya', Georgia, 'Times New Roman', serif;

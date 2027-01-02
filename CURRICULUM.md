@@ -676,8 +676,10 @@ and 2.
     sister. This replaces the earlier rule that either form counts.
 - **2027-01-02, track record shows effort** (learner's wish): points instead of a colour for each
   kind of practice. Vocabulary practice 1, daily exercises 2, focused practice 5 (each finished
-  step or sheet). No points is white, then five shades from dark to bright green, from 1, 5,
-  10, 20 and 30 points. The limits are fixed, so a day keeps its colour. A passed level check makes the
+  step or sheet). No points is white (in dark mode an empty dark square), then five shades of
+  green, from 1, 5, 10, 20 and 30 points. More points stand out more from an empty square:
+  darker in light mode, brighter in dark mode. (At first brighter in both modes. The learner
+  suggested the reversal for light mode, where one point stood out more than thirty.) The limits are fixed, so a day keeps its colour. A passed level check makes the
   day gold and gives no points. One that was not passed counts 2, like a daily session
   (assumption). What was done is still listed for the chosen day and the whole month. This
   replaces the colours in the next entry.

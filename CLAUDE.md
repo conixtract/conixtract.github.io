@@ -42,8 +42,9 @@ Static GitHub Pages site, no build step and no server. See `README.md` for the s
   stay visible during exercises.
 - **Track record:** one small plain square per day, without numbers or weekdays, and no
   explaining text on the page. Its colour shows the effort in points: vocabulary practice 1,
-  daily exercises 2, focused practice 5. No points is white, more points are a brighter green
-  (dark to bright, the user's wish). A passed level check makes the day gold and gives no
+  daily exercises 2, focused practice 5. No points is an empty square, and more points
+  stand out more from it: a darker green in light mode, a brighter one in dark mode (agreed
+  with the user). A passed level check makes the day gold and gives no
   points. Below the calendar: what was done on the chosen day, and the totals of the month
   (sessions, rounds, tasks, passed checks), without colours. A new kind of practice has to call
   `logDone` in `js/progress.js` when it is finished and needs points in `js/views/record.js`. No streaks and no targets there.

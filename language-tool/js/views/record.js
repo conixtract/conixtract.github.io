@@ -1,5 +1,5 @@
 /* Track record: one month as a pixel calendar. Every day is one square. The more points it
-   has, the brighter its green. A passed level check makes it gold. */
+   has, the more its green stands out. A passed level check makes it gold. */
 import { h, icon, fill } from '../dom.js';
 import { backLink, plural } from '../components.js';
 import { levels } from '../content.js';
