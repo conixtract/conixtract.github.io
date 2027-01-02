@@ -45,11 +45,11 @@ ideas and decisions from the chat are collected here. Tasks that follow from the
 - Saved for each word and phrase: when it was met, its place on the review ladder, the next
   review day, on how many days it was recalled, and whether it is learned.
 - Content so far: levels 1 to 17 with 513 words and phrases, 788 sentences, 70 grammar
-  topics and 17 texts for focused practice.
+  topics and 34 conversations for focused practice.
 
 ## Built so far
 
-State of 2026-12-30. Levels 1 to 17 are written, which is all of part 1, and the session system below is live.
+State of 2027-01-02. Levels 1 to 17 are written, which is all of part 1, and the session system below is live.
 
 **Works as described under "Method":** sessions without a calendar, reviews first, the two
 switches, the exercise types review, new, listen, build and fluency, the rules for
@@ -190,8 +190,15 @@ while testing. They are constants in `language-tool/js/schedule.js`.
 For when there is more time and quiet: longer tasks that need concentration, on paper or
 on the screen. The reasons are in findings 16 to 27.
 
-**State on 2026-12-27:** the concept is decided and a first version is built: the six
-steps below, with one text for each of levels 1 to 17. The further task types are not built.
+**State on 2027-01-02:** every level has two parts.
+
+- **Exercise sheets**, written and checked by Claude in the learner's own chat. See "Sheets
+  made by Claude".
+- **Listening:** two conversations, each with three steps: listen and read, dictation (write
+  the Spanish), listen and translate (write what each line means, in English or German).
+
+The first version (2026-12-27) had one text per level with six steps. Four of them (fill the
+gaps, translate it, change it, your version) are now exercises on the sheets.
 
 ### Decisions
 
@@ -210,18 +217,20 @@ steps below, with one text for each of levels 1 to 17. The further task types ar
   needed during an exercise, so an exercise in progress is kept when the learner looks
   something up and comes back.
 
-### How the first version works
+### How it works
 
-- A text opens once every word in it has been met, like a sentence.
-- Level 1 has steps 1 to 4, level 2 adds "Change it", level 3 adds "Your version".
-- "Change it" works sentence by sentence, each with one instruction.
-- Typed dictation, gaps and changes are checked by the site. A typed translation is
-  compared with the original: missing words are underlined, and a different wording can
-  be counted as correct by hand or sent to Claude.
-- What is done is shown per text. Texts written by the learner are saved and part of
-  the backup.
-- The prompt for Claude is built in `language-tool/js/focus.js`. It lists the words the
-  learner knows, so that corrections stay within reach.
+- A conversation opens once every word in it has been met, like a sentence. The sheets of a
+  level open once all words of the level have been met, or the level is passed.
+- A typed dictation is checked by the site and has to match word for word. A missing accent
+  is only pointed out, unless it makes another word.
+- A translation can be right in many ways. The site shows the line and its meaning, and the
+  learner decides whether it was understood. A prompt lets Claude check the whole text.
+- Both can be done on paper, with a prompt for Claude and a photo.
+- What is done is shown per level and per text. Steps and texts from the first version stay
+  in the saved progress, and a text written then can still be read on the page of its
+  conversation.
+- The prompt that checks a conversation is built in `language-tool/js/focus.js`. It lists the
+  words the learner knows, so that corrections stay within reach.
 
 ### What the research suggests
 
@@ -311,13 +320,15 @@ Further task types, mixed in over time:
 - Content per level: one text with translation, a handful of changes, one writing prompt
   with a model and a checklist. Dialogues were planned as a content type anyway.
 
-### Sheets made by Claude (proposed 2027-01-02, not built)
+### Sheets made by Claude (built 2027-01-02)
 
-The learner wants more exercises than one fixed text per level. Idea: a prompt per level
+The learner wants more exercises than one fixed text per level. So there is a prompt per level
 that makes Claude write a new sheet. All prompts go into the same chat, so the prompt says
 that nothing may repeat. Each sheet has 5 exercises, drawn from a pool.
 
-- **The site draws the five**, not Claude, each time the prompt is copied.
+- **The site draws the five**, not Claude. Types that were not on the last sheet come first, and
+  at most one of the five is free writing. The sheet stays until it is marked as done, which
+  counts as one task in the track record. Other exercises can be drawn.
 - **One prompt for both jobs:** it also holds the rules for checking, so the answers go into
   the same chat without a second prompt. Mistakes come back on the next sheet.
 - **Pool:** from level 1 fill the gaps, my lines are missing, what do you say?, put it in
@@ -325,15 +336,16 @@ that nothing may repeat. Each sheet has 5 exercises, drawn from a pool.
   question. From level 3 your version, words in use. From level 4 mixed grammar. From level 5
   retell it. From level 7 journal. Listening and dictation need audio and stay on the site.
 - **Tried out** with level 1 and 7, two sheets each in one chat. No sentence came twice, and
-  the sheets had no word above the level, apart from planted mistakes. One such word was
+  the sheets had no word above the level, apart from planted mistakes. Level 5 and 13, one
+  sheet each, were clean as well (names and countries are free). In the first test one word was
   noticed and replaced only after writing. Needed for that: the word list, a list of what is
   not learned yet, and "phrases only as they stand in the list". With the 32 items of level 1
   some lines sound thin.
 
 ### Not built yet
 
-- The further task types above: there and back, rebuild it, words in use, mixed grammar,
-  journal, say it, my mistakes.
+- Three of the further task types above: there and back, rebuild it, say it. The others (words
+  in use, mixed grammar, journal) are on the sheets, and mistakes come back there too.
 - A choice of how long to work. For now the learner picks single steps.
 
 ## Level plan, second draft
@@ -714,6 +726,11 @@ and 2.
   level check, the answers are hidden until the learner asks for them. The quick round
   is unchanged, because it is about speed. Reason given by the learner: time to think before the offered
   answers influence the recall.
+- **2027-01-02, exercise sheets and two conversations per level:** the learner wants many more
+  focused exercises, and Claude corrects them already, so Claude writes them too: one prompt
+  per level, five exercises drawn from a pool, always the same chat, no repeats. The fixed
+  texts stay for listening, now two per level, for writing down the Spanish and for
+  translating.
 - **2026-12-27, faster early levels:** the learner chose a mix of four ideas: meet the
   next level early, a lighter rule for early levels, a recall that counts again after 16
   hours, and more levels. Reason: with several hours a day the early levels feel locked.

@@ -17,7 +17,7 @@
             on something its words do not show, such as voy a descansar on 'ir a …'. */
 
 /* Names and words that may appear in sentences without being vocabulary. */
-export const names = ['Ana', 'Pablo', 'Lucía', 'Carlos', 'Berlín', 'Cuba', 'Colombia', 'México', 'Bogotá', 'bachata'];
+export const names = ['Ana', 'Pablo', 'Lucía', 'Carlos', 'Sofía', 'Diego', 'Berlín', 'Cuba', 'Colombia', 'México', 'Bogotá', 'bachata'];
 
 export const sentences = [
   // ── usable in level 1 ────────────────────────────────────────────────────

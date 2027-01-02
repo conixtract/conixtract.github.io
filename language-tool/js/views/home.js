@@ -5,9 +5,7 @@ import {
   currentLevel, isLevelUnlocked, earlyLevel, levelProgress, LAST_LEVEL, knownWords, knownSentences, unlockedTopics,
 } from '../progress.js';
 import { outlook } from '../session.js';
-import {
-  textsToShow, isTextOpen, wordsToMeet, stepsOf, stepsDone,
-} from '../focus.js';
+import { levelsToShow, wordsToOpen, workOfLevel } from '../focus.js';
 import { inDays, levelNotice, levelProgressBlock } from './daily.js';
 import { recordStatus } from './record.js';
 
@@ -31,11 +29,11 @@ function dailyStatus() {
 }
 
 function focusStatus() {
-  const shown = textsToShow();
-  const open = shown.filter(isTextOpen);
-  if (!open.length) return shown.length ? `Opens after ${plural(wordsToMeet(shown[0]).length, 'more word')}` : 'No texts yet';
-  const latest = open.at(-1);
-  return `${latest.title}: ${stepsDone(latest)} of ${stepsOf(latest).length} steps done`;
+  const shown = levelsToShow();
+  const latest = shown.filter((level) => wordsToOpen(level) === 0).at(-1);
+  if (!latest) return `Opens after ${plural(wordsToOpen(shown[0]), 'more word')}`;
+  const { sheets, steps, allSteps } = workOfLevel(latest);
+  return `Level ${latest}: ${plural(sheets, 'sheet')}, ${steps} of ${allSteps} listening steps`;
 }
 
 function levelPanel() {

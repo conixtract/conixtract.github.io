@@ -119,30 +119,15 @@ for (const t of texts) {
   textIds.add(t.id);
   if (!LEVEL_IDS.has(t.level)) errors.push(`${where}: unknown level ${t.level}`);
   if (!t.title || !t.intro?.en || !t.intro?.de) errors.push(`${where}: needs a title and an intro`);
-  const withinLevel = (spanish, what) => {
-    const late = vocabularyOf(spanish).filter((p) => !p.candidates.some((w) => w.level <= t.level)).map((p) => p.text);
-    if (late.length) errors.push(`${where}, ${what}: not taught by level ${t.level}: ${late.join(', ')}`);
-  };
   t.lines.forEach((line, i) => {
     const what = `line ${i + 1}`;
     if (!line.who || !line.es || !line.en || !line.de) errors.push(`${where}, ${what}: needs who, es, en and de`);
-    if (!line.gap || line.es.split(line.gap).length !== 2) errors.push(`${where}, ${what}: the gap "${line.gap}" must occur exactly once in the line`);
-    withinLevel(line.es, what);
-    const sentencesOf = (text) => text.split(/[.!?]+/).map(wordsKey);
-    for (const other of line.accept ?? []) {
-      if (!sentencesOf(line.es).includes(wordsKey(other))) errors.push(`${where}, ${what}: "${other}" is not another version of one of its sentences`);
-    }
+    const late = vocabularyOf(line.es).filter((p) => !p.candidates.some((w) => w.level <= t.level)).map((p) => p.text);
+    if (late.length) errors.push(`${where}, ${what}: not taught by level ${t.level}: ${late.join(', ')}`);
   });
-  (t.changes ?? []).forEach((change, i) => {
-    const what = `change ${i + 1}`;
-    if (!change.task?.en || !change.task?.de || !change.from || !change.to?.length) errors.push(`${where}, ${what}: needs task, from and to`);
-    [change.from, ...(change.to ?? [])].forEach((s) => withinLevel(s, what));
-  });
-  if (t.writing) {
-    const w = t.writing;
-    if (!w.prompt?.en || !w.points?.length || !w.model || !w.checklist?.length) errors.push(`${where}: writing needs prompt, points, model and checklist`);
-    withinLevel(w.model ?? '', 'writing model');
-  }
+}
+for (const { id } of levels) {
+  if (texts.filter((t) => t.level === id).length < 2) errors.push(`level ${id}: needs two texts for focused practice`);
 }
 
 for (const { id, title } of levels) {

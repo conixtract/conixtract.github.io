@@ -22,7 +22,7 @@ const colourOf = (activity) => (activity && COLOURS.find(({ fits }) => fits(acti
 const KINDS = [
   { id: 'daily', label: 'Daily exercises', one: 'session' },
   { id: 'practice', label: 'Vocabulary practice', one: 'round' },
-  { id: 'focus', label: 'Focused practice', one: 'step' },
+  { id: 'focus', label: 'Focused practice', one: 'task' },
 ];
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 

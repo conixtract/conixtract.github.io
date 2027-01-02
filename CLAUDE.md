@@ -43,11 +43,19 @@ Static GitHub Pages site, no build step and no server. See `README.md` for the s
 - **Track record:** one small plain square per day, without numbers or weekdays, and no
   explaining text on the page. Its colour is the first that fits: level check passed,
   focused practice, daily, vocabulary. The numbers next to the colours are totals of the
-  month (sessions, rounds, steps, passed checks), not days. A new kind of practice has to call `logDone` in `js/progress.js` when it is
+  month (sessions, rounds, tasks, passed checks), not days. A new kind of practice has to call `logDone` in `js/progress.js` when it is
   finished, or it is missing in the calendar. No streaks and no targets there.
-- **Focused practice:** texts are in `data/texts.js` and may only use words up to their
-  level. Paper answers and free writing are checked by Claude through a prompt built in
-  `js/focus.js`; keep that prompt complete enough that a new chat needs no explanation.
+- **Focused practice:** each level has exercise sheets and two conversations.
+  - Sheets are written and checked by Claude in the user's own chat. The site only draws 5 of
+    the types in `js/sheets.js` and builds the prompt. All sheets go into one chat and must not
+    repeat. When a level teaches new grammar, update `LATER` and `formsKnown` there, and try a
+    changed prompt in a fresh chat before publishing it.
+  - Conversations are in `data/texts.js`, may only use words up to their level, and are for
+    listening: listen and read, dictation, listen and translate. Answers on paper and
+    translations are checked by Claude through a prompt built in `js/focus.js`; keep it
+    complete enough that a new chat needs no explanation.
+  - Step ids and texts of older saves stay in the progress (`work`). Do not reuse the ids
+    gaps, translate, change and write.
 - **The past:** `language-tool/js/verbs.js` works out the simple past and the participle of a
   verb. Only irregular ones are in `data/words.js` (`past`, `participle`). An item that is
   itself one form of a verb (fui, visto) has `formOf`. Sentences may use any form, and open
@@ -65,8 +73,8 @@ Static GitHub Pages site, no build step and no server. See `README.md` for the s
   Every new sentence needs `accept` for its other right word orders. Where the English
   does not say whether a man or a woman is meant (my friend, I am tired), do not accept
   both: the user wants to be asked for one specific form. Give the sentence a `hint` (a
-  woman says it) and an `other` version with its own hint; the two are asked in turn. Lines
-  in `data/texts.js` have `accept` and `hint` too. A subject pronoun more or less is handled by the code.
+  woman says it) and an `other` version with its own hint; the two are asked in turn.
+  A subject pronoun more or less is handled by the code.
   An accent that makes another word (trabajo for trabajó) is wrong, see `js/accents.js`;
   other missing accents are only pointed out.
 - **Words before phrases:** the user wants to understand questions and phrases from their

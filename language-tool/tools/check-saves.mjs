@@ -32,6 +32,8 @@ const expected = {
   'format-2-finished.json': { level: 4, stepBack: null, unlocked: [1, 2, 3, 4] },
   'format-3-level-2.json': { level: 2, stepBack: null, unlocked: [1, 2], mission: 1 },
   'format-3-focused-practice.json': { level: 2, stepBack: null, unlocked: [1, 2], settings: { exercise: 'focus', focusMode: 'paper' } },
+  // Steps and a text from before the exercise sheets took the place of four steps, and a sheet in progress.
+  'format-3-sheets.json': { level: 2, stepBack: null, unlocked: [1, 2], settings: { focusMode: 'paper' } },
 };
 for (const name of fs.readdirSync(dir).filter((f) => f.endsWith('.json'))) {
   check(name, () => {
@@ -58,6 +60,7 @@ for (const name of fs.readdirSync(dir).filter((f) => f.endsWith('.json'))) {
       assert.deepEqual(current().sentences, original.sentences, 'sentences');
       assert.equal(current().skippedDays, original.skippedDays);
       assert.deepEqual(current().work, original.work ?? {}, 'focused practice');
+      assert.deepEqual([current().sheets, current().lastDraw], [original.sheets ?? {}, original.lastDraw ?? []], 'exercise sheets');
     }
     // loading is stable: a second round changes nothing
     const once = current();
@@ -110,8 +113,17 @@ check('a text of focused practice was removed, or the save is older than focused
   use(save);
   assert.deepEqual(current().work['a-text-that-is-gone'].steps.gaps, { day: 5, mode: 'type', right: 3, total: 4 }); assert.equal(current().work.broken, undefined);
   use(base()); assert.deepEqual(current().work, {}); assert.deepEqual(P.workOn('t-at-the-party'), { steps: {}, writing: '' });
-  P.recordStep('t-at-the-party', 'listen', { mode: 'type' }); P.saveWriting('t-small-talk', 'Hola.');
-  assert.equal(current().work['t-at-the-party'].steps.listen.mode, 'type'); assert.equal(current().work['t-small-talk'].writing, 'Hola.'); assert.deepEqual(current().work['t-small-talk'].steps, {});
+  P.recordStep('t-at-the-party', 'listen', { mode: 'type' });
+  assert.equal(current().work['t-at-the-party'].steps.listen.mode, 'type');
+});
+check('exercise sheets: older saves, damaged ones, and finishing a sheet', () => {
+  use(base()); assert.deepEqual(P.sheetOn(1), { done: 0, open: null }); assert.deepEqual(P.lastDraw(), []);
+  P.finishSheet(1); assert.equal(P.sheetOn(1).done, 0, 'nothing to finish');
+  P.startSheet(1, ['gaps', 'order']); assert.deepEqual(P.sheetOn(1).open, ['gaps', 'order']);
+  use(P.exportJson()); assert.deepEqual([P.sheetOn(1).open, P.lastDraw()], [['gaps', 'order'], ['gaps', 'order']]);
+  P.finishSheet(1); P.finishSheet(1); assert.deepEqual(P.sheetOn(1), { done: 1, open: null }); assert.equal(P.activityOn(P.calendarDay()).focus, 1);
+  use({ ...base(), sheets: { hello: { done: -2, open: 'gaps' }, 'a-level-that-is-gone': { done: 3, open: null }, broken: 7 }, lastDraw: { no: 1 } });
+  assert.deepEqual([P.sheetOn(1), P.lastDraw()], [{ done: 0, open: null }, []]); assert.deepEqual(current().sheets['a-level-that-is-gone'], { done: 3, open: null });
 });
 check('the rule for "learned" changed after the progress was saved', () => {
   const save = base(); const [first, second] = ofLevel(1);

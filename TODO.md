@@ -13,11 +13,7 @@ checked off once they are merged to `main`. Newest finished items first.
 - [ ] Decide what part 2 is about (first ideas under "Later parts" in `CURRICULUM.md`)
 
 ### To build
-- [ ] Focused practice: one prompt per level to copy, with which Claude writes a new exercise
-      sheet each time and checks the answers. Waits for the learner's go-ahead, see
-      "Sheets made by Claude" in `CURRICULUM.md`
-- [ ] Focused practice, further task types: there and back, rebuild it, words in use, mixed
-      grammar, journal, say it, my mistakes
+- [ ] Focused practice, further task types: there and back, rebuild it, say it
 - [ ] Focused practice: a choice of how long to work
 - [ ] Islands: the learner's own short texts, with audio and a timer
 - [ ] A note field for the missions: what I wanted to say and could not
@@ -88,6 +84,12 @@ checked off once they are merged to `main`. Newest finished items first.
       time, my day) with 126 words and phrases, 134 sentences, 13 grammar topics and 4 texts
 
 ### Focused practice
+- [x] Exercise sheets: one prompt per level to copy, with which Claude writes a new sheet of
+      5 exercises (drawn from 14 types) and checks the answers, all in one chat. They take the
+      place of fill the gaps, translate it, change it and your version
+- [x] A second conversation for each of the 17 levels, and a new step "Listen and translate"
+      next to "Listen and read" and "Dictation"
+- [x] A finished sheet counts in the track record
 - [x] Research and a first concept for longer, focused tasks (in `CURRICULUM.md`)
 - [x] First version: one text per level for levels 1 to 3, worked through in six steps
       (listen and read, dictation, fill the gaps, translate it, change it, your version)

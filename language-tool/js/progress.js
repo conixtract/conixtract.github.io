@@ -30,7 +30,11 @@ export const LAST_LEVEL = levels.length;
    sentences  sentence id → { seen, right }
    missions   level key → true
    work       focused practice: text id → { steps: { step id → { day, mode, right?,
-              total? } }, writing }
+              total? } }, writing }. Records of steps the site no longer has are kept,
+              and writing (the learner's own text from an earlier step) is still shown
+   sheets     exercise sheets made by Claude: level key → { done: how many are finished,
+              open: ids of the exercise types on the one in progress, or null }
+   lastDraw   the types that were drawn last, so that the next sheet has others
    settings, skippedDays
    practiceOff keys of the levels that are switched off in vocabulary practice
    practiceRounds { words, sentences }: how many rounds of vocabulary practice were started.
@@ -123,6 +127,7 @@ export function restore(raw, renamed = renamedIds) {
     save = { ...MIGRATIONS[format]?.(save) };
   }
   const count = (n) => (Number.isInteger(n) && n >= 0 ? n : 0);
+  const typeIds = (list) => (Array.isArray(list) ? list : []).filter((id) => typeof id === 'string');
   const state = {
     ...save, // keeps what a newer version may have added
     format: Math.max(FORMAT, Number.isInteger(save.format) ? save.format : 0),
@@ -137,6 +142,8 @@ export function restore(raw, renamed = renamedIds) {
     sentences: {},
     missions: {},
     work: {},
+    sheets: {},
+    lastDraw: typeIds(save.lastDraw),
     log: {},
   };
   if (typeof save.focus?.key === 'string') state.focus = { key: save.focus.key, manual: save.focus.manual === true };
@@ -165,6 +172,9 @@ export function restore(raw, renamed = renamedIds) {
   }
   for (const [id, r] of Object.entries(isObject(save.work) ? save.work : {})) {
     if (isObject(r)) state.work[id] = { ...r, steps: isObject(r.steps) ? r.steps : {}, writing: typeof r.writing === 'string' ? r.writing : '' };
+  }
+  for (const [key, r] of Object.entries(isObject(save.sheets) ? save.sheets : {})) {
+    if (isObject(r)) state.sheets[key] = { ...r, done: count(r.done), open: typeIds(r.open).length ? typeIds(r.open) : null };
   }
   for (const [key, done] of Object.entries(isObject(save.missions) ? save.missions : {})) {
     if (done === true) state.missions[key] = true;
@@ -223,7 +233,7 @@ export const today = () => dayOf(Date.now()) + state.skippedDays;
 /* The real date, without skipped days. */
 export const calendarDay = () => dayOf(Date.now());
 const logToday = () => (state.log[calendarDay()] ??= { daily: 0, practice: 0, focus: 0, failed: 0, passed: [] });
-/* kind: daily | practice | focus. Called when a session, a round or a step is finished. */
+/* kind: daily | practice | focus. Called when a session, a round, a step or a sheet is finished. */
 export function logDone(kind) {
   logToday()[kind] += 1;
   save();
@@ -368,6 +378,8 @@ const focusLevel = () => levelByKey.get(state.focus?.key)?.id ?? null;
 
 export const currentLevel = () => focusLevel() ?? frontier();
 export const isCourseFinished = () => levels.every((l) => state.passed.includes(l.key));
+/* True once the check of the level was passed. */
+export const isLevelPassed = (id) => state.passed.includes(levels[id - 1]?.key);
 export const isLevelUnlocked = (id) => id <= frontier() || id === earlyLevel() || state.passed.includes(levels[id - 1]?.key);
 /* { from, manual } while an earlier level is being refreshed, otherwise null. */
 export const stepBackInfo = () => (focusLevel() ? { from: frontier(), manual: state.focus.manual } : null);
@@ -460,9 +472,20 @@ export function recordStep(textId, step, result) {
   state.work[textId] = work;
   logDone('focus');
 }
-export function saveWriting(textId, text) {
-  state.work[textId] = { ...(state.work[textId] ?? { steps: {} }), writing: text };
+
+/* Exercise sheets made by Claude, see sheets.js. */
+export const lastDraw = () => state.lastDraw;
+export const sheetOn = (level) => state.sheets[levels[level - 1].key] ?? { done: 0, open: null };
+export function startSheet(level, types) {
+  state.sheets[levels[level - 1].key] = { ...sheetOn(level), open: types };
+  state.lastDraw = types;
   save();
+}
+export function finishSheet(level) {
+  const sheet = sheetOn(level);
+  if (!sheet.open) return;
+  state.sheets[levels[level - 1].key] = { ...sheet, done: sheet.done + 1, open: null };
+  logDone('focus'); // saves
 }
 
 // ── Settings ───────────────────────────────────────────────────────────────

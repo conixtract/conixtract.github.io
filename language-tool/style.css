@@ -309,8 +309,7 @@ main {
 .topic-list li + li { border-top: 1px solid var(--border); }
 
 /* ── Focused practice ────────────────────────────────────────────────────── */
-.focus section, .focus .work, .focus .summary { display: grid; gap: 12px; }
-.focus .summary:empty { display: none; }
+.focus section, .focus form, .focus .work { display: grid; gap: 12px; }
 button.back { border: 0; background: none; padding: 0 8px 0 0; color: var(--accent); }
 .step-list { border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); overflow: hidden; }
 .step-list li + li { border-top: 1px solid var(--border); }
@@ -328,30 +327,11 @@ button.back { border: 0; background: none; padding: 0 8px 0 0; color: var(--acce
 .line.es, .line .es { font-size: 1.3125rem; }
 .dialogue:not(.show-meaning) .line-meaning { display: none; }
 .dialogue.hide-text .line-text { visibility: hidden; }
-.dialogue.translate > li { gap: 6px; }
-.gap { display: inline-block; width: auto; min-height: 40px; padding: 2px 8px; margin: 2px 2px; font: inherit; }
-.blank { letter-spacing: 0.1em; }
-.gap-result { display: inline-flex; align-items: center; gap: 6px; }
-.gap-result s { color: var(--text-muted); }
-.mark { display: inline-flex; vertical-align: middle; margin-left: 4px; }
-.mark .icon { width: 20px; height: 20px; stroke-width: 2.5; }
-.mark-right { color: var(--correct); }
-.mark-wrong { color: var(--wrong); }
-.checked { display: grid; gap: 4px; justify-items: start; font-size: 1.25rem; }
-.model { color: var(--text-muted); font-family: var(--serif); }
-.model u { text-decoration-thickness: 2px; text-underline-offset: 0.2em; color: var(--text); }
-.button-small { min-height: 44px; padding: 6px 14px; font-size: 1rem; }
-.task-change { font-size: 1.25rem; }
-.focus .prompt { margin-top: 0; }
-.points, .numbered { display: grid; gap: 8px; padding-left: 1.4em; }
-.points { list-style: disc; }
+.numbered { display: grid; gap: 8px; padding-left: 1.4em; }
 .numbered { list-style: decimal; }
 textarea.field { display: block; min-height: 9em; resize: vertical; line-height: 1.5; }
 .own-text { font-family: var(--serif); font-size: 1.3125rem; line-height: 1.5; white-space: pre-wrap; }
 .prompt-text { font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace; font-size: 0.875rem; white-space: pre-wrap; }
-.checklist { display: grid; }
-.checklist .check { align-items: flex-start; padding: 8px 0; }
-.checklist .check input { margin-top: 3px; flex: none; }
 details > summary { min-height: 44px; display: flex; align-items: center; color: var(--accent); font-weight: 700; cursor: pointer; }
 details[open] > summary { margin-bottom: 8px; }
 .focus .letters { display: flex; flex-wrap: wrap; }
