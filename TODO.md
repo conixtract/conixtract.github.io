@@ -13,6 +13,9 @@ checked off once they are merged to `main`. Newest finished items first.
 - [ ] Decide what part 2 is about (first ideas under "Later parts" in `CURRICULUM.md`)
 
 ### To build
+- [ ] Focused practice: one prompt per level to copy, with which Claude writes a new exercise
+      sheet each time and checks the answers. Waits for the learner's go-ahead, see
+      "Sheets made by Claude" in `CURRICULUM.md`
 - [ ] Focused practice, further task types: there and back, rebuild it, words in use, mixed
       grammar, journal, say it, my mistakes
 - [ ] Focused practice: a choice of how long to work

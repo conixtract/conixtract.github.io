@@ -311,6 +311,25 @@ Further task types, mixed in over time:
 - Content per level: one text with translation, a handful of changes, one writing prompt
   with a model and a checklist. Dialogues were planned as a content type anyway.
 
+### Sheets made by Claude (proposed 2027-01-02, not built)
+
+The learner wants more exercises than one fixed text per level. Idea: a prompt per level
+that makes Claude write a new sheet. All prompts go into the same chat, so the prompt says
+that nothing may repeat. Each sheet has 5 exercises, drawn from a pool.
+
+- **The site draws the five**, not Claude, each time the prompt is copied.
+- **One prompt for both jobs:** it also holds the rules for checking, so the answers go into
+  the same chat without a second prompt. Mistakes come back on the next sheet.
+- **Pool:** from level 1 fill the gaps, my lines are missing, what do you say?, put it in
+  order, find the mistakes, translate it, read and answer. From level 2 change it, find the
+  question. From level 3 your version, words in use. From level 4 mixed grammar. From level 5
+  retell it. From level 7 journal. Listening and dictation need audio and stay on the site.
+- **Tried out** with level 1 and 7, two sheets each in one chat. No sentence came twice, and
+  the sheets had no word above the level, apart from planted mistakes. One such word was
+  noticed and replaced only after writing. Needed for that: the word list, a list of what is
+  not learned yet, and "phrases only as they stand in the list". With the 32 items of level 1
+  some lines sound thin.
+
 ### Not built yet
 
 - The further task types above: there and back, rebuild it, words in use, mixed grammar,
