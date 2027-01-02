@@ -674,6 +674,13 @@ and 2.
     woman). They are asked in turn, and after a miss the same one comes again. The 59
     words with two forms, and the phrase este es …, work the same way: friend (a woman), expensive (la cerveza),
     sister. This replaces the earlier rule that either form counts.
+- **2027-01-02, track record shows effort** (learner's wish): points instead of a colour for each
+  kind of practice. Vocabulary practice 1, daily exercises 2, focused practice 5 (each finished
+  step or sheet). No points is white, then five shades from dark to bright green, from 1, 5,
+  10, 20 and 30 points. The limits are fixed, so a day keeps its colour. A passed level check makes the
+  day gold and gives no points. One that was not passed counts 2, like a daily session
+  (assumption). What was done is still listed for the chosen day and the whole month. This
+  replaces the colours in the next entry.
 - **2026-12-30, track record:** a calendar of one month shows one square per day, in the colour of
   the most important thing done on it. The learner's order: level check passed, focused
   practice, daily exercises, vocabulary practice. (Daily and vocabulary practice on one day

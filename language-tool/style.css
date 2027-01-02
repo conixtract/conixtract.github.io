@@ -38,13 +38,15 @@
   --correct-tint: color-mix(in srgb, var(--correct) 10%, var(--surface));
   --wrong-tint: color-mix(in srgb, var(--wrong) 10%, var(--surface));
 
-  /* Only for the calendar of the track record. Chosen together so that any two of them stay
-     apart, also with colour blindness, in both modes. */
-  --day-none: #EAE5DE;
+  /* Only for the calendar of the track record: gold for a passed level check, and green from
+     few points (dark) to many (bright). The steps in lightness are equal, and the green leans
+     to blue so that it stays apart from the gold, also with colour blindness. */
   --day-passed: #E8AC26;
-  --day-focus: #941754;
-  --day-daily: #0A4EAC;
-  --day-practice: #0E9888;
+  --day-1: #025631;
+  --day-2: #037343;
+  --day-3: #039256;
+  --day-4: #0AB069;
+  --day-5: #05D07C;
 
   --sans: 'Alegreya Sans', 'Segoe UI', system-ui, sans-serif;
   --serif: 'Alegreya', Georgia, 'Times New Roman', serif;
@@ -65,11 +67,12 @@
   --on-accent: #1B1A18;
   --correct: #85C29B;
   --wrong: #E5938A;
-  --day-none: #35312E;
   --day-passed: #F0B63C;
-  --day-focus: #B13D68;
-  --day-daily: #2E63C6;
-  --day-practice: #1CB09A;
+  --day-1: #04623F;
+  --day-2: #058557;
+  --day-3: #06A96F;
+  --day-4: #06CF89;
+  --day-5: #06F6A4;
 }
 
 /* ── Base ────────────────────────────────────────────────────────────────── */
@@ -535,25 +538,25 @@ td .es { font-size: 1.1875rem; font-weight: 700; }
 .day { position: relative; display: block; width: 100%; aspect-ratio: 1; padding: 0; border: 0; border-radius: 4px; }
 /* The gaps belong to the squares, so that a finger finds them. */
 button.day::after { content: ''; position: absolute; inset: -3px; }
-.day-ahead { border: 1px solid var(--border); }
-.day-none { background: var(--day-none); }
+.day-ahead, .day-0 { border: 1px solid var(--border); }
+.day-0 { background: var(--surface); }
+.day-1 { background: var(--day-1); }
+.day-2 { background: var(--day-2); }
+.day-3 { background: var(--day-3); }
+.day-4 { background: var(--day-4); }
+.day-5 { background: var(--day-5); }
 .day-passed { background: var(--day-passed); }
-.day-focus { background: var(--day-focus); }
-.day-daily { background: var(--day-daily); }
-.day-practice { background: var(--day-practice); }
 @media (hover: hover) { button.day:hover { box-shadow: inset 0 0 0 2px var(--text-muted); } }
 .day[aria-pressed='true'] { outline: 2px solid var(--text); outline-offset: 1px; }
 .day:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
 .day-detail { min-height: 92px; }
 .day-detail h3 { margin: 0; font-size: 1.125rem; line-height: 1.3; }
 .day-detail ul { display: grid; gap: 2px; margin-top: 4px; }
-.legend { display: grid; margin: 4px 0 12px; }
-.legend > div { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; border-bottom: 1px solid var(--border); }
-.legend dt { display: flex; align-items: center; gap: 12px; }
-.legend dd { margin: 0; font-variant-numeric: tabular-nums lining-nums; white-space: nowrap; }
-.swatch { flex: none; width: 20px; height: 20px; border-radius: 4px; }
+.month-totals { display: grid; margin: 4px 0 12px; }
+.month-totals > div { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; border-bottom: 1px solid var(--border); }
+.month-totals dd { margin: 0; font-variant-numeric: tabular-nums lining-nums; white-space: nowrap; }
 .record { max-width: 380px; }
-@media (forced-colors: active) { .day, .swatch { forced-color-adjust: none; } }
+@media (forced-colors: active) { .day { forced-color-adjust: none; } }
 @media (min-width: 560px) { .choices { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 359px) { .segmented span { padding-inline: 6px; font-size: 1rem; } }
 

@@ -1,23 +1,28 @@
-/* Track record: one month as a pixel calendar. Every day is one square, in the colour of
-   the most important thing that was done on it. */
+/* Track record: one month as a pixel calendar. Every day is one square. The more points it
+   has, the brighter its green. A passed level check makes it gold. */
 import { h, icon, fill } from '../dom.js';
 import { backLink, plural } from '../components.js';
 import { levels } from '../content.js';
 import { calendarDay, activityOn, firstActiveDay } from '../progress.js';
 import { dayAt, partsOf } from '../schedule.js';
 
-/* The first one that fits decides the colour of a day. The order was chosen by the user,
-   the colours are in style.css under .day-… times says how often it was done on a day. The
-   legend adds that up, whatever colour the day has. */
-const COLOURS = [
-  { id: 'passed', label: 'Level check passed', fits: (a) => a.passed.length > 0, times: (a) => a.passed.length },
-  { id: 'focus', label: 'Focused practice', fits: (a) => a.focus > 0, times: (a) => a.focus },
-  { id: 'daily', label: 'Daily exercises', fits: (a) => didDaily(a), times: (a) => a.daily },
-  { id: 'practice', label: 'Vocabulary practice', fits: (a) => a.practice > 0, times: (a) => a.practice },
+/* Points for the effort, chosen by the user. A level check that was not passed is as much work
+   as a daily session. One that was passed gives no points, because its day is gold anyway. */
+const POINTS = { practice: 1, daily: 2, failed: 2, focus: 5 };
+/* From how many points a day gets the next shade. Fixed, so that the colour of a day does not
+   change when another day has more. The colours are in style.css under .day-… */
+const SHADES_FROM = [1, 5, 10, 20, 30];
+
+const pointsOf = (activity) => Object.entries(POINTS).reduce((sum, [kind, points]) => sum + points * (activity?.[kind] ?? 0), 0);
+const colourOf = (activity) => (activity?.passed.length ? 'passed' : SHADES_FROM.filter((from) => pointsOf(activity) >= from).length);
+
+/* How often each kind was done, added up below the calendar for the whole month. */
+const TOTALS = [
+  { label: 'Level check passed', times: (a) => a.passed.length },
+  { label: 'Focused practice', times: (a) => a.focus },
+  { label: 'Daily exercises', times: (a) => a.daily },
+  { label: 'Vocabulary practice', times: (a) => a.practice },
 ];
-/* A level check that was not passed is work on the daily page as well. */
-const didDaily = (a) => a.daily > 0 || a.failed > 0;
-const colourOf = (activity) => (activity && COLOURS.find(({ fits }) => fits(activity))?.id) || 'none';
 
 const KINDS = [
   { id: 'daily', label: 'Daily exercises', one: 'session' },
@@ -72,13 +77,14 @@ export function recordView() {
   const later = step(1, 'Later month', 'forward');
   const calendar = h('div');
   const detail = h('div', { class: 'day-detail', role: 'status' });
-  const legend = h('div');
+  const totals = h('dl', { class: 'month-totals' });
 
   function daySquare(day) {
     if (day > today) return h('li', { 'aria-hidden': 'true' }, h('span', { class: 'day day-ahead' }));
     const activity = activityOn(day);
     const name = `${partsOf(day).date} ${MONTHS[month % 12]}`;
-    const texts = describe(activity);
+    const points = pointsOf(activity);
+    const texts = [points > 0 && plural(points, 'point'), ...describe(activity)].filter(Boolean);
     return h('li', null, h('button', {
       type: 'button',
       class: `day day-${colourOf(activity)}`,
@@ -113,9 +119,8 @@ export function recordView() {
     drawDetail();
 
     const active = days.map(activityOn).filter(Boolean);
-    fill(legend,
-      h('dl', { class: 'legend' }, COLOURS.map(({ id, label, times }) => h('div', null,
-        h('dt', null, h('span', { class: `swatch day-${id}` }), label), h('dd', null, String(active.reduce((sum, activity) => sum + times(activity), 0)))))));
+    fill(totals, TOTALS.map(({ label, times }) => h('div', null,
+      h('dt', null, label), h('dd', null, String(active.reduce((sum, activity) => sum + times(activity), 0))))));
   }
   draw();
 
@@ -126,6 +131,6 @@ export function recordView() {
       h('div', { class: 'month-bar' }, earlier, title, later),
       calendar,
       detail,
-      h('section', null, h('h2', null, 'Colours'), legend)),
+      h('section', null, h('h2', null, 'Whole month'), totals)),
   };
 }
