@@ -193,7 +193,14 @@ check('the track record is kept, repaired where damaged, and worked out for save
   assert.deepEqual([P.activityOn(day - 3).daily, P.activityOn(day - 2).focus, P.firstActiveDay()], [1, 2, day - 3]); assert.equal(P.activityOn(day - 3).estimated, true);
   P.logDone('daily'); P.logDone('practice'); P.logDone('practice'); P.failCheck(); P.moveUp(); use(JSON.stringify(current()));
   const { daily, practice, focus, failed, passed, estimated } = P.activityOn(day); assert.deepEqual([daily, practice, focus, failed, passed.length, estimated], [1, 2, 0, 1, 1, undefined]); assert.equal(P.activityOn(day - 3).daily, 1);
-  use(JSON.stringify({ ...current(), log: { [day]: { daily: -1, practice: 'x', passed: 'hello', later: 7 }, nonsense: { daily: 1 }, [day - 1]: null } })); assert.deepEqual(P.activityOn(day), { daily: 0, practice: 0, focus: 0, failed: 0, passed: [], later: 7 }); assert.equal(P.firstActiveDay(), day);
+  use(JSON.stringify({ ...current(), log: { [day]: { daily: -1, practice: 'x', passed: 'hello', later: 7 }, nonsense: { daily: 1 }, [day - 1]: null } })); assert.deepEqual(P.activityOn(day), { daily: 0, practice: 0, focus: 0, failed: 0, questions: 0, passed: [], later: 7 }); assert.equal(P.firstActiveDay(), day);
+});
+check('the questions of vocabulary practice are counted, older rounds are taken as ten each', () => {
+  const day = P.calendarDay(); const entry = { daily: 1, practice: 3, focus: 0, failed: 0, passed: [] };
+  use({ ...base(), log: { [day]: entry, [day - 1]: { ...entry, questions: 45 }, [day - 2]: { ...entry, questions: 'x' }, [day - 3]: { ...entry, practice: 0 } } });
+  assert.deepEqual([0, 1, 2, 3].map((n) => P.activityOn(day - n).questions), [30, 45, 30, 0]);
+  P.logDone('practice', 50); P.logDone('practice', 3); P.logDone('daily'); use(P.exportJson());
+  assert.deepEqual([P.activityOn(day).practice, P.activityOn(day).questions, P.activityOn(day - 1).questions], [5, 83, 45]);
 });
 check('a word was renamed', () => {
   const state = P.restore({ format: P.FORMAT, items: { 'old-id': { days: 3, learned: true, due: 7 }, 'other-old': { days: 1 }, hola: { days: 2 } } }, { 'old-id': 'gracias', 'other-old': 'hola' });

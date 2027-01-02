@@ -7,13 +7,16 @@ import { calendarDay, activityOn, firstActiveDay } from '../progress.js';
 import { dayAt, partsOf } from '../schedule.js';
 
 /* Points for the effort, chosen by the user. A level check that was not passed is as much work
-   as a daily session. One that was passed gives no points, because its day is gold anyway. */
-const POINTS = { practice: 1, daily: 2, failed: 2, focus: 5 };
-/* From how many points a day gets the next shade. Fixed, so that the colour of a day does not
-   change when another day has more. The colours are in style.css under .day-… */
-const SHADES_FROM = [1, 5, 10, 20, 30];
+   as a daily session. One that was passed gives no points, because its day is gold anyway.
+   Rounds of vocabulary practice differ in length, so their questions count: ten are a point. */
+const POINTS = { daily: 2, failed: 2, focus: 5, questions: 1 / 10 };
+/* From how many points a day gets the next shade. A single question is enough for the first.
+   Fixed, so that the colour of a day does not change when another day has more. The colours
+   are in style.css under .day-… */
+const SHADES_FROM = [0.1, 5, 10, 20, 30];
 
-const pointsOf = (activity) => Object.entries(POINTS).reduce((sum, [kind, points]) => sum + points * (activity?.[kind] ?? 0), 0);
+/* Rounded to tenths, because sums of them are not exact. */
+const pointsOf = (activity) => Math.round(10 * Object.entries(POINTS).reduce((sum, [kind, points]) => sum + points * (activity?.[kind] ?? 0), 0)) / 10;
 const colourOf = (activity) => (activity?.passed.length ? 'passed' : SHADES_FROM.filter((from) => pointsOf(activity) >= from).length);
 
 /* How often each kind was done, added up below the calendar for the whole month. */

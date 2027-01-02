@@ -44,7 +44,8 @@ export const LAST_LEVEL = levels.length;
               Items with two forms also have version (the form asked last) and retry
               (it was missed), see versionOf.
    log        what was done on which day: day number → { daily, practice, focus, failed: how
-              many were finished, passed: keys of the levels passed on that day,
+              many were finished, questions: how many the finished rounds of vocabulary
+              practice had together, passed: keys of the levels passed on that day,
               estimated: true if it was worked out later, see logFromBefore }
    checkFailed null, or { key, day }: the level check that was last failed, and on which
               day. It cannot be taken again on that day.
@@ -111,13 +112,16 @@ const MIGRATIONS = {
    new words were met (so there was a daily session) and texts were worked on. */
 function logFromBefore({ items, work, skippedDays }) {
   const log = {};
-  const on = (day) => (log[day - skippedDays] ??= { daily: 0, practice: 0, focus: 0, failed: 0, passed: [], estimated: true });
+  const on = (day) => (log[day - skippedDays] ??= { daily: 0, practice: 0, focus: 0, failed: 0, questions: 0, passed: [], estimated: true });
   for (const { intro } of Object.values(items)) if (intro > skippedDays) on(intro).daily = 1;
   for (const { steps } of Object.values(work)) {
     for (const step of Object.values(steps)) if (Number.isInteger(step?.day) && step.day > skippedDays) on(step.day).focus += 1;
   }
   return log;
 }
+
+/* Rounds from before their questions were counted are taken as ten each, the usual length. */
+const QUESTIONS_BEFORE = 10;
 
 /* Builds a valid state from a save of any format, or from nothing. Damaged parts
    fall back to their defaults one by one, so the rest is kept. */
@@ -184,6 +188,7 @@ export function restore(raw, renamed = renamedIds) {
       if (!/^\d+$/.test(day) || !isObject(entry)) continue;
       state.log[day] = {
         ...entry, daily: count(entry.daily), practice: count(entry.practice), focus: count(entry.focus), failed: count(entry.failed),
+        questions: Number.isInteger(entry.questions) ? count(entry.questions) : count(entry.practice) * QUESTIONS_BEFORE,
         passed: (Array.isArray(entry.passed) ? entry.passed : []).filter((k) => typeof k === 'string'),
       };
     }
@@ -232,10 +237,13 @@ export const today = () => dayOf(Date.now()) + state.skippedDays;
 // ── Track record: what was done on which day ───────────────────────────────
 /* The real date, without skipped days. */
 export const calendarDay = () => dayOf(Date.now());
-const logToday = () => (state.log[calendarDay()] ??= { daily: 0, practice: 0, focus: 0, failed: 0, passed: [] });
-/* kind: daily | practice | focus. Called when a session, a round, a step or a sheet is finished. */
-export function logDone(kind) {
-  logToday()[kind] += 1;
+const logToday = () => (state.log[calendarDay()] ??= { daily: 0, practice: 0, focus: 0, failed: 0, questions: 0, passed: [] });
+/* kind: daily | practice | focus. Called when a session, a round, a step or a sheet is finished.
+   questions: how many a round of vocabulary practice had. */
+export function logDone(kind, questions = 0) {
+  const entry = logToday();
+  entry[kind] += 1;
+  entry.questions += questions;
   save();
 }
 /* What was done on a day, or null. */

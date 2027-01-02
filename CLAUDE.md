@@ -41,8 +41,8 @@ Static GitHub Pages site, no build step and no server. See `README.md` for the s
   exercise must survive leaving its page and coming back (see `app.js`), and the bar must
   stay visible during exercises.
 - **Track record:** one small plain square per day, without numbers or weekdays, and no
-  explaining text on the page. Its colour shows the effort in points: vocabulary practice 1,
-  daily exercises 2, focused practice 5. No points is an empty square, and more points
+  explaining text on the page. Its colour shows the effort in points: vocabulary practice 1
+  for every ten questions, daily exercises 2, focused practice 5. No points is an empty square, and more points
   stand out more from it: a darker green in light mode, a brighter one in dark mode (agreed
   with the user). A passed level check makes the day gold and gives no
   points. Below the calendar: what was done on the chosen day, and the totals of the month

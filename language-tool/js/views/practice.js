@@ -316,7 +316,7 @@ export function practiceView({ setInSession }) {
     // ── Result ───────────────────────────────────────────────────────────────
     function showResult() {
       setInSession(false);
-      logDone('practice');
+      logDone('practice', results.length);
       const missed = results.filter((r) => !r.correct).map((r) => r.item);
       show(
         h('h1', { tabindex: '-1' }, `${results.length - missed.length} of ${results.length} correct`),

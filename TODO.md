@@ -36,6 +36,7 @@ checked off once they are merged to `main`. Newest finished items first.
 - [x] Where the English does not say whether a man or a woman is meant, the question asks
       for one form, and the two forms take turns, in sentences and in single words
 - [x] A daily limit for new words, with a slider on the settings page
+- [x] Track record: vocabulary practice gives 1 point for every ten questions, not per round
 - [x] Track record: the squares show the effort in points, in five shades of green (more points
       are darker in light mode and brighter in dark mode). Gold stays for a passed level
       check, and the list of the month has no colours any more
